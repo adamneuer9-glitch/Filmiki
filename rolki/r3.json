@@ -1,0 +1,77 @@
+{
+ "title": "ROZMOWA O PRACĘ W VINTED · CZ. 2",
+ "badge": "BIURO VINTED · PARODIA",
+ "segments": [
+  {
+   "kind": "hook",
+   "text": "Rozmowa o pracę w Vinted. Część 2.",
+   "say": "Rozmowa o pracę w Vinted. Część druga."
+  },
+  {
+   "kind": "line",
+   "text": "Tym razem: dział sporów ⚖️",
+   "say": "Tym razem dział sporów."
+  },
+  {
+   "kind": "line",
+   "text": "Pytanie 1: Kupujący twierdzi, że buty przyszły w złym kolorze.",
+   "say": "Pytanie pierwsze. Kupujący twierdzi, że buty przyszły w złym kolorze."
+  },
+  {
+   "kind": "line",
+   "text": "Sprzedający ma zdjęcia, film i świadka. Kto wygrywa?",
+   "say": "Sprzedający ma zdjęcia, film i świadka. Kto wygrywa?"
+  },
+  {
+   "kind": "quote",
+   "text": "Kupujący.",
+   "say": "Kupujący."
+  },
+  {
+   "kind": "hook",
+   "text": "Brawo! Punkt dla pana ✅",
+   "say": "Brawo. Punkt dla pana."
+  },
+  {
+   "kind": "line",
+   "text": "Pytanie 2: Sprzedający czeka na wypłatę 3 tygodnie. Co mu pan napisze?",
+   "say": "Pytanie drugie. Sprzedający czeka na wypłatę trzy tygodnie. Co mu pan napisze?"
+  },
+  {
+   "kind": "quote",
+   "text": "Że zespół już się tym zajmuje.",
+   "say": "Że zespół już się tym zajmuje."
+  },
+  {
+   "kind": "line",
+   "text": "A kto jest w tym zespole?",
+   "say": "A kto jest w tym zespole?"
+  },
+  {
+   "kind": "quote",
+   "text": "Nikt.",
+   "say": "Nikt."
+  },
+  {
+   "kind": "line",
+   "text": "Doskonale. Ostatnie pytanie. Ile czasu zajmuje panu przeczytanie odwołania?",
+   "say": "Doskonale. Ostatnie pytanie. Ile czasu zajmuje panu przeczytanie odwołania?"
+  },
+  {
+   "kind": "quote",
+   "text": "Zero sekund. Odrzucam od razu.",
+   "say": "Zero sekund. Odrzucam od razu."
+  },
+  {
+   "kind": "hook",
+   "text": "Gratuluję! Zaczyna pan od jutra. Jako KIEROWNIK.",
+   "shake": true,
+   "say": "Gratuluję! Zaczyna pan od jutra. Jako kierownik."
+  },
+  {
+   "kind": "cta",
+   "text": "Wygraliście kiedyś spór jako sprzedający? 👇",
+   "say": "Wygraliście kiedyś spór jako sprzedający? Dajcie znać!"
+  }
+ ]
+}

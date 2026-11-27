@@ -1,0 +1,78 @@
+{
+ "title": "BABCIA KONTRA VINTED",
+ "badge": "HISTORIA · PARODIA",
+ "segments": [
+  {
+   "kind": "hook",
+   "text": "Moja babcia sprzedała 1 sweter na Vinted… i dostała BANA",
+   "say": "Moja babcia sprzedała jeden sweter na Vinted. I dostała bana."
+  },
+  {
+   "kind": "line",
+   "text": "Posłuchajcie, za co 👇",
+   "say": "Posłuchajcie, za co."
+  },
+  {
+   "kind": "line",
+   "text": "Jeden sweter. Robiony na drutach. 🧶",
+   "say": "Jeden sweter. Robiony na drutach."
+  },
+  {
+   "kind": "line",
+   "text": "Wystawiony za 30 zł.",
+   "say": "Wystawiony za trzydzieści złotych."
+  },
+  {
+   "kind": "hook",
+   "text": "5 minut później: KONTO ZABLOKOWANE",
+   "shake": true,
+   "say": "Pięć minut później: konto zablokowane."
+  },
+  {
+   "kind": "line",
+   "text": "Powód? Podejrzenie działalności komercyjnej.",
+   "say": "Powód? Podejrzenie działalności komercyjnej."
+  },
+  {
+   "kind": "line",
+   "text": "Babcia pisze odwołanie. Długopisem. Na kartce. ✍️",
+   "say": "Babcia pisze odwołanie. Długopisem. Na kartce."
+  },
+  {
+   "kind": "line",
+   "text": "Wysyła listem poleconym. 📮",
+   "say": "Wysyła listem poleconym."
+  },
+  {
+   "kind": "line",
+   "text": "Vinted odpisuje:",
+   "say": "Vinted odpisuje:"
+  },
+  {
+   "kind": "quote",
+   "text": "Rozumiemy twoją frustrację.",
+   "say": "Rozumiemy twoją frustrację."
+  },
+  {
+   "kind": "line",
+   "text": "Babcia odpowiada:",
+   "say": "Babcia odpowiada:"
+  },
+  {
+   "kind": "quote",
+   "text": "Ja nie mam frustracji. Ja mam 40 swetrów.",
+   "say": "Ja nie mam frustracji. Ja mam czterdzieści swetrów."
+  },
+  {
+   "kind": "hook",
+   "text": "I wtedy dostała drugiego bana. Za hurtownię. 🏭",
+   "shake": true,
+   "say": "I wtedy dostała drugiego bana. Za hurtownię."
+  },
+  {
+   "kind": "cta",
+   "text": "Za co Wam Vinted dał bana? Napiszcie 👇",
+   "say": "Za co wam Vinted dał bana? Napiszcie w komentarzu!"
+  }
+ ]
+}

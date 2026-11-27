@@ -1,0 +1,94 @@
+{
+ "title": "BLACK FRIDAY W BIURZE VINTED",
+ "badge": "BIURO VINTED · PARODIA",
+ "segments": [
+  {
+   "kind": "hook",
+   "text": "Tak wygląda Black Friday w biurze Vinted",
+   "say": "Tak wygląda Black Friday w biurze Vinted."
+  },
+  {
+   "kind": "line",
+   "text": "Zostań do końca – szef dał nam nową procedurę 👀",
+   "say": "Zostań do końca, bo szef dał nam nową procedurę."
+  },
+  {
+   "kind": "line",
+   "text": "08:00. Spokój. Kawa. ☕",
+   "say": "Ósma rano. Spokój. Kawa."
+  },
+  {
+   "kind": "hook",
+   "text": "08:01!!!",
+   "shake": true,
+   "say": "Ósma zero jeden!"
+  },
+  {
+   "kind": "line",
+   "text": "40 000 wiadomości:",
+   "shake": true,
+   "say": "Czterdzieści tysięcy wiadomości:"
+  },
+  {
+   "kind": "quote",
+   "text": "dam 10 zł",
+   "say": "dam dziesięć złotych"
+  },
+  {
+   "kind": "line",
+   "text": "Szef krzyczy: CO ROBIMY?!",
+   "shake": true,
+   "say": "Szef krzyczy: co robimy?!"
+  },
+  {
+   "kind": "line",
+   "text": "Spokojnie. Mamy procedurę. Jeden przycisk.",
+   "say": "Spokojnie. Mamy procedurę. Jeden przycisk."
+  },
+  {
+   "kind": "quote",
+   "text": "Rozumiemy twoją frustrację.",
+   "say": "Rozumiemy twoją frustrację."
+  },
+  {
+   "kind": "line",
+   "text": "Wysłane. 40 000 razy. ✅",
+   "say": "Wysłane. Czterdzieści tysięcy razy."
+  },
+  {
+   "kind": "line",
+   "text": "A sprzedająca, która obniżyła cenę o 70%?",
+   "say": "A sprzedająca, która obniżyła cenę o siedemdziesiąt procent?"
+  },
+  {
+   "kind": "hook",
+   "text": "Zablokować. Podejrzanie hojna. 🔒",
+   "say": "Zablokować. Podejrzanie hojna."
+  },
+  {
+   "kind": "line",
+   "text": "A kupujący, który pyta",
+   "say": "A kupujący, który pyta"
+  },
+  {
+   "kind": "quote",
+   "text": "czy aktualne?",
+   "say": "czy aktualne"
+  },
+  {
+   "kind": "line",
+   "text": "pod ogłoszeniem SPRZEDANE?",
+   "say": "pod ogłoszeniem sprzedane?"
+  },
+  {
+   "kind": "hook",
+   "text": "Awans. Do działu obsługi klienta.",
+   "say": "Awans. Do działu obsługi klienta."
+  },
+  {
+   "kind": "cta",
+   "text": "Ile ofert za 10 zł dostaliście dzisiaj? Piszcie 👇",
+   "say": "Ile ofert za dziesięć złotych dostaliście dzisiaj? Piszcie w komentarzu!"
+  }
+ ]
+}
