@@ -1,0 +1,15 @@
+{"title": "Janusz negocjuje na Vinted",
+ "characters": {
+  "janusz": {"name": "JANUSZ · kupujący", "image": "../postacie/janusz.png", "focus_x": 0.47, "color": [255, 200, 120]},
+  "ola": {"name": "OLA · sprzedająca", "image": "../postacie/ola.png", "focus_x": 0.38, "color": [150, 220, 255]},
+  "zbyszek": {"name": "ZBYSZEK · support", "image": "../postacie/zbyszek.png", "focus_x": 0.45, "color": [120, 230, 200]}},
+ "audio": {"janusz_r2.mp3": 3, "ola_r2.mp3": 2, "zbyszek_r2.mp3": 1},
+ "lines": [
+  {"who": "janusz", "audio": "janusz_r2.mp3", "text": "Dzień dobry. Kurtka za 300… Dam 20."},
+  {"who": "ola", "audio": "ola_r2.mp3", "text": "Panie, ona jest NOWA! Z metką!"},
+  {"who": "janusz", "audio": "janusz_r2.mp3", "text": "Dobra, 25. Ale wysyłka na pani koszt."},
+  {"who": "ola", "audio": "ola_r2.mp3", "text": "A może jeszcze panu ją osobiście przywiozę?"},
+  {"who": "janusz", "audio": "janusz_r2.mp3", "text": "O! To w sobotę mi pasuje. I proszę dorzucić bluzę gratis."},
+  {"who": "zbyszek", "audio": "zbyszek_r2.mp3", "text": "Kupujący zgłosił panią za nieuprzejmość. Konto zawieszone. Rozumiemy twoją frustrację.", "shake": false}],
+ "end_question": "TARGOWANIE SIĘ NA VINTED:",
+ "end_options": ["Spoko – taki jest rynek", "Obciach – 20 zł za 300 to żart"]}

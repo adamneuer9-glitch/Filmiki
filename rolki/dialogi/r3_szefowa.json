@@ -1,0 +1,14 @@
+{"title": "Zbyszek wezwany do szefowej",
+ "characters": {
+  "grazyna": {"name": "GRAŻYNA · szefowa", "image": "../postacie/grazyna.png", "focus_x": 0.5, "color": [255, 140, 120]},
+  "zbyszek": {"name": "ZBYSZEK · support", "image": "../postacie/zbyszek.png", "focus_x": 0.45, "color": [120, 230, 200]}},
+ "audio": {"grazyna_r3.mp3": 3, "zbyszek_r3.mp3": 3},
+ "lines": [
+  {"who": "grazyna", "audio": "grazyna_r3.mp3", "text": "Zbyszek. Do mnie. Dlaczego zablokowałeś babcię za 40 swetrów?"},
+  {"who": "zbyszek", "audio": "zbyszek_r3.mp3", "text": "System uznał ją za hurtownię…"},
+  {"who": "grazyna", "audio": "grazyna_r3.mp3", "text": "A ten pan, który od pół roku nie wysłał ani jednej paczki?"},
+  {"who": "zbyszek", "audio": "zbyszek_r3.mp3", "text": "Dostał odznakę: „Szybka wysyłka”."},
+  {"who": "grazyna", "audio": "grazyna_r3.mp3", "text": "Zbyszek… Dostajesz podwyżkę."},
+  {"who": "zbyszek", "audio": "zbyszek_r3.mp3", "text": "Rozumiem twoją… radość."}],
+ "end_question": "CZY VINTED BANUJE NIE TYCH, CO TRZEBA?",
+ "end_options": ["Tak – sam to przeżyłem", "Nie – mnie nigdy nie zbanowali"]}

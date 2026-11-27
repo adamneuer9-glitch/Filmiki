@@ -1,0 +1,15 @@
+{"title": "Zwrot sukienki PO WESELU 💀",
+ "characters": {
+  "karyna": {"name": "KARYNA · kupująca", "image": "../postacie/karyna.png", "focus_x": 0.45, "color": [255, 150, 200]},
+  "ola": {"name": "OLA · sprzedająca", "image": "../postacie/ola.png", "focus_x": 0.38, "color": [150, 220, 255]},
+  "zbyszek": {"name": "ZBYSZEK · support", "image": "../postacie/zbyszek.png", "focus_x": 0.45, "color": [120, 230, 200]}},
+ "audio": {"karyna_r1.mp3": 2, "ola_r1.mp3": 2, "zbyszek_r1.mp3": 2},
+ "lines": [
+  {"who": "karyna", "audio": "karyna_r1.mp3", "text": "Założyłam ją tylko raz. Na wesele. I chcę zwrot."},
+  {"who": "ola", "audio": "ola_r1.mp3", "text": "Ona ma zdjęcie z TORTEM na tej sukience! I podpis: „najlepsza noc życia”!"},
+  {"who": "karyna", "audio": "karyna_r1.mp3", "text": "No i? Nie pasowała do butów."},
+  {"who": "zbyszek", "audio": "zbyszek_r1.mp3", "text": "Analizujemy sprawę… Zwrot przyznany kupującej."},
+  {"who": "ola", "audio": "ola_r1.mp3", "text": "CO?!", "shake": true},
+  {"who": "zbyszek", "audio": "zbyszek_r1.mp3", "text": "Rozumiemy twoją frustrację."}],
+ "end_question": "KTO MA RACJĘ?",
+ "end_options": ["Karyna – nie pasowała do butów", "Ola – to był zwrot po imprezie"]}
