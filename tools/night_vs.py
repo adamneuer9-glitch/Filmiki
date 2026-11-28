@@ -147,6 +147,17 @@ SPECS = {
         rface=lambda t: "neutral" if t < 2.6 else ("happy" if t < 6.5 else "sleep"),
         lphone=lambda t: t > 1.0, rphone=lambda t: 1.0 < t < 6.5,
         punch=11.2, punch_txt=("TA SAMA TĘSKNOTA.", "INNA ODWAGA.", "ODWAGA")),
+    "rozmowa": dict(
+        dur=16.0, reset=15.0, hook="Jutro rozmowa o pracę.", hook_until=2.2,
+        labels=("OVERTHINKER", "LUZAK"),
+        clock=[(0, "22:30"), (2.0, "22:30"), (9.8, "03:07"), (10.4, "07:30")],
+        bubbles=["a jak zapytają o wady?", "co jeśli zapomnę słów", "mam dziurę w CV", "powiem coś głupiego", "zaśpię i po sprawie", "już 3:07…"],
+        b0=2.4, every=1.05,
+        notifs=[(10.5, "Rekruter", "spotkanie jednak za tydzień :)")], bubbles_until=10.4,
+        lface=lambda t: "neutral" if t < 2.0 else ("worried" if t < 10.4 else "shock"),
+        rface=lambda t: "sleep" if t < 10.4 else "happy",
+        lphone=lambda t: 5.0 < t < 10.4,
+        punch=11.8, punch_txt=("TA SAMA ROZMOWA.", "INNA NOC.", "NOC")),
 }
 
 if __name__ == "__main__":

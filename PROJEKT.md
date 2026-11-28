@@ -5,9 +5,10 @@ Przeczytaj to na początku każdego nowego czatu.
 ## Konta TikTok
 | Konto | TikTok | Metricool blogId | Windsor account id | Nisza |
 |---|---|---|---|---|
-| GłódSukcesu | @oszczedzajmadrze | 8405627 | _000EQIXQSx0A-2w1uGEG0Wqm2ntMQgv8eqH | motywacja, dyscyplina, pieniądze |
+| GłódSukcesu | @oszczedzajmadrze | 8412651 (od 28.11 po ponownym dodaniu; stary 8405627 już nie działa) | _000EQIXQSx0A-2w1uGEG0Wqm2ntMQgv8eqH | motywacja, dyscyplina, pieniądze |
 | VintedTips | @vintedtips8 | 8411775 | _0002nlkGqpj8jRgOW-Dg4H4IgIbhrQVlvGd | Vinted: okazje, bany, podatki; e-booki w bio (linktr.ee/vintedTips) |
 | Lepsze jutro | @lepszejutro75 | 8412339 | (jeszcze niepodłączone w Windsor) | overthinking, nocne myśli, bezsenność; e-book „14-dniowy plan” w bio |
+| **Konto główne (największe)** | @vint3dziaarzz | 8412694 | (niepodłączone w Windsor) | Vinted: bany/blokady, oszustwa, okazje, podatki; grupa i poradniki w bio |
 
 Strefa czasowa: Europe/Warsaw.
 
@@ -16,7 +17,7 @@ Strefa czasowa: Europe/Warsaw.
 2. `git push origin claude/social-media-posts-reels-n8d1nk` (repo jest publiczne).
 3. Metricool `createScheduledPost` z mediami:
    `https://raw.githubusercontent.com/adamneuer9-glitch/Filmiki/claude/social-media-posts-reels-n8d1nk/<ścieżka>`
-   - `autoPublish: true`, `tiktokData.title` jest **wymagany**, `isAigc: true` (głos/obraz AI).
+   - `autoPublish: true`, `tiktokData.title` jest **wymagany**, `isAigc: false` (decyzja właściciela od 28.11: bez oznaczenia AI na TikToku).
 4. Statystyki: Windsor `get_data` (tiktok_organic) albo Metricool `getAnalyticsDataByMetrics` (TKPO02, 05, 07–10, 13, 15).
 
 Windsor nie publikuje (wymaga zweryfikowanej domeny). catbox.moe odrzuca upload, więc nie używać.
@@ -34,6 +35,16 @@ Windsor nie publikuje (wymaga zweryfikowanej domeny). catbox.moe odrzuca upload,
 - **VintedTips (historycznie):** absurdalne historie z banem (17 tys.), „kupiłem za X sprzedałem za Y” (13 tys.), „rozmowa o pracę w Vinted” (7,4 tys., 115 udostępnień). Filmy powinny mieć ≤ 30 s.
 - **Lepsze jutro:** testujemy format nocny VS (2 łóżka, zegar, dymki myśli, zwrot akcji, puenta „TO SAMO X. INNE Y.”), wzorowany na wiralu „Overthinker vs Chill” (388 tys. ♥). Najlepsze stare: ciekawostki psychologiczne (680 wyświetleń).
 
+## Konto główne @vint3dziaarzz (dane Metricool, 28.11.2026)
+- Nisza: **Vinted** (bany/blokady, oszustwa, okazje, podatki/DAC7), z CTA do grupy zamkniętej i poradników w bio. 37 filmów od 30.10 do 25.11, razem ok. 92 tys. wyświetleń (średnia ok. 2,5 tys., mediana ok. 1,2 tys.).
+- Top: „Jak działać na vinted bez banów sprzedając masowo?” 17,2 tys. wyśw., 662 ♥, 40 udostępnień (13.11, 48 s); „Cały pakiet… w bio” 9,1 tys. (276 ♥, 29 udost.); „Zainteresowani szukaniem okazji” 6,6 tys. (138 ♥); „Zablokowali Ci konto… 4 odblokowane” 6,1 tys. (151 ♥, 17 udost.); „Uważaj na oszustwa” 5,5 tys.; DAC7 4,2 tys.
+- Działa: temat banów/blokad i oszustw, dowód („4 konta odblokowane”), film 25–60 s. Słabo: ogólne zachęty do poradnika/grupy (ok. 800–1600).
+- Starsze hity (25–27.10): „Niedzielny poranek… za ile kupiłem i sprzedałem” 55 tys., „Napisz 'vinted'” 24 tys., Louis Vuitton za 130 zł 10 tys. Najlepiej działa prawdziwy zakup/zysk pokazany na ekranie.
+- Trend: od 18.11 żaden film nie przekroczył 1,7 tys. wyśw.
+- Brak jeszcze: % obejrzeń do końca (TKPO13), średniego czasu oglądania (TKPO15); w Windsor konta nie ma.
+- Na ten profil trafiają tylko sprawdzone formaty; mniejsze konta to poligon testowy.
+- Uwaga: blogId GłódSukcesu w tabeli (8405627) różni się od Metricool (@oszczedzajmadrze = 8412651); do sprawdzenia.
+
 ## Narzędzia w repo (`tools/`)
 - `anim.py`: silnik (1080×1920, 30 fps), ludziki `stickman()`, narrator `flat_boy()`, napisy słowo po słowie `word_pop()`, czasy słów przez faster-whisper (`words()`).
 - `reels_2711.py`, `reels_2811.py`, `gs_reels.py`: przykłady rolek z lektorem (GS: drążek, bieg, telefon; Vinted: literówka, DAC7, ban, okazje, support).
@@ -45,6 +56,9 @@ Windsor nie publikuje (wymaga zweryfikowanej domeny). catbox.moe odrzuca upload,
 ## Głosy ElevenLabs (eleven_v4)
 - GłódSukcesu: Darek Gurdała `xFLqcJ7M9b2zxQKgPYfh`
 - VintedTips: Kacper – Dynamic and Punchy `F5pq2Z4ErldyzbvE0mdZ`
+- @vint3dziaarzz (głos właściciela, klony): Kapi `n8brXIwJdzNRN3aigVne` (aktualny), Kacper `hrO7XfzGEAFBRpujkQH2`.
+  **Właściciel wybrał: Kapi na eleven_v4, bez przyspieszania** (jak w `rolki/3011/K1–K3`, `tools/reels_3011.py`). Multilingual v2 i wersja przyspieszona (`atempo`, `rolki/0112`) brzmiały jak robot, nie używać.
+  Tekst do "wy/macie", bez "słuchaj".
 - Lektor: ok. 400–500 kredytów na rolkę (2 wersje). Wideo AI / animacja ust: bardzo drogie (~1000 kredytów/s), nie używać bez zgody.
 
 ## Muzyka (własna, bez praw autorskich): `rolki/muzyka/`
