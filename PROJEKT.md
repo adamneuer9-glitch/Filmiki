@@ -5,7 +5,7 @@ Przeczytaj to na początku każdego nowego czatu.
 ## Konta TikTok
 | Konto | TikTok | Metricool blogId | Windsor account id | Nisza |
 |---|---|---|---|---|
-| GłódSukcesu | @oszczedzajmadrze | 8405627 | _000EQIXQSx0A-2w1uGEG0Wqm2ntMQgv8eqH | motywacja, dyscyplina, pieniądze |
+| GłódSukcesu | @oszczedzajmadrze | 8412651 (od 28.11 po ponownym dodaniu; stary 8405627 już nie działa) | _000EQIXQSx0A-2w1uGEG0Wqm2ntMQgv8eqH | motywacja, dyscyplina, pieniądze |
 | VintedTips | @vintedtips8 | 8411775 | _0002nlkGqpj8jRgOW-Dg4H4IgIbhrQVlvGd | Vinted: okazje, bany, podatki; e-booki w bio (linktr.ee/vintedTips) |
 | Lepsze jutro | @lepszejutro75 | 8412339 | (jeszcze niepodłączone w Windsor) | overthinking, nocne myśli, bezsenność; e-book „14-dniowy plan” w bio |
 | **Konto główne (największe)** | @vint3dziaarzz | 8412694 | (niepodłączone w Windsor) | Vinted: bany/blokady, oszustwa, okazje, podatki; grupa i poradniki w bio |
