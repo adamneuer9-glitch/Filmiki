@@ -25,7 +25,7 @@ def m1():
     ws = [(w, float(s), float(e)) for w, s, e in anim.words(a)]
     ws = fix(ws, {"banana": "bana", "wintet": "Vinted?", "obserwacje": "obserwację."})
     dur = ws[-1][2] + 0.4
-    t1, t2, t3 = find(ws, "raz."), find(ws, "dwa"), find(ws, "trzy.")
+    t1, t2, t3 = find(ws, "raz."), find(ws, "dwa"), find(ws, "trzy", 2)
     t_obs = find(ws, "zostaw")
     bg = dark_bg(VBG1, VBG2)
     items = [(t1, "1", "Nie zakładaj nowego konta", "to tylko pogarsza sprawę"),
