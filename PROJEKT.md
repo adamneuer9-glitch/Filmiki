@@ -8,7 +8,7 @@ Przeczytaj to na początku każdego nowego czatu.
 | GłódSukcesu | @oszczedzajmadrze | 8405627 | _000EQIXQSx0A-2w1uGEG0Wqm2ntMQgv8eqH | motywacja, dyscyplina, pieniądze |
 | VintedTips | @vintedtips8 | 8411775 | _0002nlkGqpj8jRgOW-Dg4H4IgIbhrQVlvGd | Vinted: okazje, bany, podatki; e-booki w bio (linktr.ee/vintedTips) |
 | Lepsze jutro | @lepszejutro75 | 8412339 | (jeszcze niepodłączone w Windsor) | overthinking, nocne myśli, bezsenność; e-book „14-dniowy plan” w bio |
-| **Konto główne (największe)** | @vint3dziaarzz | 8412694 | (niepodłączone w Windsor) | do ustalenia po pierwszych danych; wpisać, gdy znana |
+| **Konto główne (największe)** | @vint3dziaarzz | 8412694 | (niepodłączone w Windsor) | Vinted: bany/blokady, oszustwa, okazje, podatki; grupa i poradniki w bio |
 
 Strefa czasowa: Europe/Warsaw.
 
@@ -35,12 +35,14 @@ Windsor nie publikuje (wymaga zweryfikowanej domeny). catbox.moe odrzuca upload,
 - **VintedTips (historycznie):** absurdalne historie z banem (17 tys.), „kupiłem za X sprzedałem za Y” (13 tys.), „rozmowa o pracę w Vinted” (7,4 tys., 115 udostępnień). Filmy powinny mieć ≤ 30 s.
 - **Lepsze jutro:** testujemy format nocny VS (2 łóżka, zegar, dymki myśli, zwrot akcji, puenta „TO SAMO X. INNE Y.”), wzorowany na wiralu „Overthinker vs Chill” (388 tys. ♥). Najlepsze stare: ciekawostki psychologiczne (680 wyświetleń).
 
-## Konto główne @vint3dziaarzz (28.11.2026)
-- Metricool podłączone 28.11 ok. 02:00, a zapytania o TKPO02, 05–10, 13, 15 (sierpień–28.11) zwracają **puste wiersze**; w Windsor konta nie ma (tylko VintedTips i GłódSukcesu). Brak danych o filmach, udostępnieniach i obejrzeniach do końca.
-- Brak zaplanowanych postów. Metricool nie ma jeszcze etykiety marki.
-- Na ten profil trafiają tylko formaty już sprawdzone na mniejszych kontach (te z sekcji „Co działa”). Mniejsze konta służą do testów.
-- Do uzupełnienia po pierwszych danych: nisza, top filmy, styl wizualny i dźwiękowy.
-- Uwaga: blogId GłódSukcesu w tabeli (8405627) różni się od tego w Metricool (@oszczedzajmadrze = 8412651); do sprawdzenia.
+## Konto główne @vint3dziaarzz (dane Metricool, 28.11.2026)
+- Nisza: **Vinted** (bany/blokady, oszustwa, okazje, podatki/DAC7), z CTA do grupy zamkniętej i poradników w bio. 37 filmów od 30.10 do 25.11, razem ok. 92 tys. wyświetleń (średnia ok. 2,5 tys., mediana ok. 1,2 tys.).
+- Top: „Jak działać na vinted bez banów sprzedając masowo?” 17,2 tys. wyśw., 662 ♥, 40 udostępnień (13.11, 48 s); „Cały pakiet… w bio” 9,1 tys. (276 ♥, 29 udost.); „Zainteresowani szukaniem okazji” 6,6 tys. (138 ♥); „Zablokowali Ci konto… 4 odblokowane” 6,1 tys. (151 ♥, 17 udost.); „Uważaj na oszustwa” 5,5 tys.; DAC7 4,2 tys.
+- Działa: temat banów/blokad i oszustw, dowód („4 konta odblokowane”), film 25–60 s. Słabo: ogólne zachęty do poradnika/grupy (ok. 800–1600).
+- Trend: od 18.11 żaden film nie przekroczył 1,7 tys. wyśw.
+- Brak jeszcze: % obejrzeń do końca (TKPO13), średniego czasu oglądania (TKPO15); w Windsor konta nie ma.
+- Na ten profil trafiają tylko sprawdzone formaty; mniejsze konta to poligon testowy.
+- Uwaga: blogId GłódSukcesu w tabeli (8405627) różni się od Metricool (@oszczedzajmadrze = 8412651); do sprawdzenia.
 
 ## Narzędzia w repo (`tools/`)
 - `anim.py`: silnik (1080×1920, 30 fps), ludziki `stickman()`, narrator `flat_boy()`, napisy słowo po słowie `word_pop()`, czasy słów przez faster-whisper (`words()`).
