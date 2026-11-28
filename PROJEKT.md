@@ -44,6 +44,15 @@ Windsor nie publikuje (wymaga zweryfikowanej domeny). catbox.moe odrzuca upload,
 - Brak jeszcze: % obejrzeń do końca (TKPO13), średniego czasu oglądania (TKPO15); w Windsor konta nie ma.
 - Na ten profil trafiają tylko sprawdzone formaty; mniejsze konta to poligon testowy.
 
+### Strategia od 28.11.2026 (decyzja właściciela, po spadku zasięgów)
+- Dane: październik 66 filmów, mediana 1 790, średnia 8 750, 13 hitów >10 tys. (max 64 tys.); 1–25.11 mediana 1 260, 1 hit (17 tys.); 19–25.11 mediana 620, max 820; 28.11: 1 118 / 233 / 148.
+- Hity miały: (1) prawdziwy dowód z konta na ekranie (powiadomienie o blokadzie, komunikat DAC7 z kwotami, skrzynka, zamówienia, paczki), (2) długość 35–71 s (mediana ok. 48 s; od 14.11 filmy 14–32 s i żaden >2 tys.), (3) konkretny fakt w 1. sekundzie.
+- Słabo: przewijanie ogłoszeń + „napisz OKAZJE” (średni czas oglądania 2,9 s z 13 s), makiety telefonu z ogólnymi napisami, strony sprzedażowe z poradnikiem.
+- Zasady: 40–60 s; hook w 2 s = konkretny fakt z ekranu; tylko prawdziwe nagrania właściciela (bez makiet udających ekrany, bez zmyślonych kwot/faktów, bez obiecywania zarobków), dane osobowe zamazane; max 1–2 filmy dziennie; koniec = pytanie albo zapowiedź części 2; link do poradnika w bio najwyżej co 3. film; zero filmów „przewijam ogłoszenia + napisz OKAZJE”.
+- Podział tematów: tu bany, podatki, odwołania, oszustwa; okazje i triki zakupowe tylko na VintedTips (@vintedtips8).
+- Praca: właściciel wysyła nagrania ekranu → Claude pisze scenariusz (hook, ujęcia z nagrań, tekst, długość, czego brakuje) → właściciel nagrywa głos → Claude montuje → publikacja w Metricool dopiero po akceptacji filmu. Zaplanowanych postów nie usuwać ani nie nadpisywać bez zgody.
+- Po 24 h od publikacji sprawdzić wyniki (wyświetlenia, obejrzenia do końca, udostępnienia, nowi obserwujący) i dopisać wnioski tutaj.
+
 ## Narzędzia w repo (`tools/`)
 - `anim.py`: silnik (1080×1920, 30 fps), ludziki `stickman()`, narrator `flat_boy()`, napisy słowo po słowie `word_pop()`, czasy słów przez faster-whisper (`words()`).
 - `reels_2711.py`, `reels_2811.py`, `gs_reels.py`: przykłady rolek z lektorem (GS: drążek, bieg, telefon; Vinted: literówka, DAC7, ban, okazje, support).
