@@ -225,10 +225,14 @@ def strona(v="2"):
     if v == "1":
         voice, out, a0 = f"{D}/b_strona.mp3", "Q2_strona_glowna_napisz_VINTED.mp4", 2.5
         TP, TN, TC, TX, TW, TV = 2.46, 5.06, 7.16, 9.14, 10.42, 14.42
-    else:
+    elif v == "2":
         voice, out, a0 = f"{D}/b2_strona.mp3", "Q2_strona_glowna_napisz_VINTED_v2.mp4", 3.0
         TP, TN, TC, TX, TW, TV = 3.18, 5.04, 6.98, 8.78, 8.78, 11.72
-    ws = words(voice, {"vintet": "Vinted", "wintet": "Vinted", "kanada": "Canada"})
+    else:   # v3: końcówka "Napisz VINTED, a wyślę ci poradnik"
+        voice, out, a0 = f"{D}/b3_strona.mp3", "Q2_strona_glowna_napisz_VINTED_v3.mp4", 3.0
+        TP, TN, TC, TX, TW, TV = 3.16, 5.04, 7.00, 8.84, 8.84, 11.84
+    TPOR = 13.38 if v == "3" else None
+    ws = words(voice, {"vintet": "Vinted", "wintet": "Vinted", "kanada": "Canada", "polaralf": "Polo Ralph", "strona": "stronę" if v == "3" else "strona", "wyśle": "wyślę"})
     dur = ws[-1][2] + 0.5
     bgp = f"{D}/_bg_strona.mp4"
     build_bg([("home1.mp4", 0.0, a0, 1.0, 0.0),             # przewijanie
@@ -266,9 +270,13 @@ def strona(v="2"):
                 d.text((CX - 290, 700), "Napisz komentarz", font=font(34, True), fill=(120, 120, 120), anchor="lm")
                 d.text((CX - 290, 790), "VINTED", font=font(96), fill=BLK, anchor="lm")
             hook(d, t - TV, "NAPISZ", "„VINTED”", y=420)
+            if TPOR and t >= TPOR:
+                sticker(img, t, TPOR, "= PORADNIK", CX, 1010, 84)
         captions(d, ws, t)
         return img
     sfx = [("whoosh", 0.0, -4), ("ding", TP + 0.1, -6), ("ding", TN + 0.6, -6), ("ding", TC + 0.6, -6), ("whoosh", TX - 0.1, -8), ("pop", TV, -4)]
+    if TPOR:
+        sfx.append(("ding", TPOR, -6))
     finish("strona", dur, draw, voice, out, sfx)
     bg.p.kill()
 
