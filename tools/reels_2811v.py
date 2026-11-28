@@ -165,17 +165,23 @@ def finish(name, dur, draw, voice, out, sfx):
 
 def words(path, fix):
     ws = [(w, float(a), float(b)) for w, a, b in anim.words(path)]
-    return [(fix.get(w.strip(".,!?").lower(), w), a, b) for w, a, b in ws]
+    out = [(fix.get(w.strip(".,!?").lower(), w), a, b) for w, a, b in ws]
+    return [x for x in out if x[0]]
 
 
 # =============== 1. QUIZ: za ile kupiłem jeansy JPG ===============
-def quiz():
-    voice = f"{D}/a_quiz.mp3"
-    ws = words(voice, {"vintage": "Vinted", "jeans": "jeansy", "piście": "Piszcie"})
+def quiz(v="2"):
+    """v1: pierwsza wersja (18 s); v2: krótsza, tekst w stylu właściciela."""
+    if v == "1":
+        voice, out, sp = f"{D}/a_quiz.mp3", "Q1_zgadnij_cene_JPG.mp4", 0.75
+        T3, T2, T1, T72, T78, TQ = 8.48, 9.12, 10.24, 11.08, 12.76, 15.6
+    else:
+        voice, out, sp = f"{D}/a2_quiz.mp3", "Q1_zgadnij_cene_JPG_v2.mp4", 1.0
+        T3, T2, T1, T72, T78, TQ = 6.02, 6.56, 7.36, 8.22, None, 9.80
+    ws = words(voice, {"vintage": "Vinted", "jeans": "Jeansy", "piście": "Piszcie", "do": "Dobra", "gra": ""})
     dur = ws[-1][2] + 0.4
-    T3, T2, T1, T72, T78, TQ = 8.48, 9.12, 10.24, 11.08, 12.76, 15.6
     bgp = f"{D}/_bg_quiz.mp4"
-    build_bg([("jpg.mp4", 3.5, 9.3, 0.75, 0.0),        # zdjęcia + metka (0 - 7.7 s)
+    build_bg([("jpg.mp4", 3.5, 9.3, sp, 0.0),        # zdjęcia + metka
               ("jpg.mp4", 3.6, 3.65, 1.0, T72 - 7.75),  # stop-klatka na odliczanie
               ("jpg.mp4", 7.5, 7.6, 1.0, 10.0)], bgp)   # ogłoszenie z ceną po odsłonięciu
     bg = BG(bgp)
@@ -196,7 +202,7 @@ def quiz():
             spotlight(img, src_box(10, 1525, 640, 1625), P(t, T72, 0.2))
             d = ImageDraw.Draw(img)
             sticker(img, t, T72, "72 zł", CX, 760, 150)
-            if t >= T78:
+            if T78 and t >= T78:
                 sticker(img, t, T78, "z ochroną: 78 zł", CX, 1000, 52, WHITE, BLK, 4)
         d = ImageDraw.Draw(img)
         if t < T3 - 0.1:
@@ -206,20 +212,27 @@ def quiz():
         if not (T3 - 0.1 <= t < T72):
             captions(d, ws, t)
         return img
-    sfx = [("whoosh", 0.0, -4), ("tick", T3, -2), ("tick", T2, -2), ("tick", T1, -2), ("ding", T72, -3), ("pop", T78, -6), ("whoosh", TQ - 0.15, -8)]
-    finish("quiz", dur, draw, voice, "Q1_zgadnij_cene_JPG.mp4", sfx)
+    sfx = [("whoosh", 0.0, -4), ("tick", T3, -2), ("tick", T2, -2), ("tick", T1, -2), ("ding", T72, -3), ("whoosh", TQ - 0.15, -8)]
+    if T78:
+        sfx.append(("pop", T78, -6))
+    finish("quiz", dur, draw, voice, out, sfx)
     bg.p.kill()
 
 
 # =============== 2. STRONA GŁÓWNA: napisz VINTED ===============
-def strona():
-    voice = f"{D}/b_strona.mp3"
-    ws = words(voice, {"vintet": "Vinted", "kanada": "Canada"})
+def strona(v="2"):
+    """v1: pierwsza wersja; v2: krótsza, tekst w stylu właściciela (bez planszy 'to nie przypadek')."""
+    if v == "1":
+        voice, out, a0 = f"{D}/b_strona.mp3", "Q2_strona_glowna_napisz_VINTED.mp4", 2.5
+        TP, TN, TC, TX, TW, TV = 2.46, 5.06, 7.16, 9.14, 10.42, 14.42
+    else:
+        voice, out, a0 = f"{D}/b2_strona.mp3", "Q2_strona_glowna_napisz_VINTED_v2.mp4", 3.0
+        TP, TN, TC, TX, TW, TV = 3.18, 5.04, 6.98, 8.78, 8.78, 11.72
+    ws = words(voice, {"vintet": "Vinted", "wintet": "Vinted", "kanada": "Canada"})
     dur = ws[-1][2] + 0.5
-    TP, TN, TC, TX, TW, TV = 2.46, 5.06, 7.16, 9.14, 10.42, 14.42
     bgp = f"{D}/_bg_strona.mp4"
-    build_bg([("home1.mp4", 0.0, 2.5, 1.0, 0.0),             # 0 - 2.5 przewijanie
-              ("home1.mp4", 3.0, 3.5, 1.0, TN - 3.0),        # Polo 25 zł (stop)  2.5 - 5.06
+    build_bg([("home1.mp4", 0.0, a0, 1.0, 0.0),             # przewijanie
+              ("home1.mp4", 3.0, 3.5, 1.0, TN - a0 - 0.5),   # Polo 25 zł (stop)
               ("home1.mp4", 10.1, 10.6, 1.0, TC - TN - 0.5),  # North Face 45 zł  5.06 - 7.16
               ("portfel_home3.mp4", 6.3, 6.8, 1.0, TX - TC - 0.5),  # Canada Goose 60 zł 7.16 - 9.14
               ("portfel_home3.mp4", 7.0, 10.3, 1.0, 0.0),   # b-roll
@@ -256,7 +269,7 @@ def strona():
         captions(d, ws, t)
         return img
     sfx = [("whoosh", 0.0, -4), ("ding", TP + 0.1, -6), ("ding", TN + 0.6, -6), ("ding", TC + 0.6, -6), ("whoosh", TX - 0.1, -8), ("pop", TV, -4)]
-    finish("strona", dur, draw, voice, "Q2_strona_glowna_napisz_VINTED.mp4", sfx)
+    finish("strona", dur, draw, voice, out, sfx)
     bg.p.kill()
 
 
@@ -303,4 +316,5 @@ def zamowienia():
 
 if __name__ == "__main__":
     for n in sys.argv[1:]:
-        globals()[n]()
+        f, _, v = n.partition(":")
+        globals()[f](v) if v else globals()[f]()
