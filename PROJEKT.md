@@ -43,7 +43,6 @@ Windsor nie publikuje (wymaga zweryfikowanej domeny). catbox.moe odrzuca upload,
 - Trend: od 18.11 żaden film nie przekroczył 1,7 tys. wyśw.
 - Brak jeszcze: % obejrzeń do końca (TKPO13), średniego czasu oglądania (TKPO15); w Windsor konta nie ma.
 - Na ten profil trafiają tylko sprawdzone formaty; mniejsze konta to poligon testowy.
-- Uwaga: blogId GłódSukcesu w tabeli (8405627) różni się od Metricool (@oszczedzajmadrze = 8412651); do sprawdzenia.
 
 ## Narzędzia w repo (`tools/`)
 - `anim.py`: silnik (1080×1920, 30 fps), ludziki `stickman()`, narrator `flat_boy()`, napisy słowo po słowie `word_pop()`, czasy słów przez faster-whisper (`words()`).
