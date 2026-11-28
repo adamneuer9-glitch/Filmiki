@@ -182,6 +182,63 @@ def v4():
     anim.render(dur, draw, a, f"{D}/V4_okazje_3_minuty_full.mp4")
 
 
+# ======================= V5: co pisać do supportu (cz.2) =======================
+def v5():
+    a = f"{D}/v5_support.mp3"
+    raw = anim.words(a)
+    # locate the four list markers (whisper may write digits or words)
+    marks = []
+    for i, (w, st, en) in enumerate(raw):
+        n = anim_norm(w)
+        if n in ("raz", "1", "dwa", "2", "trzy", "3", "cztery", "4") and (not marks or st > marks[-1][1] + 1.5):
+            marks.append((i, st))
+    marks = marks[:4]
+    repl = {"Wintet": "Vinted", "Wintet?": "Vinted?", "Wintet.": "Vinted.", "Winted": "Vinted", "Bana": "bana", "Bana?": "bana?", "banana": "bana", "capslocka.": "CAPS LOCKA.", "skupującymi.": "z kupującymi.", "poradników": "poradniku"}
+    for k, (i, st) in enumerate(marks):
+        repl[i] = ["Raz.", "Dwa.", "Trzy.", "Cztery."][k]
+    ws = fix(raw, repl)
+    tm = [st for i, st in marks] + [None] * (4 - len(marks))
+    dur = ws[-1][2] + 0.4
+    t_got, t_obs = find(ws, "gotowe"), find(ws, "obserwuj")
+    bg = dark_bg(VBG1, VBG2)
+    items = [("Zero emocji", "bez wyzwisk i CAPS LOCKA"), ("Konkrety", "login, data blokady, co sprzedawałeś"),
+             ("Dowody", "zdjęcia, paragony, rozmowy"), ("Ręczna weryfikacja", "poproś o pracownika, nie system")]
+
+    def draw(t, r):
+        img = bg.copy()
+        d = ImageDraw.Draw(img)
+        if tm[0] is None or t < tm[0]:
+            k = ease(t / 0.3)
+            text(d, (W // 2, 300), "BAN NA VINTED?", int(96 * (0.75 + 0.25 * k)), RED, stroke=4)
+            text(d, (W // 2, 440), "CO PISAĆ DO SUPPORTU", int(64 * (0.75 + 0.25 * k)), WHITE)
+            d.rounded_rectangle([W // 2 - 90, 510, W // 2 + 90, 560], radius=25, fill=(60, 60, 66))
+            text(d, (W // 2, 535), "CZĘŚĆ 2", 30, WHITE)
+        elif t_got is None or t < t_got:
+            text(d, (W // 2, 210), "NAPISZ TAK:", 58, PINK)
+            for k, (ti, su) in enumerate(items):
+                if tm[k] is not None and t >= tm[k]:
+                    card(d, 280 + k * 170, str(k + 1), ti, su, p=ease((t - tm[k]) / 0.25), numcol=GREEN)
+        elif t_obs is None or t < t_obs:
+            k = ease((t - t_got) / 0.25)
+            text(d, (W // 2, 300), "GOTOWE WZORY", int(96 * (0.75 + 0.25 * k)), WHITE)
+            text(d, (W // 2, 450), "PORADNIK W BIO", int(110 * (0.75 + 0.25 * k)), PINK, stroke=5)
+            d.rounded_rectangle([170, 580, 910, 690], radius=55, fill=(245, 245, 245))
+            text(d, (W // 2, 635), "linktr.ee/vintedTips", 54, (25, 25, 25))
+        else:
+            k = ease((t - t_obs) / 0.25)
+            text(d, (W // 2, 400), "OBSERWUJ", int(150 * (0.7 + 0.3 * k)), PINK, stroke=6)
+        word_pop(img, ws, t, 1030, PINK, size=116)
+        narrator(img, t, r)
+        return img
+    anim.render(dur, draw, a, f"{D}/V5_support_cz2_full.mp4")
+
+
+def anim_norm(w):
+    import unicodedata
+    w = unicodedata.normalize("NFKD", w.lower().replace("ł", "l"))
+    return "".join(c for c in w if c.isalnum())
+
+
 if __name__ == "__main__":
     for n in sys.argv[1:]:
         globals()[n]()
