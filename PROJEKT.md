@@ -16,7 +16,7 @@ Strefa czasowa: Europe/Warsaw.
 2. `git push origin claude/social-media-posts-reels-n8d1nk` (repo jest publiczne).
 3. Metricool `createScheduledPost` z mediami:
    `https://raw.githubusercontent.com/adamneuer9-glitch/Filmiki/claude/social-media-posts-reels-n8d1nk/<ścieżka>`
-   - `autoPublish: true`, `tiktokData.title` jest **wymagany**, `isAigc: true` (głos/obraz AI).
+   - `autoPublish: true`, `tiktokData.title` jest **wymagany**. `isAigc`: dla Lepszego jutra **false** (prosta animacja 2D bez realistycznych osób i bez głosu AI; decyzja właściciela 28.11); `true` tylko przy głosie/obrazie AI.
 4. Statystyki: Windsor `get_data` (tiktok_organic) albo Metricool `getAnalyticsDataByMetrics` (TKPO02, 05, 07–10, 13, 15).
 
 Windsor nie publikuje (wymaga zweryfikowanej domeny). catbox.moe odrzuca upload, więc nie używać.
@@ -37,7 +37,7 @@ Windsor nie publikuje (wymaga zweryfikowanej domeny). catbox.moe odrzuca upload,
 ## Narzędzia w repo (`tools/`)
 - `anim.py`: silnik (1080×1920, 30 fps), ludziki `stickman()`, narrator `flat_boy()`, napisy słowo po słowie `word_pop()`, czasy słów przez faster-whisper (`words()`).
 - `reels_2711.py`, `reels_2811.py`, `gs_reels.py`: przykłady rolek z lektorem (GS: drążek, bieg, telefon; Vinted: literówka, DAC7, ban, okazje, support).
-- `night_vs.py`: nocny format VS dla Lepszego jutra (scenariusze w `SPECS`).
+- `night_vs.py`: nocny format VS dla Lepszego jutra (scenariusze w `SPECS`; `bx=275` trzyma dymki w bezpiecznej strefie; dźwięk powiadomienia przy zwrocie akcji). Przed publikacją: `python3 tools/safezone_check.py <spec>...` (napisy w x 60–900, y 300–1440).
 - `vs_engine.py`, `vs_reels.py`: format VS z okrągłymi ludzikami.
 - `mix_music.sh video music out [dB]`: podkład ściszany pod lektorem.
 - Bezpieczna strefa TikToka: treść w x 60–860, y 300–1500 (albo przeskalowanie `scale=880:1564,pad=1080:1920:40:250`).
