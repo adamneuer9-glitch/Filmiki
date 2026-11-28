@@ -211,7 +211,8 @@ def link():
 # ===================== K2: DAC7 =====================
 def dac7(v="a"):
     V = dict(a=dict(audio="k2_dac7.mp3", out="K2_dac7_skarbowka.mp4", lub=8.1, eur=8.4, zero=18.0, T=[0, 4.3, 10.6, 12.4, 19.7, 23.3, 27.4]),
-             b=dict(audio="k2b_dac7.mp3", out="K2_dac7_skarbowka_v2.mp4", lub=8.6, eur=8.9, zero=18.4, T=[0, 4.9, 10.7, 13.0, 19.5, 24.1, 27.7]))[v]
+             b=dict(audio="k2b_dac7.mp3", out="K2_dac7_skarbowka_v2.mp4", lub=8.6, eur=8.9, zero=18.4, T=[0, 4.9, 10.7, 13.0, 19.5, 24.1, 27.7]),
+             c=dict(audio="", out="", lub=5.0, eur=5.2, zero=14.0, T=[0, 2.2, 6.7, 9.4, 14.9, 18.3, 99]))[v]
     def s_mail(img, d, t, t0):
         phone(d, "Skrzynka")
         for i in range(3):
@@ -308,7 +309,8 @@ def dac7(v="a"):
 # ===================== K3: 2 dni =====================
 def dni(v="a"):
     V = dict(a=dict(audio="k3_2dni.mp3", out="K3_2_dni_na_zgloszenie.mp4", big=2.6, T=[0, 4.2, 8.4, 13.2, 16.3, 19.9, 22.8]),
-             b=dict(audio="k3b_2dni.mp3", out="K3_2_dni_na_zgloszenie_v2.mp4", big=4.7, T=[0, 5.8, 9.2, 13.2, 16.7, 19.7, 22.4]))[v]
+             b=dict(audio="k3b_2dni.mp3", out="K3_2_dni_na_zgloszenie_v2.mp4", big=4.7, T=[0, 5.8, 9.2, 13.2, 16.7, 19.7, 22.4]),
+             c=dict(audio="", out="", big=1.4, T=[0, 2.4, 4.0, 7.8, 10.9, 14.0, 16.3]))[v]
     def s_delivered(img, d, t, t0):
         phone(d, "Powiadomienia")
         k = P(t, t0 + 0.3, 0.25)
