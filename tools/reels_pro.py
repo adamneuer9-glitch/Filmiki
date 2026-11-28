@@ -153,8 +153,8 @@ def chip(img, t, t0, text, y, accent, idx=None, ticked=False):
 
 def step_pill(img, n, tot, accent):
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle([60, 300, 290, 370], radius=35, fill=accent)
-    d.text((175, 335), f"KROK {n}/{tot}", font=font(38), fill=BLK if sum(accent) > 450 else WHITE, anchor="mm")
+    d.rounded_rectangle([60, 556, 290, 626], radius=35, fill=accent)
+    d.text((175, 591), f"KROK {n}/{tot}", font=font(38), fill=BLK if sum(accent) > 450 else WHITE, anchor="mm")
 
 
 def progress(img, t, dur, accent):
