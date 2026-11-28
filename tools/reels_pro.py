@@ -3,7 +3,7 @@
 Bazuje na danych z reels_glos.JOBS (głos, segmenty tła, czasy), dodaje: powolny najazd kamery, przejścia (błysk / czerwony błysk),
 pasek postępu, ducking muzyki pod głosem, różne układy (pełny ekran / karta), różne napisy (3 słowa / pigułka), chipy z listą, licznik kroków.
 Usage: reels_pro.py okazje dac7 ban resell wysylka podatki ban2"""
-import math, os, subprocess, sys
+import math, os, re, subprocess, sys
 from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, os.path.dirname(__file__))
 import anim
@@ -259,7 +259,7 @@ def make(job):
         if S.get("chips") or S.get("checklist"):
             vis = [s for s in stickers if s[0] <= t]
             for n, (t0, t1, lab, y, size, col) in enumerate(vis[-4:]):
-                chip(img, t, t0, lab.lstrip("0123456789. "), 650 + n * 112 if S["layout"] == "card" else 700 + n * 112, acc,
+                chip(img, t, t0, re.sub(r"^\d\.\s*", "", lab), 650 + n * 112 if S["layout"] == "card" else 700 + n * 112, acc,
                      ticked=bool(S.get("checklist")) and t >= t1)
         elif S.get("counter"):
             for t0, t1, lab, y, size, col in stickers:
