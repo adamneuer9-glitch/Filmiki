@@ -17,7 +17,7 @@ def load_words(name, fix):
     out = []
     for w, a, b in ws:
         k = w.strip(".,!?").lower()
-        w2 = fix.get(k, w)
+        w2 = fix.get(f"{k}@{a:.1f}", fix.get(k, w))
         if w2:
             out.append((w2, float(a), float(b)))
     return out
@@ -58,7 +58,12 @@ def make(job):
     hooks = J["hooks"]            # [(t0, a, b)]
     stickers = J.get("stickers", [])   # [(t0, t1, label, y, size, col)]
     spots = J.get("spots", [])         # [(t0, t1, box_src, label)]
-    cta_t, cta_kind, cta_word = J["cta"]
+    cta_t, cta_kind, cta_word = J.get("cta") or (99, None, None)
+
+    def fit(label, size, maxw=860):
+        while size > 30 and font(size).getlength(label) + 70 > maxw:
+            size -= 2
+        return size
 
     def draw(t, r):
         img = bg.next()
@@ -73,7 +78,7 @@ def make(job):
                     sticker(img, t, t0 + 0.1, lab, 330, bx[3] - 120 if bx[3] > 800 else bx[3] + 130, 120)
         for t0, t1, lab, y, size, col in stickers:
             if t0 <= t < t1:
-                sticker(img, t, t0, lab, CX, y, size, col, BLK, -4 if (y // 10) % 2 else 4)
+                sticker(img, t, t0, lab, CX, y, fit(lab, size), col, BLK, -3)
         if t >= cta_t:
             img.paste(Image.blend(img, Image.new("RGB", img.size, (0, 0, 0)), 0.35))
             (comment_card(img, t, cta_t, cta_word) if cta_kind == "comment" else bio_card(img, t, cta_t))
@@ -84,15 +89,74 @@ def make(job):
             hook(d, t - t0, a, b, y=420 if t >= cta_t else 360)
         if not any(a <= t < b for a, b in nocap):
             captions(d, ws_cap, t)
+        if J.get("disc"):
+            V.shade(img, (CX - 300, 1462, CX + 300, 1508), 0.6)
+            ImageDraw.Draw(img).text((CX, 1485), J["disc"], font=font(24, True), fill=(210, 210, 210), anchor="mm")
         return img
-    sfx = [("whoosh", 0.0, -6)] + [("pop", s[0], -9) for s in stickers] + [("ding", s[0] + 0.1, -8) for s in spots] + [("pop", cta_t, -5)]
+    sfx = [("whoosh", 0.0, -6)] + [("pop", s[0], -9) for s in stickers] + [("ding", s[0] + 0.1, -8) for s in spots] + ([("pop", cta_t, -5)] if cta_kind else [])
     finish(job, dur, draw, voice, J["out"], sfx)
     bg.p.kill()
 
 
-JOBS = {}
+BLOK_BLUR = [(96, 1150, 984, 1520)]   # wtopione stare napisy w nagraniu blokady
+GR = (245, 245, 245)
+
+JOBS = {
+    "ban": dict(voice="g2", out="G1_ban_odblokowalem_kilkanascie_kont.mp4", blur=BLOK_BLUR, fix={"bane": "bana", "ban": "BAN,"},
+                segs=[("blokada.mp4", 0.0, 5.5, 1, 0), ("blokada.mp4", 7.0, 12.6, 1, 0), ("blokada.mp4", 16.5, 21.0, 1, 1.5)],
+                hooks=[(0, "BAN", "NA VINTED?"), (4.7, "ODBLOKOWAŁEM", "KILKANAŚCIE KONT"), (12.9, "NAPISZ", "„BAN”")],
+                stickers=[(1.4, 4.6, "BEZ NOWEGO KONTA", 1000, 74, YEL), (9.0, 12.8, "POMOC ZA DARMO", 1000, 70, GR)],
+                cta=(12.9, "comment", "BAN")),
+    "okazje": dict(voice="g3", out="G2_okazje_strona_glowna.mp4",
+                   fix={"gówną": "główną", "gównnej": "głównej", "wierzymy": "wyślę", "algoritm": "algorytm", "okazję": "OKAZJE,"},
+                   segs=[("home1.mp4", 0.5, 3.5, 1, 1.6), ("home1.mp4", 10.1, 10.6, 1, 1.3), ("portfel_home3.mp4", 6.3, 6.8, 1, 1.0),
+                         ("home1.mp4", 4.0, 9.8, 1, 0)],
+                   spots=[(3.6, 4.6, (452, 200, 872, 945), "25 zł"), (5.1, 6.4, (452, 280, 872, 1060), "45 zł"),
+                          (6.9, 7.9, (452, 160, 872, 650), "60 zł")],
+                   hooks=[(0, "CODZIENNIE", "TAKIE OKAZJE"), (8.1, "NAPISZ", "„OKAZJE”")],
+                   stickers=[(10.7, 99, "+ ALGORYTM STRONY GŁÓWNEJ", 1010, 52, GR)],
+                   cta=(8.1, "comment", "OKAZJE")),
+    "sprzedaz": dict(voice="g4", out="G3_rzeczy_sie_nie_sprzedaja.mp4", nocap=[(16.6, 99)],
+                     fix={"pory": "podejrzane.", "żadnych": ""},
+                     segs=[("portfel_home3.mp4", 5.6, 10.4, 1, 0), ("home1.mp4", 0.0, 7.0, 1, 0), ("jpg.mp4", 3.5, 9.2, 1, 1.5)],
+                     hooks=[(0, "NIE SPRZEDAJĄ SIĘ?", "SPRAWDŹ 3 RZECZY"), (15.4, "RESZTA", "W PORADNIKU")],
+                     stickers=[(2.8, 9.0, "1. DZIENNE ŚWIATŁO", 1000, 70, YEL), (9.1, 10.5, "2. MARKA + ROZMIAR", 1000, 70, GR),
+                               (10.6, 15.3, "3. CENA TROCHĘ NIŻEJ", 1000, 70, YEL)],
+                     cta=(15.4, "bio", None)),
+    "podatki": dict(voice="g5", out="G4_podatek_od_vinted.mp4", disc="Informacja ogólna, nie porada podatkowa.",
+                    fix={"dajesz": "Sprzedajesz", "duże": "dłużej", "dorożej": "drożej", "używam": "urząd", "sprzedać@4.4": "sprzedajesz"},
+                    segs=[("kupione.mp4", 0.0, 8.8, 0.8, 0), ("jpg.mp4", 3.5, 9.2, 1, 0), ("kupione.mp4", 10.8, 12.6, 1, 2.6)],
+                    hooks=[(0, "BOISZ SIĘ", "PODATKU OD VINTED?"), (14.1, "TRZYMAJ", "DOWODY ZAKUPU")],
+                    stickers=[(4.3, 8.0, "PO PÓŁ ROKU = 0 ZŁ", 1000, 76, YEL), (8.1, 13.9, "ODSPRZEDAŻ = HANDEL?", 1000, 66, GR),
+                              (17.8, 99, "ZDJĘCIE Z DATĄ", 1000, 66, YEL)]),
+    "dac7": dict(voice="g6", out="G5_dac7_dane_do_skarbowki.mp4", disc="Informacja ogólna, nie porada podatkowa.",
+                 fix={"skarbowki": "skarbówki,", "co@8.4": "to", "poróżnuje": "porównuje", "pitem": "PIT-em.", "podejście": "podeślę,"},
+                 segs=[("portfel_home3.mp4", 0.0, 4.4, 1, 0), ("kupione.mp4", 0.0, 8.8, 1, 0), ("home1.mp4", 0.0, 3.0, 1, 1.0)],
+                 hooks=[(0, "DANE DO", "SKARBÓWKI?"), (12.1, "NAPISZ", "„DAC7”")],
+                 stickers=[(2.2, 5.3, "30 SPRZEDAŻY LUB 2000 €", 1000, 60, YEL), (5.4, 8.1, "DANE + ILE + ZA ILE", 1000, 60, GR),
+                           (8.2, 12.0, "RAPORT ≠ PODATEK", 1000, 70, YEL)],
+                 cta=(12.1, "comment", "DAC7")),
+    "ban2": dict(voice="g7", out="G6_ban_co_zrobic_ECK.mp4", blur=BLOK_BLUR,
+                 fix={"bałę": "bana", "słyszycie": "piszcie", "adr": "ADR,"},
+                 segs=[("blokada.mp4", 0.0, 5.5, 1, 0), ("blokada.mp4", 7.0, 12.6, 1, 0), ("blokada.mp4", 16.5, 26.0, 1, 1.0)],
+                 hooks=[(0, "BAN NA VINTED?", "CO ZROBIĆ"), (6.3, "ODRZUCILI", "ODWOŁANIE?")],
+                 stickers=[(2.0, 4.2, "1. BEZ NOWEGO KONTA", 1000, 70, YEL), (4.3, 6.2, "2. ODWOŁANIE + DOWODY", 1000, 66, GR),
+                           (8.0, 12.9, "3. CENTRUM KONSUMENCKIE", 1000, 62, YEL), (13.0, 99, "POMOC BEZPŁATNA", 1000, 66, GR)]),
+    "resell": dict(voice="g8", out="G7_resell_jak_nie_przepalic_kasy.mp4",
+                   fix={"sprawdź": "sprawdźcie,", "wiedźcie": "liczcie", "wyźmę": "wyślę.", "lista": "LISTA,"},
+                   segs=[("home1.mp4", 0.0, 4.8, 1, 0), ("jpg.mp4", 5.0, 9.2, 1, 0), ("home2_profil.mp4", 0.0, 7.0, 1, 0)],
+                   hooks=[(0, "KUPUJESZ", "POD ODSPRZEDAŻ?"), (12.8, "NAPISZ", "„LISTA”")],
+                   stickers=[(1.8, 4.7, "CENY SPRZEDANYCH", 1000, 72, YEL), (4.8, 6.8, "+ OCHRONA + WYSYŁKA", 1000, 66, GR),
+                             (6.9, 10.6, "SPRAWDZAJ METKI", 1000, 70, YEL)],
+                   cta=(12.8, "comment", "LISTA")),
+    "wysylka": dict(voice="g9", out="G8_wysylka_dowod_dla_supportu.mp4",
+                    fix={"kupując": "kupujący", "napiszcie@8.8": "napisze,", "oszczędzam": "oszczędza", "vinted?": "na Vinted?"},
+                    segs=[("kupione.mp4", 0.0, 8.8, 1, 0), ("kupione.mp4", 10.8, 12.7, 1, 0), ("jpg.mp4", 3.5, 8.4, 1, 1.0)],
+                    hooks=[(0, "JAK NIE DAĆ SIĘ", "OSZUKAĆ?"), (14.7, "ZAPISZ", "SOBIE TO")],
+                    stickers=[(3.7, 6.1, "1. ZDJĘCIE RZECZY", 1000, 72, YEL), (6.2, 9.7, "2. PACZKA + ETYKIETA", 1000, 70, GR),
+                              (9.8, 14.6, "= DOWÓD DLA SUPPORTU", 1000, 60, YEL)]),
+}
 
 if __name__ == "__main__":
-    import reels_glos_jobs  # noqa: F401  (wypełnia JOBS)
     for n in sys.argv[1:]:
         make(n)
