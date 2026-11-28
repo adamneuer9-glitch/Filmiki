@@ -92,21 +92,21 @@ def d1():
 
 
 def j1():
-    bar_reel("j1", "KTO ZOSTANIE Z", "PENSJĄ?", "4 ZASADY",
+    bar_reel("j1", "KTO ZOSTANIE", "Z PENSJĄ?", "4 ZASADY",
              ["IMPULSY", "PROMOCJE", "SUBSKRYPCJE", "DROBNE", "TY"],
              ["impuls", "promocje", "subskrypcje", "drobne"], "zostajesz", "zapisz",
              "ZAPISZ TO", "przed następną wypłatą")
 
 
 def j2():
-    bar_reel("j2", "DLACZEGO TWOJE", "PORANKI TO CHAOS?", "4 ZASADY",
+    bar_reel("j2", "TWOJE PORANKI", "TO CHAOS?", "4 ZASADY",
              ["DRZEMKA", "TELEFON", "CHAOS", "BRAK PLANU", "TY"],
              ["drzemka", "telefon", "chaos", "brak"], "zostajesz", "darmowe",
              "LINK W BIO", "darmowe wyzwanie 7 dni")
 
 
 def j3():
-    bar_reel("j3", "DLACZEGO NIE MOŻESZ", "SIĘ WYŁĄCZYĆ?", "4 ZASADY",
+    bar_reel("j3", "NIE MOŻESZ SIĘ", "WYŁĄCZYĆ?", "4 ZASADY",
              ["ROZMYŚLANIE", "ZMĘCZENIE", "HAŁAS", "BEZSENNOŚĆ", "TY"],
              ["rozmyslanie", "zmeczenie", "halas", "bezsennosc"], "zostajesz", "reset",
              "LINK W BIO", "Reset głowy – 21 dni")
