@@ -8,6 +8,7 @@ Przeczytaj to na początku każdego nowego czatu.
 | GłódSukcesu | @oszczedzajmadrze | 8405627 | _000EQIXQSx0A-2w1uGEG0Wqm2ntMQgv8eqH | motywacja, dyscyplina, pieniądze |
 | VintedTips | @vintedtips8 | 8411775 | _0002nlkGqpj8jRgOW-Dg4H4IgIbhrQVlvGd | Vinted: okazje, bany, podatki; e-booki w bio (linktr.ee/vintedTips) |
 | Lepsze jutro | @lepszejutro75 | 8412339 | (jeszcze niepodłączone w Windsor) | overthinking, nocne myśli, bezsenność; e-book „14-dniowy plan” w bio |
+| **Konto główne (największe)** | @vint3dziaarzz | 8412694 | (niepodłączone w Windsor) | do ustalenia po pierwszych danych; wpisać, gdy znana |
 
 Strefa czasowa: Europe/Warsaw.
 
@@ -33,6 +34,13 @@ Windsor nie publikuje (wymaga zweryfikowanej domeny). catbox.moe odrzuca upload,
 - **GłódSukcesu:** ludziki-patyczaki + lektor + phonk („Kto wytrzyma do Nowego Roku?”: 4 tys. wyświetleń, **33% obejrzeń do końca**). Format VS (okrągłe ludziki, bez lektora) **nie zadziałał** tutaj (255 wyświetleń, 11%).
 - **VintedTips (historycznie):** absurdalne historie z banem (17 tys.), „kupiłem za X sprzedałem za Y” (13 tys.), „rozmowa o pracę w Vinted” (7,4 tys., 115 udostępnień). Filmy powinny mieć ≤ 30 s.
 - **Lepsze jutro:** testujemy format nocny VS (2 łóżka, zegar, dymki myśli, zwrot akcji, puenta „TO SAMO X. INNE Y.”), wzorowany na wiralu „Overthinker vs Chill” (388 tys. ♥). Najlepsze stare: ciekawostki psychologiczne (680 wyświetleń).
+
+## Konto główne @vint3dziaarzz (28.11.2026)
+- Metricool podłączone 28.11 ok. 02:00, a zapytania o TKPO02, 05–10, 13, 15 (sierpień–28.11) zwracają **puste wiersze**; w Windsor konta nie ma (tylko VintedTips i GłódSukcesu). Brak danych o filmach, udostępnieniach i obejrzeniach do końca.
+- Brak zaplanowanych postów. Metricool nie ma jeszcze etykiety marki.
+- Na ten profil trafiają tylko formaty już sprawdzone na mniejszych kontach (te z sekcji „Co działa”). Mniejsze konta służą do testów.
+- Do uzupełnienia po pierwszych danych: nisza, top filmy, styl wizualny i dźwiękowy.
+- Uwaga: blogId GłódSukcesu w tabeli (8405627) różni się od tego w Metricool (@oszczedzajmadrze = 8412651); do sprawdzenia.
 
 ## Narzędzia w repo (`tools/`)
 - `anim.py`: silnik (1080×1920, 30 fps), ludziki `stickman()`, narrator `flat_boy()`, napisy słowo po słowie `word_pop()`, czasy słów przez faster-whisper (`words()`).
