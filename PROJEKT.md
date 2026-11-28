@@ -56,7 +56,9 @@ Windsor nie publikuje (wymaga zweryfikowanej domeny). catbox.moe odrzuca upload,
 ## Głosy ElevenLabs (eleven_v4)
 - GłódSukcesu: Darek Gurdała `xFLqcJ7M9b2zxQKgPYfh`
 - VintedTips: Kacper – Dynamic and Punchy `F5pq2Z4ErldyzbvE0mdZ`
-- @vint3dziaarzz (głos właściciela, klony): Kapi `n8brXIwJdzNRN3aigVne` (aktualny), Kacper `hrO7XfzGEAFBRpujkQH2`. Klony brzmią naturalniej na **eleven_multilingual_v2** niż na eleven_v4; tekst pisać potocznie ("słuchaj", "kasa"), bez wyliczanki "Raz. Dwa.". Styl właściciela (z jego nagrań): ok. 190–230 słów/min, mówi do widzów "wy/macie/wam", "kasa", "generalnie", "po prostu"; bez "słuchaj". Głos: multilingual v2 + `silenceremove` + `atempo=1.18` (ok. 200 słów/min). Szablon: `tools/reels_0112.py` (tło = rozmyte nagrania ekranu Vinted z `rolki/0112/tlo/`, żółte nagłówki i napisy).
+- @vint3dziaarzz (głos właściciela, klony): Kapi `n8brXIwJdzNRN3aigVne` (aktualny), Kacper `hrO7XfzGEAFBRpujkQH2`.
+  **Właściciel wybrał: Kapi na eleven_v4, bez przyspieszania** (jak w `rolki/3011/K1–K3`, `tools/reels_3011.py`). Multilingual v2 i wersja przyspieszona (`atempo`, `rolki/0112`) brzmiały jak robot, nie używać.
+  Tekst do "wy/macie", bez "słuchaj".
 - Lektor: ok. 400–500 kredytów na rolkę (2 wersje). Wideo AI / animacja ust: bardzo drogie (~1000 kredytów/s), nie używać bez zgody.
 
 ## Muzyka (własna, bez praw autorskich): `rolki/muzyka/`
