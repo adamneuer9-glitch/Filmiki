@@ -39,6 +39,7 @@ Windsor nie publikuje (wymaga zweryfikowanej domeny). catbox.moe odrzuca upload,
 - Nisza: **Vinted** (bany/blokady, oszustwa, okazje, podatki/DAC7), z CTA do grupy zamkniętej i poradników w bio. 37 filmów od 30.10 do 25.11, razem ok. 92 tys. wyświetleń (średnia ok. 2,5 tys., mediana ok. 1,2 tys.).
 - Top: „Jak działać na vinted bez banów sprzedając masowo?” 17,2 tys. wyśw., 662 ♥, 40 udostępnień (13.11, 48 s); „Cały pakiet… w bio” 9,1 tys. (276 ♥, 29 udost.); „Zainteresowani szukaniem okazji” 6,6 tys. (138 ♥); „Zablokowali Ci konto… 4 odblokowane” 6,1 tys. (151 ♥, 17 udost.); „Uważaj na oszustwa” 5,5 tys.; DAC7 4,2 tys.
 - Działa: temat banów/blokad i oszustw, dowód („4 konta odblokowane”), film 25–60 s. Słabo: ogólne zachęty do poradnika/grupy (ok. 800–1600).
+- Starsze hity (25–27.10): „Niedzielny poranek… za ile kupiłem i sprzedałem” 55 tys., „Napisz 'vinted'” 24 tys., Louis Vuitton za 130 zł 10 tys. Najlepiej działa prawdziwy zakup/zysk pokazany na ekranie.
 - Trend: od 18.11 żaden film nie przekroczył 1,7 tys. wyśw.
 - Brak jeszcze: % obejrzeń do końca (TKPO13), średniego czasu oglądania (TKPO15); w Windsor konta nie ma.
 - Na ten profil trafiają tylko sprawdzone formaty; mniejsze konta to poligon testowy.
@@ -55,6 +56,7 @@ Windsor nie publikuje (wymaga zweryfikowanej domeny). catbox.moe odrzuca upload,
 ## Głosy ElevenLabs (eleven_v4)
 - GłódSukcesu: Darek Gurdała `xFLqcJ7M9b2zxQKgPYfh`
 - VintedTips: Kacper – Dynamic and Punchy `F5pq2Z4ErldyzbvE0mdZ`
+- @vint3dziaarzz (głos właściciela, klony): Kapi `n8brXIwJdzNRN3aigVne` (aktualny), Kacper `hrO7XfzGEAFBRpujkQH2`. Klony brzmią naturalniej na **eleven_multilingual_v2** niż na eleven_v4; tekst pisać potocznie ("słuchaj", "kasa"), bez wyliczanki "Raz. Dwa.".
 - Lektor: ok. 400–500 kredytów na rolkę (2 wersje). Wideo AI / animacja ust: bardzo drogie (~1000 kredytów/s), nie używać bez zgody.
 
 ## Muzyka (własna, bez praw autorskich): `rolki/muzyka/`

@@ -209,7 +209,9 @@ def link():
 
 
 # ===================== K2: DAC7 =====================
-def dac7():
+def dac7(v="a"):
+    V = dict(a=dict(audio="k2_dac7.mp3", out="K2_dac7_skarbowka.mp4", lub=8.1, eur=8.4, zero=18.0, T=[0, 4.3, 10.6, 12.4, 19.7, 23.3, 27.4]),
+             b=dict(audio="k2b_dac7.mp3", out="K2_dac7_skarbowka_v2.mp4", lub=8.6, eur=8.9, zero=18.4, T=[0, 4.9, 10.7, 13.0, 19.5, 24.1, 27.7]))[v]
     def s_mail(img, d, t, t0):
         phone(d, "Skrzynka")
         for i in range(3):
@@ -233,9 +235,9 @@ def dac7():
         phone(d, "Twoja sprzedaż w roku")
         n = min(30, int(30 * max(0, t - t0 - 0.2) / 1.8))
         bar(d, SY0 + 170, "Liczba sprzedaży", n, 30, lambda v: f"{v} / 30", RED if n >= 30 else TEAL)
-        if t >= 8.1:
+        if t >= V["lub"]:
             text(d, (CX, SY0 + 370), "LUB", 34, PINK)
-            e = min(2000, int(2000 * max(0, t - 8.4) / 1.4))
+            e = min(2000, int(2000 * max(0, t - V["eur"]) / 1.4))
             bar(d, SY0 + 420, "Przychód", e, 2000, lambda v: f"{v} €", RED if e >= 2000 else TEAL)
 
     def s_notax(img, d, t, t0):
@@ -259,7 +261,7 @@ def dac7():
         if t > t0 + 1.0:
             k = min(1, (t - t0 - 1.0) / 1.5)
             d.line([(SX0 + 180, y), (SX0 + 180 + (SX1 - SX0 - 240) * k, y)], fill=GREEN, width=10)
-        if t > 18.0:
+        if t > V["zero"]:
             rr(d, [SX0 + 40, SY0 + 470, SX1 - 40, SY0 + 580], (34, 60, 44), 22)
             text(d, (CX, SY0 + 525), "0 zł podatku", 44, GREEN)
 
@@ -292,18 +294,21 @@ def dac7():
         rr(d, [SX0 + 50, SY0 + 300, SX1 - 50, SY0 + 400], tuple(int(c * k) for c in PINK), 50)
         text(d, (CX, SY0 + 350), "Obserwuj", 40, WHITE)
 
-    scenes = [(0, s_mail, ["DANE DO", "SKARBÓWKI?"]),
-              (4.3, s_counts, ["30 SPRZEDAŻY", "LUB 2000 €"]),
-              (10.6, s_notax, ["RAPORT", "TO NIE PODATEK"]),
-              (12.4, s_6m, ["WŁASNE RZECZY", "PO 6 MIESIĄCACH"]),
-              (19.7, s_resell, ["KUPUJESZ, ŻEBY", "ODSPRZEDAĆ?"]),
-              (23.3, s_receipts, ["ZACHOWAJ", "DOWODY ZAKUPU"]),
-              (27.4, s_obs, ["OBSERWUJ", "PO WIĘCEJ"])]
-    run("dac7", f"{D}/k2_dac7.mp3", scenes, "€", "K2_dac7_skarbowka.mp4", "Informacja ogólna, nie porada podatkowa.")
+    T = V["T"]
+    scenes = [(T[0], s_mail, ["DANE DO", "SKARBÓWKI?"]),
+              (T[1], s_counts, ["30 SPRZEDAŻY", "LUB 2000 €"]),
+              (T[2], s_notax, ["RAPORT", "TO NIE PODATEK"]),
+              (T[3], s_6m, ["WŁASNE RZECZY", "PO 6 MIESIĄCACH"]),
+              (T[4], s_resell, ["KUPUJESZ, ŻEBY", "ODSPRZEDAĆ?"]),
+              (T[5], s_receipts, ["ZACHOWAJ", "DOWODY ZAKUPU"]),
+              (T[6], s_obs, ["OBSERWUJ", "PO WIĘCEJ"])]
+    run("dac7" + v, f"{D}/{V['audio']}", scenes, "€", V["out"], "Informacja ogólna, nie porada podatkowa.")
 
 
 # ===================== K3: 2 dni =====================
-def dni():
+def dni(v="a"):
+    V = dict(a=dict(audio="k3_2dni.mp3", out="K3_2_dni_na_zgloszenie.mp4", big=2.6, T=[0, 4.2, 8.4, 13.2, 16.3, 19.9, 22.8]),
+             b=dict(audio="k3b_2dni.mp3", out="K3_2_dni_na_zgloszenie_v2.mp4", big=4.7, T=[0, 5.8, 9.2, 13.2, 16.7, 19.7, 22.4]))[v]
     def s_delivered(img, d, t, t0):
         phone(d, "Powiadomienia")
         k = P(t, t0 + 0.3, 0.25)
@@ -313,8 +318,8 @@ def dni():
         d.line([(SX0 + 40, y + 50), (SX0 + 100, y + 50)], fill=(120, 80, 20), width=4)
         text(d, (SX0 + 120, y + 38), "Paczka dostarczona", 26, WHITE, anchor="lm")
         text(d, (SX0 + 120, y + 76), "odbierz z paczkomatu", 20, GREY, anchor="lm", bold=True)
-        if t > 2.6:
-            text(d, (CX, SY0 + 450), "2 DNI", int(120 * (0.7 + 0.3 * P(t, 2.6, 0.2))), RED, stroke=4)
+        if t > V["big"]:
+            text(d, (CX, SY0 + 450), "2 DNI", int(120 * (0.7 + 0.3 * P(t, V["big"], 0.2))), RED, stroke=4)
 
     def s_timer(img, d, t, t0):
         phone(d, "Czas na zgłoszenie")
@@ -382,16 +387,18 @@ def dni():
         cx, cy = CX, SY0 + 360
         d.polygon([(cx - 80 * s, cy - 120 * s), (cx + 80 * s, cy - 120 * s), (cx + 80 * s, cy + 120 * s), (cx, cy + 60 * s), (cx - 80 * s, cy + 120 * s)], fill=PINK)
 
-    scenes = [(0, s_delivered, ["COŚ NIE TAK?", "MASZ 2 DNI"]),
-              (4.2, s_timer, ["2 DNI", "OD DORĘCZENIA"]),
-              (8.4, s_closed, ["POTEM KASA", "IDZIE DALEJ"]),
-              (13.2, s_record, ["ODBIERZ OD RAZU", "I NAGRAJ"]),
-              (16.3, s_buttons, ["NIE KLIKAJ", "„WSZYSTKO OK”"]),
-              (19.9, s_photos, ["SPRZEDAJESZ?", "RÓB ZDJĘCIA"]),
-              (22.8, s_save, ["ZAPISZ", "NA PÓŹNIEJ"])]
-    run("dni", f"{D}/k3_2dni.mp3", scenes, "48h", "K3_2_dni_na_zgloszenie.mp4")
+    T = V["T"]
+    scenes = [(T[0], s_delivered, ["COŚ NIE TAK?", "MASZ 2 DNI"]),
+              (T[1], s_timer, ["2 DNI", "OD DORĘCZENIA"]),
+              (T[2], s_closed, ["POTEM KASA", "IDZIE DALEJ"]),
+              (T[3], s_record, ["ODBIERZ OD RAZU", "I NAGRAJ"]),
+              (T[4], s_buttons, ["NIE KLIKAJ", "„WSZYSTKO OK”"]),
+              (T[5], s_photos, ["SPRZEDAJESZ?", "RÓB ZDJĘCIA"]),
+              (T[6], s_save, ["ZAPISZ", "NA PÓŹNIEJ"])]
+    run("dni" + v, f"{D}/{V['audio']}", scenes, "48h", V["out"])
 
 
 if __name__ == "__main__":
     for n in sys.argv[1:]:
-        globals()[n]()
+        f, _, v = n.partition(":")
+        globals()[f](v) if v else globals()[f]()
