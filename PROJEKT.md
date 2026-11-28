@@ -17,7 +17,7 @@ Strefa czasowa: Europe/Warsaw.
 2. `git push origin claude/social-media-posts-reels-n8d1nk` (repo jest publiczne).
 3. Metricool `createScheduledPost` z mediami:
    `https://raw.githubusercontent.com/adamneuer9-glitch/Filmiki/claude/social-media-posts-reels-n8d1nk/<ścieżka>`
-   - `autoPublish: true`, `tiktokData.title` jest **wymagany**, `isAigc: true` (głos/obraz AI).
+   - `autoPublish: true`, `tiktokData.title` jest **wymagany**, `isAigc: false` (decyzja właściciela od 28.11: bez oznaczenia AI na TikToku).
 4. Statystyki: Windsor `get_data` (tiktok_organic) albo Metricool `getAnalyticsDataByMetrics` (TKPO02, 05, 07–10, 13, 15).
 
 Windsor nie publikuje (wymaga zweryfikowanej domeny). catbox.moe odrzuca upload, więc nie używać.
