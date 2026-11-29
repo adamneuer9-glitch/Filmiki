@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """'Lepsze jutro' night VS reels: two beds, clock, overthinking bubbles, twist, punchline, loop.
 Usage: night_vs.py ok|lozko|robocze"""
-import math, os, sys
+import math, os, subprocess, sys
 from PIL import ImageDraw
 sys.path.insert(0, os.path.dirname(__file__))
 import anim
@@ -50,9 +50,16 @@ def notif(d, t, t0, who, msg, x=460, y=820, w=330):
 
 
 def top_hook(d, t, s, until):
+    """Hak w pierwszych sekundach: duży napis (dopasowany do szerokości 760 px) na ciemnej "pigułce", żeby nie ginął na tle okna."""
     if t < until:
         p = ease(t / 0.25)
-        d.text((460, 360), s, font=font(int(56 * (0.8 + 0.2 * p))), fill=WHITE, anchor="mm", stroke_width=3, stroke_fill=(10, 10, 20))
+        size = 76
+        while size > 40 and d.textlength(s, font=font(size)) > 760:
+            size -= 2
+        f = font(int(size * (0.85 + 0.15 * p)))
+        w = d.textlength(s, font=f)
+        d.rounded_rectangle([460 - w / 2 - 34, 360 - size * 0.75, 460 + w / 2 + 34, 360 + size * 0.75], radius=36, fill=(8, 8, 22))
+        d.text((460, 360), s, font=f, fill=WHITE, anchor="mm", stroke_width=3, stroke_fill=(10, 10, 20))
 
 
 def times(pts, t):
@@ -70,6 +77,10 @@ def times(pts, t):
                 vb += 24 * 60
             return fmt(va + (vb - va) * (t - a) / (b - a))
     return pts[-1][1]
+
+
+def clamp_t(x):
+    return max(0.0, min(1.0, x))
 
 
 def make(spec):
@@ -96,9 +107,25 @@ def make(spec):
             for k in range(3):
                 z = (t * 0.9 + k * 0.33) % 1
                 d.text((RX + 90 + 22 * k, 960 - 90 * z), "z", font=font(40 + 10 * k), fill=WHITE, anchor="mm")
+        if spec.get("note") and not reset and spec["note"][0] <= tt < spec["note"][1]:
+            n0 = spec["note"][0]
+            d.rounded_rectangle([RX - 110, 1160, RX + 110, 1322], radius=12, fill=(246, 240, 222))
+            d.rectangle([RX - 110, 1160, RX + 110, 1180], fill=(214, 90, 90))
+            for k, ln in enumerate([150, 120, 170]):
+                a0 = n0 + 0.4 + k * 0.9
+                f = ease((tt - a0) / 0.8)
+                y = 1208 + k * 34
+                d.line([(RX - 88, y), (RX - 88 + ln * f, y)], fill=(80, 84, 110), width=6)
+                if f >= 1:
+                    d.line([(RX + 72, y), (RX + 80, y + 8), (RX + 94, y - 8)], fill=(60, 170, 100), width=5)
+            pf = clamp_t((tt - n0 - 0.4) / 2.7)
+            if pf < 1:
+                kx = RX - 88 + 120 * ((pf * 3) % 1)
+                ky = 1208 + int(pf * 3) * 34
+                d.polygon([(kx, ky), (kx + 40, ky - 26), (kx + 48, ky - 18), (kx + 8, ky + 8)], fill=(255, 200, 60))
         clock(d, times(spec["clock"], tt))
         if not reset and tt < spec.get("bubbles_until", 99):
-            bubble_stack(img, LX - 5, 930, spec["bubbles"], tt, spec["b0"], every=spec.get("every", 0.85), size=34)
+            bubble_stack(img, spec.get("bx", LX - 5), 930, spec["bubbles"], tt, spec["b0"], every=spec.get("every", 0.85), size=34)
         if not reset:
             if spec.get("rbubbles") and tt < spec.get("rbubbles_until", 99):
                 bubble_stack(img, RX, 930, spec["rbubbles"], tt, spec["rb0"], every=1.2, size=34)
@@ -109,6 +136,12 @@ def make(spec):
         label(d, RX, 1410, spec["labels"][1])
         if not reset:
             punchline(img, t, spec["punch"], *spec["punch_txt"], y=420)
+            if spec.get("tip") and t >= spec["punch"] + 1.2:
+                pa = ease((t - spec["punch"] - 1.2) / 0.4)
+                for i, line in enumerate(spec["tip"]):
+                    d2 = ImageDraw.Draw(img)
+                    d2.text((460, 660 + i * 58), line, font=font(42, True), fill=(255, 214, 70), anchor="mm",
+                            stroke_width=3, stroke_fill=(10, 10, 20))
         return img
     return DUR, draw
 
@@ -129,8 +162,8 @@ SPECS = {
         dur=16.0, reset=15.0, hook="23:00. Światło zgaszone.", hook_until=2.0,
         labels=("OVERTHINKER", "ŚPIOCH"),
         clock=[(0, "23:00"), (2.0, "23:00"), (9.8, "03:07"), (10.4, "07:00")],
-        bubbles=["a jeśli jutro…", "ta akcja z 2016", "czy zamknąłem drzwi?", "co by było, gdyby…", "czemu to powiedziałem", "już 3:07…"],
-        b0=2.2, every=1.1,
+        bubbles=["a jeśli jutro…", "ta akcja z 2016", "drzwi zamknięte?", "co by było, gdyby…", "po co to mówiłem", "już 3:07…"],
+        b0=2.2, every=1.1, bx=275,
         notifs=[(10.4, "Budzik", "07:00 · wstawaj")], bubbles_until=10.4,
         lface=lambda t: "neutral" if t < 2.0 else ("worried" if t < 10.4 else "sad"),
         rface=lambda t: "sleep" if t < 10.4 else "happy",
@@ -158,12 +191,79 @@ SPECS = {
         rface=lambda t: "sleep" if t < 10.4 else "happy",
         lphone=lambda t: 5.0 < t < 10.4,
         punch=11.8, punch_txt=("TA SAMA ROZMOWA.", "INNA NOC.", "NOC")),
+    # --- 29.11: nowe scenariusze; bx=275 trzyma dymki w bezpiecznej strefie (x >= 60), b0 wcześniej = szybszy hak ---
+    "impreza": dict(
+        dur=16.0, reset=15.0, hook="Wracasz z imprezy.", hook_until=2.0,
+        labels=("OVERTHINKER", "LUZAK"),
+        clock=[(0, "01:10"), (1.6, "01:10"), (9.8, "03:07"), (10.4, "10:00")],
+        bubbles=["po co to mówiłem", "oni się śmiali…", "…ze mnie?", "ten żart był zły", "muszę przeprosić", "już 3:07…"],
+        b0=1.6, every=1.1, bx=275,
+        notifs=[(10.5, "Kasia", "super wieczór, dzięki! <3")], bubbles_until=10.4,
+        lface=lambda t: "happy" if t < 1.2 else ("worried" if t < 10.4 else "shock"),
+        rface=lambda t: "happy" if t < 1.6 else ("sleep" if t < 10.4 else "happy"),
+        lphone=lambda t: 4.5 < t < 10.4,
+        punch=11.8, punch_txt=("TA SAMA IMPREZA.", "INNY POWRÓT.", "POWRÓT")),
+    "piec_lat": dict(
+        dur=16.0, reset=15.0, hook="„Gdzie będziesz za 5 lat?”", hook_until=2.0,
+        labels=("OVERTHINKER", "LUZAK"),
+        clock=[(0, "23:40"), (1.6, "23:40"), (9.8, "03:07"), (10.4, "07:20")],
+        bubbles=["za 5 lat?!", "wszyscy mają plan", "ja mam stos prania", "to już koniec?", "co ja robię…", "już 3:07…"],
+        b0=1.6, every=1.1, bx=275,
+        notifs=[(10.5, "Mama", "obiad o 14, przyjedziesz?")], bubbles_until=10.4,
+        lface=lambda t: "neutral" if t < 1.6 else ("worried" if t < 10.4 else "happy"),
+        rface=lambda t: "sleep" if t < 10.4 else "happy",
+        punch=11.8, punch_txt=("TO SAMO PYTANIE.", "INNY SEN.", "SEN")),
+    "niedziela": dict(
+        dur=16.0, reset=15.0, hook="Niedziela, 21:00.", hook_until=2.0,
+        labels=("OVERTHINKER", "LUZAK"),
+        clock=[(0, "21:00"), (1.6, "21:00"), (9.8, "03:07"), (10.4, "07:00")],
+        bubbles=["jutro poniedziałek", "mail od szefa?", "weekend minął…", "nic nie zrobiłem", "będzie źle", "już 3:07…"],
+        b0=1.6, every=1.1, bx=275,
+        notifs=[(10.5, "Szef", "poniedziałek wolny :)")], bubbles_until=10.4,
+        lface=lambda t: "neutral" if t < 1.6 else ("worried" if t < 10.4 else "shock"),
+        rface=lambda t: "sleep" if t < 10.4 else "happy",
+        lphone=lambda t: 4.0 < t < 10.4,
+        punch=11.8, punch_txt=("TA SAMA NIEDZIELA.", "INNY PONIEDZIAŁEK.", "PONIEDZIAŁEK")),
+    # --- 29.11 wieczór: praktyczna puenta (trik na tę noc) ---
+    "kartka": dict(
+        dur=16.0, reset=15.0, hook="Znowu nie śpisz o 3:07?", hook_until=2.2,
+        labels=("BEZ KARTKI", "Z KARTKĄ"),
+        clock=[(0, "23:50"), (1.4, "23:50"), (9.8, "03:07"), (10.4, "07:00")],
+        bubbles=["mail do szefa…", "rachunek do zapłaty", "co jeśli zapomnę?", "zadzwonić do mamy", "a ta rozmowa jutro…", "już 3:07…"],
+        b0=1.0, every=1.1, bx=275,
+        rbubbles=["wszystko zapisane"], rb0=5.0, rbubbles_until=7.8,
+        note=(2.0, 99), tip=("Kartka i długopis przy łóżku.", "Wypisz myśli, odłóż je do rana."),
+        notifs=[(10.5, "Budzik", "07:00 · wstawaj")], bubbles_until=10.4,
+        lface=lambda t: "neutral" if t < 1.0 else ("worried" if t < 10.4 else "sad"),
+        rface=lambda t: "neutral" if t < 6.0 else ("sleep" if t < 10.4 else "happy"),
+        lphone=lambda t: 4.0 < t < 10.4,
+        punch=11.6, punch_txt=("TA SAMA GŁOWA.", "INNA KARTKA.", "KARTKA")),
 }
+
+
+def add_music_ding(video, music, out, dur, ding_at):
+    """Lofi pod spodem (-2 dB, ok. -15 LUFS) + krótki dźwięk powiadomienia w momencie zwrotu akcji (domyślny dźwięk TikToka nie jest potrzebny)."""
+    fo = max(0, dur - 1.0)
+    ms = int(ding_at * 1000)
+    fc = (f"[1:a]volume=-2dB,afade=t=in:d=0.2,afade=t=out:st={fo}:d=1.0,atrim=0:{dur}[m];"
+          f"sine=f=1175:d=0.18,afade=t=out:st=0.06:d=0.12,volume=-9dB,adelay={ms}|{ms}[d1];"
+          f"sine=f=1568:d=0.30,afade=t=out:st=0.10:d=0.20,volume=-9dB,adelay={ms + 150}|{ms + 150}[d2];"
+          f"[m][d1][d2]amix=inputs=3:normalize=0,atrim=0:{dur}[a]")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-stream_loop", "-1", "-i", music,
+                    "-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac",
+                    "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
+
 
 if __name__ == "__main__":
     for name in sys.argv[1:]:
-        dur, draw = make(SPECS[name])
+        spec = SPECS[name]
+        dur, draw = make(spec)
         silent = f"{OUT}/{name}_silent.mp4"
         render_silent(dur, draw, silent)
-        add_music(silent, "/home/user/Filmiki/rolki/muzyka/lofi_vs_2.mp3", f"{OUT}/LJ_{name}.mp4", dur)
+        music = "/home/user/Filmiki/rolki/muzyka/lofi_vs_2.mp3"
+        if spec.get("notifs") and name in ("impreza", "piec_lat", "niedziela", "kartka"):
+            add_music_ding(silent, music, f"{OUT}/LJ_{name}.mp4", dur, spec["notifs"][0][0])
+        else:
+            add_music(silent, music, f"{OUT}/LJ_{name}.mp4", dur)
+        os.remove(silent)
         print("ok", name)

@@ -43,12 +43,20 @@ Windsor nie publikuje (wymaga zweryfikowanej domeny). catbox.moe odrzuca upload,
 - Trend: od 18.11 żaden film nie przekroczył 1,7 tys. wyśw.
 - Brak jeszcze: % obejrzeń do końca (TKPO13), średniego czasu oglądania (TKPO15); w Windsor konta nie ma.
 - Na ten profil trafiają tylko sprawdzone formaty; mniejsze konta to poligon testowy.
-- Uwaga: blogId GłódSukcesu w tabeli (8405627) różni się od Metricool (@oszczedzajmadrze = 8412651); do sprawdzenia.
+
+### Strategia od 28.11.2026 (decyzja właściciela, po spadku zasięgów)
+- Dane: październik 66 filmów, mediana 1 790, średnia 8 750, 13 hitów >10 tys. (max 64 tys.); 1–25.11 mediana 1 260, 1 hit (17 tys.); 19–25.11 mediana 620, max 820; 28.11: 1 118 / 233 / 148.
+- Hity miały: (1) prawdziwy dowód z konta na ekranie (powiadomienie o blokadzie, komunikat DAC7 z kwotami, skrzynka, zamówienia, paczki), (2) długość 35–71 s (mediana ok. 48 s; od 14.11 filmy 14–32 s i żaden >2 tys.), (3) konkretny fakt w 1. sekundzie.
+- Słabo: przewijanie ogłoszeń + „napisz OKAZJE” (średni czas oglądania 2,9 s z 13 s), makiety telefonu z ogólnymi napisami, strony sprzedażowe z poradnikiem.
+- Zasady: 40–60 s; hook w 2 s = konkretny fakt z ekranu; tylko prawdziwe nagrania właściciela (bez makiet udających ekrany, bez zmyślonych kwot/faktów, bez obiecywania zarobków), dane osobowe zamazane; max 1–2 filmy dziennie; koniec = pytanie albo zapowiedź części 2; link do poradnika w bio najwyżej co 3. film; zero filmów „przewijam ogłoszenia + napisz OKAZJE”.
+- Podział tematów: tu bany, podatki, odwołania, oszustwa; okazje i triki zakupowe tylko na VintedTips (@vintedtips8).
+- Praca: właściciel wysyła nagrania ekranu → Claude pisze scenariusz (hook, ujęcia z nagrań, tekst, długość, czego brakuje) → właściciel nagrywa głos → Claude montuje → publikacja w Metricool dopiero po akceptacji filmu. Zaplanowanych postów nie usuwać ani nie nadpisywać bez zgody.
+- Po 24 h od publikacji sprawdzić wyniki (wyświetlenia, obejrzenia do końca, udostępnienia, nowi obserwujący) i dopisać wnioski tutaj.
 
 ## Narzędzia w repo (`tools/`)
 - `anim.py`: silnik (1080×1920, 30 fps), ludziki `stickman()`, narrator `flat_boy()`, napisy słowo po słowie `word_pop()`, czasy słów przez faster-whisper (`words()`).
 - `reels_2711.py`, `reels_2811.py`, `gs_reels.py`: przykłady rolek z lektorem (GS: drążek, bieg, telefon; Vinted: literówka, DAC7, ban, okazje, support).
-- `night_vs.py`: nocny format VS dla Lepszego jutra (scenariusze w `SPECS`).
+- `night_vs.py`: nocny format VS dla Lepszego jutra (scenariusze w `SPECS`; `bx=275` trzyma dymki w bezpiecznej strefie; dźwięk powiadomienia przy zwrocie akcji). Przed publikacją: `python3 tools/safezone_check.py <spec>...` (napisy w x 60–900, y 300–1440).
 - `vs_engine.py`, `vs_reels.py`: format VS z okrągłymi ludzikami.
 - `mix_music.sh video music out [dB]`: podkład ściszany pod lektorem.
 - Bezpieczna strefa TikToka: treść w x 60–860, y 300–1500 (albo przeskalowanie `scale=880:1564,pad=1080:1920:40:250`).
@@ -67,3 +75,8 @@ Windsor nie publikuje (wymaga zweryfikowanej domeny). catbox.moe odrzuca upload,
 - `lofi_vs_1.mp3`, `lofi_vs_2.mp3`: formaty VS / Lepsze jutro
 
 Popularne dźwięki z TikToka można dodać tylko ręcznie w aplikacji (Metricool `autoPublish:false` = powiadomienie).
+
+## Główne konto: analiza 29.11 (108 filmów, 1.10–28.11, `research/main_history.csv`)
+- **Godzina ma znaczenie:** filmy wrzucone **5:00–9:59** (czas PL) miały medianę **4 196** wyświetleń i 29% hitów ≥10 tys. (6/21). Filmy z 10:00–13:59: mediana 1 358, 0 hitów. Metricool pokazuje szczyt aktywności obserwujących o 10:00, 12:00 i 18:00. **Wrzucamy ok. 8:00–9:00, przed szczytem.**
+- **Kilka filmów dziennie NIE obniżało wyświetleń:** przy 1 filmie dziennie mediana wynosiła 1 171, przy 2 filmach 1 808, przy 3 filmach 1 656. Drugi i trzeci film dnia nie radził sobie gorzej od pierwszego. Jedynie odstęp **< 3 h** wypadał nieco słabiej (1 402 wobec 1 752 przy 3–6 h), więc zachowujemy min. 3–4 h przerwy.
+- 29.11: krótkie filmy o banie (12:30 i pon. 18:30) połączono w jeden (`rolki/glowne/ban_polaczony_3_kroki.mp4`, 25 s, bez obietnicy „odszkodowania”), opublikowany 08:41. „Lista pod odsprzedaż” (17:00) i oryginał „ban, co dalej” (pon. 18:30) zostały przestawione na **wersje robocze** w Metricool. Film o podatkach przeniesiony na **czw. 3.12, 08:30**.
