@@ -112,6 +112,27 @@ def j3():
              "LINK W BIO", "Reset głowy – 21 dni")
 
 
+def k1():
+    bar_reel("k1", "ZAKŁAD:", "DOTRWASZ?", "PENSJA DO 1.",
+             ["IMPULSY", "PROMOCJE", "SUBSKRYPCJE", "DROBNE", "TY"],
+             ["impuls", "promocje", "subskrypcje", "drobne"], "zostajesz", "napisz",
+             "NAPISZ NUMER", "którą zrobisz pierwszą?")
+
+
+def k2():
+    bar_reel("k2", "ZAKŁAD:", "BEZ EKRANU?", "RANO · ZAKŁAD NA JUTRO",
+             ["DRZEMKA", "TELEFON", "CHAOS", "BRAK PLANU", "TY"],
+             ["drzemka", "telefon", "chaos", "brak"], "zostajesz", "darmowe",
+             "LINK W BIO", "darmowe wyzwanie 7 dni")
+
+
+def k3():
+    bar_reel("k3", "ZASNĄĆ W", "10 MINUT?", "4 ZASADY",
+             ["ROZMYŚLANIE", "ZMĘCZENIE", "HAŁAS", "BEZSENNOŚĆ", "TY"],
+             ["rozmyslanie", "zmeczenie", "halas", "bezsennosc"], "zostajesz", "reset",
+             "LINK W BIO", "Reset głowy – 21 dni")
+
+
 if __name__ == "__main__":
     for n in sys.argv[1:]:
         globals()[n]()
