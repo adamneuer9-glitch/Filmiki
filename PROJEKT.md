@@ -75,3 +75,8 @@ Windsor nie publikuje (wymaga zweryfikowanej domeny). catbox.moe odrzuca upload,
 - `lofi_vs_1.mp3`, `lofi_vs_2.mp3`: formaty VS / Lepsze jutro
 
 Popularne dźwięki z TikToka można dodać tylko ręcznie w aplikacji (Metricool `autoPublish:false` = powiadomienie).
+
+## Główne konto: analiza 29.11 (108 filmów, 1.10–28.11, `research/main_history.csv`)
+- **Godzina ma znaczenie:** filmy wrzucone **5:00–9:59** (czas PL) miały medianę **4 196** wyświetleń i 29% hitów ≥10 tys. (6/21). Filmy z 10:00–13:59: mediana 1 358, 0 hitów. Metricool pokazuje szczyt aktywności obserwujących o 10:00, 12:00 i 18:00. **Wrzucamy ok. 8:00–9:00, przed szczytem.**
+- **Kilka filmów dziennie NIE obniżało wyświetleń:** przy 1 filmie dziennie mediana wynosiła 1 171, przy 2 filmach 1 808, przy 3 filmach 1 656. Drugi i trzeci film dnia nie radził sobie gorzej od pierwszego. Jedynie odstęp **< 3 h** wypadał nieco słabiej (1 402 wobec 1 752 przy 3–6 h), więc zachowujemy min. 3–4 h przerwy.
+- 29.11: krótkie filmy o banie (12:30 i pon. 18:30) połączono w jeden (`rolki/glowne/ban_polaczony_3_kroki.mp4`, 25 s, bez obietnicy „odszkodowania”), opublikowany 08:41. „Lista pod odsprzedaż” (17:00) i oryginał „ban, co dalej” (pon. 18:30) zostały przestawione na **wersje robocze** w Metricool. Film o podatkach przeniesiony na **czw. 3.12, 08:30**.
