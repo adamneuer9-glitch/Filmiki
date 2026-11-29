@@ -8,7 +8,7 @@ Przeczytaj to na początku każdego nowego czatu.
 | GłódSukcesu | @oszczedzajmadrze | 8412651 (od 28.11 po ponownym dodaniu; stary 8405627 już nie działa) | _000EQIXQSx0A-2w1uGEG0Wqm2ntMQgv8eqH | motywacja, dyscyplina, pieniądze |
 | VintedTips | @vintedtips8 | 8411775 | _0002nlkGqpj8jRgOW-Dg4H4IgIbhrQVlvGd | Vinted: okazje, bany, podatki; e-booki w bio (linktr.ee/vintedTips) |
 | Lepsze jutro | @lepszejutro75 | 8412339 | (jeszcze niepodłączone w Windsor) | overthinking, nocne myśli, bezsenność; e-book „14-dniowy plan” w bio |
-| **Konto główne (największe)** | @vint3dziaarzz | 8412694 | (niepodłączone w Windsor) | Vinted: bany/blokady, oszustwa, okazje, podatki; grupa i poradniki w bio |
+| **Konto główne (największe)** | @vint3dziaarzz (+ Instagram @vint3dziarz, YouTube UCUQ3cKQL4zWXqSmJFv-OMEQ) | 8412694 | (niepodłączone w Windsor) | Vinted: bany/blokady, oszustwa, okazje, podatki; grupa i poradniki w bio |
 
 Strefa czasowa: Europe/Warsaw.
 
@@ -51,6 +51,7 @@ Windsor nie publikuje (wymaga zweryfikowanej domeny). catbox.moe odrzuca upload,
 - Zasady: 40–60 s; hook w 2 s = konkretny fakt z ekranu; tylko prawdziwe nagrania właściciela (bez makiet udających ekrany, bez zmyślonych kwot/faktów, bez obiecywania zarobków), dane osobowe zamazane; max 1–2 filmy dziennie; koniec = pytanie albo zapowiedź części 2; link do poradnika w bio najwyżej co 3. film; zero filmów „przewijam ogłoszenia + napisz OKAZJE”.
 - Podział tematów: tu bany, podatki, odwołania, oszustwa; okazje i triki zakupowe tylko na VintedTips (@vintedtips8).
 - Praca: właściciel wysyła nagrania ekranu → Claude pisze scenariusz (hook, ujęcia z nagrań, tekst, długość, czego brakuje) → właściciel nagrywa głos → Claude montuje → publikacja w Metricool dopiero po akceptacji filmu. Zaplanowanych postów nie usuwać ani nie nadpisywać bez zgody.
+- Od 29.11 w Metricool (blogId 8412694) podpięte są też Instagram @vint3dziarz i YouTube. Każdą rolkę planować na `tiktok` + `instagram` (`instagramData.type: REEL`) + `youtube` (`youtubeData`: `type: short`, `title` do 100 znaków z `#shorts`, `madeForKids: false`, `privacy: public`).
 - Po 24 h od publikacji sprawdzić wyniki (wyświetlenia, obejrzenia do końca, udostępnienia, nowi obserwujący) i dopisać wnioski tutaj.
 
 ## GłódSukcesu: strategia od 29.11.2026 (decyzja właściciela, po analizie danych)
