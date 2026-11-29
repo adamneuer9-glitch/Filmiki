@@ -53,6 +53,14 @@ Windsor nie publikuje (wymaga zweryfikowanej domeny). catbox.moe odrzuca upload,
 - Praca: właściciel wysyła nagrania ekranu → Claude pisze scenariusz (hook, ujęcia z nagrań, tekst, długość, czego brakuje) → właściciel nagrywa głos → Claude montuje → publikacja w Metricool dopiero po akceptacji filmu. Zaplanowanych postów nie usuwać ani nie nadpisywać bez zgody.
 - Po 24 h od publikacji sprawdzić wyniki (wyświetlenia, obejrzenia do końca, udostępnienia, nowi obserwujący) i dopisać wnioski tutaj.
 
+## GłódSukcesu: strategia od 29.11.2026 (decyzja właściciela, po analizie danych)
+- Bariery 500–700 wyświetleń nie przebijają porady o pieniądzach ani filmy „4 zasady” / „link w bio” (ok. 650 wyśw., 2–8% do końca). Przebijają tylko filmy motywacyjne o dyscyplinie z ludzikami (6 613, 4 380, 2 683, 2 477). Ruch w 95–99% z „Dla Ciebie”, więc liczy się utrzymanie widza.
+- Tylko seria „Kto…?” z ludzikami: lektor Darek, phonk, ok. 25 s, pytanie w tytule i na końcu, bez „linku w bio”. Metafora zmienia się co film (bieg, telefon, schody, ring, podium, lina), drążek najwyżej raz na 5–7 filmów. Każdy film ma nowy zwrot akcji.
+- Montaż pod muzykę: upadki i kroki na uderzeniach basu (`kicks()` w `tools/reels_schody.py`), na zwrocie akcji lektor milknie, a muzyka wchodzi pełną głośnością (`tools/mix_twist.sh`).
+- Maks. 2 filmy dziennie, odstęp min. 4 h. Godziny z `getBestTimeToPostByNetwork` (pn/wt szczyty 10:00, 12:00, 18:00).
+- Plan: pon. 30.11 10:00 G3 (Kto dobiegnie do celu?), 18:00 G4 (Ile wytrzymasz bez telefonu?). TEST DŹWIĘKU „schody”: wersja A z phonkiem, wt. 1.12 10:00 (autoPublish true); wersja B bez muzyki, śr. 2.12 10:00 (autoPublish false, właściciel dodaje popularny dźwięk w aplikacji). Po 48 h porównać średni czas oglądania, obejrzenia do końca i powtórki (średni czas > 26,7 s).
+- Wyniki sprawdzane po 24 h i 48 h, wnioski dopisywać tutaj.
+
 ## Narzędzia w repo (`tools/`)
 - `anim.py`: silnik (1080×1920, 30 fps), ludziki `stickman()`, narrator `flat_boy()`, napisy słowo po słowie `word_pop()`, czasy słów przez faster-whisper (`words()`).
 - `reels_2711.py`, `reels_2811.py`, `gs_reels.py`: przykłady rolek z lektorem (GS: drążek, bieg, telefon; Vinted: literówka, DAC7, ban, okazje, support).
