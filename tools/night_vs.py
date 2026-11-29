@@ -79,6 +79,10 @@ def times(pts, t):
     return pts[-1][1]
 
 
+def clamp_t(x):
+    return max(0.0, min(1.0, x))
+
+
 def make(spec):
     bg = room()
     DUR = spec["dur"]
@@ -103,6 +107,22 @@ def make(spec):
             for k in range(3):
                 z = (t * 0.9 + k * 0.33) % 1
                 d.text((RX + 90 + 22 * k, 960 - 90 * z), "z", font=font(40 + 10 * k), fill=WHITE, anchor="mm")
+        if spec.get("note") and not reset and spec["note"][0] <= tt < spec["note"][1]:
+            n0 = spec["note"][0]
+            d.rounded_rectangle([RX - 110, 1160, RX + 110, 1322], radius=12, fill=(246, 240, 222))
+            d.rectangle([RX - 110, 1160, RX + 110, 1180], fill=(214, 90, 90))
+            for k, ln in enumerate([150, 120, 170]):
+                a0 = n0 + 0.4 + k * 0.9
+                f = ease((tt - a0) / 0.8)
+                y = 1208 + k * 34
+                d.line([(RX - 88, y), (RX - 88 + ln * f, y)], fill=(80, 84, 110), width=6)
+                if f >= 1:
+                    d.line([(RX + 72, y), (RX + 80, y + 8), (RX + 94, y - 8)], fill=(60, 170, 100), width=5)
+            pf = clamp_t((tt - n0 - 0.4) / 2.7)
+            if pf < 1:
+                kx = RX - 88 + 120 * ((pf * 3) % 1)
+                ky = 1208 + int(pf * 3) * 34
+                d.polygon([(kx, ky), (kx + 40, ky - 26), (kx + 48, ky - 18), (kx + 8, ky + 8)], fill=(255, 200, 60))
         clock(d, times(spec["clock"], tt))
         if not reset and tt < spec.get("bubbles_until", 99):
             bubble_stack(img, spec.get("bx", LX - 5), 930, spec["bubbles"], tt, spec["b0"], every=spec.get("every", 0.85), size=34)
@@ -116,6 +136,12 @@ def make(spec):
         label(d, RX, 1410, spec["labels"][1])
         if not reset:
             punchline(img, t, spec["punch"], *spec["punch_txt"], y=420)
+            if spec.get("tip") and t >= spec["punch"] + 1.2:
+                pa = ease((t - spec["punch"] - 1.2) / 0.4)
+                for i, line in enumerate(spec["tip"]):
+                    d2 = ImageDraw.Draw(img)
+                    d2.text((460, 660 + i * 58), line, font=font(42, True), fill=(255, 214, 70), anchor="mm",
+                            stroke_width=3, stroke_fill=(10, 10, 20))
         return img
     return DUR, draw
 
@@ -198,6 +224,20 @@ SPECS = {
         rface=lambda t: "sleep" if t < 10.4 else "happy",
         lphone=lambda t: 4.0 < t < 10.4,
         punch=11.8, punch_txt=("TA SAMA NIEDZIELA.", "INNY PONIEDZIAŁEK.", "PONIEDZIAŁEK")),
+    # --- 29.11 wieczór: praktyczna puenta (trik na tę noc) ---
+    "kartka": dict(
+        dur=16.0, reset=15.0, hook="Znowu nie śpisz o 3:07?", hook_until=2.2,
+        labels=("BEZ KARTKI", "Z KARTKĄ"),
+        clock=[(0, "23:50"), (1.4, "23:50"), (9.8, "03:07"), (10.4, "07:00")],
+        bubbles=["mail do szefa…", "rachunek do zapłaty", "co jeśli zapomnę?", "zadzwonić do mamy", "a ta rozmowa jutro…", "już 3:07…"],
+        b0=1.0, every=1.1, bx=275,
+        rbubbles=["wszystko zapisane"], rb0=5.0, rbubbles_until=7.8,
+        note=(2.0, 99), tip=("Kartka i długopis przy łóżku.", "Wypisz myśli, odłóż je do rana."),
+        notifs=[(10.5, "Budzik", "07:00 · wstawaj")], bubbles_until=10.4,
+        lface=lambda t: "neutral" if t < 1.0 else ("worried" if t < 10.4 else "sad"),
+        rface=lambda t: "neutral" if t < 6.0 else ("sleep" if t < 10.4 else "happy"),
+        lphone=lambda t: 4.0 < t < 10.4,
+        punch=11.6, punch_txt=("TA SAMA GŁOWA.", "INNA KARTKA.", "KARTKA")),
 }
 
 
@@ -221,7 +261,7 @@ if __name__ == "__main__":
         silent = f"{OUT}/{name}_silent.mp4"
         render_silent(dur, draw, silent)
         music = "/home/user/Filmiki/rolki/muzyka/lofi_vs_2.mp3"
-        if spec.get("notifs") and name in ("impreza", "piec_lat", "niedziela"):
+        if spec.get("notifs") and name in ("impreza", "piec_lat", "niedziela", "kartka"):
             add_music_ding(silent, music, f"{OUT}/LJ_{name}.mp4", dur, spec["notifs"][0][0])
         else:
             add_music(silent, music, f"{OUT}/LJ_{name}.mp4", dur)
