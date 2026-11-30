@@ -7,7 +7,7 @@ Przeczytaj to na początku każdego nowego czatu.
 |---|---|---|---|---|
 | GłódSukcesu | @oszczedzajmadrze | 8412651 (od 28.11 po ponownym dodaniu; stary 8405627 już nie działa) | _000EQIXQSx0A-2w1uGEG0Wqm2ntMQgv8eqH | motywacja, dyscyplina, pieniądze |
 | VintedTips | @vintedtips8 | 8411775 | _0002nlkGqpj8jRgOW-Dg4H4IgIbhrQVlvGd | Vinted: okazje, bany, podatki; e-booki w bio (linktr.ee/vintedTips) |
-| Lepsze jutro | @lepszejutro75 | 8412339 | (jeszcze niepodłączone w Windsor) | overthinking, nocne myśli, bezsenność; e-book „14-dniowy plan” w bio |
+| Lepsze jutro | @lepszejutro75 | 8412339 | (jeszcze niepodłączone w Windsor) | **od 30.11: LEKTURY SZKOLNE I MATURA z polskiego** (wcześniej: overthinking/nocne myśli) |
 | **Konto główne (największe)** | @vint3dziaarzz (+ Instagram @vint3dziarz, YouTube UCUQ3cKQL4zWXqSmJFv-OMEQ) | 8412694 | (niepodłączone w Windsor) | Vinted: bany/blokady, oszustwa, okazje, podatki; grupa i poradniki w bio |
 
 Strefa czasowa: Europe/Warsaw.
@@ -26,7 +26,7 @@ Windsor nie publikuje (wymaga zweryfikowanej domeny). catbox.moe odrzuca upload,
 - 3 filmy dziennie na konto, odstęp ≥ 3 h.
 - GłódSukcesu ok. 12:30 / 17:00 / 20:30
 - VintedTips ok. 13:00 / 18:30 / 21:30
-- Lepsze jutro ok. 13:30 / 20:00 / 22:45
+- Lepsze jutro (lektury): maks. 2 filmy dziennie, odstęp min. 4 h, ok. 15:30 i 20:00 (uczniowie po lekcjach)
 - Nie usuwać słabych filmów i nie wrzucać ponownie duplikatów.
 - Co 3. film na VintedTips z CTA do e-booka (gdy temat pasuje). Serie „cz. 2 / cz. 3” + „Obserwuj” na końcu.
 
@@ -65,6 +65,16 @@ Windsor nie publikuje (wymaga zweryfikowanej domeny). catbox.moe odrzuca upload,
 - Plan: pon. 30.11 10:00 G3 (Kto dobiegnie do celu?), 18:00 G4 (Ile wytrzymasz bez telefonu?). TEST DŹWIĘKU „schody”: wersja A z phonkiem, wt. 1.12 10:00 (autoPublish true); wersja B bez muzyki, śr. 2.12 10:00 (autoPublish false, właściciel dodaje popularny dźwięk w aplikacji). Po 48 h porównać średni czas oglądania, obejrzenia do końca i powtórki (średni czas > 26,7 s).
 - Wyniki sprawdzane po 24 h i 48 h, wnioski dopisywać tutaj.
 
+## GłódSukcesu: analiza 30.11 i NOWY FORMAT „LICZNIK / OBSTAW” (od 1.12)
+Dane Windsor, 44 filmy z listopada (wyśw. / śr. czas oglądania / % długości):
+- Hity: podium „BYŁEŚ OSTATNI.” 6 742 / 12,8 s (44%), 29 obs., 91 zapisów; „Kto zostanie na drążku do 1 stycznia?” 4 435 / 12,9 s (55%), 33% do końca; liczniki na drążku 2 522–2 708; „Kto dobiegnie do celu?” (licznik metrów) 2 378 / 15,4 s (56%).
+- Klapy: porady o pieniądzach, „4 zasady”, link w bio: 1,6–3,9 s oglądania, 440–520 wyśw.; schody 7,4 s (28%), lina 9,6 s (36%), zasady/lejki 6–9 s.
+- Przyczyny słabych wyników: (1) brak widocznej stawki i licznika — hity miały sekundy/metry/miejsca na ekranie i niepewny wynik; (2) wolny start — lektor opowiadał („Pięciu ludzi, jedne schody…”), widz odpadał w 3–6 s; (3) przewidywalne zakończenie (zawsze wygrywa „TY”); (4) porady/zasady/oferta = TikTok nie pokazuje dalej; (5) filmy rano (7:00–10:00) słabe, hity wychodziły 13:50–21:20.
+- Uwaga: dane z ostatnich 1–2 dni w Windsor są z pamięci podręcznej (plan próbny, bez odświeżania), więc liczby 29–30.11 są niepełne.
+- NOWY FORMAT: w 1. klatce wielki tekst wyniku/stawki („BYŁEŚ OSTATNI.”, „OBSTAW: 1, 2, 3 CZY 4?”), numery i liczniki nad ludzikami, krótki lektor tylko na start i na wynik, środek bez lektora z phonkiem na pełnej głośności (`tools/mix_twist.sh`), wynik nieoczywisty, buźki z emocjami, konfetti, pytanie z liczbą/numerem do komentarzy. Silnik: `tools/reels_licznik.py` (podium, mors, deska), pliki `rolki/0112g/`.
+- Plan 1.12: 14:00 podium „Byłeś ostatni. Rok później…”, 17:30 morsowanie „Kto wyjdzie ostatni? Obstaw”, 21:00 deska „Kto wytrzyma najdłużej? Obstaw”.
+- Kolejne odcinki: ten sam schemat z nowymi konkurencjami (bieg z metrami, wstrzymanie oddechu, bez telefonu w godzinach, zimny prysznic, pompki), raz na kilka filmów kontynuacja hitu (podium cz. 3).
+
 ## Narzędzia w repo (`tools/`)
 - `anim.py`: silnik (1080×1920, 30 fps), ludziki `stickman()`, narrator `flat_boy()`, napisy słowo po słowie `word_pop()`, czasy słów przez faster-whisper (`words()`).
 - `reels_2711.py`, `reels_2811.py`, `gs_reels.py`: przykłady rolek z lektorem (GS: drążek, bieg, telefon; Vinted: literówka, DAC7, ban, okazje, support).
@@ -92,3 +102,25 @@ Popularne dźwięki z TikToka można dodać tylko ręcznie w aplikacji (Metricoo
 - **Godzina ma znaczenie:** filmy wrzucone **5:00–9:59** (czas PL) miały medianę **4 196** wyświetleń i 29% hitów ≥10 tys. (6/21). Filmy z 10:00–13:59: mediana 1 358, 0 hitów. Metricool pokazuje szczyt aktywności obserwujących o 10:00, 12:00 i 18:00. **Wrzucamy ok. 8:00–9:00, przed szczytem.**
 - **Kilka filmów dziennie NIE obniżało wyświetleń:** przy 1 filmie dziennie mediana wynosiła 1 171, przy 2 filmach 1 808, przy 3 filmach 1 656. Drugi i trzeci film dnia nie radził sobie gorzej od pierwszego. Jedynie odstęp **< 3 h** wypadał nieco słabiej (1 402 wobec 1 752 przy 3–6 h), więc zachowujemy min. 3–4 h przerwy.
 - 29.11: krótkie filmy o banie (12:30 i pon. 18:30) połączono w jeden (`rolki/glowne/ban_polaczony_3_kroki.mp4`, 25 s, bez obietnicy „odszkodowania”), opublikowany 08:41. „Lista pod odsprzedaż” (17:00) i oryginał „ban, co dalej” (pon. 18:30) zostały przestawione na **wersje robocze** w Metricool. Film o podatkach przeniesiony na **czw. 3.12, 08:30**.
+
+
+## Lepsze jutro → LEKTURY I MATURA (od 30.11.2026)
+**Dlaczego zmiana:** od 27.11 prawie każdy nocny VS miał ok. 700 wyświetleń i 3–8 polubień (<1%), obserwujący 48 → 49 w 3 dni; przetestowane 4 formaty (nocne VS, smutne slajdy, ADHD, czat „Tłumacz overthinkera”) i żaden nie przebił się na stałe. Lektury = duża grupa odbiorców (uczniowie), treść „do zapisania” (zapisy dają drugą falę), matury próbne w grudniu, matura w maju. Stare nocne VS / czaty przestawione w Metricool na wersje robocze (nic nie usunięte).
+
+**Format:** `tools/lektury.py <nazwa>` (silnik `anim.py`): ludziki `stickman` odgrywają fabułę, postacie podpisane imionami, sceny przełączane po słowach lektora (znaczniki z faster-whisper, błędy transkrypcji poprawiane ręcznie w `rolki/lektury/<nazwa>_voice_words.json`), napisy słowo po słowie (x ≤ 860, y 1395). 30–45 s. Muzyka: `phonk_glodsukcesu.mp3` ściszana pod lektorem (`mix_music.sh`, −17 dB), potem loudnorm −15 LUFS. Lektor przyspieszany `atempo` do ≤ 45 s.
+- **Głos (stały dla konta): Milan – Expressive, Friendly, Crisp, `Pi85ZJmCbQNBRhQJ2nsi`, eleven_v4** (ok. 730–860 kredytów na rolkę). Inny niż na GłódSukcesu i VintedTips.
+- Hook w 1. sekundzie na ekranie i w głosie („Lalka w 40 sekund, zanim ktoś zapyta Cię na maturze”).
+- Koniec: 1 rzecz na maturę (motyw/kontekst) + „Zapisz przed sprawdzianem” + „Obserwuj, jutro kolejna lektura”.
+
+**Zasady treści:** prawda przede wszystkim (tylko fakty pewne, zgodne z lekturą; cytaty tylko krótkie i znane, w razie wątpliwości pomijamy); bez „linku w bio”, dopóki nie ma e-booka („Ściąga: lektury na maturę”); opis = pytanie do widza + `#matura #lektury #maturapolski #jezykpolski #szkoła #liceum`; `tiktokData.title` wymagany, `autoPublish: true`, `isAigc: false`; maks. 2 filmy dziennie, odstęp ≥ 4 h. Kolejność lektur: Lalka, Zbrodnia i kara, Wesele, Dziady cz. III, Pan Tadeusz, Ferdydurke, Przedwiośnie, Inny świat, Tango, Chłopi. (Listę na maturę 2027 trzeba jeszcze potwierdzić na stronie CKE: wyszukiwarka nie zwróciła oficjalnej listy 2027, a media piszą o nowej, okrojonej podstawie programowej.)
+
+**Rolki:**
+| Data | Godz. | Lektura | Hook | Plik |
+|---|---|---|---|---|
+| 30.11 | 20:00 | Lalka | „Lalka w 40 sekund, zanim ktoś zapyta Cię na maturze” | `rolki/lektury/LEK_lalka.mp4` |
+| 1.12 | 15:30 | Zbrodnia i kara | „Zbrodnia i kara w 40 sekund” | `rolki/lektury/LEK_zbrodnia.mp4` |
+| 1.12 | 20:00 | Wesele | „Wesele w 40 sekund, czyli jak stracić szansę przez czapkę” | `rolki/lektury/LEK_wesele.mp4` |
+
+**Analiza:** po 24 h i 48 h: wyświetlenia, % obejrzeń do końca, udostępnienia, polubienia (i zapisy, jeśli dostępne). Lektura, która się wybije, dostaje serię „cz. 2” (postacie, motywy, cytaty).
+
+**YouTube (od 30.11):** marka Metricool 8412339 nazywa się teraz „LekturyWminute” i ma podpięty kanał YouTube `UCDeITD1pGnTs-me-vbtBW0A`. Każdą rolkę z lekturą wrzucamy też na YT: (1) **Shorts = cała rolka 9:16** (`youtubeData.type: short`, tytuł z `#shorts`, `category: EDUCATION`, `madeForKids: false`), bo pełna historia trzyma widza lepiej niż urywek; (2) **film 16:9** (`rolki/yt_lektury/YT_<lektura>_16x9.mp4`: rolka w środku, po bokach tytuł i „na maturę”, 6 s planszy „Subskrybuj” na końcu) + miniatura 1280×720 (`videoThumbnailUrl`, pokazuje się tylko na zweryfikowanym kanale). 30.11: Lalka – film 21:00, Shorts 21:15. Powiązanie Shorts → film („Powiązany film”) ustawia się ręcznie w YouTube Studio.
