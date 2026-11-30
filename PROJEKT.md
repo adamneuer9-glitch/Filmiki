@@ -54,6 +54,9 @@ Windsor nie publikuje (wymaga zweryfikowanej domeny). catbox.moe odrzuca upload,
 - Od 29.11 w Metricool (blogId 8412694) podpięte są też Instagram @vint3dziarz i YouTube. Każdą rolkę planować na `tiktok` + `instagram` (`instagramData.type: REEL`) + `youtube` (`youtubeData`: `type: short`, `title` do 100 znaków z `#shorts`, `madeForKids: false`, `privacy: public`).
 - Po 24 h od publikacji sprawdzić wyniki (wyświetlenia, obejrzenia do końca, udostępnienia, nowi obserwujący) i dopisać wnioski tutaj.
 
+- Wyniki 28–29.11 (TikTok, stan 30.11): ban z głosem właściciela i prawdziwym ekranem blokady (25 s) 1 724 wyśw., 5 udostępnień, najlepszy z nowych; wysyłka (16 s) 1 334; DAC7 z AI (29 s) 1 802; DAC7 z głosem (15 s) 786; okazje „napisz OKAZJE” (13 s) 265. Potwierdza: prawdziwy ekran > ogólnik, a okazje nie na to konto. Obejrzeń do końca Metricool nie zwraca (TKPO13/15 puste).
+- Wszystkie hity >4 tys. trwały 25–71 s i miały prawdziwy ekran albo konkret (blokada, oszustwo, DAC7, zakup z ceną); najwięcej udostępnień: ban masowa sprzedaż (42), „Napisz vinted” (70), „Cały pakiet” (29), „4 konta odblokowane” (19).
+
 ## GłódSukcesu: strategia od 29.11.2026 (decyzja właściciela, po analizie danych)
 - Bariery 500–700 wyświetleń nie przebijają porady o pieniądzach ani filmy „4 zasady” / „link w bio” (ok. 650 wyśw., 2–8% do końca). Przebijają tylko filmy motywacyjne o dyscyplinie z ludzikami (6 613, 4 380, 2 683, 2 477). Ruch w 95–99% z „Dla Ciebie”, więc liczy się utrzymanie widza.
 - Tylko seria „Kto…?” z ludzikami: lektor Darek, phonk, ok. 25 s, pytanie w tytule i na końcu, bez „linku w bio”. Metafora zmienia się co film (bieg, telefon, schody, ring, podium, lina), drążek najwyżej raz na 5–7 filmów. Każdy film ma nowy zwrot akcji.
