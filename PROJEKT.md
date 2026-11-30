@@ -73,6 +73,7 @@ Dane Windsor, 44 filmy z listopada (wyśw. / śr. czas oglądania / % długości
 - Uwaga: dane z ostatnich 1–2 dni w Windsor są z pamięci podręcznej (plan próbny, bez odświeżania), więc liczby 29–30.11 są niepełne.
 - NOWY FORMAT: w 1. klatce wielki tekst wyniku/stawki („BYŁEŚ OSTATNI.”, „OBSTAW: 1, 2, 3 CZY 4?”), numery i liczniki nad ludzikami, krótki lektor tylko na start i na wynik, środek bez lektora z phonkiem na pełnej głośności (`tools/mix_twist.sh`), wynik nieoczywisty, buźki z emocjami, konfetti, pytanie z liczbą/numerem do komentarzy. Silnik: `tools/reels_licznik.py` (podium, mors, deska), pliki `rolki/0112g/`.
 - Plan 1.12: 14:00 podium „Byłeś ostatni. Rok później…”, 17:30 morsowanie „Kto wyjdzie ostatni? Obstaw”, 21:00 deska „Kto wytrzyma najdłużej? Obstaw”.
+- Wyniki po ~24 h (Windsor, 30.11 21:00): **G3 „Kto dobiegnie do celu?”** (29.11 17:00, licznik metrów) 2 381 wyśw., 15,4 s śr. oglądania (56%), 28,8% do końca, 4 udost., 3 kom., +4 obs. **G4 „Ile wytrzymasz bez telefonu?”** (29.11 20:30, licznik godzin) 280 wyśw., 13,1 s (46%), 9,5% do końca, 0 udost./kom., +1 obs. Wniosek: G3 potwierdza format z licznikiem i niepewnym wynikiem; G4 ma dobrą retencję, ale nie przebił puli testowej (trzeci film dnia, 3,5 h po poprzednim, możliwe dane jeszcze z pamięci podręcznej).
 - Kolejne odcinki: ten sam schemat z nowymi konkurencjami (bieg z metrami, wstrzymanie oddechu, bez telefonu w godzinach, zimny prysznic, pompki), raz na kilka filmów kontynuacja hitu (podium cz. 3).
 
 ## Narzędzia w repo (`tools/`)
