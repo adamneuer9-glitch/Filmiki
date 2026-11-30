@@ -24,11 +24,11 @@ def blanket(d, x, col):
     d.line([(x - 150, 1175), (x + 150, 1175)], fill=tuple(min(255, c + 30) for c in col), width=10)
 
 
-def head(img, x, face, glow=False, col=(60, 80, 170)):
+def head(img, x, face, glow=False, col=(60, 80, 170), lift=0.0):
     d = ImageDraw.Draw(img)
     if glow:
         d.ellipse([x - 160, 880, x + 160, 1180], fill=(60, 70, 130))
-    blob(img, x, 1330, face, body=col, s=1.05)
+    blob(img, x, 1330 - 280 * lift, face, body=col, s=1.05)
     blanket(d, x, col)
 
 
@@ -50,16 +50,30 @@ def notif(d, t, t0, who, msg, x=460, y=820, w=330):
 
 
 def top_hook(d, t, s, until):
-    """Hak w pierwszych sekundach: duży napis (dopasowany do szerokości 760 px) na ciemnej "pigułce", żeby nie ginął na tle okna."""
-    if t < until:
-        p = ease(t / 0.25)
-        size = 76
-        while size > 40 and d.textlength(s, font=font(size)) > 760:
-            size -= 2
-        f = font(int(size * (0.85 + 0.15 * p)))
-        w = d.textlength(s, font=f)
-        d.rounded_rectangle([460 - w / 2 - 34, 360 - size * 0.75, 460 + w / 2 + 34, 360 + size * 0.75], radius=36, fill=(8, 8, 22))
-        d.text((460, 360), s, font=f, fill=WHITE, anchor="mm", stroke_width=3, stroke_fill=(10, 10, 20))
+    """Hak (osobiste pytanie) w 1. sekundzie: duży napis, w razie potrzeby 2 linie, na ciemnej "pigułce"."""
+    if t >= until:
+        return
+    p = ease(t / 0.25)
+    words = s.split(" ")
+    for size in range(68, 41, -2):
+        f = font(size)
+        lines, mw = [s], d.textlength(s, font=f)
+        if mw > 780:
+            best = None
+            for i in range(1, len(words)):
+                a, b = " ".join(words[:i]), " ".join(words[i:])
+                m = max(d.textlength(a, font=f), d.textlength(b, font=f))
+                if best is None or m < best[0]:
+                    best = (m, [a, b])
+            mw, lines = best
+        if mw <= 780:
+            break
+    f = font(int(size * (0.85 + 0.15 * p)))
+    lh = size * 1.18
+    h = lh * len(lines)
+    d.rounded_rectangle([460 - mw / 2 - 34, 378 - h / 2 - 22, 460 + mw / 2 + 34, 378 + h / 2 + 22], radius=36, fill=(8, 8, 22))
+    for k, line in enumerate(lines):
+        d.text((460, 378 - h / 2 + lh * (k + 0.5)), line, font=f, fill=WHITE, anchor="mm", stroke_width=3, stroke_fill=(10, 10, 20))
 
 
 def times(pts, t):
@@ -79,6 +93,10 @@ def times(pts, t):
     return pts[-1][1]
 
 
+def clamp_t(x):
+    return max(0.0, min(1.0, x))
+
+
 def make(spec):
     bg = room()
     DUR = spec["dur"]
@@ -94,16 +112,63 @@ def make(spec):
         lface = spec["lface"](tt)
         rface = spec["rface"](tt)
         head(img, LX, lface, glow=spec.get("lphone", lambda x: False)(tt), col=(60, 80, 170))
-        head(img, RX, rface, glow=spec.get("rphone", lambda x: False)(tt), col=(120, 80, 150))
+        lf = spec["rlift"](tt) if spec.get("rlift") else 0.0
+        if lf > 0.05:
+            d.ellipse([RX + 10, 840, RX + 190, 1020], fill=(118, 98, 70))        # ciepła lampka
+            d.rectangle([RX + 92, 1010, RX + 108, 1060], fill=(90, 80, 120))
+        head(img, RX, rface, glow=spec.get("rphone", lambda x: False)(tt), col=(120, 80, 150), lift=lf)
+        if lf > 0.3:
+            by = 1330 - 280 * lf - 110                                          # książka w rękach
+            d.rounded_rectangle([RX - 100, by, RX + 100, by + 74], radius=10, fill=(150, 60, 70))
+            d.rectangle([RX - 90, by + 8, RX - 4, by + 66], fill=(240, 236, 224))
+            d.rectangle([RX + 4, by + 8, RX + 90, by + 66], fill=(240, 236, 224))
+            for k in range(3):
+                d.line([(RX - 80, by + 22 + k * 14), (RX - 16, by + 22 + k * 14)], fill=(160, 156, 150), width=3)
+                d.line([(RX + 16, by + 22 + k * 14), (RX + 80, by + 22 + k * 14)], fill=(160, 156, 150), width=3)
         if spec.get("lphone", lambda x: False)(tt):
             phone(d, LX + 95, 1150, glow=False, s=0.9)
         if spec.get("rphone", lambda x: False)(tt):
             phone(d, RX - 95, 1150, glow=False, s=0.9)
+        if spec.get("dock"):
+            d.rounded_rectangle([735, 905, 865, 925], radius=8, fill=(96, 86, 140))
+            d.rectangle([800, 925, 812, 960], fill=(70, 62, 110))
+        if spec.get("rphone_xy"):
+            pxy = spec["rphone_xy"](tt)
+            if pxy:
+                phone(d, pxy[0], pxy[1], glow=False, s=0.9)
         if rface == "sleep":
             for k in range(3):
                 z = (t * 0.9 + k * 0.33) % 1
                 d.text((RX + 90 + 22 * k, 960 - 90 * z), "z", font=font(40 + 10 * k), fill=WHITE, anchor="mm")
-        clock(d, times(spec["clock"], tt))
+        if spec.get("note") and not reset and spec["note"][0] <= tt < spec["note"][1]:
+            n0 = spec["note"][0]
+            d.rounded_rectangle([RX - 110, 1160, RX + 110, 1322], radius=12, fill=(246, 240, 222))
+            d.rectangle([RX - 110, 1160, RX + 110, 1180], fill=(214, 90, 90))
+            for k, ln in enumerate([150, 120, 170]):
+                a0 = n0 + 0.4 + k * 0.9
+                f = ease((tt - a0) / 0.8)
+                y = 1208 + k * 34
+                d.line([(RX - 88, y), (RX - 88 + ln * f, y)], fill=(80, 84, 110), width=6)
+                if f >= 1:
+                    d.line([(RX + 72, y), (RX + 80, y + 8), (RX + 94, y - 8)], fill=(60, 170, 100), width=5)
+            pf = clamp_t((tt - n0 - 0.4) / 2.7)
+            if pf < 1:
+                kx = RX - 88 + 120 * ((pf * 3) % 1)
+                ky = 1208 + int(pf * 3) * 34
+                d.polygon([(kx, ky), (kx + 40, ky - 26), (kx + 48, ky - 18), (kx + 8, ky + 8)], fill=(255, 200, 60))
+        cf = spec.get("clock_flip")
+        if cf and tt >= cf:
+            k = (tt - cf) / 0.5
+            if k < 1:
+                w = abs(math.cos(k * math.pi / 2))
+                d.rounded_rectangle([450 - 55 * w, 1200, 450 + 55 * w, 1360], radius=10, fill=(60, 56, 100))
+                d.rounded_rectangle([450 - 80 * w, 1130, 450 + 80 * w, 1200], radius=14, fill=(25, 22, 40))
+            else:
+                d.rounded_rectangle([395, 1200, 505, 1360], radius=10, fill=(44, 40, 76))
+                d.rounded_rectangle([370, 1130, 530, 1200], radius=14, fill=(34, 30, 56))
+                d.ellipse([436, 1152, 464, 1180], outline=(84, 78, 120), width=4)
+        else:
+            clock(d, times(spec["clock"], tt))
         if not reset and tt < spec.get("bubbles_until", 99):
             bubble_stack(img, spec.get("bx", LX - 5), 930, spec["bubbles"], tt, spec["b0"], every=spec.get("every", 0.85), size=34)
         if not reset:
@@ -116,6 +181,12 @@ def make(spec):
         label(d, RX, 1410, spec["labels"][1])
         if not reset:
             punchline(img, t, spec["punch"], *spec["punch_txt"], y=420)
+            if spec.get("tip") and t >= spec["punch"] + 1.2:
+                pa = ease((t - spec["punch"] - 1.2) / 0.4)
+                for i, line in enumerate(spec["tip"]):
+                    d2 = ImageDraw.Draw(img)
+                    d2.text((460, 660 + i * 58), line, font=font(42, True), fill=(255, 214, 70), anchor="mm",
+                            stroke_width=3, stroke_fill=(10, 10, 20))
         return img
     return DUR, draw
 
@@ -198,7 +269,76 @@ SPECS = {
         rface=lambda t: "sleep" if t < 10.4 else "happy",
         lphone=lambda t: 4.0 < t < 10.4,
         punch=11.8, punch_txt=("TA SAMA NIEDZIELA.", "INNY PONIEDZIAŁEK.", "PONIEDZIAŁEK")),
+    # --- 29.11 wieczór: praktyczna puenta (trik na tę noc) ---
+    "kartka": dict(
+        dur=16.0, reset=15.0, hook="Znowu nie śpisz o 3:07?", hook_until=2.2,
+        labels=("BEZ KARTKI", "Z KARTKĄ"),
+        clock=[(0, "23:50"), (1.4, "23:50"), (9.8, "03:07"), (10.4, "07:00")],
+        bubbles=["mail do szefa…", "rachunek do zapłaty", "co jeśli zapomnę?", "zadzwonić do mamy", "a ta rozmowa jutro…", "już 3:07…"],
+        b0=1.0, every=1.1, bx=275,
+        rbubbles=["wszystko zapisane"], rb0=5.0, rbubbles_until=7.8,
+        note=(2.0, 99), tip=("Kartka i długopis przy łóżku.", "Wypisz myśli, odłóż je do rana."),
+        notifs=[(10.5, "Budzik", "07:00 · wstawaj")], bubbles_until=10.4,
+        lface=lambda t: "neutral" if t < 1.0 else ("worried" if t < 10.4 else "sad"),
+        rface=lambda t: "neutral" if t < 6.0 else ("sleep" if t < 10.4 else "happy"),
+        lphone=lambda t: 4.0 < t < 10.4,
+        punch=11.6, punch_txt=("TA SAMA GŁOWA.", "INNA KARTKA.", "KARTKA")),
+    # --- 30.11: nocne VS z praktycznym trikiem robionym przez postać, która śpi ---
+    "telefon": dict(
+        dur=16.0, reset=15.0, hook="Jest 3:07, a Ty dalej scrollujesz w łóżku?", hook_until=2.4,
+        labels=("SCROLLUJE", "ODKŁADA"),
+        clock=[(0, "23:30"), (1.4, "23:30"), (9.8, "03:07"), (10.4, "07:00")],
+        bubbles=["jeszcze jeden filmik", "tylko sprawdzę", "co oni napisali?", "jeszcze 5 minut…", "czemu nie śpię?", "już 3:07…"],
+        b0=1.0, every=1.1, bx=275,
+        rbubbles=["odkładam telefon"], rb0=3.0, rbubbles_until=7.8,
+        dock=True,
+        rphone_xy=lambda t: None if t < 0.5 else ((570, 1150) if t < 2.4 else ((570 + 230 * ease((t - 2.4) / 1.0), 1150 - 280 * ease((t - 2.4) / 1.0)) if t < 3.4 else (800, 870))),
+        rphone=lambda t: 0.5 < t < 2.4, lphone=lambda t: 0.8 < t < 10.4,
+        notifs=[(10.5, "Budzik", "07:00 · wstawaj")], bubbles_until=10.4,
+        lface=lambda t: "neutral" if t < 1.0 else ("worried" if t < 10.4 else "sad"),
+        rface=lambda t: "neutral" if t < 3.6 else ("sleep" if t < 10.4 else "happy"),
+        tip=("Telefon poza zasięgiem ręki.", "Wielu osobom to pomaga."),
+        punch=11.6, punch_txt=("TA SAMA NOC.", "INNY TELEFON.", "TELEFON")),
+    "wstan": dict(
+        dur=16.0, reset=15.0, hook="Leżysz 20 minut i dalej nie śpisz?", hook_until=2.4,
+        labels=("LEŻY", "WSTAJE"),
+        clock=[(0, "23:40"), (1.4, "23:40"), (9.8, "03:07"), (10.4, "07:00")],
+        bubbles=["leżę i analizuję", "tamta rozmowa…", "co jeśli jutro…", "nie mogę zasnąć", "jeszcze godzina…", "już 3:07…"],
+        b0=1.0, every=1.1, bx=275,
+        rbubbles=["20 minut minęło", "wstaję na chwilę"], rb0=2.0, rbubbles_until=8.0,
+        rlift=lambda t: 0.0 if t < 2.6 else (ease((t - 2.6) / 0.8) if t < 7.0 else (1 - ease((t - 7.0) / 0.8) if t < 7.8 else 0.0)),
+        lphone=lambda t: 4.0 < t < 10.4,
+        notifs=[(10.5, "Budzik", "07:00 · wstawaj")], bubbles_until=10.4,
+        lface=lambda t: "neutral" if t < 1.0 else ("worried" if t < 10.4 else "sad"),
+        rface=lambda t: "neutral" if t < 7.8 else ("sleep" if t < 10.4 else "happy"),
+        tip=("Nie śpisz od 20 minut? Wstań.", "Wielu osobom to pomaga."),
+        punch=11.6, punch_txt=("TA SAMA NOC.", "INNY RUCH.", "RUCH")),
+    "zegar": dict(
+        dur=16.0, reset=15.0, hook="Jest 3:07, a Ty dalej analizujesz tamtą rozmowę?", hook_until=2.4,
+        labels=("SPRAWDZA", "ODWRACA"),
+        clock=[(0, "23:50"), (1.4, "23:50"), (9.8, "03:07"), (10.4, "07:00")],
+        clock_flip=2.4,
+        bubbles=["tamta rozmowa…", "czemu to mówiłem?", "co oni pomyśleli?", "która godzina?", "jeszcze 4 godziny…", "już 3:07…"],
+        b0=1.0, every=1.1, bx=275,
+        rbubbles=["odwracam zegar"], rb0=2.0, rbubbles_until=6.0,
+        lphone=lambda t: 4.0 < t < 10.4,
+        notifs=[(10.5, "Budzik", "07:00 · wstawaj")], bubbles_until=10.4,
+        lface=lambda t: "neutral" if t < 1.0 else ("worried" if t < 10.4 else "sad"),
+        rface=lambda t: "neutral" if t < 4.2 else ("sleep" if t < 10.4 else "happy"),
+        music=False,
+        tip=("Odwróć zegar do ściany.", "Wielu osobom to pomaga."),
+        punch=11.6, punch_txt=("TA SAMA GODZINA.", "INNY ZEGAR.", "ZEGAR")),
 }
+
+
+def add_ding_only(video, out, dur, ding_at):
+    """Wersja BEZ muzyki (test dźwięku): tylko krótki dźwięk powiadomienia; popularny dźwięk dodaje właściciel w aplikacji."""
+    ms = int(ding_at * 1000)
+    fc = (f"sine=f=1175:d=0.18,afade=t=out:st=0.06:d=0.12,volume=-3dB,adelay={ms}|{ms}[d1];"
+          f"sine=f=1568:d=0.30,afade=t=out:st=0.10:d=0.20,volume=-3dB,adelay={ms + 150}|{ms + 150}[d2];"
+          f"anullsrc=r=44100:cl=mono,atrim=0:{dur}[s];[s][d1][d2]amix=inputs=3:normalize=0,atrim=0:{dur}[a]")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-filter_complex", fc, "-map", "0:v", "-map", "[a]",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
 
 
 def add_music_ding(video, music, out, dur, ding_at):
@@ -221,7 +361,9 @@ if __name__ == "__main__":
         silent = f"{OUT}/{name}_silent.mp4"
         render_silent(dur, draw, silent)
         music = "/home/user/Filmiki/rolki/muzyka/lofi_vs_2.mp3"
-        if spec.get("notifs") and name in ("impreza", "piec_lat", "niedziela"):
+        if spec.get("music") is False:
+            add_ding_only(silent, f"{OUT}/LJ_{name}.mp4", dur, spec["notifs"][0][0])
+        elif spec.get("notifs") and name in ("impreza", "piec_lat", "niedziela", "kartka", "telefon", "wstan"):
             add_music_ding(silent, music, f"{OUT}/LJ_{name}.mp4", dur, spec["notifs"][0][0])
         else:
             add_music(silent, music, f"{OUT}/LJ_{name}.mp4", dur)
