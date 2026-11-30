@@ -2,11 +2,13 @@
 import html, sys
 sys.path.insert(0, ".")
 from dane_lektury import LEKTURY, MOTYWY
+from okladki import a4_cover_page
 E = html.escape
 CSS = """
 @font-face{font-family:I;src:url(file:///usr/share/fonts/opentype/inter/Inter-Regular.otf)}
 @font-face{font-family:I;font-weight:600;src:url(file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf)}
 @font-face{font-family:I;font-weight:800;src:url(file:///usr/share/fonts/opentype/inter/Inter-ExtraBold.otf)}
+@font-face{font-family:I;font-weight:900;src:url(file:///usr/share/fonts/opentype/inter/Inter-Black.otf)}
 @page{size:A4;margin:0}
 *{box-sizing:border-box}
 body{margin:0;font-family:I;color:#19191e;font-size:12pt;line-height:1.42}
@@ -64,7 +66,7 @@ INFO = ["Ta ściąga to <b>powtórka</b>, nie zamiennik lektury. Najlepiej czyta
 
 def ebook_full():
     name = "Ściąga maturalna"
-    pages = [cover("Ściąga maturalna:<br>20 lektur<br>na 1 stronie", "Streszczenie, bohaterowie, motywy, konteksty, cytaty i tematy rozprawki", "MATURA Z POLSKIEGO")]
+    pages = [a4_cover_page("sciaga")]
     pages.append(info(INFO) .replace("</div>", "<h3>Spis treści</h3><ol class=toc>" + "".join(f"<li>{E(L['t'])} – {E(L['a'])}</li>" for L in LEKTURY) + "</ol></div>", 1))
     for i, L in enumerate(LEKTURY):
         pages.append(lektura_page(L, True, name, i + 3))
@@ -73,7 +75,7 @@ def ebook_full():
 def ebook_free():
     name = "Darmowa ściąga"
     free = [L for L in LEKTURY if L["f"]]
-    pages = [cover(f"{len(free)} lektur<br>w pigułce", "Darmowa ściąga przed sprawdzianem i maturą", "ZA DARMO")]
+    pages = [a4_cover_page("darmowa")]
     pages.append(info(INFO[:2] + ["Pełna wersja – <b>Ściąga maturalna: 20 lektur na 1 stronie</b> – ma też konteksty, cytaty i tematy rozprawki do każdej lektury. Link w bio na TikToku <b>@lekturywminute</b>."]))
     for i, L in enumerate(free):
         pages.append(lektura_page(L, False, name, i + 3))
@@ -82,7 +84,7 @@ def ebook_free():
 
 def ebook_motywy():
     name = "Motywy na maturę"
-    pages = [cover("Motywy<br>na maturę", "20 motywów z gotowymi przykładami z lektur do rozprawki", "ROZPRAWKA BEZ STRESU")]
+    pages = [a4_cover_page("motywy")]
     pages.append("<div class=p><h3>Jak zbudować argument w 5 krokach</h3><ol>"
         "<li><b>Teza</b> – odpowiedz wprost na pytanie z tematu.</li>"
         "<li><b>Argument</b> – jedno zdanie, które uzasadnia tezę.</li>"
