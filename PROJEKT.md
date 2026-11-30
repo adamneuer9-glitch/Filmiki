@@ -52,6 +52,9 @@ Windsor nie publikuje (wymaga zweryfikowanej domeny). catbox.moe odrzuca upload,
 - Podział tematów: tu bany, podatki, odwołania, oszustwa; okazje i triki zakupowe tylko na VintedTips (@vintedtips8).
 - Praca: właściciel wysyła nagrania ekranu → Claude pisze scenariusz (hook, ujęcia z nagrań, tekst, długość, czego brakuje) → właściciel nagrywa głos → Claude montuje → publikacja w Metricool dopiero po akceptacji filmu. Zaplanowanych postów nie usuwać ani nie nadpisywać bez zgody.
 - Od 29.11 w Metricool (blogId 8412694) podpięte są też Instagram @vint3dziarz i YouTube. Każdą rolkę planować na `tiktok` + `instagram` (`instagramData.type: REEL`) + `youtube` (`youtubeData`: `type: short`, `title` do 100 znaków z `#shorts`, `madeForKids: false`, `privacy: public`).
+- Od 1.12: KAŻDY film kończy się słowem-kluczem do komentarza (BAN / MAM / ZASADY / VINTED / PODATKI), w filmie (plansza „Napisz X”, w reels_pro: `end_cta`) i w opisie. Pod „Napiszcie BAN” było 95 komentarzy, ten format sprzedaje.
+- Godziny: 5:00–9:59 mediana 4 196 wyśw., 10–14 tylko 1 358 (108 filmów) → pierwszy film dnia ok. 8:00, drugi ok. 18:00.
+- Napisy: między słowami w różnych kolorach zawsze odstęp ≥ 0,38×rozmiar + 14 px (obrys zjadał spację, poprawione 30.11 w reels_pro i reels_2811v).
 - Po 24 h od publikacji sprawdzić wyniki (wyświetlenia, obejrzenia do końca, udostępnienia, nowi obserwujący) i dopisać wnioski tutaj.
 
 - Wyniki 28–29.11 (TikTok, stan 30.11): ban z głosem właściciela i prawdziwym ekranem blokady (25 s) 1 724 wyśw., 5 udostępnień, najlepszy z nowych; wysyłka (16 s) 1 334; DAC7 z AI (29 s) 1 802; DAC7 z głosem (15 s) 786; okazje „napisz OKAZJE” (13 s) 265. Potwierdza: prawdziwy ekran > ogólnik, a okazje nie na to konto. Obejrzeń do końca Metricool nie zwraca (TKPO13/15 puste).
