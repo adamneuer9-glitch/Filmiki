@@ -122,3 +122,5 @@ Popularne dźwięki z TikToka można dodać tylko ręcznie w aplikacji (Metricoo
 | 1.12 | 20:00 | Wesele | „Wesele w 40 sekund, czyli jak stracić szansę przez czapkę” | `rolki/lektury/LEK_wesele.mp4` |
 
 **Analiza:** po 24 h i 48 h: wyświetlenia, % obejrzeń do końca, udostępnienia, polubienia (i zapisy, jeśli dostępne). Lektura, która się wybije, dostaje serię „cz. 2” (postacie, motywy, cytaty).
+
+**YouTube (od 30.11):** marka Metricool 8412339 nazywa się teraz „LekturyWminute” i ma podpięty kanał YouTube `UCDeITD1pGnTs-me-vbtBW0A`. Każdą rolkę z lekturą wrzucamy też na YT: (1) **Shorts = cała rolka 9:16** (`youtubeData.type: short`, tytuł z `#shorts`, `category: EDUCATION`, `madeForKids: false`), bo pełna historia trzyma widza lepiej niż urywek; (2) **film 16:9** (`rolki/yt_lektury/YT_<lektura>_16x9.mp4`: rolka w środku, po bokach tytuł i „na maturę”, 6 s planszy „Subskrybuj” na końcu) + miniatura 1280×720 (`videoThumbnailUrl`, pokazuje się tylko na zweryfikowanym kanale). 30.11: Lalka – film 21:00, Shorts 21:15. Powiązanie Shorts → film („Powiązany film”) ustawia się ręcznie w YouTube Studio.
