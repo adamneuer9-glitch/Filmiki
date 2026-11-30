@@ -7,7 +7,7 @@ Przeczytaj to na początku każdego nowego czatu.
 |---|---|---|---|---|
 | GłódSukcesu | @oszczedzajmadrze | 8412651 (od 28.11 po ponownym dodaniu; stary 8405627 już nie działa) | _000EQIXQSx0A-2w1uGEG0Wqm2ntMQgv8eqH | motywacja, dyscyplina, pieniądze |
 | VintedTips | @vintedtips8 | 8411775 | _0002nlkGqpj8jRgOW-Dg4H4IgIbhrQVlvGd | Vinted: okazje, bany, podatki; e-booki w bio (linktr.ee/vintedTips) |
-| Lepsze jutro | @lepszejutro75 | 8412339 | (jeszcze niepodłączone w Windsor) | overthinking, nocne myśli, bezsenność; e-book „14-dniowy plan” w bio |
+| Lepsze jutro | @lepszejutro75 | 8412339 | (jeszcze niepodłączone w Windsor) | **od 30.11: LEKTURY SZKOLNE I MATURA z polskiego** (wcześniej: overthinking/nocne myśli) |
 | **Konto główne (największe)** | @vint3dziaarzz (+ Instagram @vint3dziarz, YouTube UCUQ3cKQL4zWXqSmJFv-OMEQ) | 8412694 | (niepodłączone w Windsor) | Vinted: bany/blokady, oszustwa, okazje, podatki; grupa i poradniki w bio |
 
 Strefa czasowa: Europe/Warsaw.
@@ -26,7 +26,7 @@ Windsor nie publikuje (wymaga zweryfikowanej domeny). catbox.moe odrzuca upload,
 - 3 filmy dziennie na konto, odstęp ≥ 3 h.
 - GłódSukcesu ok. 12:30 / 17:00 / 20:30
 - VintedTips ok. 13:00 / 18:30 / 21:30
-- Lepsze jutro ok. 13:30 / 20:00 / 22:45
+- Lepsze jutro (lektury): maks. 2 filmy dziennie, odstęp min. 4 h, ok. 15:30 i 20:00 (uczniowie po lekcjach)
 - Nie usuwać słabych filmów i nie wrzucać ponownie duplikatów.
 - Co 3. film na VintedTips z CTA do e-booka (gdy temat pasuje). Serie „cz. 2 / cz. 3” + „Obserwuj” na końcu.
 
@@ -102,3 +102,23 @@ Popularne dźwięki z TikToka można dodać tylko ręcznie w aplikacji (Metricoo
 - **Godzina ma znaczenie:** filmy wrzucone **5:00–9:59** (czas PL) miały medianę **4 196** wyświetleń i 29% hitów ≥10 tys. (6/21). Filmy z 10:00–13:59: mediana 1 358, 0 hitów. Metricool pokazuje szczyt aktywności obserwujących o 10:00, 12:00 i 18:00. **Wrzucamy ok. 8:00–9:00, przed szczytem.**
 - **Kilka filmów dziennie NIE obniżało wyświetleń:** przy 1 filmie dziennie mediana wynosiła 1 171, przy 2 filmach 1 808, przy 3 filmach 1 656. Drugi i trzeci film dnia nie radził sobie gorzej od pierwszego. Jedynie odstęp **< 3 h** wypadał nieco słabiej (1 402 wobec 1 752 przy 3–6 h), więc zachowujemy min. 3–4 h przerwy.
 - 29.11: krótkie filmy o banie (12:30 i pon. 18:30) połączono w jeden (`rolki/glowne/ban_polaczony_3_kroki.mp4`, 25 s, bez obietnicy „odszkodowania”), opublikowany 08:41. „Lista pod odsprzedaż” (17:00) i oryginał „ban, co dalej” (pon. 18:30) zostały przestawione na **wersje robocze** w Metricool. Film o podatkach przeniesiony na **czw. 3.12, 08:30**.
+
+
+## Lepsze jutro → LEKTURY I MATURA (od 30.11.2026)
+**Dlaczego zmiana:** od 27.11 prawie każdy nocny VS miał ok. 700 wyświetleń i 3–8 polubień (<1%), obserwujący 48 → 49 w 3 dni; przetestowane 4 formaty (nocne VS, smutne slajdy, ADHD, czat „Tłumacz overthinkera”) i żaden nie przebił się na stałe. Lektury = duża grupa odbiorców (uczniowie), treść „do zapisania” (zapisy dają drugą falę), matury próbne w grudniu, matura w maju. Stare nocne VS / czaty przestawione w Metricool na wersje robocze (nic nie usunięte).
+
+**Format:** `tools/lektury.py <nazwa>` (silnik `anim.py`): ludziki `stickman` odgrywają fabułę, postacie podpisane imionami, sceny przełączane po słowach lektora (znaczniki z faster-whisper, błędy transkrypcji poprawiane ręcznie w `rolki/lektury/<nazwa>_voice_words.json`), napisy słowo po słowie (x ≤ 860, y 1395). 30–45 s. Muzyka: `phonk_glodsukcesu.mp3` ściszana pod lektorem (`mix_music.sh`, −17 dB), potem loudnorm −15 LUFS. Lektor przyspieszany `atempo` do ≤ 45 s.
+- **Głos (stały dla konta): Milan – Expressive, Friendly, Crisp, `Pi85ZJmCbQNBRhQJ2nsi`, eleven_v4** (ok. 730–860 kredytów na rolkę). Inny niż na GłódSukcesu i VintedTips.
+- Hook w 1. sekundzie na ekranie i w głosie („Lalka w 40 sekund, zanim ktoś zapyta Cię na maturze”).
+- Koniec: 1 rzecz na maturę (motyw/kontekst) + „Zapisz przed sprawdzianem” + „Obserwuj, jutro kolejna lektura”.
+
+**Zasady treści:** prawda przede wszystkim (tylko fakty pewne, zgodne z lekturą; cytaty tylko krótkie i znane, w razie wątpliwości pomijamy); bez „linku w bio”, dopóki nie ma e-booka („Ściąga: lektury na maturę”); opis = pytanie do widza + `#matura #lektury #maturapolski #jezykpolski #szkoła #liceum`; `tiktokData.title` wymagany, `autoPublish: true`, `isAigc: false`; maks. 2 filmy dziennie, odstęp ≥ 4 h. Kolejność lektur: Lalka, Zbrodnia i kara, Wesele, Dziady cz. III, Pan Tadeusz, Ferdydurke, Przedwiośnie, Inny świat, Tango, Chłopi. (Listę na maturę 2027 trzeba jeszcze potwierdzić na stronie CKE: wyszukiwarka nie zwróciła oficjalnej listy 2027, a media piszą o nowej, okrojonej podstawie programowej.)
+
+**Rolki:**
+| Data | Godz. | Lektura | Hook | Plik |
+|---|---|---|---|---|
+| 30.11 | 20:00 | Lalka | „Lalka w 40 sekund, zanim ktoś zapyta Cię na maturze” | `rolki/lektury/LEK_lalka.mp4` |
+| 1.12 | 15:30 | Zbrodnia i kara | „Zbrodnia i kara w 40 sekund” | `rolki/lektury/LEK_zbrodnia.mp4` |
+| 1.12 | 20:00 | Wesele | „Wesele w 40 sekund, czyli jak stracić szansę przez czapkę” | `rolki/lektury/LEK_wesele.mp4` |
+
+**Analiza:** po 24 h i 48 h: wyświetlenia, % obejrzeń do końca, udostępnienia, polubienia (i zapisy, jeśli dostępne). Lektura, która się wybije, dostaje serię „cz. 2” (postacie, motywy, cytaty).

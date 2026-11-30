@@ -232,12 +232,274 @@ def lalka(ws, dur):
     return draw
 
 
+def hook_card(d, t, title, sub="w 40 sekund", tsize=130):
+    k = ease(t / 0.3)
+    f = tsize
+    while d.textlength(title, font=font(f)) > 780 and f > 60:
+        f -= 6
+    d.text((CX, 470), title, font=font(int(f * (0.8 + 0.2 * k))), fill=YEL, anchor="mm", stroke_width=6, stroke_fill=(10, 10, 16))
+    d.text((CX, 590), sub, font=font(62), fill=WHITE, anchor="mm")
+
+
+def end_cards(d, t, kind, l1, l2, l3=""):
+    if kind == "matura":
+        d.rounded_rectangle([70, 520, 850, 1200], radius=40, fill=(34, 30, 52), outline=YEL, width=6)
+        d.text((CX, 600), "NA MATURĘ ZAPAMIĘTAJ:", font=font(46), fill=YEL, anchor="mm")
+        note(d, l1, 760, 62)
+        note(d, l2, 880, 54, (220, 220, 235))
+        if l3:
+            note(d, l3, 1000, 46, (200, 200, 220))
+    else:
+        d.text((CX, 600), "ZAPISZ", font=font(110), fill=YEL, anchor="mm", stroke_width=5, stroke_fill=(10, 10, 16))
+        d.text((CX, 720), "przed sprawdzianem", font=font(56), fill=WHITE, anchor="mm")
+        d.text((CX, 900), "Obserwuj:", font=font(46), fill=(200, 200, 220), anchor="mm")
+        d.text((CX, 980), "jutro kolejna lektura", font=font(56), fill=WHITE, anchor="mm")
+
+
+def scenes(ws, keys):
+    """keys: [(słowo, nth, fn)] -> funkcja zwracająca (fn, czas_startu_sceny) dla czasu t"""
+    ts = []
+    last = 0.0
+    for w, n, fn in keys:
+        a = find(ws, w, n, None) if w else 0.0
+        if a is None:
+            a = last + 1.5
+        ts.append((a, fn))
+        last = a
+
+    def pick(t):
+        cur = ts[0]
+        for a, fn in ts:
+            if t >= a - 0.05:
+                cur = (a, fn)
+        return cur[1], cur[0]
+    return pick
+
+
+# ================================================================ ZBRODNIA I KARA
+def zbrodnia(ws, dur):
+    bg = grad()
+    RAS, LICH, LIZ, POR, SON = (236, 236, 244), (170, 170, 180), (200, 190, 160), (140, 200, 255), (255, 200, 120)
+
+    def s_hook(d, t, t0):
+        hook_card(d, t, "ZBRODNIA I KARA")
+        note(d, "zanim ktoś zapyta Cię na maturze", 690, 44, (200, 200, 220))
+        person(d, CX, t, "RASKOLNIKOW", RAS)
+
+    def s_peters(d, t, t0):
+        for bx, bh in [(70, 300), (190, 220), (640, 340), (760, 260)]:
+            d.rectangle([bx, FLOOR_Y - bh, bx + 100, FLOOR_Y], fill=(44, 42, 62))
+        note(d, "Petersburg, XIX wiek", 500, 48)
+        person(d, 300 + 60 * (t - t0), t, "RASKOLNIKOW · student", RAS, walk=True)
+
+    def s_teoria(d, t, t0):
+        note(d, "teoria: wybitni mogą łamać prawo", 500, 46)
+        d.ellipse([480, 600, 840, 820], fill=(250, 250, 252))
+        d.ellipse([440, 840, 470, 870], fill=(250, 250, 252))
+        d.text((660, 680), "NAPOLEON", font=font(44), fill=(30, 30, 40), anchor="mm")
+        d.text((660, 750), "= wolno mu?", font=font(38, True), fill=(30, 30, 40), anchor="mm")
+        person(d, 300, t, "RASKOLNIKOW", RAS, pose=dict(ra=-2.4, rae=0.6))
+
+    def s_zabija(d, t, t0):
+        note(d, "zabija siekierą lichwiarkę", 500, 48)
+        k = ease((t - t0 - 0.4) / 0.4)
+        person(d, 300, t, "RASKOLNIKOW", RAS, pose=dict(ra=-2.8 + 2.0 * k))
+        d.line([(380, 700 + 160 * k), (430, 640 + 160 * k)], fill=(150, 150, 160), width=10)
+        person(d, 640, t, "LICHWIARKA", LICH, ncol=LICH, pose=dict(torso=1.4 * k))
+        if 0.35 < t - t0 < 0.6:
+            d.rectangle([0, 0, W, H], fill=(120, 20, 30))
+
+    def s_liza(d, t, t0):
+        note(d, "wraca siostra, Lizawieta — ją też zabija", 500, 44)
+        person(d, 300, t, "RASKOLNIKOW", RAS, pose=dict(ra=-2.2))
+        person(d, 700 - 120 * ease((t - t0) / 0.8), t, "LIZAWIETA", LIZ, ncol=LIZ, walk=t - t0 < 0.8)
+
+    def s_lup(d, t, t0):
+        note(d, "łup pod kamieniem — nawet nie zagląda", 500, 44)
+        d.ellipse([520, 1120, 820, 1260], fill=(110, 106, 120))
+        d.rectangle([600, 1150, 680, 1200], fill=(160, 120, 60))
+        person(d, 300, t, "RASKOLNIKOW", RAS, pose=dict(torso=0.3, ra=-0.8))
+
+    def s_goraczka(d, t, t0):
+        note(d, "zamiast triumfu: gorączka i strach", 500, 46, (255, 150, 150))
+        sh = 8 * math.sin(t * 40)
+        person(d, CX + sh, t, "RASKOLNIKOW", RAS, pose=dict(la=2.6, ra=-2.6, lae=0.8, rae=-0.8))
+        for i in range(5):
+            y = 700 + ((t * 300 + i * 70) % 300)
+            d.ellipse([CX + 90 + i * 8, y, CX + 102 + i * 8, y + 18], fill=(140, 200, 255))
+
+    def s_porfiry(d, t, t0):
+        note(d, "śledczy Porfiry: gra w kotka i myszkę", 500, 44)
+        a = (t - t0) * 2.2
+        person(d, CX + 220 * math.cos(a), t, "PORFIRY", POR, ncol=POR, walk=True)
+        person(d, CX, t, "RASKOLNIKOW", RAS, pose=dict(la=0.1, ra=-0.1))
+
+    def s_sonia(d, t, t0):
+        note(d, "Sonia czyta o wskrzeszeniu Łazarza", 500, 46, SON)
+        d.ellipse([480, 720, 820, 1060], fill=(70, 60, 50))
+        person(d, 300, t, "RASKOLNIKOW", RAS, pose=dict(torso=0.25))
+        person(d, 650, t, "SONIA", SON, ncol=SON, pose=dict(ra=-1.3, la=1.3))
+        d.rectangle([560, 820, 640, 880], fill=(240, 236, 224))
+
+    def s_wina(d, t, t0):
+        note(d, "przyznaje się do winy → katorga na Syberii", 500, 44)
+        for i in range(30):
+            x = (i * 97 + 30) % 800 + 70
+            y = (i * 151 + t * 160) % 760 + 560
+            d.ellipse([x - 5, y - 5, x + 5, y + 5], fill=(230, 240, 255))
+        person(d, 340, t, "RASKOLNIKOW", RAS, pose=dict(la=0.5, ra=-0.5))
+        d.line([(300, 900), (380, 900)], fill=(150, 150, 160), width=8)
+
+    def s_jedzie(d, t, t0):
+        s_wina(d, t, t0)
+        person(d, 720 - 120 * ease((t - t0) / 0.8), t, "SONIA jedzie za nim", SON, ncol=SON, walk=t - t0 < 0.8)
+        heart(d, 520, 1000, 32)
+
+    def s_mat(d, t, t0):
+        end_cards(d, t, "matura", "kara = sumienie", "nie więzienie")
+
+    def s_cta(d, t, t0):
+        end_cards(d, t, "cta", "", "")
+
+    pick = scenes(ws, [("", 1, s_hook), ("Petersburg", 1, s_peters), ("wierzy", 1, s_teoria), ("zabija", 1, s_zabija),
+                       ("wraca", 1, s_liza), ("Lup", 1, s_lup), ("Zamiast", 1, s_goraczka), ("Sedzia", 1, s_porfiry),
+                       ("Ratunkiem", 1, s_sonia), ("przyznaje", 1, s_wina), ("Sonia", 2, s_jedzie), ("mature", 1, s_mat),
+                       ("Zapisz", 1, s_cta)])
+
+    def draw(t, r):
+        img = bg.copy()
+        d = ImageDraw.Draw(img)
+        d.text((CX, 330), "ZBRODNIA I KARA · Fiodor Dostojewski", font=font(32, True), fill=(170, 166, 200), anchor="mm")
+        fn, t0 = pick(t)
+        fn(d, t, t0)
+        caption(img, ws, t)
+        return img
+    return draw
+
+
+# ================================================================ WESELE
+def wesele(ws, dur):
+    bg = grad()
+    PM, PN, GOS, JAS, WER, GH = (236, 236, 244), (255, 170, 205), (200, 220, 160), (255, 190, 120), (230, 230, 230), (190, 200, 230)
+
+    def chochol(d, x, t, s=1.0):
+        sway = 10 * math.sin(t * 2.5)
+        d.polygon([(x - 90 * s, FLOOR_Y), (x + 90 * s, FLOOR_Y), (x + sway, FLOOR_Y - 320 * s)], fill=(196, 160, 80))
+        for i in range(6):
+            yy = FLOOR_Y - 40 * s - i * 45 * s
+            d.line([(x - 70 * s + i * 10 * s, yy), (x + 70 * s - i * 10 * s, yy - 10)], fill=(150, 116, 50), width=5)
+        label(d, x, FLOOR_Y - 360 * s, "CHOCHOŁ", (230, 200, 120), 30)
+
+    def horn(d, x, y, s=1.0):
+        d.polygon([(x - 50 * s, y - 10 * s), (x + 40 * s, y - 34 * s), (x + 50 * s, y + 20 * s), (x - 50 * s, y + 10 * s)], fill=(255, 205, 60))
+        d.ellipse([x + 30 * s, y - 40 * s, x + 66 * s, y + 26 * s], fill=(240, 170, 40))
+
+    def hat(d, x, y):
+        d.rounded_rectangle([x - 50, y - 26, x + 50, y + 10], radius=12, fill=(60, 40, 40))
+        for k, c in enumerate([(40, 160, 140), (60, 90, 200), (40, 160, 140)]):
+            d.ellipse([x - 14 + k * 14 - 8, y - 90, x - 14 + k * 14 + 8, y - 26], fill=c)
+
+    def s_hook(d, t, t0):
+        hook_card(d, t, "WESELE")
+        note(d, "jak stracić szansę przez czapkę", 660, 46, (200, 200, 220))
+        person(d, CX, t, "", JAS, ncol=JAS)
+        hat(d, CX, 806)
+
+    def s_bron(d, t, t0):
+        note(d, "Bronowice pod Krakowem, 1900", 500, 48)
+        d.rectangle([520, 860, 840, FLOOR_Y], fill=(210, 200, 170))
+        d.polygon([(500, 870), (680, 700), (860, 870)], fill=(150, 110, 60))
+        d.rectangle([640, 1060, 720, FLOOR_Y], fill=(90, 70, 50))
+        person(d, 280, t, "", PM)
+
+    def s_slub(d, t, t0):
+        note(d, "poeta z miasta żeni się z chłopką", 500, 46)
+        person(d, 320, t, "PAN MŁODY · poeta", PM)
+        person(d, 600, t, "PANNA MŁODA", PN, ncol=PN)
+        d.polygon([(560, 1060), (640, 1060), (680, 1200), (520, 1200)], fill=(255, 255, 255))
+        heart(d, 460, 820, 34)
+
+    def s_grupy(d, t, t0):
+        note(d, "inteligencja i chłopi: razem, ale się nie rozumieją", 500, 42)
+        for i, x in enumerate((150, 290)):
+            person(d, x, t, "PANOWIE" if i == 0 else "", PM, s=0.8, y=1080, pose=dict(ra=-1.2 if i else -0.3))
+        for i, x in enumerate((630, 770)):
+            person(d, x, t, "CHŁOPI" if i == 0 else "", GOS, ncol=GOS, s=0.8, y=1080, pose=dict(la=1.2 if i else 0.3))
+        for x in (300, 640):
+            d.text((x, 650), "?", font=font(100), fill=(235, 90, 90), anchor="mm")
+
+    def s_chochol(d, t, t0):
+        note(d, "na wesele zostaje zaproszony Chochoł", 500, 46, (230, 200, 120))
+        chochol(d, 620, t)
+        person(d, 260, t, "PAN MŁODY", PM, pose=dict(ra=-1.6))
+
+    def s_zjawy(d, t, t0):
+        note(d, "w nocy przychodzą zjawy", 500, 48, GH)
+        for i, (x, n) in enumerate([(200, "STAŃCZYK"), (460, "RYCERZ"), (720, "UPIÓR")]):
+            fl = 20 * math.sin(t * 2 + i)
+            person(d, x, t, n, GH, ncol=GH, y=1030 + fl, s=0.9)
+
+    def s_wern(d, t, t0):
+        note(d, "Wernyhora: złoty róg — o świcie zwołaj powstanie", 500, 42, YEL)
+        person(d, 280, t, "WERNYHORA", WER, ncol=WER, pose=dict(ra=-1.5))
+        person(d, 640, t, "GOSPODARZ", GOS, ncol=GOS, pose=dict(la=1.5))
+        k = ease((t - t0 - 0.5) / 1.0)
+        horn(d, 400 + 140 * k, 900)
+
+    def s_oddaje(d, t, t0):
+        note(d, "Gospodarz oddaje róg Jaśkowi", 500, 46)
+        person(d, 280, t, "GOSPODARZ", GOS, ncol=GOS, pose=dict(ra=-1.5))
+        person(d, 640, t, "JASIEK", JAS, ncol=JAS, pose=dict(la=1.5))
+        k = ease((t - t0 - 0.3) / 0.9)
+        horn(d, 400 + 140 * k, 900)
+
+    def s_czapka(d, t, t0):
+        note(d, "schyla się po czapkę z pawimi piórami… róg przepada", 500, 42, (255, 160, 120))
+        k = ease((t - t0) / 0.6)
+        person(d, CX, t, "JASIEK", JAS, ncol=JAS, pose=dict(torso=0.9 * k, ra=-0.2 - 1.0 * k))
+        hat(d, CX + 170, FLOOR_Y - 20)
+        hy = 780 + 480 * ease((t - t0 - 0.4) / 0.8)
+        horn(d, CX - 220, min(hy, FLOOR_Y - 30))
+        if t - t0 > 1.2:
+            d.text((CX - 220, 900), "!", font=font(120), fill=(235, 90, 90), anchor="mm")
+
+    def s_taniec(d, t, t0):
+        note(d, "o świcie: chocholi taniec", 500, 48, (230, 200, 120))
+        chochol(d, CX, t, 0.8)
+        for i in range(5):
+            a = t * 1.2 + i * 2 * math.pi / 5
+            x = CX + 300 * math.cos(a)
+            y = 1180 + 60 * math.sin(a)
+            person(d, x, t, "", (200, 200, 215), s=0.55, y=y, pose=dict(la=1.2, ra=-1.2))
+
+    def s_mat(d, t, t0):
+        end_cards(d, t, "matura", "chocholi taniec =", "niemoc i uśpienie narodu")
+
+    def s_cta(d, t, t0):
+        end_cards(d, t, "cta", "", "")
+
+    pick = scenes(ws, [("", 1, s_hook), ("Rok", 1, s_bron), ("Poeta", 1, s_slub), ("weselu", 1, s_grupy),
+                       ("zaproszony", 1, s_chochol), ("nocy", 1, s_zjawy), ("Wernyhora", 1, s_wern),
+                       ("oddaje", 1, s_oddaje), ("schyla", 1, s_czapka), ("zaczarowani", 1, s_taniec),
+                       ("mature", 1, s_mat), ("Zapisz", 1, s_cta)])
+
+    def draw(t, r):
+        img = bg.copy()
+        d = ImageDraw.Draw(img)
+        d.text((CX, 330), "WESELE · Stanisław Wyspiański", font=font(32, True), fill=(170, 166, 200), anchor="mm")
+        fn, t0 = pick(t)
+        fn(d, t, t0)
+        caption(img, ws, t)
+        return img
+    return draw
+
+
 if __name__ == "__main__":
     name = sys.argv[1]
     voice = f"{OUT}/{name}_voice.mp3"
     ws = words(voice)
     dur = ws[-1][2] + 0.3
-    draw = {"lalka": lalka}[name](ws, dur)
+    draw = {"lalka": lalka, "zbrodnia": zbrodnia, "wesele": wesele}[name](ws, dur)
     if len(sys.argv) > 2 and sys.argv[2] == "still":
         ts = [float(x) for x in sys.argv[3:]]
         sheet = Image.new("RGB", (270 * len(ts), 480))
