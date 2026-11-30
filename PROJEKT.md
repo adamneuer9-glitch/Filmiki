@@ -65,6 +65,16 @@ Windsor nie publikuje (wymaga zweryfikowanej domeny). catbox.moe odrzuca upload,
 - Plan: pon. 30.11 10:00 G3 (Kto dobiegnie do celu?), 18:00 G4 (Ile wytrzymasz bez telefonu?). TEST DŹWIĘKU „schody”: wersja A z phonkiem, wt. 1.12 10:00 (autoPublish true); wersja B bez muzyki, śr. 2.12 10:00 (autoPublish false, właściciel dodaje popularny dźwięk w aplikacji). Po 48 h porównać średni czas oglądania, obejrzenia do końca i powtórki (średni czas > 26,7 s).
 - Wyniki sprawdzane po 24 h i 48 h, wnioski dopisywać tutaj.
 
+## GłódSukcesu: analiza 30.11 i NOWY FORMAT „LICZNIK / OBSTAW” (od 1.12)
+Dane Windsor, 44 filmy z listopada (wyśw. / śr. czas oglądania / % długości):
+- Hity: podium „BYŁEŚ OSTATNI.” 6 742 / 12,8 s (44%), 29 obs., 91 zapisów; „Kto zostanie na drążku do 1 stycznia?” 4 435 / 12,9 s (55%), 33% do końca; liczniki na drążku 2 522–2 708; „Kto dobiegnie do celu?” (licznik metrów) 2 378 / 15,4 s (56%).
+- Klapy: porady o pieniądzach, „4 zasady”, link w bio: 1,6–3,9 s oglądania, 440–520 wyśw.; schody 7,4 s (28%), lina 9,6 s (36%), zasady/lejki 6–9 s.
+- Przyczyny słabych wyników: (1) brak widocznej stawki i licznika — hity miały sekundy/metry/miejsca na ekranie i niepewny wynik; (2) wolny start — lektor opowiadał („Pięciu ludzi, jedne schody…”), widz odpadał w 3–6 s; (3) przewidywalne zakończenie (zawsze wygrywa „TY”); (4) porady/zasady/oferta = TikTok nie pokazuje dalej; (5) filmy rano (7:00–10:00) słabe, hity wychodziły 13:50–21:20.
+- Uwaga: dane z ostatnich 1–2 dni w Windsor są z pamięci podręcznej (plan próbny, bez odświeżania), więc liczby 29–30.11 są niepełne.
+- NOWY FORMAT: w 1. klatce wielki tekst wyniku/stawki („BYŁEŚ OSTATNI.”, „OBSTAW: 1, 2, 3 CZY 4?”), numery i liczniki nad ludzikami, krótki lektor tylko na start i na wynik, środek bez lektora z phonkiem na pełnej głośności (`tools/mix_twist.sh`), wynik nieoczywisty, buźki z emocjami, konfetti, pytanie z liczbą/numerem do komentarzy. Silnik: `tools/reels_licznik.py` (podium, mors, deska), pliki `rolki/0112g/`.
+- Plan 1.12: 14:00 podium „Byłeś ostatni. Rok później…”, 17:30 morsowanie „Kto wyjdzie ostatni? Obstaw”, 21:00 deska „Kto wytrzyma najdłużej? Obstaw”.
+- Kolejne odcinki: ten sam schemat z nowymi konkurencjami (bieg z metrami, wstrzymanie oddechu, bez telefonu w godzinach, zimny prysznic, pompki), raz na kilka filmów kontynuacja hitu (podium cz. 3).
+
 ## Narzędzia w repo (`tools/`)
 - `anim.py`: silnik (1080×1920, 30 fps), ludziki `stickman()`, narrator `flat_boy()`, napisy słowo po słowie `word_pop()`, czasy słów przez faster-whisper (`words()`).
 - `reels_2711.py`, `reels_2811.py`, `gs_reels.py`: przykłady rolek z lektorem (GS: drążek, bieg, telefon; Vinted: literówka, DAC7, ban, okazje, support).
