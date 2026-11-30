@@ -119,7 +119,7 @@ G.JOBS["bany2"] = dict(
     voice="t15", out="", fix=FIX_BANY,
     segs=[("kupione.mp4", 0.0, 4.4, 1, 0), ("portfel_home3.mp4", 0.0, 4.4, 1, 0), ("jpg.mp4", 3.5, 9.2, 1, 0),
           ("kupione.mp4", 4.4, 8.8, 1, 2.0)],
-    hooks=[(0, "BEZ BANÓW", "CZĘŚĆ 2"), (18.6, "A WY", "JAKIE MACIE ZASADY?")],
+    hooks=[(0, "BEZ BANÓW", "CZĘŚĆ 2")], end_cta="ZASADY",
     stickers=[(9.6, 12.3, "1. BEZ MASOWYCH NOWYCH Z METKĄ", 1000, 60, V.YEL),
               (12.4, 15.3, "2. WŁASNE ZDJĘCIA", 1000, 60, V.YEL),
               (15.4, 99, "3. KASA TYLKO PRZEZ VINTED", 1000, 60, V.YEL)])
