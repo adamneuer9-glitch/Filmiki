@@ -494,12 +494,145 @@ def wesele(ws, dur):
     return draw
 
 
+# ================================================================ PAN TADEUSZ (nowa budowa: zero planszy tytułowej, zwrot co 5-7 s)
+def pantadeusz(ws, dur):
+    bg = grad()
+    ROB, TAD, GER, STO, ZOS, ROS = (150, 120, 90), (255, 190, 120), (200, 170, 120), (170, 140, 200), (255, 170, 205), (255, 110, 110)
+    CROSS = (255, 255, 255)
+
+    def s_hook(d, t, t0):
+        k = ease(t / 0.2)
+        d.text((CX, 470), "KSIĄDZ ROBAK", font=font(int(112 * (0.85 + 0.15 * k))), fill=YEL, anchor="mm", stroke_width=6, stroke_fill=(10, 10, 16))
+        d.text((CX, 600), "nie jest tym, za kogo się podaje", font=font(46), fill=WHITE, anchor="mm")
+        person(d, CX, t, "ROBAK", ROB, ncol=YEL, pose=dict(la=0.1, ra=-0.1))
+        d.polygon([(CX - 60, 840), (CX + 60, 840), (CX, 760)], fill=(60, 50, 40))
+        d.text((CX + 120 + 6 * math.sin(t * 9), 820), "?", font=font(150), fill=(235, 90, 90), anchor="mm")
+
+    def s_litwa(d, t, t0):
+        note(d, "Litwa, 1811 · Soplicowo", 500, 50)
+        d.rectangle([520, 860, 840, FLOOR_Y], fill=(210, 200, 170))
+        d.polygon([(500, 870), (680, 700), (860, 870)], fill=(150, 110, 60))
+        d.rectangle([640, 1060, 720, FLOOR_Y], fill=(90, 70, 50))
+        for i in range(30):
+            x = (i * 53) % 440 + 40
+            d.line([(x, FLOOR_Y), (x + 6, FLOOR_Y - 26)], fill=(90, 140, 80), width=4)
+        k = ease((t - t0) / 1.4)
+        person(d, 40 + 280 * k, t, "TADEUSZ", TAD, ncol=TAD, walk=k < 1)
+
+    def s_zamek(d, t, t0):
+        note(d, "spór o zamek: Soplicowie vs Horeszkowie", 500, 44)
+        d.rectangle([330, 640, 590, 1000], fill=(90, 86, 104))
+        for x in (330, 400, 470, 540):
+            d.rectangle([x, 600, x + 40, 640], fill=(90, 86, 104))
+        d.rectangle([420, 860, 500, 1000], fill=(40, 36, 52))
+        sh = 6 * math.sin(t * 7)
+        person(d, 130 + sh, t, "SOPLICOWIE", TAD, ncol=TAD, s=0.8, y=1100, pose=dict(ra=-1.6))
+        person(d, 780 - sh, t, "HORESZKOWIE", STO, ncol=STO, s=0.8, y=1100, pose=dict(la=1.6))
+
+    def s_gerwazy(d, t, t0):
+        note(d, "Gerwazy, klucznik Horeszków: „zemsta!”", 500, 44, (255, 160, 140))
+        sh = 10 * math.sin(t * 12)
+        person(d, CX + sh, t, "GERWAZY", GER, ncol=GER, pose=dict(ra=-2.6, rae=0.4))
+        for i in range(4):
+            a = t * 3 + i * 1.6
+            d.ellipse([CX + 150 + 40 * math.cos(a) - 14, 760 + 30 * math.sin(a) - 14, CX + 150 + 40 * math.cos(a) + 14, 760 + 30 * math.sin(a) + 14], outline=YEL, width=5)
+        d.text((CX - 180, 700), "!!!", font=font(100), fill=(235, 90, 90), anchor="mm")
+
+    def s_tajem(d, t, t0):
+        note(d, "w okolicy kręci się tajemniczy ksiądz", 500, 44)
+        x = 880 - 560 * ease((t - t0) / 2.0)
+        person(d, x, t, "KSIĄDZ ROBAK", ROB, ncol=YEL, walk=True)
+        d.polygon([(x - 50, 820), (x + 50, 820), (x, 760)], fill=(60, 50, 40))
+        for k in range(3):
+            d.text((x - 30 + k * 30, 700 - 10 * math.sin(t * 6 + k)), "?", font=font(70), fill=(235, 90, 90), anchor="mm")
+
+    def s_prawda(d, t, t0):
+        k = ease((t - t0) / 0.5)
+        d.rectangle([0, 0, W, H], fill=(18, 14, 28))
+        note(d, "PRAWDA", 480, 90, YEL)
+        person(d, 300, t, "", ROB, pose=dict(ra=-1.5))
+        if t - t0 > 1.2:
+            d.rounded_rectangle([60, 640, 860, 780], radius=24, fill=(250, 250, 252))
+            d.text((CX, 710), "ROBAK = JACEK SOPLICA", font=font(52), fill=(30, 30, 40), anchor="mm")
+        if t - t0 > 2.6:
+            label(d, 640, 960, "OJCIEC TADEUSZA", TAD, 40)
+            person(d, 640, t, "", TAD, s=0.9, y=1180)
+
+    def s_zabil(d, t, t0):
+        note(d, "dawno temu zabił Stolnika Horeszkę", 500, 46, (255, 150, 150))
+        k = ease((t - t0 - 0.8) / 0.5)
+        person(d, 260, t, "JACEK", ROB, ncol=YEL, pose=dict(ra=-1.55, rae=0.0))
+        d.line([(340, 820), (480, 820)], fill=(200, 200, 210), width=8)
+        if t - t0 > 0.8:
+            d.ellipse([500 + 140 * (t - t0 - 0.8), 806, 520 + 140 * (t - t0 - 0.8), 826], fill=YEL)
+        person(d, 700, t, "STOLNIK", STO, ncol=STO, pose=dict(torso=1.4 * k))
+        if 0.8 < t - t0 < 1.3:
+            d.rectangle([0, 0, W, H], fill=(120, 20, 30))
+
+    def s_pokutuje(d, t, t0):
+        note(d, "dziś pokutuje i szykuje powstanie", 500, 48, (180, 220, 255))
+        person(d, 300, t, "ROBAK", ROB, ncol=YEL, pose=dict(la=0.4, ra=-2.4, rae=0.5))
+        d.line([(400, 700), (400, 560)], fill=(200, 200, 210), width=8)
+        d.rectangle([404, 560, 530, 610], fill=(240, 240, 248))
+        d.rectangle([404, 610, 530, 660], fill=(220, 50, 60))
+        for k in range(3):
+            person(d, 560 + k * 110, t, "", (200, 200, 215), s=0.5, y=1180, walk=True)
+
+    def s_zajazd(d, t, t0):
+        note(d, "wybucha zajazd na Soplicowo", 500, 50, (255, 160, 120))
+        sh = 14 * math.sin(t * 14)
+        person(d, 230 + sh, t, "", GER, s=0.9, pose=dict(ra=-2.4))
+        person(d, 640 - sh, t, "", TAD, s=0.9, pose=dict(la=2.4))
+        for k in range(5):
+            x = 150 + ((t * 300 + k * 160) % 640)
+            d.text((x, 760 + 20 * math.sin(t * 8 + k)), "!", font=font(90), fill=(255, 190, 70), anchor="mm")
+
+    def s_rosjanie(d, t, t0):
+        note(d, "wkraczają Rosjanie · Robak ginie", 500, 48, (255, 130, 130))
+        for k in range(4):
+            x = 800 - 120 * ((t - t0) * 0.7) - k * 90
+            person(d, x, t, "" if k else "ROSJANIE", (190, 80, 80), ncol=(255, 130, 130), s=0.7, y=1150, walk=True)
+        k = ease((t - t0 - 1.5) / 0.6)
+        person(d, 220, t, "ROBAK", ROB, ncol=YEL, y=1150, s=0.9, pose=dict(torso=1.35 * k))
+
+    def s_zosia(d, t, t0):
+        note(d, "Tadeusz i Zosia: rody się godzą", 500, 50, ZOS)
+        person(d, 300, t, "TADEUSZ", TAD, ncol=TAD)
+        person(d, 620, t, "ZOSIA", ZOS, ncol=ZOS)
+        heart(d, 460 + 6 * math.sin(t * 8), 800, 44)
+        d.polygon([(560, 1070), (680, 1070), (700, 1210), (540, 1210)], fill=(255, 255, 255))
+
+    def s_mat(d, t, t0):
+        end_cards(d, t, "matura", "epopeja narodowa", "Robak = winny, który odkupuje winę")
+
+    def s_cta(d, t, t0):
+        d.text((CX, 600), "ZAPISZ", font=font(110), fill=YEL, anchor="mm", stroke_width=5, stroke_fill=(10, 10, 16))
+        d.text((CX, 720), "przed sprawdzianem", font=font(56), fill=WHITE, anchor="mm")
+        d.text((CX, 900), "Obserwuj:", font=font(46), fill=(200, 200, 220), anchor="mm")
+        d.text((CX, 980), "jutro cz. 2: motywy", font=font(56), fill=WHITE, anchor="mm")
+
+    pick = scenes(ws, [("", 1, s_hook), ("Do", 1, s_litwa), ("wojna", 1, s_zamek), ("Gerwazy", 1, s_gerwazy),
+                       ("Tymczasem", 1, s_tajem), ("prawda", 1, s_prawda), ("Dawno", 1, s_zabil), ("pokutuje", 1, s_pokutuje),
+                       ("wybucha", 1, s_zajazd), ("wkraczaja", 1, s_rosjanie), ("zakochuje", 1, s_zosia),
+                       ("mature", 1, s_mat), ("Zapisz", 1, s_cta)])
+
+    def draw(t, r):
+        img = bg.copy()
+        d = ImageDraw.Draw(img)
+        d.text((CX, 330), "PAN TADEUSZ · Adam Mickiewicz", font=font(32, True), fill=(170, 166, 200), anchor="mm")
+        fn, t0 = pick(t)
+        fn(d, t, t0)
+        caption(img, ws, t)
+        return img
+    return draw
+
+
 if __name__ == "__main__":
     name = sys.argv[1]
     voice = f"{OUT}/{name}_voice.mp3"
     ws = words(voice)
     dur = ws[-1][2] + 0.3
-    draw = {"lalka": lalka, "zbrodnia": zbrodnia, "wesele": wesele}[name](ws, dur)
+    draw = {"lalka": lalka, "zbrodnia": zbrodnia, "wesele": wesele, "pantadeusz": pantadeusz}[name](ws, dur)
     if len(sys.argv) > 2 and sys.argv[2] == "still":
         ts = [float(x) for x in sys.argv[3:]]
         sheet = Image.new("RGB", (270 * len(ts), 480))
