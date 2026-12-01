@@ -627,12 +627,264 @@ def pantadeusz(ws, dur):
     return draw
 
 
+# ================================================================ PAN TADEUSZ cz.2: 3 motywy (hak-tajemnica: tęsknota)
+def pantadeusz2(ws, dur):
+    bg = grad()
+    MIC, ZOS, TAD, ROB, SOP, HOR = (236, 236, 244), (255, 170, 205), (255, 190, 120), (150, 120, 90), (255, 190, 120), (170, 140, 200)
+
+    def num(d, t, t0, n, title, col=YEL):
+        k = ease((t - t0) / 0.25)
+        d.rounded_rectangle([70, 380, 250, 520], radius=30, fill=col)
+        d.text((160, 450), str(n), font=font(int(120 * (0.8 + 0.2 * k))), fill=(18, 16, 28), anchor="mm")
+        d.text((280, 450), title, font=font(78), fill=WHITE, anchor="lm", stroke_width=4, stroke_fill=(10, 10, 16))
+
+    def s_hook(d, t, t0):
+        d.text((CX, 470), "ZA CZYM TĘSKNIŁ", font=font(84), fill=YEL, anchor="mm", stroke_width=5, stroke_fill=(10, 10, 16))
+        d.text((CX, 580), "Mickiewicz?", font=font(110), fill=WHITE, anchor="mm", stroke_width=5, stroke_fill=(10, 10, 16))
+        person(d, CX, t, "MICKIEWICZ", MIC, pose=dict(ra=-1.2, rae=0.5))
+        d.rectangle([CX + 40, 880, CX + 160, 940], fill=(240, 236, 224))
+        d.text((CX + 220 + 6 * math.sin(t * 8), 800), "?", font=font(150), fill=(235, 90, 90), anchor="mm")
+
+    def s_paryz(d, t, t0):
+        note(d, "emigracja w Paryżu — a pisze o Litwie", 500, 44)
+        label(d, 220, 640, "PARYŻ", (200, 200, 220), 36)
+        d.rectangle([160, 680, 280, 1230], fill=(60, 56, 84))
+        d.polygon([(160, 680), (220, 560), (280, 680)], fill=(80, 76, 110))
+        person(d, 220, t, "", MIC, s=0.5, y=1150)
+        k = ease((t - t0) / 1.5)
+        for i in range(8):
+            x = 320 + 520 * i / 7
+            d.ellipse([x - 8, 900 - 160 * math.sin(math.pi * i / 7) * k - 8, x + 8, 900 - 160 * math.sin(math.pi * i / 7) * k + 8], fill=YEL)
+        label(d, 700, 960, "LITWA", (140, 220, 150), 36)
+        for x in (620, 700, 780):
+            d.polygon([(x - 40, 1230), (x + 40, 1230), (x, 1080)], fill=(60, 120, 70))
+
+    def s_m1(d, t, t0):
+        num(d, t, t0, 1, "OJCZYZNA")
+        for x in range(60, 860, 90):
+            h = 160 + (x * 7) % 90
+            d.polygon([(x - 40, FLOOR_Y), (x + 40, FLOOR_Y), (x, FLOOR_Y - h)], fill=(50, 110, 70))
+        d.rectangle([380, 900, 520, 1100], fill=(210, 200, 170))
+        d.polygon([(360, 910), (450, 810), (540, 910)], fill=(150, 110, 60))
+        note(d, "lasy, pola, wsie opisane jak na żywo", 640, 42, (200, 220, 200))
+
+    def s_m1b(d, t, t0):
+        s_m1(d, t, t0)
+        d.rounded_rectangle([90, 700, 830, 800], radius=24, fill=(250, 250, 252))
+        d.text((CX, 750), "„Litwo! Ojczyzno moja!”", font=font(54), fill=(30, 30, 40), anchor="mm")
+
+    def s_m2(d, t, t0):
+        num(d, t, t0, 2, "ZGODA")
+        sh = 8 * math.sin(t * 10) if t - t0 < 3.2 else 0
+        person(d, 200 + sh, t, "SOPLICOWIE", SOP, ncol=SOP, s=0.9, y=1150, pose=dict(ra=-1.6))
+        person(d, 720 - sh, t, "HORESZKOWIE", HOR, ncol=HOR, s=0.9, y=1150, pose=dict(la=1.6))
+        d.rectangle([420, 760, 500, 830], fill=(90, 86, 104))
+
+    def s_m2b(d, t, t0):
+        num(d, t, t0, 2, "ZGODA")
+        k = ease((t - t0) / 0.8)
+        person(d, 200 + 140 * k, t, "TADEUSZ", TAD, ncol=TAD, s=0.9, y=1150, pose=dict(ra=-0.4))
+        person(d, 720 - 140 * k, t, "ZOSIA", ZOS, ncol=ZOS, s=0.9, y=1150, pose=dict(la=0.4))
+        heart(d, 460 + 6 * math.sin(t * 8), 800, 46)
+
+    def s_m3(d, t, t0):
+        num(d, t, t0, 3, "WINA I POKUTA")
+        person(d, 300, t, "JACEK SOPLICA", SOP, ncol=SOP, pose=dict(ra=-1.55))
+        d.line([(380, 820), (500, 820)], fill=(200, 200, 210), width=8)
+        person(d, 700, t, "STOLNIK", HOR, ncol=HOR, pose=dict(torso=1.4 * ease((t - t0 - 1.0) / 0.5)))
+
+    def s_m3b(d, t, t0):
+        num(d, t, t0, 3, "WINA I POKUTA")
+        person(d, 460, t, "KSIĄDZ ROBAK", ROB, ncol=YEL, pose=dict(ra=-1.0, la=1.0))
+        d.rectangle([700, 760, 720, 960], fill=(220, 220, 230))
+        d.rectangle([660, 810, 760, 830], fill=(220, 220, 230))
+
+    def s_mat(d, t, t0):
+        d.rounded_rectangle([70, 520, 850, 1200], radius=40, fill=(34, 30, 52), outline=YEL, width=6)
+        d.text((CX, 600), "NA MATURĘ — 3 SŁOWA:", font=font(46), fill=YEL, anchor="mm")
+        for i, wd in enumerate(["ojczyzna", "zgoda", "pokuta"]):
+            if t - t0 > 0.4 * i:
+                d.text((CX, 760 + i * 130), wd.upper(), font=font(96), fill=WHITE, anchor="mm")
+
+    def s_cta(d, t, t0):
+        d.text((CX, 600), "ZAPISZ", font=font(110), fill=YEL, anchor="mm", stroke_width=5, stroke_fill=(10, 10, 16))
+        d.text((CX, 720), "przed sprawdzianem", font=font(56), fill=WHITE, anchor="mm")
+        d.text((CX, 900), "Obserwuj:", font=font(46), fill=(200, 200, 220), anchor="mm")
+        d.text((CX, 980), "jutro zakończenie wyjaśnione", font=font(48), fill=WHITE, anchor="mm")
+
+    pick = scenes(ws, [("", 1, s_hook), ("Mieszkal", 1, s_paryz), ("Motyw", 1, s_m1), ("Zaczyna", 1, s_m1b),
+                       ("Motyw", 2, s_m2), ("godza", 1, s_m2b), ("Motyw", 3, s_m3), ("potem", 1, s_m3b),
+                       ("mature", 1, s_mat), ("Zapisz", 1, s_cta)])
+
+    def draw(t, r):
+        img = bg.copy()
+        d = ImageDraw.Draw(img)
+        d.text((CX, 330), "PAN TADEUSZ cz. 2 · motywy", font=font(32, True), fill=(170, 166, 200), anchor="mm")
+        fn, t0 = pick(t)
+        fn(d, t, t0)
+        caption(img, ws, t)
+        return img
+    return draw
+
+
+# ================================================================ ANTYGONA (hak: wiedziała, że zginie)
+def antygona(ws, dur):
+    bg = grad()
+    ANT, ISM, KRE, POL, STR, HAJ, TEJ, EUR = (255, 190, 215), (230, 170, 255), (255, 120, 110), (180, 180, 190), (150, 170, 200), (140, 210, 255), (200, 200, 150), (255, 210, 150)
+
+    def columns(d):
+        for x in (90, 250, 650, 810):
+            d.rectangle([x - 28, 700, x + 28, FLOOR_Y], fill=(70, 66, 96))
+            d.rectangle([x - 40, 680, x + 40, 710], fill=(90, 86, 120))
+
+    def crown(d, x, y):
+        d.polygon([(x - 40, y), (x - 40, y - 40), (x - 20, y - 15), (x, y - 50), (x + 20, y - 15), (x + 40, y - 40), (x + 40, y)], fill=(255, 205, 60))
+
+    def s_hook(d, t, t0):
+        k = ease(t / 0.2)
+        d.text((CX, 440), "WIEDZIAŁA,", font=font(int(100 * (0.85 + 0.15 * k))), fill=YEL, anchor="mm", stroke_width=5, stroke_fill=(10, 10, 16))
+        d.text((CX, 560), "ŻE ZGINIE", font=font(int(110 * (0.85 + 0.15 * k))), fill=(255, 100, 100), anchor="mm", stroke_width=5, stroke_fill=(10, 10, 16))
+        person(d, CX, t, "ANTYGONA", ANT, ncol=ANT, pose=dict(la=0.2, ra=-0.2))
+        d.text((CX + 140, 800), "I ZROBIŁA TO", font=font(44), fill=WHITE, anchor="lm")
+
+    def s_teby(d, t, t0):
+        note(d, "Teby · nowy król Kreon", 500, 50)
+        columns(d)
+        person(d, CX, t, "KREON", KRE, ncol=KRE, pose=dict(ra=-2.0))
+        crown(d, CX, 770)
+
+    def s_zakaz(d, t, t0):
+        note(d, "zakaz: nikt nie pochowa Polinika", 500, 46, (255, 150, 140))
+        columns(d)
+        person(d, 260, t, "KREON", KRE, ncol=KRE, pose=dict(ra=-2.0))
+        crown(d, 260, 770)
+        d.rounded_rectangle([450, 800, 800, 940], radius=20, fill=(235, 60, 60))
+        d.text((625, 870), "ZAKAZ", font=font(80), fill=(255, 255, 255), anchor="mm")
+        person(d, 640, t, "", POL, s=0.8, y=1230, pose=dict(torso=math.pi / 2))
+        label(d, 640, 1120, "POLINIK", (200, 200, 210), 30)
+
+    def s_umrze(d, t, t0):
+        note(d, "kto złamie zakaz — umrze", 500, 52, (255, 130, 130))
+        for i in range(3):
+            x = 220 + 240 * i
+            d.polygon([(x - 50, 800), (x + 50, 800), (x, 900)], fill=(235, 60, 60))
+            d.text((x, 840), "!", font=font(70), fill=(255, 255, 255), anchor="mm")
+        person(d, CX, t, "ANTYGONA", ANT, ncol=ANT, y=1150, s=0.9)
+
+    def s_ismena(d, t, t0):
+        note(d, "siostra Ismena boi się i odmawia", 500, 46, ISM)
+        sh = 10 * math.sin(t * 14)
+        person(d, 200 + sh, t, "ISMENA", ISM, ncol=ISM, pose=dict(la=1.8, ra=-1.8))
+        person(d, 680, t, "ANTYGONA", ANT, ncol=ANT, pose=dict(ra=-1.0))
+
+    def s_nie(d, t, t0):
+        note(d, "Antygona nie", 500, 70, ANT)
+        person(d, CX, t, "ANTYGONA", ANT, ncol=ANT, pose=dict(ra=-2.4, la=2.4))
+
+    def s_ziemia(d, t, t0):
+        note(d, "sama sypie ziemię na ciało brata", 500, 46)
+        person(d, 640, t, "", POL, s=0.8, y=1230, pose=dict(torso=math.pi / 2))
+        k = 0.5 + 0.5 * math.sin(t * 6)
+        person(d, 300, t, "ANTYGONA", ANT, ncol=ANT, pose=dict(torso=0.5, ra=-0.5 - k))
+        for i in range(14):
+            x = 380 + (i * 37 + t * 120) % 260
+            y = 940 + (i * 53 + t * 260) % 260
+            d.ellipse([x - 5, y - 5, x + 5, y + 5], fill=(150, 120, 80))
+
+    def s_straz(d, t, t0):
+        note(d, "strażnicy ją łapią", 500, 54, STR)
+        k = ease((t - t0) / 1.0)
+        person(d, 300, t, "ANTYGONA", ANT, ncol=ANT, pose=dict(la=1.4, ra=-1.4))
+        person(d, 820 - 340 * k, t, "STRAŻNIK", STR, ncol=STR, walk=k < 1, s=0.9)
+        person(d, 940 - 340 * k, t, "", STR, walk=k < 1, s=0.9)
+
+    def s_mur(d, t, t0):
+        note(d, "Kreon każe zamurować ją w grocie", 500, 44, (255, 150, 140))
+        person(d, CX, t, "ANTYGONA", ANT, ncol=ANT, y=1180, s=0.9)
+        rows = int(min(8, (t - t0) * 3))
+        for r in range(rows):
+            for c in range(6):
+                x = 160 + c * 100 + (50 if r % 2 else 0)
+                d.rectangle([x, 1260 - r * 60 - 60, x + 94, 1260 - r * 60 - 6], fill=(120, 106, 100), outline=(70, 60, 56), width=3)
+
+    def s_hajmon(d, t, t0):
+        note(d, "Hajmon, jej narzeczony, błaga ojca o litość", 500, 42, HAJ)
+        person(d, 640, t, "KREON", KRE, ncol=KRE, pose=dict(ra=-2.0))
+        crown(d, 640, 770)
+        k = ease((t - t0) / 0.5)
+        person(d, 260, t, "HAJMON", HAJ, ncol=HAJ, pose=dict(torso=0.5 * k, la=1.9, ra=-1.9))
+        d.text((460, 700), "„Zlituj się!”", font=font(46), fill=WHITE, anchor="mm")
+
+    def s_nadarmo(d, t, t0):
+        d.rectangle([0, 0, W, H], fill=(24, 12, 18))
+        d.text((CX, 620), "NA DARMO", font=font(120), fill=(255, 100, 100), anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0))
+        person(d, 260, t, "", HAJ, s=0.7, y=1200, pose=dict(torso=0.5, la=1.9, ra=-1.9))
+        person(d, 660, t, "", KRE, s=0.7, y=1200, pose=dict(torso=-0.2))
+
+    def s_tej(d, t, t0):
+        note(d, "Tejrezjasz ostrzega króla", 500, 50, TEJ)
+        person(d, 260, t, "TEJREZJASZ", TEJ, ncol=TEJ, pose=dict(ra=-1.5))
+        d.line([(180, 1250), (180, 800)], fill=(150, 110, 60), width=10)
+        person(d, 680, t, "KREON", KRE, ncol=KRE)
+        crown(d, 680, 770)
+        d.text((460, 620), "!", font=font(150), fill=(255, 100, 100), anchor="mm")
+
+    def s_pozno(d, t, t0):
+        note(d, "Kreon zmienia zdanie — za późno", 500, 48, (255, 150, 140))
+        person(d, CX, t, "KREON", KRE, ncol=KRE, pose=dict(la=1.8, ra=-1.8))
+        crown(d, CX, 770)
+        r = 80 + 40 * ((t - t0) % 1.0)
+        d.ellipse([CX - r, 1000 - r, CX + r, 1000 + r], outline=(255, 205, 60), width=6)
+        d.text((CX, 1000), "0:00", font=font(60), fill=(255, 205, 60), anchor="mm")
+
+    def s_tragedia(d, t, t0):
+        note(d, "tragedia: ginie Antygona, Hajmon, Eurydyka", 500, 42, (200, 200, 220))
+        names = [("ANTYGONA", ANT, 200), ("HAJMON", HAJ, 460), ("EURYDYKA", EUR, 720)]
+        for i, (n, c, x) in enumerate(names):
+            k = ease((t - t0 - i * 1.0) / 0.5)
+            person(d, x, t, n, c, ncol=c, s=0.75, y=1200, pose=dict(torso=math.pi / 2 * k))
+        d.text((CX, 760), "ludziki padają…", font=font(40), fill=(150, 150, 170), anchor="mm")
+
+    def s_sam(d, t, t0):
+        note(d, "Kreon zostaje sam", 500, 64, KRE)
+        person(d, CX, t, "KREON", KRE, ncol=KRE, pose=dict(la=0.6, ra=-0.6, torso=0.25))
+        d.polygon([(CX + 90, 1240), (CX + 90, 1210), (CX + 110, 1228), (CX + 130, 1200), (CX + 150, 1228), (CX + 170, 1210), (CX + 170, 1240)], fill=(255, 205, 60))
+
+    def s_mat(d, t, t0):
+        d.rounded_rectangle([70, 520, 850, 1200], radius=40, fill=(34, 30, 52), outline=YEL, width=6)
+        d.text((CX, 600), "NA MATURĘ:", font=font(46), fill=YEL, anchor="mm")
+        d.text((CX, 760), "prawo boskie", font=font(76), fill=(150, 210, 255), anchor="mm")
+        d.text((CX, 860), "KONTRA", font=font(54), fill=(255, 100, 100), anchor="mm")
+        d.text((CX, 960), "prawo państwa", font=font(76), fill=(255, 190, 120), anchor="mm")
+
+    def s_cta(d, t, t0):
+        d.text((CX, 600), "ZAPISZ", font=font(110), fill=YEL, anchor="mm", stroke_width=5, stroke_fill=(10, 10, 16))
+        d.text((CX, 720), "przed sprawdzianem", font=font(56), fill=WHITE, anchor="mm")
+        d.text((CX, 900), "Obserwuj:", font=font(46), fill=(200, 200, 220), anchor="mm")
+        d.text((CX, 980), "jutro cz. 2: motywy", font=font(56), fill=WHITE, anchor="mm")
+
+    pick = scenes(ws, [("", 1, s_hook), ("Teby", 1, s_teby), ("zakazuje", 1, s_zakaz), ("Kto", 1, s_umrze), ("Siostra", 1, s_ismena),
+                       ("Antygona", 2, s_nie), ("Sama", 1, s_ziemia), ("Straznicy", 1, s_straz), ("zamurowac", 1, s_mur),
+                       ("Jej", 1, s_hajmon), ("darmo", 1, s_nadarmo), ("Tejrezjasz", 1, s_tej), ("zmienia", 1, s_pozno),
+                       ("Antygona", 3, s_tragedia), ("Kreon", 6, s_sam), ("mature", 1, s_mat), ("Zapisz", 1, s_cta)])
+
+    def draw(t, r):
+        img = bg.copy()
+        d = ImageDraw.Draw(img)
+        d.text((CX, 330), "ANTYGONA · Sofokles", font=font(32, True), fill=(170, 166, 200), anchor="mm")
+        fn, t0 = pick(t)
+        fn(d, t, t0)
+        caption(img, ws, t)
+        return img
+    return draw
+
+
 if __name__ == "__main__":
     name = sys.argv[1]
     voice = f"{OUT}/{name}_voice.mp3"
     ws = words(voice)
     dur = ws[-1][2] + 0.3
-    draw = {"lalka": lalka, "zbrodnia": zbrodnia, "wesele": wesele, "pantadeusz": pantadeusz}[name](ws, dur)
+    draw = {"lalka": lalka, "zbrodnia": zbrodnia, "wesele": wesele, "pantadeusz": pantadeusz, "pantadeusz2": pantadeusz2, "antygona": antygona}[name](ws, dur)
     if len(sys.argv) > 2 and sys.argv[2] == "still":
         ts = [float(x) for x in sys.argv[3:]]
         sheet = Image.new("RGB", (270 * len(ts), 480))
