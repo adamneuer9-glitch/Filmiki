@@ -178,3 +178,10 @@ Popularne dźwięki z TikToka można dodać tylko ręcznie w aplikacji (Metricoo
 - **Limit i różnorodność:** na TikToku max 3 rolki dziennie. Format „marka + kwota + słowa po obcemu” **najwyżej raz dziennie**; pozostałe sloty: warianty zapisu marek i literówki (hit „literówka” ok. 16–20 tys.), ukryte filtry, sprawdzanie oryginału, negocjacje, triki z rozmiarami (dziecięce/junior). Kwoty tylko z prawdziwych zamówień właściciela (`rolki/zakupy/zam_XX.png`), słowa tylko z tytułów tych zamówień.
 - **Montaż (po analizie):** hook „Kupiłem X za Y” w 2 s, bez „Część N”; 17–20 s; jedna karta-dowód na słowo w momencie słowa; CTA od ok. 16 s. Silniki: `tools/reels_0212n.py` (beaty), `tools/reels_0212p.py` (końcówki CTA).
 - **2.12:** North Face cz. 3 (13:00) przestawiony na wersję roboczą (zbyt podobny do już opublikowanych); zostają 3 rolki: 16:00 dziecięce/junior, 19:00 Ralph Lauren z Finlandii (koniec: cel 1 000), 22:00 skrót tnf. YouTube Shorts 2.12: 12:00 puchowa bez marki (koniec: „Napisz SŁOWA”), 19:00 Peak Performance (koniec: cel 1 000).
+
+## GłódSukcesu: wnioski 1.12 i nowe zasady (kierunek „prokrastynacja / rozproszenie")
+- Dane 1.12: prokrastynacja 705 i 714 wyśw. (wieczorny 361); motywacyjne rywalizacje schody 235, lina 265. Kierunek lepszy, ale nadal <1000. 166 obserwujących. Link w bio nieklikalny: sprzedaż tylko przez wiadomości.
+- 2.12: zostaje tylko deska (21:00). Podium i morsowanie to wersje robocze (draft). Nowe: 14:00 „dwie" (zasada 2 minut), 17:30 „godzina" (zamień „zaraz" na plan).
+- Zasady: każda nowa rolka = jeden praktyczny trik + słowo-klucz w głosie i na planszy: „Napisz START, a wyślę Ci plan na 7 dni bez odkładania". Zawsze „to nie diagnoza", bez obietnic leczenia. isAigc false.
+- Produkt: produkty/Plan_7_dni_bez_odkladania.pdf (generuje tools/plan7.py), gotowa odpowiedź: produkty/odpowiedz_na_START.txt. Odpowiedzi na START wysyła człowiek ręcznie (komentarz/DM).
+- Do zrobienia ok. 4.12 18:30 (48 h): porównać wyświetlenia, komentarze „START" i obserwujących nowych rolek vs motywacyjne; dopisać wnioski tutaj.
