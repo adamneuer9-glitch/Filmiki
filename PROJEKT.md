@@ -85,6 +85,9 @@ Dane Windsor, 44 filmy z listopada (wyśw. / śr. czas oglądania / % długości
 - Odcinki: `tools/reels_ilustr.py` (zaraz / termin / pokoj), pliki `rolki/ilustr/*_final.mp4`. Nowy odcinek = dopisać wpis w REELS (beats z *wyróżnieniami* + sceny) i nagrać lektora.
 - Wyniki trzeba sprawdzić po 24 h; poprzednie próbki z ludzikami-patyczakami (rolki/adhd) zastąpione tym stylem.
 
+## Raport statusu na końcu każdej wiadomości (polecenie właściciela, 1.12.2026)
+Pod każdą odpowiedzią dodaj sekcję „Raport”: (1) czy jutrzejszy dzień jest zaplanowany w Metricool (sprawdź getScheduledPosts, nie zgaduj), (2) lista rolek: godzina, tytuł, konto, sposób publikacji (auto / ręcznie z dźwiękiem), (3) „Do zrobienia przez Ciebie: …” albo „Nic nie musisz robić”. Cel: właściciel po wejściu w czat od razu widzi, czy wszystko jest gotowe.
+
 ## Narzędzia w repo (`tools/`)
 - `anim.py`: silnik (1080×1920, 30 fps), ludziki `stickman()`, narrator `flat_boy()`, napisy słowo po słowie `word_pop()`, czasy słów przez faster-whisper (`words()`).
 - `reels_2711.py`, `reels_2811.py`, `gs_reels.py`: przykłady rolek z lektorem (GS: drążek, bieg, telefon; Vinted: literówka, DAC7, ban, okazje, support).
