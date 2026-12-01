@@ -346,6 +346,147 @@ def p8(g, tl, c):
     g.text(540, 780, "?", int(120 * q + 10 * math.sin(tl * 6)), RED)
 
 
+# ========================= NOWE: „DWIE MINUTY” i „GODZINA” (z CTA START) =========================
+def stopwatch(g, cx, cy, r, label, ang, red=False):
+    g.rect(cx - 30, cy - r - 36, cx + 30, cy - r + 6, GRAY, 6, r=8)
+    g.ellipse(cx, cy, r, r, WHITE, 9)
+    g.line([(cx, cy), (cx + (r - 40) * math.sin(ang), cy - (r - 40) * math.cos(ang))], 9, RED)
+    g.text(cx, cy + r * 0.45, label, int(r * 0.5), RED if red else INK)
+
+
+def alarm(g, cx, cy, s, ring_t=None):
+    sh = 0 if ring_t is None else 5 * math.sin(ring_t * 40)
+    g.ellipse(cx - 70 * s + sh, cy - 100 * s, 26 * s, 26 * s, (240, 190, 90), 6 * s)
+    g.ellipse(cx + 70 * s + sh, cy - 100 * s, 26 * s, 26 * s, (240, 190, 90), 6 * s)
+    g.ellipse(cx + sh, cy, 90 * s, 90 * s, WHITE, 8 * s)
+    g.line([(cx + sh, cy), (cx + sh, cy - 60 * s)], 7 * s, RED)
+    g.line([(cx + sh, cy), (cx + sh + 40 * s, cy + 14 * s)], 8 * s)
+    g.line([(cx - 60 * s, cy + 88 * s), (cx - 78 * s, cy + 112 * s)], 8 * s)
+    g.line([(cx + 60 * s, cy + 88 * s), (cx + 78 * s, cy + 112 * s)], 8 * s)
+    if ring_t is not None:
+        for k in (-1, 1):
+            g.arc(cx + k * 130 * s, cy - 40 * s, 30 * s, 40 * s, 120 if k < 0 else -60, 240 if k < 0 else 60, 6, (150, 140, 160))
+
+
+def cta(g, tl, c):
+    p = pop(tl, 0.0)
+    character(g, 290, 1400, 1.2 * p, "happy", arm_l=0.4, arm_r=1.4, t=tl, look=(1, 0))
+    q = pop(tl, 0.3)
+    phone(g, 720, 1020, 1.9 * q, glow=False)
+    q2 = pop(tl, 0.8)
+    g.rect(720 - 160 * q2, 960, 720 + 160 * q2, 1060, (214, 236, 255), 6, r=36)
+    g.text(720, 1010, "START", int(76 * q2 + 6 * math.sin(tl * 6) * q2), BLUE)
+    heart(g, 830, 1170, 36 * pop(tl, 1.4) * (1 + 0.1 * math.sin(tl * 6)))
+    tag(g, 540, 640, "PLAN NA 7 DNI", (255, 224, 140), 54)
+    tag(g, 540, 730, "BEZ ODKŁADANIA", (212, 236, 200), 46) if tl > 0.6 else None
+    g.text(540, 1430, "to nie diagnoza, to sposób", 34, (120, 112, 122))
+
+
+def a1(g, tl, c):
+    character(g, 300, 1400, 1.2 * pop(tl, 0.0), "worry", look=(1, 0.2), arm_l=0.4, arm_r=-0.4, t=tl, brows=1, sweat=True)
+    q = pop(tl, 0.7)
+    stopwatch(g, 730, 1090, 175 * q, "2:00", 0.0)
+
+
+def a2(g, tl, c):
+    q1 = pop(tl, 0.3)
+    tag(g, 540, 700, "NAPISZ RAPORT", (240, 220, 220), int(56 * q1))
+    if tl > 0.9:
+        cross(g, 540, 700, 2.6 * pop(tl, 0.9))
+    q2 = pop(tl, 2.3)
+    if q2 > 0:
+        tag(g, 540, 860, "OTWÓRZ DOKUMENT", (212, 236, 200), int(56 * q2))
+    if tl > 2.8:
+        check(g, 540, 980, 1.4 * pop(tl, 2.8))
+    laptop(g, 700, 1300, 0.7 * pop(tl, 1.8))
+    character(g, 300, 1420, 1.0 * pop(tl, 0.0), "ok" if tl < 2.3 else "happy", arm_l=0.4, arm_r=1.6 if tl > 2.3 else -0.4, t=tl, look=(1, -0.2))
+
+
+def a3(g, tl, c):
+    q = pop(tl, 0.3)
+    stopwatch(g, 650, 1090, 180 * q, "2:00", 0.0)
+    g.ellipse(650, 760, 30 * q, 30 * q, RED, 6)
+    tag(g, 540, 640, "TIMER", (255, 224, 140), 54)
+    character(g, 270, 1400, 1.15 * pop(tl, 0.0), "happy", arm_l=0.4, arm_r=1.5, t=tl, look=(1, -0.3))
+
+
+def a4(g, tl, c):
+    stopwatch(g, 360, 980, 150 * pop(tl, 0.1), "0:00", math.pi * 2 - 0.01, red=True)
+    check(g, 360, 1180, 1.6 * pop(tl, 0.8))
+    character(g, 760, 1400, 1.25 * pop(tl, 0.0), "happy", arm_l=0.4, arm_r=-2.5, t=tl)
+    q = pop(tl, 1.2)
+    bubble(g, 700, 840, 380 * q, 130 * q, tail=(0.3, 1))
+    g.text(700, 840, "mogę przestać", int(48 * q), INK)
+
+
+def a5(g, tl, c):
+    f = ease(tl / max(2.5, c["dur"] - 0.5))
+    g.rect(140, 700, 940, 790, WHITE, 8, r=40)
+    if f > 0.04:
+        g.rect(148, 708, 148 + 784 * f, 782, GREEN, 0, r=34)
+    g.text(210, 660, "START", 40, RED)
+    x = 280 + 400 * f
+    ph = math.sin(tl * 10)
+    character(g, x, 1400, 1.2, "happy", arm_l=0.9 * ph + 0.5, arm_r=-0.9 * ph - 0.5, t=tl, legs=ph)
+    motion(g, x - 90, 1260, tl)
+
+
+def b1(g, tl, c):
+    q = pop(tl, 0.2)
+    g.ellipse(700, 1000, 170 * q, 170 * q, WHITE, 9)
+    for k in range(3):
+        g.text(700 + 70 * (k - 1), 980 + 16 * math.sin(tl * 4 + k), "?", int(120 * q), RED)
+    tag(g, 700, 760, "ZARAZ", (255, 224, 140), 60) if tl > 0.6 else None
+    character(g, 300, 1400, 1.2 * pop(tl, 0.0), "worry", look=(1, -0.2), arm_l=0.4, arm_r=2.6, t=tl, brows=1)
+
+
+def b2(g, tl, c):
+    items = [("KIEDY", (255, 224, 140)), ("GDZIE", (212, 236, 200)), ("CO", (250, 200, 190))]
+    for i, (txt, col) in enumerate(items):
+        q = pop(tl, 0.4 + 1.0 * i)
+        if q > 0:
+            x = 220 + 320 * i
+            g.rect(x - 130 * q, 700, x + 130 * q, 930, col, 7, r=28)
+            g.text(x, 800, txt, int(60 * q), INK)
+            if i == 0:
+                clock(g, x, 880, 36 * q, minute_ang=tl * 2, hour_ang=1.0)
+            elif i == 1:
+                g.rect(x - 50 * q, 860, x + 50 * q, 880, (150, 100, 70), 5, r=4)
+            else:
+                g.rect(x - 28 * q, 840, x + 28 * q, 904, WHITE, 5, r=6)
+    character(g, 540, 1430, 1.0 * pop(tl, 0.0), "ok" if tl < 1.4 else "happy", arm_l=0.4, arm_r=-0.4, t=tl, look=(0, -0.5))
+
+
+def b3(g, tl, c):
+    g.rect(240, 660, 840, 1020, (255, 238, 150), 8, r=16)
+    lines = ["16:10", "biurko", "otwieram plik"]
+    for i, ln in enumerate(lines):
+        st = 0.5 + 1.4 * i
+        if tl > st:
+            n = int(len(ln) * min(1.0, (tl - st) / 0.7)) + 1
+            g.text(540, 760 + 100 * i, ln[:n], 82 if i == 0 else 62, INK)
+    character(g, 540, 1450, 0.9 * pop(tl, 0.0), "happy", arm_l=0.4, arm_r=-2.2, t=tl, look=(0, -0.6))
+
+
+def b4(g, tl, c):
+    alarm(g, 330, 1000, 1.7 * pop(tl, 0.2), ring_t=tl)
+    up = tl > 1.4
+    character(g, 760, 1420 if not up else 1400, 1.2, "o" if not up else "happy", arm_l=0.4 if not up else 2.4, arm_r=-0.4 if not up else -2.4, t=tl, legs=0.3 * math.sin(tl * 12) if up else 0)
+    tag(g, 540, 640, "16:10", (250, 200, 190), 70)
+
+
+def b5(g, tl, c):
+    q1 = pop(tl, 0.2)
+    heart(g, 270, 1000, 90 * q1, (240, 200, 205))
+    g.text(270, 1160, "dobre chęci", int(48 * q1), (150, 140, 150))
+    q2 = pop(tl, 1.0)
+    clock(g, 760, 1000, 100 * q2, minute_ang=tl * 0.5, hour_ang=1.2)
+    g.text(760, 1160, "plan z godziną", int(48 * q2), INK)
+    if tl > 1.6:
+        check(g, 760, 820, 1.6 * pop(tl, 1.6))
+    character(g, 540, 1470, 0.8 * pop(tl, 0.0), "happy", t=tl)
+
+
 REELS = {
     "zaraz": dict(
         beats=["Dlaczego *„zaraz”* to zrobię", "trwa trzy godziny?", "Wiesz, co masz zrobić.", "Naprawdę wiesz.", "Ale między *„wiem”* a *„zaczynam”*", "jest ściana.",
@@ -367,6 +508,18 @@ REELS = {
                "Albo zostaw rzecz", "*po drodze do wyjścia.*", "A jeśli zapomnisz,", "wróć tam, gdzie wpadłeś na pomysł.", "Często *pomysł wraca.*", "Po co ostatnio", "wszedłeś do pokoju?"],
         scenes=[(p1, [0, 1]), (p2, [2, 3]), (p3, [4, 5, 6, 7]), (p4, [8, 9, 10]), (p5, [11, 12, 13]), (p6, [14, 15]), (p7, [16, 17, 18]), (p8, [19, 20])],
         bg=[PEACH, SKY, LILAC, ROSE, MINT, BUTTER, PEACH, SKY]),
+    "dwie": dict(
+        beats=["Nie możesz zacząć?", "Zrób tylko *dwie minuty.*", "Krok pierwszy:", "wybierz *najmniejszy* możliwy ruch.", "Nie „napisz raport”,", "tylko *otwórz dokument.*",
+               "Krok drugi:", "ustaw *timer na dwie minuty.*", "Krok trzeci:", "po dwóch minutach", "masz *prawo przestać.*", "Zwykle nie przestajesz,", "bo *najtrudniejszy jest start.*",
+               "Chcesz mieć to rozpisane?", "*Napisz START,*", "a wyślę ci plan na siedem dni", "*bez odkładania.*"],
+        scenes=[(a1, [0, 1]), (a2, [2, 3, 4, 5]), (a3, [6, 7]), (a4, [8, 9, 10]), (a5, [11, 12]), (cta, [13, 14, 15, 16])],
+        bg=[SKY, MINT, BUTTER, PEACH, LILAC, ROSE]),
+    "godzina": dict(
+        beats=["„Zaraz” to nie godzina.", "Dlatego *nigdy nie przychodzi.*", "Mózg lubi *konkret.*", "Zamień „zaraz” na plan:", "*kiedy, gdzie i co.*", "Na przykład:", "*o szesnastej dziesięć,*",
+               "przy biurku,", "*otwieram plik.*", "Potem ustaw alarm", "i zrób to *bez negocjacji* ze sobą.", "Plan z godziną", "często działa lepiej niż *dobre chęci.*",
+               "Chcesz plan na cały tydzień?", "*Napisz START,*", "a wyślę ci plan na siedem dni", "*bez odkładania.*"],
+        scenes=[(b1, [0, 1]), (b2, [2, 3, 4]), (b3, [5, 6, 7, 8]), (b4, [9, 10]), (b5, [11, 12]), (cta, [13, 14, 15, 16])],
+        bg=[LILAC, BUTTER, MINT, ROSE, SKY, PEACH]),
 }
 
 

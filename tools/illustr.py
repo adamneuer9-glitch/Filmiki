@@ -293,7 +293,7 @@ def wall(g, x, y, w, h, shake=0.0):
 
 
 def tag(g, x, y, s, fill=(255, 224, 140), size=40):
-    w = max(120, 24 * len(s) + 40)
+    w = max(120, int(size * 0.5 * len(s)) + 56)
     g.rect(x - w / 2, y - 32, x + w / 2, y + 32, fill, 5, r=10, amp=0.8)
     g.text(x, y - 2, s, size, INK)
 
