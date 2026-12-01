@@ -80,6 +80,11 @@ Dane Windsor, 44 filmy z listopada (wyśw. / śr. czas oglądania / % długości
 - Wyniki po ~24 h (Windsor, 1.12 11:30): **SCHODY A** (30.11 10:00, phonk, zwrot akcji) 234 wyśw., 7,3 s (28%), 4,9% do końca, 0 obs. **LINA** (30.11 14:00) 256 wyśw., 9,7 s (37%), 7,9% do końca, +1 obs. Obie utknęły w puli testowej. Wniosek: sam zwrot akcji + muzyka na pełnej głośności nie wystarczają, jeśli w 1. klatce nie ma stawki/licznika (G3 z metrami 2 381 wyśw. i 29% do końca). Wersja B schodów (sam głos, autoPublish false, 30.11 18:00): w danych brak filmu z tą godziną, czyli prawdopodobnie nie została opublikowana ręcznie, więc test dźwięku A vs B nie ma porównania.
 - Kolejne odcinki: ten sam schemat z nowymi konkurencjami (bieg z metrami, wstrzymanie oddechu, bez telefonu w godzinach, zimny prysznic, pompki), raz na kilka filmów kontynuacja hitu (podium cz. 3).
 
+## GłódSukcesu → „Rozproszony mózg”: nowy styl ILUSTROWANY (od 1.12, wzór: konta typu @mojaprzygodazadhd)
+- Styl: odręczne rysunki (`tools/illustr.py`, aggdraw + font Patrick Hand), pastelowe tła z fakturą papieru zmieniane co scenę, okrągła postać z buźką, rekwizyty (zegar, telefon, drzwi, klucz…), duże napisy u góry słowo po słowie z czerwonymi wyróżnieniami, spokojny lektor Darek, cicha muzyka lofi. 30–35 s, zakończenie pytaniem. Treść relatable/edukacyjna, bez diagnozowania.
+- Odcinki: `tools/reels_ilustr.py` (zaraz / termin / pokoj), pliki `rolki/ilustr/*_final.mp4`. Nowy odcinek = dopisać wpis w REELS (beats z *wyróżnieniami* + sceny) i nagrać lektora.
+- Wyniki trzeba sprawdzić po 24 h; poprzednie próbki z ludzikami-patyczakami (rolki/adhd) zastąpione tym stylem.
+
 ## Narzędzia w repo (`tools/`)
 - `anim.py`: silnik (1080×1920, 30 fps), ludziki `stickman()`, narrator `flat_boy()`, napisy słowo po słowie `word_pop()`, czasy słów przez faster-whisper (`words()`).
 - `reels_2711.py`, `reels_2811.py`, `gs_reels.py`: przykłady rolek z lektorem (GS: drążek, bieg, telefon; Vinted: literówka, DAC7, ban, okazje, support).
