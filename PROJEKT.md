@@ -185,3 +185,9 @@ Popularne dźwięki z TikToka można dodać tylko ręcznie w aplikacji (Metricoo
 - Zasady: każda nowa rolka = jeden praktyczny trik + słowo-klucz w głosie i na planszy: „Napisz START, a wyślę Ci plan na 7 dni bez odkładania". Zawsze „to nie diagnoza", bez obietnic leczenia. isAigc false.
 - Produkt: produkty/Plan_7_dni_bez_odkladania.pdf (generuje tools/plan7.py), gotowa odpowiedź: produkty/odpowiedz_na_START.txt. Odpowiedzi na START wysyła człowiek ręcznie (komentarz/DM).
 - Do zrobienia ok. 4.12 18:30 (48 h): porównać wyświetlenia, komentarze „START" i obserwujących nowych rolek vs motywacyjne; dopisać wnioski tutaj.
+
+## Test dźwięku, wynik wersji A (2.12, 48 h; Windsor, dane z cache)
+- A = SCHODY z phonkiem (30.11, 26,6 s): 235 wyśw., średni czas oglądania 7,38 s (28% długości), obejrzane do końca 4,89%, 13 polubień, 1 komentarz, 0 nowych obserwujących. Powtórek brak (średni czas znacznie poniżej długości).
+- B (sam głos + dźwięk dodany ręcznie 30.11 ok. 18:00): w danych Windsor NIE ma takiego filmu (z 30.11 są tylko schody 10:08 i lina 14:05). Wersja B albo nie została opublikowana, albo nie trafiła jeszcze do danych, więc porównania A/B nie da się rozstrzygnąć. Nie wyciągać wniosków o dźwięku.
+- Kontekst: lina (30.11) 268 wyśw., 9,81 s, 7,84% do końca. Nowe filmy o rozproszeniu 1.12: 650–720 wyśw., 8,5–10,4 s, 8–13% do końca. Najlepsze na koncie wciąż to rywalizacja 29.11 (2408 wyśw., 15,4 s, 28,8% do końca).
+- Uwaga: Windsor zwraca dane z cache (bez odświeżania), liczby mogą być niższe od TikToka.
