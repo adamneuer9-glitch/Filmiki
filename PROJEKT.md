@@ -214,3 +214,16 @@ Popularne dźwięki z TikToka można dodać tylko ręcznie w aplikacji (Metricoo
 - **Krótszy montaż działa na retencji:** rolki 18–20 s z kartą-dowodem na słowo mają **9% obejrzeń do końca** (Ralph Lauren Finlandia 9,1%, dziecięce 9,0%) wobec 1,5–3% przy 23–26 s. Zasięg po kilku godzinach nadal niski (525 i 753 wyśw.), a obserwujący 0: sam montaż nie wystarcza, potrzebny jest hook/temat o sile hitu (hit North Face: ok. 100 tys. wyśw., +385 obserwujących).
 - **3.12:** nowe formaty (ranking „5 tanich zakupów” z prawdziwych zamówień; „kolor i rozmiar po obcemu”: sort, gröna, strl). TikTok 12:00 i 18:00, YouTube Shorts 13:00 i 19:00. Starsze shorty Botki i Bomber przesunięte na 8.12 (12:00, 19:00): **przed 8.12 poprawić**: stare zakończenie „Obserwuj, jutro kolejny trik”, a Bomber ma planszę „poradnik w bio / linktr.ee”.
 - Pliki: `rolki/0312/`, silnik `tools/reels_0312.py`.
+
+## Styl ilustrowany: wyniki 3 rolek z 1.12 (sprawdzone 2.12 wieczór, Windsor, dane z cache)
+| rolka | wyśw. | śr. czas | % długości | do końca | komentarze | nowi obs. |
+|---|---|---|---|---|---|---|
+| „zaraz" (12:45, 35,2 s) | 721 | 10,35 s | 29% | 8,1% | 0 | 3 |
+| „termin" (16:30, 31,5 s) | 713 | 8,51 s | 27% | 8,9% | 0 | 0 |
+| „pokój" (20:30, 31,1 s) | 676 | 10,07 s | 32% | 13,1% | 0 | 0 |
+- Porównanie: hity w danych to drążek 27.11 (4481 wyśw., 12,9 s = 55% długości, 33% do końca, 11 udostępnień) i „Czterech ludzi, jeden cel" 29.11 (2414 wyśw., 15,4 s = 56%, 28,8% do końca, 4 udostępnienia, 3 komentarze). Klapy to schody 236 i lina 273 (7,4 s i 9,8 s, 4,9% i 7,7% do końca). Liczby hitów z zadania (6742/4435/2381) nie zgadzają się z Windsor (cache), więc trzymam się tego, co widać w danych.
+- Wniosek 1: ilustrowany styl daje stabilnie ~680–720 wyśw. (2,5–3x więcej niż klapy), ale nie przebija hitów. Wszystkie trzy utknęły w tym samym pułapie, co sugeruje ograniczenie dystrybucji konta (166 obserwujących), a nie temat.
+- Wniosek 2: oglądalność w % długości (27–32%) jest o połowę niższa niż w hitach (55%). Rolki są za długie (31–35 s). Hity miały 23–27 s i licznik/stawkę. Skracać do ok. 20–25 s.
+- Wniosek 3: „pokój" (krótki, jedno pytanie, bez triku) ma najlepsze obejrzenia do końca (13,1%). Wniosek: prostota i jedno relatable pytanie lepiej trzymają niż rozbudowane triki.
+- Wniosek 4: 0 komentarzy pod wszystkimi trzema. Pytanie na końcu nie generuje komentarzy. Sprawdza się to w rolkach START (1 komentarz pod „godzina").
+- Ostatnie rolki 2.12: „dwie" 683 wyśw. (7,4 s, 5,4% do końca), „godzina" 674 wyśw. (10,5 s, 3,9% do końca, 1 komentarz), deska 308 wyśw. po ok. 30 min (19,7% do końca, wczesny odczyt).
