@@ -196,3 +196,16 @@ Popularne dźwięki z TikToka można dodać tylko ręcznie w aplikacji (Metricoo
 - Wersji B (schody, sam głos + popularny dźwięk dodany ręcznie 30.11 ok. 18:00) nadal NIE MA w danych Windsor. Z 30.11 widać tylko schody z phonkiem (10:08) i linę (14:05). Najpewniej publikacja ręczna nie doszła do skutku albo poszła na inne konto. Bez B nie da się porównać średniego czasu, obejrzeń do końca, powtórek ani udostępnień.
 - Decyzja: test dźwięku NIEROZSTRZYGNIĘTY, brak podstaw do zmiany dźwięku. Wynik A: 235 wyśw., 7,38 s, 4,89% do końca, 0 udostępnień, brak powtórek. Zostaje dotychczasowy dźwięk (lofi pod lektorem w nowych rolkach). Test powtórzyć tylko jeśli B zostanie faktycznie opublikowana, z tą samą porą dnia.
 - Pierwsze dane rolek START z 2.12 (jeszcze bardzo wczesne, <6 h): „dwie" (13:05) 683 wyśw., 7,43 s, 5,4% do końca, 1 nowy obserwujący, 0 komentarzy. „godzina" (16:31) 278 wyśw., 15,59 s (58% długości), 5,1% do końca, 1 komentarz. Pełne porównanie dopiero 4.12 po 48 h.
+
+### Wyniki po 48 h (2.12, 20:00; Metricool 8412339, dane TikTok)
+| Rolka | Wyśw. | Polubienia | Komentarze | Udostępn. |
+|---|---|---|---|---|
+| Lalka (30.11 20:00) | 3 189 | 173 | 0 | 72 |
+| Pan Tadeusz, hook Robak (1.12 13:30) | 883 | 42 | 1 | 3 |
+| Zbrodnia i kara (1.12 18:00) | 810 | 46 | 0 | 10 |
+| Wesele (1.12 22:00) | 739 | 79 | 0 | 8 |
+| Nocne VS (30.11, telefon / ruch) | 703 / 720 | 9 / 11 | 0 | 0 / 1 |
+- **Obserwujący:** 49 (29.11) → 57 (30.11, +8) → 92 (1.12, +35).
+- **Średni czas oglądania i % do końca: Metricool nadal zwraca null (TKPO13/15)**, więc porównanie z Panem Tadeuszem (9,7 s) nie jest możliwe z tego narzędzia. Rolki z 2.12 (Pan Tadeusz cz. 2 15:30, Antygona 20:00) są opublikowane na TikToku i YT Shorts, ale statystyk jeszcze nie ma (opóźnienie danych). **Potrzebne liczby z aplikacji TikTok** (średni czas, % do końca, zapisy) dla: Lalka, Pan Tadeusz, Zbrodnia i kara, Wesele, Pan Tadeusz cz. 2, Antygona.
+- **Wnioski (z danych, które mamy):** (1) Lalka jest wyjątkiem (ok. 3,2 tys.), trzy kolejne lektury mają 0,7–0,9 tys., czyli nadal ok. 4× więcej niż nocne VS (ok. 0,7 tys. przy 9–11 polubieniach), ale **bez jednoznacznego efektu zmiany hooka**: Pan Tadeusz z hookiem-tajemnicą ma najmniej wyświetleń z tej trójki. (2) Wesele ma najwięcej polubień (79 przy 739 wyśw. ≈ 10,7%), najwyższy stosunek: warto sprawdzić, co w nim działa (czapka, róg?). (3) Zbrodnia i kara ma najwięcej udostępnień z trzech (10). (4) Obserwujący rosną najmocniej w dniu pierwszej doby publikacji kilku rolek (1.12: +35). (5) Komentarzy prawie nie ma: pytanie „Którą lekturę następną?” ich nie wywołuje; zamienić na konkretne („Robak czy Jacek? Napisz 1 lub 2”).
+- **Kolejna rolka z serii „cz. 2/3”:** na razie Wesele (najwyższe polubienia) i Lalka (najwyższe zasięgi); decyzja po liczbach z aplikacji.
