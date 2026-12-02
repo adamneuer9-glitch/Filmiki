@@ -191,3 +191,8 @@ Popularne dźwięki z TikToka można dodać tylko ręcznie w aplikacji (Metricoo
 - B (sam głos + dźwięk dodany ręcznie 30.11 ok. 18:00): w danych Windsor NIE ma takiego filmu (z 30.11 są tylko schody 10:08 i lina 14:05). Wersja B albo nie została opublikowana, albo nie trafiła jeszcze do danych, więc porównania A/B nie da się rozstrzygnąć. Nie wyciągać wniosków o dźwięku.
 - Kontekst: lina (30.11) 268 wyśw., 9,81 s, 7,84% do końca. Nowe filmy o rozproszeniu 1.12: 650–720 wyśw., 8,5–10,4 s, 8–13% do końca. Najlepsze na koncie wciąż to rywalizacja 29.11 (2408 wyśw., 15,4 s, 28,8% do końca).
 - Uwaga: Windsor zwraca dane z cache (bez odświeżania), liczby mogą być niższe od TikToka.
+
+## Test dźwięku A/B: wniosek (2.12 wieczór, Windsor, dane z cache)
+- Wersji B (schody, sam głos + popularny dźwięk dodany ręcznie 30.11 ok. 18:00) nadal NIE MA w danych Windsor. Z 30.11 widać tylko schody z phonkiem (10:08) i linę (14:05). Najpewniej publikacja ręczna nie doszła do skutku albo poszła na inne konto. Bez B nie da się porównać średniego czasu, obejrzeń do końca, powtórek ani udostępnień.
+- Decyzja: test dźwięku NIEROZSTRZYGNIĘTY, brak podstaw do zmiany dźwięku. Wynik A: 235 wyśw., 7,38 s, 4,89% do końca, 0 udostępnień, brak powtórek. Zostaje dotychczasowy dźwięk (lofi pod lektorem w nowych rolkach). Test powtórzyć tylko jeśli B zostanie faktycznie opublikowana, z tą samą porą dnia.
+- Pierwsze dane rolek START z 2.12 (jeszcze bardzo wczesne, <6 h): „dwie" (13:05) 683 wyśw., 7,43 s, 5,4% do końca, 1 nowy obserwujący, 0 komentarzy. „godzina" (16:31) 278 wyśw., 15,59 s (58% długości), 5,1% do końca, 1 komentarz. Pełne porównanie dopiero 4.12 po 48 h.
