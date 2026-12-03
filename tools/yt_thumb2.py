@@ -4,19 +4,20 @@
 import sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 BLACK_F = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
+ANTON = "/home/user/Filmiki/tools/fonts/Anton-PL.ttf"   # Anton (OFL) z polskimi znakami, scalony z @fontsource
 W, H = 1280, 720
 YEL, RED, WHITE, BLK = (255, 221, 0), (230, 30, 40), (255, 255, 255), (0, 0, 0)
 
 
-def cond_text(img, x, y, s, size, fill, squeeze=0.68, stroke=9, anchor="l", maxw=780):
+def cond_text(img, x, y, s, size, fill, squeeze=1.0, stroke=9, anchor="l", maxw=760, fontfile=ANTON):
     """Napis „condensed”: rysuje Inter Black i ściska w poziomie, z grubym obrysem i cieniem."""
     while size > 40:
-        f = ImageFont.truetype(BLACK_F, size)
+        f = ImageFont.truetype(fontfile, size)
         bb = f.getbbox(s, stroke_width=stroke)
         if (bb[2] - bb[0] + 20) * squeeze <= maxw:
             break
         size -= 4
-    f = ImageFont.truetype(BLACK_F, size)
+    f = ImageFont.truetype(fontfile, size)
     bb = f.getbbox(s, stroke_width=stroke)
     w, h = bb[2] - bb[0] + 20, bb[3] - bb[1] + 20
     L = Image.new("RGBA", (w, h), (0, 0, 0, 0))
@@ -34,7 +35,7 @@ def ribbon(img, s):
     R = Image.new("RGBA", (420, 80), (0, 0, 0, 0))
     d = ImageDraw.Draw(R)
     d.rectangle([0, 0, 419, 79], fill=RED + (255,))
-    f = ImageFont.truetype(BLACK_F, 52)
+    f = ImageFont.truetype(ANTON, 54)
     d.text((210, 40), s, font=f, fill=WHITE, anchor="mm")
     R = R.rotate(-35, expand=True, resample=Image.BICUBIC)
     img.paste(R, (W - R.width + 60, -60), R)
@@ -65,10 +66,10 @@ def make(bg_path, out, line1, line2, line3, tag="PILNE!"):
     cond_text(img, 30, 30, line1, 150, WHITE)
     cond_text(img, 30, 200, line2, 170, YEL)
     d = ImageDraw.Draw(img)
-    f = ImageFont.truetype(BLACK_F, 120)
-    bb = f.getbbox(line3); w = int((bb[2] - bb[0]) * 0.68) + 60
+    f = ImageFont.truetype(ANTON, 110)
+    bb = f.getbbox(line3); w = int(bb[2] - bb[0]) + 70
     d.rectangle([24, 455, 24 + w, 620], fill=RED + (255,), outline=BLK, width=8)
-    cond_text(img, 54, 470, line3, 120, WHITE, stroke=6)
+    cond_text(img, 54, 462, line3, 110, WHITE, stroke=6)
     ribbon(img, tag)
     img.convert("RGB").save(out, quality=94)
 
