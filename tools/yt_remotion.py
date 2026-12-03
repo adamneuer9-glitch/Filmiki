@@ -154,7 +154,11 @@ def build(name):
     pj = f"{d}/props.json"
     json.dump(props, open(pj, "w"), ensure_ascii=False)
     out = f"{OUT}/{F['out']}.mp4"
-    subprocess.run(["npx", "remotion", "render", "src/index.ts", "Explainer", out, f"--props={pj}", "--log=error"], cwd=RM, check=True)
+    raw = f"{d}/_render.mp4"
+    subprocess.run(["npx", "remotion", "render", "src/index.ts", "Explainer", raw, f"--props={pj}", "--log=error"], cwd=RM, check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+                    "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
+    os.remove(raw)
     chap = []
     for i, c in enumerate(chapters):
         m, s = divmod(int(c["start"]), 60)

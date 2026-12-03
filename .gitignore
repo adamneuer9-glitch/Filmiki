@@ -11,3 +11,4 @@ remotion/node_modules/
 remotion/public/*/c*_*.mp3
 remotion/public/src/
 remotion/public/music.mp3
+remotion/public/*/_render.mp4
