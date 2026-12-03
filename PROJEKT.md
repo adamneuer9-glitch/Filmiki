@@ -7,7 +7,7 @@ Przeczytaj to na początku każdego nowego czatu.
 |---|---|---|---|---|
 | GłódSukcesu | @oszczedzajmadrze | 8412651 (od 28.11 po ponownym dodaniu; stary 8405627 już nie działa) | _000EQIXQSx0A-2w1uGEG0Wqm2ntMQgv8eqH | motywacja, dyscyplina, pieniądze |
 | VintedTips | @vintedtips8 | 8411775 | _0002nlkGqpj8jRgOW-Dg4H4IgIbhrQVlvGd | Vinted: okazje, bany, podatki; e-booki w bio (linktr.ee/vintedTips) |
-| Lepsze jutro | @lepszejutro75 | 8412339 | (jeszcze niepodłączone w Windsor) | **od 30.11: LEKTURY SZKOLNE I MATURA z polskiego** (wcześniej: overthinking/nocne myśli) |
+| Lepsze jutro (LekturyWminute) | @lekturywminute (+ Instagram @lekturywminute_ od 3.12) | 8412339 | (jeszcze niepodłączone w Windsor) | **od 30.11: LEKTURY SZKOLNE I MATURA z polskiego** (wcześniej: overthinking/nocne myśli) |
 | **Konto główne (największe)** | @vint3dziaarzz (+ Instagram @vint3dziarz, YouTube UCUQ3cKQL4zWXqSmJFv-OMEQ) | 8412694 | (niepodłączone w Windsor) | Vinted: bany/blokady, oszustwa, okazje, podatki; grupa i poradniki w bio |
 
 Strefa czasowa: Europe/Warsaw.
@@ -286,3 +286,4 @@ Popularne dźwięki z TikToka można dodać tylko ręcznie w aplikacji (Metricoo
 - Rolki: „mozgi” (4 mózgi, 1 zadanie, 7 dni; wygrywa Rozproszony minutę przed terminem; „Który to ty?”, 22,7 s) i „wyjscie” (Kto pierwszy wyjdzie z domu; Rozproszony 3 razy wraca, wygrywa Drzemka; „Po co wracasz?”, 24,1 s).
 - Kod: tools/reels_wyscig.py, pliki rolki/wyscig/. Plan 4.12: 17:30 mozgi, 20:30 wyjscie; „karty” i „minuty” do wersji roboczych.
 - Do sprawdzenia po 24 h: wyświetlenia > 1000?, % po 5 s (cel ≥ 50%), % do końca (cel ≥ 20%), komentarze z numerem.
+- **Instagram @lekturywminute_ (od 3.12 22:40):** osobne posty tylko na IG (Reels, showReelOnFeed, isAiGenerated false), nadrabianie zaległych rolek po kolei seriami: 3 dziennie 11:00 / 15:30 / 20:00 (odstęp 4,5 h, inne godziny niż TikTok). Plan: 3.12 Lalka; 4.12 Lalka 2, Lalka koniec, Antygona; 5.12 Antygona 2, koniec, Pan Tadeusz; 6.12 PT 2, PT koniec, Zbrodnia; 7.12 Zbrodnia 2, 3, Wesele; 8.12 Wesele 2, 3, Dziady; 9.12 Dziady 2, Przedwiośnie 1, 2; 10.12 Przedwiośnie 3 (15:30). Od 10.12 IG dogania TikTok: nowe rolki planować od razu na tiktok + youtube + instagram.
