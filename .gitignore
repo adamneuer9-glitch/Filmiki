@@ -7,3 +7,7 @@ rolki/yt/_*
 rolki/ilustr/*_voice.mp4
 rolki/0212m/_*
 rolki/yt/_az/
+remotion/node_modules/
+remotion/public/*/c*_*.mp3
+remotion/public/src/
+remotion/public/music.mp3
