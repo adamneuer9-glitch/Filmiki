@@ -258,3 +258,10 @@ Popularne dźwięki z TikToka można dodać tylko ręcznie w aplikacji (Metricoo
 - Hook „Dlaczego…?/Chcesz…?" + porada traci widza w sekundach 3–8 (koniec hooka, początek wykładu). Najlepszy start z ilustrowanych miał „pokój" (konkretna sytuacja + ruch, 60% po 3 s).
 - NOWY FORMAT: relatable ADHD jako historyjka z licznikiem i puentą na końcu (ZACZĘTE/SKOŃCZONE, KARTY/POGODA, PLAN 5 min/MINĘŁO), 15–18 s, bez porad i bez sprzedaży w głosie. START tylko jako mała plakietka na ostatniej planszy; pytanie o liczbę w komentarzu. Kod: tools/reels_ilustr3.py.
 - Plan: 3.12 21:30 „pranie" (zamiast „kroki" → draft); 4.12 17:30 „karty", 20:30 „minuty" (zamiast „nagroda", „swiadek" → drafty). Miara sukcesu: ≥50% po 5 s i ≥15% do końca.
+
+### 3.12 wieczór: plan 5–8.12, filmy YT, algorytm
+- Nowe rolki: Dziady 1–2, Zbrodnia 2–3, Wesele 2–3, Przedwiośnie 1–3 (tools/lektury.py; teksty w tools/teksty_lektury.py; czasy słów: tools/align_words.py).
+- Filmy YT pełny ekran 16:9: YT_zbrodnia2min (5.12), YT_wesele2min (6.12), YT_lalka_3min_full (7.12, nowa miniatura lalka3min_miniatura.jpg), YT_przedwiosnie2min (8.12). Wszystkie o 16:30, miniatury z tools/yt_miniatura.py.
+- Tytuły YT pod wyszukiwanie: „<Lektura> – streszczenie w 2 minuty | fabuła, motywy, zakończenie | matura” (ludzie szukają „streszczenie”, „opracowanie”), rozdziały w opisie.
+- Algorytm YT (research 3.12): Shorts i długie filmy mają osobne rekomendacje; długie rankują po CTR miniatury × średnim czasie oglądania (retencja < 40% = słabo). Rytm: 1 długi film dziennie/kilka w tygodniu o stałej porze + Shorts codziennie. Pora: popołudnie 15–18 (uczniowie po szkole), najlepiej sprawdzić w YT Studio „Kiedy widzowie są na YouTube”.
+- Głosy na zapas (kredyty ElevenLabs kończą się ~6.12): Makbet 1–3, Dżuma 1–3, Kordian 1–3, Chłopi 1–3 (rolki/lektury/*_voice.mp3 + _words.json); sceny do napisania.
