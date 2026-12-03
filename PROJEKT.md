@@ -227,3 +227,6 @@ Popularne dźwięki z TikToka można dodać tylko ręcznie w aplikacji (Metricoo
 - Wniosek 3: „pokój" (krótki, jedno pytanie, bez triku) ma najlepsze obejrzenia do końca (13,1%). Wniosek: prostota i jedno relatable pytanie lepiej trzymają niż rozbudowane triki.
 - Wniosek 4: 0 komentarzy pod wszystkimi trzema. Pytanie na końcu nie generuje komentarzy. Sprawdza się to w rolkach START (1 komentarz pod „godzina").
 - Ostatnie rolki 2.12: „dwie" 683 wyśw. (7,4 s, 5,4% do końca), „godzina" 674 wyśw. (10,5 s, 3,9% do końca, 1 komentarz), deska 308 wyśw. po ok. 30 min (19,7% do końca, wczesny odczyt).
+
+### Lektury w minutę: 3.12 (cz. 2 serii)
+- 19:00 **Lalka cz. 2: 3 motywy** (hak: „Dlaczego Lalka tak się nazywa?”; motywy: miłość bez wzajemności, klasy, idealizm; tytuł: Izabela jak lalka, proces o lalkę, ludzie grają role), 22:30 **Antygona cz. 2: 3 motywy** (hak: „Kto w Antygonie naprawdę przegrywa?”; prawo boskie vs państwa, hybris Kreona, rodzina i lojalność). Obie na TikTok + YouTube Shorts, ok. 42 s, nowa scena co 4–7 s (`lektury.py lalka2`, `lektury.py antygona2`). Pytanie na końcu opisu konkretne („1, 2 czy 3?”, „Kreon czy Antygona?”), żeby wywołać komentarze. Odstęp tylko 3,5 h (zamówienie zrobione w ciągu dnia). Jutro (cz. 3): zakończenie wyjaśnione dla obu (kolejne po Panu Tadeuszu).
