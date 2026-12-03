@@ -107,10 +107,11 @@ def race(name, gap, title, badge, names, tracks, bubbles, counter, winner, finis
             elif moving:
                 a = math.sin(t * (9 + 9 * sp) + i)
                 sgn = 1 if dp > 0 else -1
-                pose = dict(torso=-0.12 * sgn * (1 + sp), la=0.8 * a, ra=-0.8 * a, lae=-0.5 * sgn, rae=-0.5 * sgn,
-                            ll=0.6 * a, rl=-0.6 * a, lle=0.5 * max(0, -a), rle=0.5 * max(0, a))
+                # pochylenie, łokcie i kolana zgodnie z kierunkiem ruchu (sgn), twarz patrzy w stronę biegu
+                pose = dict(torso=-0.14 * sgn * (1 + sp), la=0.8 * a, ra=-0.8 * a, lae=0.7 * sgn, rae=0.7 * sgn,
+                            ll=0.6 * a, rl=-0.6 * a, lle=-0.8 * sgn * max(0, -a * sgn), rle=-0.8 * sgn * max(0, a * sgn))
                 hx, hy, hr = stickman(d, x, hip - 3 * abs(a), S, col, pose)
-                face(d, hx, hy, hr, "ok" if sgn > 0 else "sad")
+                face(d, hx + sgn * hr * 0.3, hy, hr, "ok" if sgn > 0 else "sad")
             elif won:
                 j = 10 * abs(math.sin(t * 9))
                 hx, hy, hr = stickman(d, x, hip - j, S, GOLD, dict(la=math.pi - 0.5, ra=math.pi + 0.5))
