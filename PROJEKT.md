@@ -286,3 +286,10 @@ Popularne dźwięki z TikToka można dodać tylko ręcznie w aplikacji (Metricoo
 - Rolki: „mozgi” (4 mózgi, 1 zadanie, 7 dni; wygrywa Rozproszony minutę przed terminem; „Który to ty?”, 22,7 s) i „wyjscie” (Kto pierwszy wyjdzie z domu; Rozproszony 3 razy wraca, wygrywa Drzemka; „Po co wracasz?”, 24,1 s).
 - Kod: tools/reels_wyscig.py, pliki rolki/wyscig/. Plan 4.12: 17:30 mozgi, 20:30 wyjscie; „karty” i „minuty” do wersji roboczych.
 - Do sprawdzenia po 24 h: wyświetlenia > 1000?, % po 5 s (cel ≥ 50%), % do końca (cel ≥ 20%), komentarze z numerem.
+
+## Kontrola „Licznik / Obstaw” z 2.12 (odczyt 3.12 ok. 22:30)
+- Z trzech rolek wyszła tylko deska (2.12 21:00); podium i morsowanie zostały w wersjach roboczych, więc nie ma ich wyników.
+- Deska: 736 wyśw., śr. 12,7 s, 25,8% do końca, 14 polubień, 1 komentarz, +1 obserwujący.
+- Ilustrowane 1.12 (pokój, termin, zaraz): 685 / 713 / 725 wyśw., śr. 8,5–10,3 s, 8–13% do końca, 18–39 polubień, 0 komentarzy.
+- Wniosek: zasięg ten sam (ok. 680–740, pula startowa), ale deska trzyma widza 2–3 razy lepiej do końca. Ilustrowane zbierają więcej polubień. Sama retencja deski nie wystarczyła do wyjścia z puli, więc format wyścigu z 4.12 jest testem, nie pewniakiem.
+- Wczesne odczyty 3.12: telefon 206 wyśw. (5,1% do końca), pranie 88 wyśw. po ok. 1 h (14,9% do końca).
