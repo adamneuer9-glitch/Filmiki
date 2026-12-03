@@ -230,3 +230,7 @@ Popularne dźwięki z TikToka można dodać tylko ręcznie w aplikacji (Metricoo
 
 ### Lektury w minutę: 3.12 (cz. 2 serii)
 - 19:00 **Lalka cz. 2: 3 motywy** (hak: „Dlaczego Lalka tak się nazywa?”; motywy: miłość bez wzajemności, klasy, idealizm; tytuł: Izabela jak lalka, proces o lalkę, ludzie grają role), 22:30 **Antygona cz. 2: 3 motywy** (hak: „Kto w Antygonie naprawdę przegrywa?”; prawo boskie vs państwa, hybris Kreona, rodzina i lojalność). Obie na TikTok + YouTube Shorts, ok. 42 s, nowa scena co 4–7 s (`lektury.py lalka2`, `lektury.py antygona2`). Pytanie na końcu opisu konkretne („1, 2 czy 3?”, „Kreon czy Antygona?”), żeby wywołać komentarze. Odstęp tylko 3,5 h (zamówienie zrobione w ciągu dnia). Jutro (cz. 3): zakończenie wyjaśnione dla obu (kolejne po Panu Tadeuszu).
+
+### GłódSukcesu: plan 3-4.12 (START, jeden trik na rolkę, ~22 s)
+- 3.12: 19:30 „telefon" (telefon do drugiego pokoju na 25 min), 21:30 „kroki" (zadanie na 3 części po 10 min). 4.12: 17:30 „nagroda" (20 min pracy, potem kawa), 20:30 „swiadek" (sztuczny termin). Wszystkie auto, isAigc false, CTA „Napisz START", „to nie diagnoza".
+- Skrócone do ok. 22 s (wniosek z analizy: hity miały 23–27 s). Kod: tools/reels_ilustr2.py, pliki rolki/ilustr/{telefon,kroki,nagroda,swiadek}_final.mp4. Deska z 2.12 i deska/podium/morsowanie bez zmian (podium i mors w draftach).
