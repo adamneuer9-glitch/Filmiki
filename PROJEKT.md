@@ -262,3 +262,27 @@ Popularne dźwięki z TikToka można dodać tylko ręcznie w aplikacji (Metricoo
 4. Silnik `tools/reels_0412n.py` (n1–n6), rolki w `rolki/0412n/`.
 5. Plan: 4.12 N1 zgadnij sweter (12:30), N2 oszuści (17:00), N3 ogłoszenie (20:30); 5.12 N4 zgadnij kurtka, N6 literówki, N5 rozmiar. YouTube Shorts po 2 dziennie (13:30, 19:00). Stare rolki V21–V23 i NF cz.3 przeniesione do wersji roboczych (nie usunięte).
 **Kryterium oceny (6.12):** ≥ 2 tys. wyśw. średnio na rolkę i komentarze pod „Zgadnij cenę”; jeśli zgadywanie zadziała, robić je 1×/dzień.
+- 3.12 wieczór, POPRAWKA (uwaga właściciela): filmy YT mają być na PEŁNY EKRAN 16:9, nie pionowa rolka z czarnymi pasami. yt_film.py: scena z ludzikami 1080×1080 z lewej (wycinek y 260–1340 rolki, bez skalowania), prawa kolumna: tytuł, rozdział, notatka, napisy w żółtej ramce. Miniatury tylko z tools/yt_miniatura.py (styl Lalki: postacie, hak, kolor; „sam tekst na ciemnym tle” = nikt nie klika).
+- Antygona 2 min: stara wersja (pasy) wyszła 20:45; poprawiona zaplanowana 3.12 21:30 – starą właściciel usuwa w YT Studio. Pan Tadeusz 2 min (4.12 15:45) podmieniony na wersję pełnoekranową.
+
+## GłódSukcesu: DIAGNOZA z krzywych retencji (3.12) i nowy format „Rozproszony mózg ma jedno zadanie"
+- Każdy film dostaje ten sam pułap ok. 680–740 wyśw. (pierwsza pula testowa TikToka) i jej nie przechodzi. Temat nie zmienia pułapu, decyduje retencja.
+- Hity (drążek 27.11, cel 29.11) i deska 2.12: po 5 s zostaje 50–59%, krzywa potem płaska, na końcu 20–23% (wynik nieznany do końca). Ilustrowane porady: po 5 s zostaje 35–38%, potem ciągły spadek, na końcu 4–9%.
+- Zapowiedź sprzedażowa w głosie zabija końcówkę: „telefon" 14% w 16. s → 3% w 20. s; to samo w rolkach „link w bio" 28.11 (19% → 3%). Rolki START mają przez to 2–5% obejrzeń do końca (gorzej niż ADHD z 1.12: 8–13%).
+- Hook „Dlaczego…?/Chcesz…?" + porada traci widza w sekundach 3–8 (koniec hooka, początek wykładu). Najlepszy start z ilustrowanych miał „pokój" (konkretna sytuacja + ruch, 60% po 3 s).
+- NOWY FORMAT: relatable ADHD jako historyjka z licznikiem i puentą na końcu (ZACZĘTE/SKOŃCZONE, KARTY/POGODA, PLAN 5 min/MINĘŁO), 15–18 s, bez porad i bez sprzedaży w głosie. START tylko jako mała plakietka na ostatniej planszy; pytanie o liczbę w komentarzu. Kod: tools/reels_ilustr3.py.
+- Plan: 3.12 21:30 „pranie" (zamiast „kroki" → draft); 4.12 17:30 „karty", 20:30 „minuty" (zamiast „nagroda", „swiadek" → drafty). Miara sukcesu: ≥50% po 5 s i ≥15% do końca.
+
+### 3.12 wieczór: plan 5–8.12, filmy YT, algorytm
+- Nowe rolki: Dziady 1–2, Zbrodnia 2–3, Wesele 2–3, Przedwiośnie 1–3 (tools/lektury.py; teksty w tools/teksty_lektury.py; czasy słów: tools/align_words.py).
+- Filmy YT pełny ekran 16:9: YT_zbrodnia2min (5.12), YT_wesele2min (6.12), YT_lalka_3min_full (7.12, nowa miniatura lalka3min_miniatura.jpg), YT_przedwiosnie2min (8.12). Wszystkie o 16:30, miniatury z tools/yt_miniatura.py.
+- Tytuły YT pod wyszukiwanie: „<Lektura> – streszczenie w 2 minuty | fabuła, motywy, zakończenie | matura” (ludzie szukają „streszczenie”, „opracowanie”), rozdziały w opisie.
+- Algorytm YT (research 3.12): Shorts i długie filmy mają osobne rekomendacje; długie rankują po CTR miniatury × średnim czasie oglądania (retencja < 40% = słabo). Rytm: 1 długi film dziennie/kilka w tygodniu o stałej porze + Shorts codziennie. Pora: popołudnie 15–18 (uczniowie po szkole), najlepiej sprawdzić w YT Studio „Kiedy widzowie są na YouTube”.
+- Głosy na zapas (kredyty ElevenLabs kończą się ~6.12): Makbet 1–3, Dżuma 1–3, Kordian 1–3, Chłopi 1–3 (rolki/lektury/*_voice.mp3 + _words.json); sceny do napisania.
+
+## Format „WYŚCIG / OBSTAW” (4.12), próba przebicia 1000 wyświetleń
+- Powód: ilustrowane porady stoją na ok. 680–740 wyśw. i 4–9% obejrzeń do końca. Hity (drążek, cel, deska) miały zakład, numery, licznik i wynik nieznany do końca.
+- Nowy format łączy mechanikę hitów z tematem rozproszonego mózgu: ciemne tło, 4 tory, 4 typy ludzi, dymki z wymówkami, licznik (dni / godzina), phonk na pełnej głośności w środku, lektor tylko na start i na wynik. Zero sprzedaży w filmie, pytanie do komentarzy na końcu, „to nie diagnoza” w opisie.
+- Rolki: „mozgi” (4 mózgi, 1 zadanie, 7 dni; wygrywa Rozproszony minutę przed terminem; „Który to ty?”, 22,7 s) i „wyjscie” (Kto pierwszy wyjdzie z domu; Rozproszony 3 razy wraca, wygrywa Drzemka; „Po co wracasz?”, 24,1 s).
+- Kod: tools/reels_wyscig.py, pliki rolki/wyscig/. Plan 4.12: 17:30 mozgi, 20:30 wyjscie; „karty” i „minuty” do wersji roboczych.
+- Do sprawdzenia po 24 h: wyświetlenia > 1000?, % po 5 s (cel ≥ 50%), % do końca (cel ≥ 20%), komentarze z numerem.
