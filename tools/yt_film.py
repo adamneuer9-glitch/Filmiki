@@ -17,16 +17,21 @@ total = sum(ds)
 OUTRO = 6.0
 
 def panel(i):
+    # prawa kolumna 1080..1920 (840 px): tytuł filmu, rozdział, notatka; napisy wklejane z rolki niżej
     im = Image.new("RGBA", (1920, 1080), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.text((60, 300), f"CZĘŚĆ {i+1}/{len(parts)}", font=font(40, True), fill=GR)
-    t = parts[i][1]; f = 84
-    while d.textlength(t, font=font(f, True)) > 520 and f > 40: f -= 4
-    d.text((60, 370), t, font=font(f, True), fill=YEL)
-    d.text((60, 120), title.upper(), font=font(36, True), fill=WH)
-    d.rounded_rectangle([1370, 300, 1870, 800], radius=30, fill=(34, 30, 52, 235), outline=YEL, width=5)
-    d.text((1400, 330), "NOTATKA", font=font(40, True), fill=YEL)
+    X = 1120
+    d.rounded_rectangle([X, 50, X + d.textlength(title.upper(), font=font(34, True)) + 32, 104], radius=10, fill=YEL)
+    d.text((X + 16, 58), title.upper(), font=font(34, True), fill=(14, 12, 22))
+    d.text((X, 150), f"CZĘŚĆ {i+1}/{len(parts)}", font=font(38, True), fill=GR)
+    t = parts[i][1]; f = 92
+    while d.textlength(t, font=font(f, True)) > 760 and f > 40: f -= 4
+    d.text((X, 200), t, font=font(f, True), fill=YEL, stroke_width=4, stroke_fill=(10, 10, 16))
+    d.rounded_rectangle([X, 340, 1880, 760], radius=28, fill=(34, 30, 52, 230), outline=YEL, width=5)
+    d.text((X + 30, 365), "NOTATKA NA MATURĘ", font=font(36, True), fill=YEL)
     for k, n in enumerate(parts[i][2].split(";")):
-        d.text((1400, 410 + k * 80), "• " + n, font=font(34), fill=WH)
+        nf = 40
+        while d.textlength("• " + n, font=font(nf)) > 690 and nf > 26: nf -= 2
+        d.text((X + 30, 440 + k * 95), "• " + n, font=font(nf), fill=WH)
     return im
 for i in range(len(parts)): panel(i).save(f"{SC}/{slug}_p{i}.png")
 # outro
@@ -46,14 +51,20 @@ d.text((70, 470), sub, font=font(64, True), fill=WH)
 d.rounded_rectangle([70, 590, 520, 665], radius=36, fill=YEL); d.text((295, 628), "FABUŁA · MOTYWY · KONIEC", font=font(26, True), fill=(18, 16, 28), anchor="mm")
 t.save(f"{OUT}/{slug}_miniatura.jpg", quality=92)
 
+import lektury
+lektury.grad().crop((990, 260, 1080, 1340)).resize((840, 1080)).save(f"{SC}/{slug}_rbg.png")
 inputs = []; fc = []
 for i, p in enumerate(parts): inputs += ["-i", f"/home/user/Filmiki/rolki/lektury/{p[0]}"]
 n = len(parts)
+RBG = 2 * n + 2
 fc.append("".join(f"[{i}:v][{i}:a]" for i in range(n)) + f"concat=n={n}:v=1:a=1[v][a]")
-fc.append("[v]split[v1][v2]")
-fc.append("[v1]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,boxblur=40:10,eq=brightness=-0.25[bg]")
-fc.append("[v2]scale=608:1080[fg]")
-fc.append("[bg][fg]overlay=656:0[base]")
+fc.append("[v]split=2[v1][v3]")
+fc.append("[v1]crop=1080:1080:0:260[left]")           # scena z ludzikami, bez skalowania
+fc.append("[v3]crop=900:130:10:1335,scale=760:110,pad=780:130:10:10:color=0x18162A,drawbox=x=0:y=0:w=iw:h=ih:color=0xFFD646@1:t=4[cap]")    # napisy słowo po słowie
+fc.append("color=c=black:s=1920x1080:r=30[cv]")
+fc.append("[cv][left]overlay=0:0:shortest=1[c1]")
+fc.append(f"[c1][{RBG}:v]overlay=1080:0:shortest=1[c2]")
+fc.append("[c2][cap]overlay=1120:810[base]")
 last = "base"
 for i in range(n):
     inputs += ["-loop", "1", "-i", f"{SC}/{slug}_p{i}.png"]
@@ -62,6 +73,7 @@ fc.append(f"[{last}]drawbox=x=0:y=1068:w='1920*t/{total:.2f}':h=12:color=0xFFD64
 # outro
 inputs += ["-loop", "1", "-t", str(OUTRO), "-i", f"{SC}/{slug}_outro.png", "-f", "lavfi", "-t", str(OUTRO), "-i", "anullsrc=r=44100:cl=mono"]
 oi = n + n
+inputs += ["-loop", "1", "-i", f"{SC}/{slug}_rbg.png"]
 fc.append(f"[vo]fps=30,format=yuv420p[vf];[{oi}:v]fps=30,format=yuv420p,setsar=1[ov];[a]aresample=44100,aformat=channel_layouts=mono[af];[{oi+1}:a]aformat=channel_layouts=mono[oa]")
 fc.append("[vf][af][ov][oa]concat=n=2:v=1:a=1[V][A]")
 subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(fc), "-map", "[V]", "-map", "[A]",
