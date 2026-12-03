@@ -879,12 +879,200 @@ def antygona(ws, dur):
     return draw
 
 
+# ================================================================ LALKA cz.2: 3 motywy (hak: dlaczego Lalka nazywa się Lalka?)
+def lalka2(ws, dur):
+    bg = grad()
+    WOK, IZA, ARY, KUP = (236, 236, 244), (255, 170, 205), (200, 170, 255), (255, 200, 110)
+
+    def num(d, t, t0, n, title):
+        k = ease((t - t0) / 0.25)
+        d.rounded_rectangle([70, 380, 250, 520], radius=30, fill=YEL)
+        d.text((160, 450), str(n), font=font(int(120 * (0.8 + 0.2 * k))), fill=(18, 16, 28), anchor="mm")
+        fs = 70
+        while d.textlength(title, font=font(fs)) > 570 and fs > 30:
+            fs -= 2
+        d.text((280, 450), title, font=font(fs), fill=WHITE, anchor="lm", stroke_width=4, stroke_fill=(10, 10, 16))
+
+    def doll(d, x, y, s=1.0):
+        d.ellipse([x - 40 * s, y - 40 * s, x + 40 * s, y + 40 * s], fill=(255, 220, 200))
+        d.polygon([(x - 50 * s, y + 30 * s), (x + 50 * s, y + 30 * s), (x + 70 * s, y + 170 * s), (x - 70 * s, y + 170 * s)], fill=(235, 120, 170))
+        for sx in (-1, 1):
+            d.line([(x + sx * 20 * s, y - 40 * s), (x + sx * 20 * s, y - 120 * s)], fill=(200, 200, 210), width=3)
+        d.line([(x - 20 * s, y - 120 * s), (x + 20 * s, y - 120 * s)], fill=(200, 200, 210), width=6)
+
+    def s_hook(d, t, t0):
+        d.text((CX, 440), "DLACZEGO", font=font(100), fill=YEL, anchor="mm", stroke_width=5, stroke_fill=(10, 10, 16))
+        d.text((CX, 560), "„LALKA” TAK SIĘ", font=font(88), fill=WHITE, anchor="mm", stroke_width=5, stroke_fill=(10, 10, 16))
+        d.text((CX, 660), "NAZYWA?", font=font(100), fill=(255, 100, 100), anchor="mm", stroke_width=5, stroke_fill=(10, 10, 16))
+        doll(d, CX, 880 + 10 * math.sin(t * 5), 1.0)
+        d.text((CX + 170, 900), "?", font=font(150), fill=(235, 90, 90), anchor="mm")
+
+    def s_m1(d, t, t0):
+        num(d, t, t0, 1, "MIŁOŚĆ BEZ WZAJEMNOŚCI")
+        person(d, 230, t, "WOKULSKI", WOK, pose=dict(ra=-1.5))
+        person(d, 650, t, "IZABELA", IZA, ncol=IZA, pose=dict(torso=0.05))
+        heart(d, 340 + 6 * math.sin(t * 8), 860, 40)
+        if t - t0 > 2.0:
+            d.rounded_rectangle([480, 640, 840, 720], radius=24, fill=(250, 250, 252))
+            d.text((660, 680), "„kupiec…”", font=font(46), fill=(40, 30, 40), anchor="mm")
+
+    def s_m2(d, t, t0):
+        num(d, t, t0, 2, "KLASY")
+        d.rectangle([60, 1000, 860, 1030], fill=(70, 66, 96))
+        person(d, 230, t, "WOKULSKI · kupiec", KUP, ncol=KUP, y=1050, s=0.9, pose=dict(ra=-1.4))
+        person(d, 640, t, "ARYSTOKRACJA", ARY, ncol=ARY, y=830 + 10 * math.sin(t * 3), s=0.9)
+        if t - t0 > 1.5:
+            d.text((230, 700), "$$$", font=font(70), fill=YEL, anchor="mm")
+            d.text((CX, 900), "↑ z góry", font=font(40), fill=(200, 200, 220), anchor="mm")
+
+    def s_m3(d, t, t0):
+        num(d, t, t0, 3, "IDEALIZM")
+        person(d, 300, t, "WOKULSKI", WOK, pose=dict(ra=-2.4, la=0.5))
+        d.text((600, 760), "ROMANTYK", font=font(60), fill=(255, 150, 190), anchor="mm")
+        d.text((600, 860), "w świecie", font=font(44), fill=WHITE, anchor="mm")
+        d.text((600, 940), "POZYTYWISTÓW", font=font(54), fill=(150, 210, 255), anchor="mm")
+        sh = 8 * math.sin(t * 20) if t - t0 > 3.0 else 0
+        d.line([(120 + sh, 1180), (180, 1250)], fill=(230, 70, 90), width=6)
+
+    def s_tytul(d, t, t0):
+        note(d, "TYTUŁ: 3 tropy", 480, 70, YEL)
+        k = int((t - t0) / 1.6)
+        if k >= 0:
+            doll(d, 230, 720, 1.0)
+            label(d, 230, 1000, "Izabela, piękna i chłodna", IZA, 30)
+        if k >= 1:
+            d.rounded_rectangle([420, 620, 700, 800], radius=16, fill=(110, 80, 60))
+            label(d, 560, 850, "proces o lalkę", WHITE, 30)
+        if k >= 2:
+            for i, x in enumerate((730, 800, 860)):
+                d.line([(x, 560), (x, 640)], fill=(200, 200, 210), width=3)
+                person(d, x, t + i, "", (200, 200, 215), s=0.35, y=770, pose=dict(la=1.6, ra=-1.6))
+            label(d, 790, 880, "ludzie grają role", WHITE, 28)
+
+    def s_mat(d, t, t0):
+        d.rounded_rectangle([70, 520, 850, 1200], radius=40, fill=(34, 30, 52), outline=YEL, width=6)
+        d.text((CX, 600), "NA MATURĘ — 3 SŁOWA:", font=font(46), fill=YEL, anchor="mm")
+        for i, wd in enumerate(["miłość", "klasy", "idealizm"]):
+            if t - t0 > 0.4 * i:
+                d.text((CX, 760 + i * 130), wd.upper(), font=font(96), fill=WHITE, anchor="mm")
+
+    def s_cta(d, t, t0):
+        d.text((CX, 600), "ZAPISZ", font=font(110), fill=YEL, anchor="mm", stroke_width=5, stroke_fill=(10, 10, 16))
+        d.text((CX, 720), "przed sprawdzianem", font=font(56), fill=WHITE, anchor="mm")
+        d.text((CX, 900), "Obserwuj:", font=font(46), fill=(200, 200, 220), anchor="mm")
+        d.text((CX, 980), "jutro zakończenie wyjaśnione", font=font(48), fill=WHITE, anchor="mm")
+
+    pick = scenes(ws, [("", 1, s_hook), ("pierwszy", 1, s_m1), ("drugi", 1, s_m2), ("trzeci", 1, s_m3),
+                       ("tytul", 1, s_tytul), ("mature", 1, s_mat), ("Zapisz", 1, s_cta)])
+
+    def draw(t, r):
+        img = bg.copy()
+        d = ImageDraw.Draw(img)
+        d.text((CX, 330), "LALKA cz. 2 · motywy", font=font(32, True), fill=(170, 166, 200), anchor="mm")
+        fn, t0 = pick(t)
+        fn(d, t, t0)
+        caption(img, ws, t)
+        return img
+    return draw
+
+
+# ================================================================ ANTYGONA cz.2: 3 motywy (hak: kto naprawdę przegrywa?)
+def antygona2(ws, dur):
+    bg = grad()
+    ANT, KRE, HAJ, TEJ, POL = (255, 190, 215), (255, 120, 110), (140, 210, 255), (200, 200, 150), (180, 180, 190)
+
+    def num(d, t, t0, n, title):
+        k = ease((t - t0) / 0.25)
+        d.rounded_rectangle([70, 380, 250, 520], radius=30, fill=YEL)
+        d.text((160, 450), str(n), font=font(int(120 * (0.8 + 0.2 * k))), fill=(18, 16, 28), anchor="mm")
+        fs = 70
+        while d.textlength(title, font=font(fs)) > 570 and fs > 30:
+            fs -= 2
+        d.text((280, 450), title, font=font(fs), fill=WHITE, anchor="lm", stroke_width=4, stroke_fill=(10, 10, 16))
+
+    def crown(d, x, y):
+        d.polygon([(x - 40, y), (x - 40, y - 40), (x - 20, y - 15), (x, y - 50), (x + 20, y - 15), (x + 40, y - 40), (x + 40, y)], fill=(255, 205, 60))
+
+    def s_hook(d, t, t0):
+        d.text((CX, 440), "KTO W ANTYGONIE", font=font(78), fill=YEL, anchor="mm", stroke_width=5, stroke_fill=(10, 10, 16))
+        d.text((CX, 560), "NAPRAWDĘ", font=font(96), fill=WHITE, anchor="mm", stroke_width=5, stroke_fill=(10, 10, 16))
+        d.text((CX, 670), "PRZEGRYWA?", font=font(100), fill=(255, 100, 100), anchor="mm", stroke_width=5, stroke_fill=(10, 10, 16))
+        person(d, 280, t, "ANTYGONA", ANT, ncol=ANT, y=1100, s=0.9)
+        person(d, 640, t, "KREON", KRE, ncol=KRE, y=1100, s=0.9)
+        crown(d, 640, 840)
+        d.text((460, 900 + 8 * math.sin(t * 6)), "?", font=font(150), fill=(235, 90, 90), anchor="mm")
+
+    def s_m1(d, t, t0):
+        num(d, t, t0, 1, "PRAWO BOSKIE vs PAŃSTWA")
+        person(d, 220, t, "ANTYGONA", ANT, ncol=ANT, s=0.9, y=1120, pose=dict(ra=-2.2))
+        d.text((220, 740), "bogowie", font=font(54), fill=(150, 210, 255), anchor="mm")
+        person(d, 680, t, "KREON", KRE, ncol=KRE, s=0.9, y=1120, pose=dict(la=1.8))
+        crown(d, 680, 840)
+        d.text((680, 740), "zakaz", font=font(54), fill=(255, 150, 120), anchor="mm")
+        d.line([(460, 760), (460, 1200)], fill=(120, 116, 150), width=6)
+        person(d, 460, t, "", POL, s=0.5, y=1230, pose=dict(torso=math.pi / 2))
+
+    def s_m2(d, t, t0):
+        num(d, t, t0, 2, "DUMA (HYBRIS)")
+        person(d, 460, t, "KREON", KRE, ncol=KRE, pose=dict(ra=-2.5, la=2.5))
+        crown(d, 460, 770)
+        k = int((t - t0) / 1.3)
+        for i, (n, c, x) in enumerate([("SYN", HAJ, 130), ("WRÓŻBITA", TEJ, 790)]):
+            if i <= k:
+                person(d, x, t, n, c, ncol=c, s=0.6, y=1200, pose=dict(ra=-1.3) if x < 460 else dict(la=1.3))
+                d.text((x + (150 if x < 460 else -150), 1000), "NIE!", font=font(60), fill=(255, 100, 100), anchor="mm")
+
+    def s_m3(d, t, t0):
+        num(d, t, t0, 3, "RODZINA I LOJALNOŚĆ")
+        person(d, 300, t, "ANTYGONA", ANT, ncol=ANT, y=1050, pose=dict(torso=0.4))
+        person(d, 640, t, "POLINIK", POL, ncol=POL, y=1230, pose=dict(torso=math.pi / 2))
+        heart(d, 470 + 6 * math.sin(t * 8), 800, 40)
+
+    def s_koniec(d, t, t0):
+        note(d, "Kreon traci syna i żonę", 500, 52, (255, 150, 140))
+        person(d, CX, t, "KREON", KRE, ncol=KRE, pose=dict(la=0.6, ra=-0.6, torso=0.25))
+        d.polygon([(CX + 90, 1240), (CX + 90, 1210), (CX + 110, 1228), (CX + 130, 1200), (CX + 150, 1228), (CX + 170, 1210), (CX + 170, 1240)], fill=(255, 205, 60))
+
+    def s_pamiec(d, t, t0):
+        note(d, "Antygona zostaje w pamięci jako ta, która nie ustąpiła", 500, 44, ANT)
+        person(d, CX, t, "ANTYGONA", ANT, ncol=ANT, pose=dict(ra=-2.6, la=2.6))
+        for i in range(12):
+            a = i * math.pi / 6 + t
+            d.line([(CX + 200 * math.cos(a), 800 + 200 * math.sin(a)), (CX + 250 * math.cos(a), 800 + 250 * math.sin(a))], fill=(255, 214, 120), width=6)
+
+    def s_mat(d, t, t0):
+        d.rounded_rectangle([70, 520, 850, 1200], radius=40, fill=(34, 30, 52), outline=YEL, width=6)
+        d.text((CX, 600), "NA MATURĘ — 3 HASŁA:", font=font(46), fill=YEL, anchor="mm")
+        for i, wd in enumerate(["prawo boskie", "hybris", "rodzina"]):
+            if t - t0 > 0.4 * i:
+                d.text((CX, 760 + i * 130), wd.upper(), font=font(80), fill=WHITE, anchor="mm")
+
+    def s_cta(d, t, t0):
+        d.text((CX, 600), "ZAPISZ", font=font(110), fill=YEL, anchor="mm", stroke_width=5, stroke_fill=(10, 10, 16))
+        d.text((CX, 720), "przed sprawdzianem", font=font(56), fill=WHITE, anchor="mm")
+        d.text((CX, 900), "Obserwuj:", font=font(46), fill=(200, 200, 220), anchor="mm")
+        d.text((CX, 980), "jutro zakończenie wyjaśnione", font=font(48), fill=WHITE, anchor="mm")
+
+    pick = scenes(ws, [("", 1, s_hook), ("pierwszy", 1, s_m1), ("drugi", 1, s_m2), ("trzeci", 1, s_m3),
+                       ("Koncu", 1, s_koniec), ("pamieci", 1, s_pamiec), ("mature", 1, s_mat), ("Zapisz", 1, s_cta)])
+
+    def draw(t, r):
+        img = bg.copy()
+        d = ImageDraw.Draw(img)
+        d.text((CX, 330), "ANTYGONA cz. 2 · motywy", font=font(32, True), fill=(170, 166, 200), anchor="mm")
+        fn, t0 = pick(t)
+        fn(d, t, t0)
+        caption(img, ws, t)
+        return img
+    return draw
+
+
 if __name__ == "__main__":
     name = sys.argv[1]
     voice = f"{OUT}/{name}_voice.mp3"
     ws = words(voice)
     dur = ws[-1][2] + 0.3
-    draw = {"lalka": lalka, "zbrodnia": zbrodnia, "wesele": wesele, "pantadeusz": pantadeusz, "pantadeusz2": pantadeusz2, "antygona": antygona}[name](ws, dur)
+    draw = {"lalka": lalka, "zbrodnia": zbrodnia, "wesele": wesele, "pantadeusz": pantadeusz, "pantadeusz2": pantadeusz2, "antygona": antygona, "lalka2": lalka2, "antygona2": antygona2}[name](ws, dur)
     if len(sys.argv) > 2 and sys.argv[2] == "still":
         ts = [float(x) for x in sys.argv[3:]]
         sheet = Image.new("RGB", (270 * len(ts), 480))
