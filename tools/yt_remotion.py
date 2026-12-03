@@ -51,7 +51,8 @@ def prep_sources():
         shutil.copy(f"{ROOT}/rolki/muzyka/lofi_vs_1.mp3", f"{PUB}/music.mp3")
 
 
-def V(n): return {"src": f"src/{n}.mp4", "kind": "video"}
+def V(n):
+    return {"src": f"src/{n}.mp4", "kind": "video", "dur": SOURCES[n][2] - SOURCES[n][1]}
 def I(n): return {"src": f"src/{n}.png", "kind": "image"}
 
 

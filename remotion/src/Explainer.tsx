@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, OffthreadVideo, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, OffthreadVideo, Img, Loop, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import '@fontsource/anton/index.css';
 import '@fontsource/inter/800.css';
 import '@fontsource/inter/600.css';
@@ -11,7 +11,7 @@ Promise.all(['104px Anton', '800 40px Inter', '600 34px Inter'].map((f) => docum
 
 // Jedno zdanie lektora: plik audio, start i koniec w sekundach, punkt na ekranie (opcjonalnie)
 type Line = {audio: string; start: number; end: number; text: string; point?: string};
-type Chapter = {title: [string, string]; color: string; start: number; end: number; media: {src: string; kind: 'video' | 'image'}[]; lines: Line[]};
+type Chapter = {title: [string, string]; color: string; start: number; end: number; media: {src: string; kind: 'video' | 'image'; dur?: number}[]; lines: Line[]};
 export type Props = {chapters: Chapter[]; total: number; music?: string; handle: string; intro: [string, string]};
 
 export const explainerSchemaDefaults: Props = {chapters: [], total: 10, handle: '@vint3dziaarzz', intro: ['', '']};
@@ -31,7 +31,9 @@ const Phone: React.FC<{media: Chapter['media']; dur: number}> = ({media, dur}) =
       border: '9px solid #2a2a30', boxShadow: '0 30px 80px rgba(0,0,0,.7)', transform: `translateY(${(1 - enter) * 80}px) rotate(${(1 - enter) * 3}deg)`, opacity: enter}}>
       <div style={{width: '100%', height: '100%', transform: `scale(${zoom})`}}>
         {m.kind === 'video'
-          ? <OffthreadVideo src={staticFile(m.src)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+          ? <Sequence from={idx * per} layout="none"><Loop durationInFrames={Math.max(1, Math.floor((m.dur ?? 4) * fps) - 2)} layout="none">
+              <OffthreadVideo src={staticFile(m.src)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+            </Loop></Sequence>
           : <Img src={staticFile(m.src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top'}} />}
       </div>
     </div>
@@ -43,7 +45,7 @@ const Backdrop: React.FC<{media: Chapter['media']}> = ({media}) => {
   return (
     <AbsoluteFill style={{filter: 'blur(40px) brightness(0.32) saturate(1.2)', transform: 'scale(1.2)'}}>
       {m.kind === 'video'
-        ? <OffthreadVideo src={staticFile(m.src)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+        ? <Loop durationInFrames={Math.max(1, Math.floor((m.dur ?? 4) * 30) - 2)} layout="none"><OffthreadVideo src={staticFile(m.src)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} /></Loop>
         : <Img src={staticFile(m.src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />}
     </AbsoluteFill>
   );
