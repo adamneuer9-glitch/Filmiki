@@ -70,8 +70,19 @@ def tts(text, path):
     req = urllib.request.Request("https://eastus.tts.speech.microsoft.com/cognitiveservices/v1", data=ssml, method="POST", headers={
         "Ocp-Apim-Subscription-Key": "proxy-injected", "Content-Type": "application/ssml+xml",
         "X-Microsoft-OutputFormat": "audio-24khz-96kbitrate-mono-mp3", "User-Agent": "filmiki"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        open(path, "wb").write(r.read())
+    import time
+    from urllib.error import HTTPError
+    for k in range(12):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                open(path, "wb").write(r.read())
+            time.sleep(1.5)
+            return
+        except HTTPError as e:
+            if e.code != 429:
+                raise
+            time.sleep(5 + 5 * k)
+    raise RuntimeError("Azure TTS: limit 429")
 
 
 def dur(p):
