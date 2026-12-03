@@ -248,6 +248,20 @@ Popularne dźwięki z TikToka można dodać tylko ręcznie w aplikacji (Metricoo
 - Plan 4.12 (TikTok + YT Shorts): 13:30 Lalka-zakończenie, 18:00 Antygona-zakończenie, 22:30 Pan Tadeusz-zakończenie. Opisy: hak + „Zapisz przed sprawdzianem” + pytanie + hashtagi; Lalka i Antygona z dopiskiem 116 123.
 - Filmy YouTube 16:9 (tools/yt_film.py: sklejka fabuła + motywy + zakończenie, panel rozdziałów/notatki, pasek postępu, outro 6 s, miniatura 1280×720): `YT_antygona2min` (3.12, 20:45) i `YT_pantadeusz2min` (4.12, 15:45), rozdziały 0:00 / 0:45 / 1:27 w opisie, videoThumbnailUrl ustawiony (może nie zadziałać, jeśli kanał niezweryfikowany).
 - Do sprawdzenia po 24/48 h: wyświetlenia zakończeń vs fabuła/motywy; czy film 2 min przyciąga subskrypcje.
+
+## Diagnoza „odgrzewane kotlety” i nowe formaty (3.12 wieczór)
+**Dane TikTok (Windsor, rolki VintedTips od 28.11):**
+- Hity: North Face za 76 zł z zagranicy (29.11) **103,6 tys.** wyśw., +397 obs.; literówka 260 zł (28.11) **26,9 tys.**, +61 obs.
+- Średnie 2–4 tys.: blokady/portfel (temat zakazany od 29.11), DAC7, „2 zdjęcia przy wysyłce” (sprzedający, 2,4 tys., 18% do końca), „okazje znikają w 3 minuty” (2,1 tys.).
+- Od 30.11 **11 rolek z rzędu w tym samym schemacie** „Kupiłem marka za X zł + słowa po obcemu” (NF cz.2, RL, Peak, botki, bomber, tnf, dziecięca, RL Finlandia, sort, torebka): **646–1 033 wyśw.**, 0–8 obs., niezależnie od montażu (v1, v2, 18–25 s).
+**Wniosek:** to nie montaż, tylko temat. Ten sam pomysł powtórzony 11 razy: widzowie już go znają (nie zatrzymują się), a TikTok nie wypuszcza go poza pierwszą paczkę. Hity były „nowym odkryciem” (pierwszy raz słowa po obcemu, pierwszy raz literówka).
+**Zmiany (od 4.12):**
+1. Format „słowa po obcemu” wstrzymany co najmniej na tydzień (wraca najwyżej 1×/tydz., z nową kategorią).
+2. Każdy dzień = 3 różne formaty: interaktywny („Zgadnij cenę” z odliczaniem 3-2-1 i odsłoną na prawdziwym zamówieniu: komentarze + oglądanie do końca), bezpieczeństwo kupującego (oszuści, czerwone flagi), poradnik dla sprzedających / rozmiary / literówki.
+3. Kolejne rolki z jednego zamówienia nie częściej niż co 7 dni.
+4. Silnik `tools/reels_0412n.py` (n1–n6), rolki w `rolki/0412n/`.
+5. Plan: 4.12 N1 zgadnij sweter (12:30), N2 oszuści (17:00), N3 ogłoszenie (20:30); 5.12 N4 zgadnij kurtka, N6 literówki, N5 rozmiar. YouTube Shorts po 2 dziennie (13:30, 19:00). Stare rolki V21–V23 i NF cz.3 przeniesione do wersji roboczych (nie usunięte).
+**Kryterium oceny (6.12):** ≥ 2 tys. wyśw. średnio na rolkę i komentarze pod „Zgadnij cenę”; jeśli zgadywanie zadziała, robić je 1×/dzień.
 - 3.12 wieczór, POPRAWKA (uwaga właściciela): filmy YT mają być na PEŁNY EKRAN 16:9, nie pionowa rolka z czarnymi pasami. yt_film.py: scena z ludzikami 1080×1080 z lewej (wycinek y 260–1340 rolki, bez skalowania), prawa kolumna: tytuł, rozdział, notatka, napisy w żółtej ramce. Miniatury tylko z tools/yt_miniatura.py (styl Lalki: postacie, hak, kolor; „sam tekst na ciemnym tle” = nikt nie klika).
 - Antygona 2 min: stara wersja (pasy) wyszła 20:45; poprawiona zaplanowana 3.12 21:30 – starą właściciel usuwa w YT Studio. Pan Tadeusz 2 min (4.12 15:45) podmieniony na wersję pełnoekranową.
 
