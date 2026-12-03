@@ -265,3 +265,10 @@ Popularne dźwięki z TikToka można dodać tylko ręcznie w aplikacji (Metricoo
 - Tytuły YT pod wyszukiwanie: „<Lektura> – streszczenie w 2 minuty | fabuła, motywy, zakończenie | matura” (ludzie szukają „streszczenie”, „opracowanie”), rozdziały w opisie.
 - Algorytm YT (research 3.12): Shorts i długie filmy mają osobne rekomendacje; długie rankują po CTR miniatury × średnim czasie oglądania (retencja < 40% = słabo). Rytm: 1 długi film dziennie/kilka w tygodniu o stałej porze + Shorts codziennie. Pora: popołudnie 15–18 (uczniowie po szkole), najlepiej sprawdzić w YT Studio „Kiedy widzowie są na YouTube”.
 - Głosy na zapas (kredyty ElevenLabs kończą się ~6.12): Makbet 1–3, Dżuma 1–3, Kordian 1–3, Chłopi 1–3 (rolki/lektury/*_voice.mp3 + _words.json); sceny do napisania.
+
+## Format „WYŚCIG / OBSTAW” (4.12), próba przebicia 1000 wyświetleń
+- Powód: ilustrowane porady stoją na ok. 680–740 wyśw. i 4–9% obejrzeń do końca. Hity (drążek, cel, deska) miały zakład, numery, licznik i wynik nieznany do końca.
+- Nowy format łączy mechanikę hitów z tematem rozproszonego mózgu: ciemne tło, 4 tory, 4 typy ludzi, dymki z wymówkami, licznik (dni / godzina), phonk na pełnej głośności w środku, lektor tylko na start i na wynik. Zero sprzedaży w filmie, pytanie do komentarzy na końcu, „to nie diagnoza” w opisie.
+- Rolki: „mozgi” (4 mózgi, 1 zadanie, 7 dni; wygrywa Rozproszony minutę przed terminem; „Który to ty?”, 22,7 s) i „wyjscie” (Kto pierwszy wyjdzie z domu; Rozproszony 3 razy wraca, wygrywa Drzemka; „Po co wracasz?”, 24,1 s).
+- Kod: tools/reels_wyscig.py, pliki rolki/wyscig/. Plan 4.12: 17:30 mozgi, 20:30 wyjscie; „karty” i „minuty” do wersji roboczych.
+- Do sprawdzenia po 24 h: wyświetlenia > 1000?, % po 5 s (cel ≥ 50%), % do końca (cel ≥ 20%), komentarze z numerem.
