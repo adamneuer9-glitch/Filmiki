@@ -242,3 +242,9 @@ Popularne dźwięki z TikToka można dodać tylko ręcznie w aplikacji (Metricoo
 - **Kwoty:** zaokrąglamy poprawnie (115,70 zł = 116 zł, nie 115). Wcześniejsza rolka „tnf” podała 115 zł.
 - **4.12 (pierwszy test v2):** TikTok 12:30 ranking North Face (62/87/211 zł, koniec: cel 1 000), 17:00 warianty zapisu marek (PeakPerformance/polo/tnf, koniec: Napisz SŁOWA), 20:30 „Którą bierzesz? 1, 2, 3” (koniec: „Napisz 1, 2 albo 3”). YouTube Shorts: 4.12 13:30 i 19:00, 5.12 12:00. Starsze shorty (okazje, oryginał, negocjacje) przesunięte na 9.12 12:00, 9.12 19:00 i 10.12 12:00.
 - **Ocena po 24–48 h:** retencja po 2 s ≥ 60% i po 3 s ≥ 50% = poprawka działa; wtedy przerabiamy też starsze shorty w kolejce na v2.
+
+## 3.12.2026 (wieczór) – zakończenia + filmy YT 2 min
+- Nowe rolki (seria „zakończenie wyjaśnione”, hak = pytanie/tajemnica, 32–42 s): `LEK_lalkakoniec`, `LEK_antygonakoniec`, `LEK_pantadeuszkoniec` (generator: tools/lektury.py, funkcje `*koniec`; głos Milan eleven_v4, słowa z timestampów ElevenLabs).
+- Plan 4.12 (TikTok + YT Shorts): 13:30 Lalka-zakończenie, 18:00 Antygona-zakończenie, 22:30 Pan Tadeusz-zakończenie. Opisy: hak + „Zapisz przed sprawdzianem” + pytanie + hashtagi; Lalka i Antygona z dopiskiem 116 123.
+- Filmy YouTube 16:9 (tools/yt_film.py: sklejka fabuła + motywy + zakończenie, panel rozdziałów/notatki, pasek postępu, outro 6 s, miniatura 1280×720): `YT_antygona2min` (3.12, 20:45) i `YT_pantadeusz2min` (4.12, 15:45), rozdziały 0:00 / 0:45 / 1:27 w opisie, videoThumbnailUrl ustawiony (może nie zadziałać, jeśli kanał niezweryfikowany).
+- Do sprawdzenia po 24/48 h: wyświetlenia zakończeń vs fabuła/motywy; czy film 2 min przyciąga subskrypcje.
