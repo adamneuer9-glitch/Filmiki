@@ -294,3 +294,4 @@ Popularne dźwięki z TikToka można dodać tylko ręcznie w aplikacji (Metricoo
 - Ilustrowane 1.12 (pokój, termin, zaraz): 685 / 713 / 725 wyśw., śr. 8,5–10,3 s, 8–13% do końca, 18–39 polubień, 0 komentarzy.
 - Wniosek: zasięg ten sam (ok. 680–740, pula startowa), ale deska trzyma widza 2–3 razy lepiej do końca. Ilustrowane zbierają więcej polubień. Sama retencja deski nie wystarczyła do wyjścia z puli, więc format wyścigu z 4.12 jest testem, nie pewniakiem.
 - Wczesne odczyty 3.12: telefon 206 wyśw. (5,1% do końca), pranie 88 wyśw. po ok. 1 h (14,9% do końca).
+- **3.12 23:05:** IG rozłączył się przy podpinaniu FB (post 22:40 = ERROR, zostawiony). Po ponownym połączeniu marka LekturyWminute ma też **stronę Facebook** (id 1556737074180174). Lalka wyszła 23:05 na IG + FB (facebookData type REEL + title). Wszystkie 19 zaplanowanych postów IG (4–10.12) mają dopisany Facebook (Reels). Nowe rolki: tiktok + youtube + instagram + facebook.
