@@ -129,8 +129,12 @@ def chapter_bg(ci, length):
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", f"{TMP}/still.png", "-t", f"{b - a}", "-r", "30",
                             "-pix_fmt", "yuv420p", "-c:v", "libx264", "-crf", "20", p], check=True)
         else:
+            vf = "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=0x181a1e,fps=30"
+            if "blokada" in f:   # stare napisy wtopione w nagranie
+                vf += ",split[a][b];[b]crop=888:370:96:1150,boxblur=25:3[bl];[a][bl]overlay=96:1150"
+            vf += ",format=yuv420p"
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{a}", "-t", f"{b - a}", "-i", src, "-an",
-                            "-vf", "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=0x181a1e,fps=30,format=yuv420p",
+                            "-filter_complex" if "blokada" in f else "-vf", vf,
                             "-c:v", "libx264", "-crf", "20", p], check=True)
         parts.append(p)
     open(f"{TMP}/l.txt", "w").write("".join(f"file '{p}'\n" for p in parts))
