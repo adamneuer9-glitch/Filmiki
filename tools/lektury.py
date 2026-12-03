@@ -1067,12 +1067,254 @@ def antygona2(ws, dur):
     return draw
 
 
+def cta_end(d, t, t0):
+    d.text((CX, 600), "ZAPISZ", font=font(110), fill=YEL, anchor="mm", stroke_width=5, stroke_fill=(10, 10, 16))
+    d.text((CX, 720), "przed sprawdzianem", font=font(56), fill=WHITE, anchor="mm")
+    d.text((CX, 900), "Obserwuj:", font=font(46), fill=(200, 200, 220), anchor="mm")
+    d.text((CX, 980), "jutro nowa lektura", font=font(56), fill=WHITE, anchor="mm")
+
+
+def big_hook(d, t, lines, cols):
+    k = ease(t / 0.2)
+    for i, (l, c) in enumerate(zip(lines, cols)):
+        d.text((CX, 440 + i * 115), l, font=font(int((92 if i != len(lines) - 1 else 100) * (0.85 + 0.15 * k))), fill=c, anchor="mm", stroke_width=5, stroke_fill=(10, 10, 16))
+
+
+def matura_card(d, t, t0, head, words_, size=84):
+    d.rounded_rectangle([70, 520, 850, 1200], radius=40, fill=(34, 30, 52), outline=YEL, width=6)
+    d.text((CX, 600), head, font=font(46), fill=YEL, anchor="mm")
+    for i, wd in enumerate(words_):
+        if t - t0 > 0.45 * i:
+            d.text((CX, 780 + i * 140), wd.upper(), font=font(size), fill=WHITE, anchor="mm")
+
+
+# ================================================================ LALKA: zakończenie wyjaśnione (hak: czy Wokulski zginął?)
+def lalkakoniec(ws, dur):
+    bg = grad()
+    WOK, IZA, RZE, SZL = (236, 236, 244), (255, 170, 205), (200, 220, 160), (255, 200, 110)
+
+    def s_hook(d, t, t0):
+        big_hook(d, t, ["CZY WOKULSKI", "ZGINĄŁ", "W LALCE?"], [YEL, (255, 100, 100), WHITE])
+        person(d, CX, t, "WOKULSKI", WOK, y=1120, s=0.9)
+        d.text((CX + 160, 900 + 8 * math.sin(t * 6)), "?", font=font(160), fill=(235, 90, 90), anchor="mm")
+
+    def s_znika(d, t, t0):
+        note(d, "po próbie samobójczej Wokulski znika", 500, 46)
+        k = ease((t - t0) / 3.0)
+        x = 460 + 560 * k
+        person(d, x, t, "WOKULSKI", WOK, walk=True, y=1130)
+        d.rectangle([0, 0, int(300 * (1 - k)), 0], fill=bg.getpixel((1, 1)))
+
+    def s_zaslaw(d, t, t0):
+        note(d, "Zasław: ruiny zamku wylatują w powietrze", 500, 44)
+        for (x0, h) in [(150, 300), (300, 220), (520, 340), (690, 180)]:
+            d.rectangle([x0, FLOOR_Y - h, x0 + 110, FLOOR_Y], fill=(90, 86, 104))
+        k = (t - t0) * 2.0
+        for j, c in enumerate([(255, 220, 90), (255, 150, 60), (235, 70, 60)]):
+            rr = min(200, 40 + 90 * k * (1 - j * 0.25))
+            d.ellipse([CX - rr, 940 - rr, CX + rr, 940 + rr], fill=c)
+
+    def s_pyt(d, t, t0):
+        note(d, "zginął, czy zniknął?", 500, 64, YEL)
+        d.text((CX, 840 + 10 * math.sin(t * 5)), "?", font=font(420), fill=(255, 214, 70), anchor="mm", stroke_width=6, stroke_fill=(10, 10, 16))
+        d.text((CX, 1120), "ZAKOŃCZENIE OTWARTE", font=font(54), fill=WHITE, anchor="mm")
+
+    def s_rzecki(d, t, t0):
+        note(d, "Rzecki umiera, sklep przejmuje Szlangbaum", 500, 44)
+        k = ease((t - t0) / 0.8)
+        person(d, 230, t, "RZECKI", RZE, ncol=RZE, y=1200, s=0.9, pose=dict(torso=math.pi / 2 * k))
+        d.rectangle([520, 760, 860, FLOOR_Y], fill=(70, 64, 96))
+        d.rectangle([540, 780, 840, 850], fill=(30, 28, 44))
+        d.text((690, 815), "SZLANGBAUM", font=font(38), fill=YEL, anchor="mm")
+        if t - t0 > 1.4:
+            person(d, 700 - 60 * ease((t - t0 - 1.4) / 0.8), t, "", SZL, s=0.6, y=1200, walk=True)
+
+    def s_izabela(d, t, t0):
+        note(d, "Izabela idzie do klasztoru", 500, 46, IZA)
+        d.rectangle([160, 700, 760, FLOOR_Y], fill=(80, 72, 100))
+        d.polygon([(160, 700), (460, 560), (760, 700)], fill=(100, 90, 130))
+        d.rectangle([410, 900, 510, FLOOR_Y], fill=(30, 26, 44))
+        k = ease((t - t0) / 1.5)
+        person(d, 150 + 300 * k, t, "IZABELA", IZA, ncol=IZA, walk=k < 1, y=1200, s=0.8)
+
+    def s_mat(d, t, t0):
+        matura_card(d, t, t0, "NA MATURĘ:", ["otwarte", "zakończenie"], 88)
+        d.text((CX, 1100), "Prus nie rozstrzyga losu Wokulskiego", font=font(34), fill=(200, 200, 220), anchor="mm")
+
+    pick = scenes(ws, [("", 1, s_hook), ("znika", 1, s_znika), ("Zaslawiu", 1, s_zaslaw), ("Zginal", 2, s_pyt),
+                       ("Rzecki", 1, s_rzecki), ("Izabela", 1, s_izabela), ("mature", 1, s_mat), ("Zapisz", 1, cta_end)])
+
+    def draw(t, r):
+        img = bg.copy()
+        d = ImageDraw.Draw(img)
+        d.text((CX, 330), "LALKA cz. 3 · zakończenie", font=font(32, True), fill=(170, 166, 200), anchor="mm")
+        fn, t0 = pick(t)
+        fn(d, t, t0)
+        caption(img, ws, t)
+        return img
+    return draw
+
+
+# ================================================================ ANTYGONA: zakończenie wyjaśnione (hak: czy Kreon mógł ją uratować?)
+def antygonakoniec(ws, dur):
+    bg = grad()
+    ANT, KRE, HAJ, TEJ, EUR = (255, 190, 215), (255, 120, 110), (140, 210, 255), (200, 200, 150), (255, 210, 150)
+
+    def crown(d, x, y):
+        d.polygon([(x - 40, y), (x - 40, y - 40), (x - 20, y - 15), (x, y - 50), (x + 20, y - 15), (x + 40, y - 40), (x + 40, y)], fill=(255, 205, 60))
+
+    def s_hook(d, t, t0):
+        big_hook(d, t, ["CZY KREON", "MÓGŁ JĄ", "URATOWAĆ?"], [YEL, WHITE, (255, 100, 100)])
+        person(d, 280, t, "ANTYGONA", ANT, ncol=ANT, y=1150, s=0.85)
+        person(d, 640, t, "KREON", KRE, ncol=KRE, y=1150, s=0.85)
+        crown(d, 640, 900)
+
+    def s_tej(d, t, t0):
+        note(d, "ostrzeżenie Tejrezjasza: Kreon zmienia decyzję", 500, 44, TEJ)
+        person(d, 230, t, "TEJREZJASZ", TEJ, ncol=TEJ, pose=dict(ra=-1.5))
+        person(d, 680, t, "KREON", KRE, ncol=KRE, pose=dict(la=1.8, ra=-1.8))
+        crown(d, 680, 770)
+
+    def s_bieg(d, t, t0):
+        note(d, "biegnie do groty… za późno", 500, 52, (255, 150, 140))
+        k = ease((t - t0) / 3.0)
+        person(d, 120 + 560 * k, t, "KREON", KRE, ncol=KRE, walk=True, y=1180, s=0.9)
+        d.polygon([(660, FLOOR_Y), (860, FLOOR_Y), (860, 900), (760, 840), (660, 900)], fill=(70, 62, 60))
+        d.text((460, 760), "0:00", font=font(80), fill=(255, 205, 60), anchor="mm")
+
+    def s_hajmon(d, t, t0):
+        note(d, "Hajmon rzuca się na ojca, a potem ginie", 500, 44, HAJ)
+        person(d, 220, t, "HAJMON", HAJ, ncol=HAJ, pose=dict(ra=-1.6))
+        person(d, 660, t, "KREON", KRE, ncol=KRE, pose=dict(la=1.2))
+        k = ease((t - t0 - 2.0) / 0.6)
+        if k > 0:
+            d.rectangle([0, 0, 0, 0], fill=(0, 0, 0))
+
+    def s_eur(d, t, t0):
+        note(d, "Eurydyka, żona Kreona, też nie żyje", 500, 46, EUR)
+        names = [("ANTYGONA", ANT, 200), ("HAJMON", HAJ, 470), ("EURYDYKA", EUR, 740)]
+        for i, (n, c, x) in enumerate(names):
+            k = ease((t - t0 - 0.6 * i) / 0.5)
+            person(d, x, t, n, c, ncol=c, s=0.7, y=1200, pose=dict(torso=math.pi / 2 * k))
+
+    def s_sam(d, t, t0):
+        note(d, "Kreon zostaje sam: „to moja wina”", 500, 50, KRE)
+        person(d, CX, t, "KREON", KRE, ncol=KRE, pose=dict(la=0.6, ra=-0.6, torso=0.25))
+        d.polygon([(CX + 90, 1240), (CX + 90, 1210), (CX + 110, 1228), (CX + 130, 1200), (CX + 150, 1228), (CX + 170, 1210), (CX + 170, 1240)], fill=(255, 205, 60))
+
+    def s_chor(d, t, t0):
+        note(d, "morał chóru: pycha prowadzi do upadku", 500, 46, (200, 200, 230))
+        for i in range(5):
+            person(d, 130 + i * 175, t, "", (200, 200, 215), s=0.55, y=1200, pose=dict(la=1.0, ra=-1.0))
+        label(d, CX, 1000, "CHÓR", WHITE, 40)
+
+    def s_mat(d, t, t0):
+        matura_card(d, t, t0, "NA MATURĘ:", ["wina tragiczna", "Kreona"], 70)
+        d.text((CX, 1100), "duma, która niszczy", font=font(40), fill=(200, 200, 220), anchor="mm")
+
+    pick = scenes(ws, [("", 1, s_hook), ("Tejrezjasza", 1, s_tej), ("biegnie", 1, s_bieg), ("Hajmon", 1, s_hajmon),
+                       ("Eurydyka", 1, s_eur), ("sam", 1, s_sam), ("Chor", 1, s_chor), ("mature", 1, s_mat), ("Zapisz", 1, cta_end)])
+
+    def draw(t, r):
+        img = bg.copy()
+        d = ImageDraw.Draw(img)
+        d.text((CX, 330), "ANTYGONA cz. 3 · zakończenie", font=font(32, True), fill=(170, 166, 200), anchor="mm")
+        fn, t0 = pick(t)
+        fn(d, t, t0)
+        caption(img, ws, t)
+        return img
+    return draw
+
+
+# ================================================================ PAN TADEUSZ: zakończenie wyjaśnione (hak: kto musi zginąć?)
+def pantadeuszkoniec(ws, dur):
+    bg = grad()
+    ROB, TAD, ZOS, ROS, SZL = (150, 120, 90), (255, 190, 120), (255, 170, 205), (255, 110, 110), (255, 200, 120)
+
+    def s_hook(d, t, t0):
+        big_hook(d, t, ["KTO MUSI", "ZGINĄĆ, ŻEBY", "BYŁA ZGODA?"], [YEL, WHITE, (255, 100, 100)])
+        person(d, 300, t, "TADEUSZ", TAD, ncol=TAD, y=1150, s=0.85)
+        person(d, 620, t, "ROBAK", ROB, ncol=YEL, y=1150, s=0.85)
+        d.text((460, 900 + 8 * math.sin(t * 6)), "?", font=font(150), fill=(235, 90, 90), anchor="mm")
+
+    def s_bitwa(d, t, t0):
+        note(d, "Rosjanie atakują Soplicowo, szlachta broni dworu razem", 500, 42, (255, 150, 140))
+        d.rectangle([60, 900, 280, FLOOR_Y], fill=(210, 200, 170))
+        d.polygon([(40, 910), (170, 780), (300, 910)], fill=(150, 110, 60))
+        for k in range(4):
+            x = 860 - ((t - t0) * 90) % 500 - k * 70
+            person(d, x, t, "" if k else "ROSJANIE", ROS, ncol=ROS, s=0.6, y=1180, walk=True)
+        for k in range(3):
+            person(d, 360 + k * 80, t, "" if k else "SZLACHTA", TAD, ncol=TAD, s=0.6, y=1180, pose=dict(ra=-1.5))
+        for i in range(8):
+            x = 700 - (t * 400 + i * 100) % 500
+            d.ellipse([x - 6, 820 + 12 * (i % 3) - 6, x + 6, 820 + 12 * (i % 3) + 6], fill=(255, 214, 70))
+
+    def s_ranny(d, t, t0):
+        note(d, "Robak zostaje ciężko ranny", 500, 54, ROB)
+        k = ease((t - t0) / 0.8)
+        person(d, CX, t, "ROBAK", ROB, ncol=YEL, pose=dict(torso=0.9 * k, la=1.2, ra=-1.2))
+        d.text((CX + 160, 760), "!", font=font(120), fill=(235, 90, 90), anchor="mm")
+
+    def s_umiera(d, t, t0):
+        note(d, "umiera jako Jacek Soplica, który odkupił winę", 500, 42, (200, 200, 230))
+        k = ease((t - t0) / 1.0)
+        person(d, CX, t, "JACEK SOPLICA", TAD, ncol=YEL, y=1200, pose=dict(torso=math.pi / 2 * k))
+        d.rectangle([700, 760, 720, 960], fill=(220, 220, 230))
+        d.rectangle([660, 810, 760, 830], fill=(220, 220, 230))
+
+    def s_zgoda(d, t, t0):
+        note(d, "zgoda: Tadeusz uwalnia chłopów", 500, 48, (150, 230, 160))
+        person(d, 260, t, "TADEUSZ", TAD, ncol=TAD, pose=dict(ra=-1.4))
+        for k in range(3):
+            person(d, 520 + k * 120, t, "CHŁOPI" if k == 0 else "", (180, 200, 160), s=0.6, y=1180, pose=dict(la=1.5, ra=-1.5))
+        d.line([(480, 1100), (580, 1100)], fill=(200, 200, 210), width=6)
+        if t - t0 > 1.0:
+            d.text((600, 740), "WOLNI", font=font(80), fill=(150, 230, 160), anchor="mm", stroke_width=4, stroke_fill=(10, 10, 16))
+
+    def s_para(d, t, t0):
+        note(d, "Tadeusz i Zosia zostają parą", 500, 52, ZOS)
+        person(d, 300, t, "TADEUSZ", TAD, ncol=TAD)
+        person(d, 620, t, "ZOSIA", ZOS, ncol=ZOS)
+        heart(d, 460 + 6 * math.sin(t * 8), 800, 44)
+
+    def s_napoleon(d, t, t0):
+        note(d, "armia Napoleona wchodzi na Litwę: wraca nadzieja", 500, 42, YEL)
+        for k in range(6):
+            x = 60 + ((t - t0) * 160 + k * 150) % 800
+            person(d, x, t, "" if k else "NAPOLEON", (130, 160, 255), ncol=(130, 160, 255), s=0.55, y=1180, walk=True)
+        d.polygon([(380, 700), (540, 700), (460, 610)], fill=(30, 30, 40))
+
+    def s_polonez(d, t, t0):
+        note(d, "uczta i polonez", 500, 60, YEL)
+        for k in range(6):
+            x = 130 + k * 130
+            person(d, x, t + k * 0.4, "", TAD if k % 2 == 0 else ZOS, s=0.55, y=1180 + 20 * math.sin(t * 4 + k), pose=dict(la=1.0, ra=-1.4))
+
+    def s_mat(d, t, t0):
+        matura_card(d, t, t0, "NA MATURĘ — KONIEC TO:", ["wspólnota", "nadzieja"], 90)
+
+    pick = scenes(ws, [("", 1, s_hook), ("Rosjanie", 1, s_bitwa), ("ranny", 1, s_ranny), ("Umiera", 1, s_umiera),
+                       ("przychodzi", 1, s_zgoda), ("zostaja", 1, s_para), ("Napoleona", 1, s_napoleon), ("Calosc", 1, s_polonez),
+                       ("mature", 1, s_mat), ("Zapisz", 1, cta_end)])
+
+    def draw(t, r):
+        img = bg.copy()
+        d = ImageDraw.Draw(img)
+        d.text((CX, 330), "PAN TADEUSZ cz. 3 · zakończenie", font=font(32, True), fill=(170, 166, 200), anchor="mm")
+        fn, t0 = pick(t)
+        fn(d, t, t0)
+        caption(img, ws, t)
+        return img
+    return draw
+
+
 if __name__ == "__main__":
     name = sys.argv[1]
     voice = f"{OUT}/{name}_voice.mp3"
     ws = words(voice)
     dur = ws[-1][2] + 0.3
-    draw = {"lalka": lalka, "zbrodnia": zbrodnia, "wesele": wesele, "pantadeusz": pantadeusz, "pantadeusz2": pantadeusz2, "antygona": antygona, "lalka2": lalka2, "antygona2": antygona2}[name](ws, dur)
+    draw = {"lalka": lalka, "zbrodnia": zbrodnia, "wesele": wesele, "pantadeusz": pantadeusz, "pantadeusz2": pantadeusz2, "antygona": antygona, "lalka2": lalka2, "antygona2": antygona2, "lalkakoniec": lalkakoniec, "antygonakoniec": antygonakoniec, "pantadeuszkoniec": pantadeuszkoniec}[name](ws, dur)
     if len(sys.argv) > 2 and sys.argv[2] == "still":
         ts = [float(x) for x in sys.argv[3:]]
         sheet = Image.new("RGB", (270 * len(ts), 480))
