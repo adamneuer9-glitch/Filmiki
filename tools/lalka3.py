@@ -252,34 +252,47 @@ def build(ws):
 
     tl = ch_t
 
+    RBG = grad().crop((990, 260, 1080, 1340)).resize((840, 1080))
+
     def frame(t):
+        # PEŁNY EKRAN 16:9: scena 1080x1080 z lewej (bez skalowania), prawa kolumna: tytuł, rozdział, notatka, napisy
         v, i = vertical(t)
         out = Image.new("RGB", (YW, YH), (14, 13, 22))
-        out.paste(v.resize((608, 1080), Image.LANCZOS), (656, 0))
+        out.paste(v.crop((0, 260, 1080, 1340)), (0, 0))
+        out.paste(RBG, (1080, 0))
         d = ImageDraw.Draw(out)
+        X = 1120
+        tt = "LALKA W 3 MINUTY"
+        d.rounded_rectangle([X, 50, X + d.textlength(tt, font=font(34, True)) + 32, 104], radius=10, fill=YEL)
+        d.text((X + 16, 58), tt, font=font(34, True), fill=(14, 12, 22))
         title = CHAPTERS[i][2]
-        d.text((328, 130), "LALKA w 3 minuty", font=font(46), fill=YEL, anchor="mm")
-        d.text((328, 330), f"ROZDZIAŁ {i + 1}/{len(CHAPTERS)}", font=font(32, True), fill=GR, anchor="mm")
-        f = 66
-        while d.textlength(title, font=font(f)) > 560 and f > 36:
+        d.text((X, 150), f"ROZDZIAŁ {i + 1}/{len(CHAPTERS)}", font=font(38, True), fill=GR)
+        f = 88
+        while d.textlength(title, font=font(f, True)) > 760 and f > 40:
             f -= 4
-        d.text((328, 420), title, font=font(f), fill=WHITE, anchor="mm")
-        d.text((1592, 130), "NOTATKA", font=font(46), fill=YEL, anchor="mm")
-        for k, n in enumerate(CHAPTERS[i][3]):
-            ff = 36
-            while d.textlength("• " + n, font=font(ff, True)) > 590 and ff > 22:
+        d.text((X, 200), title, font=font(f, True), fill=YEL, stroke_width=4, stroke_fill=(10, 10, 16))
+        d.rounded_rectangle([X, 330, 1880, 770], radius=28, fill=(34, 30, 52), outline=YEL, width=5)
+        d.text((X + 30, 352), "NOTATKA NA MATURĘ", font=font(36, True), fill=YEL)
+        notes = CHAPTERS[i][3]
+        step = 330 / max(4, len(notes))
+        for k, n in enumerate(notes):
+            ff = 38
+            while d.textlength("• " + n, font=font(ff)) > 690 and ff > 24:
                 ff -= 2
-            d.text((1300, 260 + k * 70), "• " + n, font=font(ff, True), fill=WHITE, anchor="lm")
-        # pasek rozdziałów
+            d.text((X + 30, 420 + k * step), "• " + n, font=font(ff), fill=WHITE)
+        cap = v.crop((10, 1335, 910, 1465)).resize((760, 110), Image.LANCZOS)
+        d.rectangle([X, 810, X + 780, 940], fill=(24, 22, 42), outline=YEL, width=4)
+        out.paste(cap, (X + 10, 820))
+        # pasek rozdziałów na całą szerokość
         total = tl[-1] + 6
         for k, a in enumerate(tl):
             b = tl[k + 1] if k + 1 < len(tl) else total
-            x0, x1 = 60 + 1800 * a / total, 60 + 1800 * b / total - 4
+            x0, x1 = 1920 * a / total, 1920 * b / total - 4
             col = YEL if k < i else ((255, 236, 160) if k == i else (60, 56, 84))
-            d.rectangle([x0, 1040, x1, 1052], fill=col)
+            d.rectangle([x0, 1066, x1, 1080], fill=col)
             if k == i:
                 p = max(0.0, min(1, (t - a) / max(0.1, b - a)))
-                d.rectangle([x0, 1040, x0 + (x1 - x0) * p, 1052], fill=YEL)
+                d.rectangle([x0, 1066, x0 + (x1 - x0) * p, 1080], fill=YEL)
         return out
     return frame
 
@@ -315,7 +328,7 @@ if __name__ == "__main__":
     subprocess.run(["bash", os.path.join(os.path.dirname(__file__), "mix_music.sh"), raw,
                     "/home/user/Filmiki/rolki/muzyka/phonk_glodsukcesu.mp3", mixed, "-19"], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mixed, "-c:v", "copy", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11",
-                    "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", f"{OUT}/YT_lalka_3min.mp4"], check=True)
+                    "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", f"{OUT}/YT_lalka_3min_full.mp4"], check=True)
     os.remove(raw)
     os.remove(mixed)
     print("ok", dur)
