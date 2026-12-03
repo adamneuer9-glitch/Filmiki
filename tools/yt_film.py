@@ -40,16 +40,8 @@ d.text((960, 380), "SUBSKRYBUJ", font=font(140, True), fill=YEL, anchor="mm")
 d.text((960, 540), "Lektury w minutę – nowa lektura codziennie", font=font(56), fill=WH, anchor="mm")
 d.text((960, 650), "Zapisz film przed sprawdzianem", font=font(46), fill=GR, anchor="mm")
 o.save(f"{SC}/{slug}_outro.png")
-# miniatura
-t = Image.new("RGB", (1280, 720), (18, 16, 28)); d = ImageDraw.Draw(t)
-d.rectangle([0, 0, 1280, 14], fill=YEL)
-d.text((70, 90), "LEKTURY W MINUTĘ", font=font(44, True), fill=GR)
-f = 150
-while d.textlength(title.upper(), font=font(f, True)) > 1140 and f > 60: f -= 6
-d.text((70, 260), title.upper(), font=font(f, True), fill=YEL, stroke_width=4, stroke_fill=(10, 10, 16))
-d.text((70, 470), sub, font=font(64, True), fill=WH)
-d.rounded_rectangle([70, 590, 520, 665], radius=36, fill=YEL); d.text((295, 628), "FABUŁA · MOTYWY · KONIEC", font=font(26, True), fill=(18, 16, 28), anchor="mm")
-t.save(f"{OUT}/{slug}_miniatura.jpg", quality=92)
+# miniatura: osobno, tools/yt_miniatura.py (nie nadpisywać tutaj)
+
 
 import lektury
 lektury.grad().crop((990, 260, 1080, 1340)).resize((840, 1080)).save(f"{SC}/{slug}_rbg.png")
