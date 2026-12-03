@@ -68,7 +68,7 @@ FILMS = {
         (("Kiedy NIE płacisz", "podatku?"), GREEN, [V("kupione"), V("sprzedane")], [
             ("Jeśli sprzedajesz swoje używane rzeczy, które masz dłużej niż pół roku, licząc od końca miesiąca zakupu, podatku dochodowego nie ma.", "Własne rzeczy > pół roku"),
             ("Przykład: kupiłeś kurtkę w marcu. Pół roku liczysz od końca marca, więc sprzedajesz bez podatku po trzydziestym września.", "Licz od końca miesiąca zakupu")]),
-        (("Kiedy może", "być problem?"), RED, [V("kupione"), V("profil")], [
+        (("Kiedy może", "być problem?"), RED, [V("kupione"), V("portfel")], [
             ("Problem jest wtedy, gdy kupujesz rzeczy po to, żeby od razu sprzedać je drożej.", "Kupno pod odsprzedaż"),
             ("Wtedy urząd może uznać, że prowadzisz handel, a nie sprzedajesz prywatne rzeczy.", "Ryzyko: handel"),
             ("I uwaga na mit trzydziestu tysięcy bez podatku. Kwota wolna dotyczy dochodu, a nie całej kwoty ze sprzedaży, i liczy się razem z twoją pensją.", "Mit „30 tys. bez podatku”")]),
@@ -89,7 +89,7 @@ FILMS = {
             ("Pierwszy: kupujący pisze, że bierze, i wysyła ci link do odbioru pieniędzy.", "Link „odbierz płatność”"),
             ("Strona wygląda jak bank albo kurier i prosi o dane karty. To fałszywa strona.", "Strona prosi o dane karty"),
             ("Zapamiętaj: na Vinted kasa sama trafia do portfela po zakończeniu zamówienia. Żadnych linków.", "Kasa sama wpada do portfela")]),
-        (("2. Napisz", "na WhatsApp"), YEL, [V("profil"), V("kupione")], [
+        (("2. Napisz", "na WhatsApp"), YEL, [V("portfel"), V("kupione")], [
             ("Drugi: prośba o numer telefonu albo przejście na WhatsAppa.", "Prośba o numer / WhatsApp"),
             ("Poza czatem Vinted nie masz żadnej ochrony, a oszust nie musi się już ukrywać przed moderacją.", "Poza Vinted = zero ochrony")]),
         (("3. SMS", "od kuriera"), YEL, [V("kupione")], [
@@ -154,7 +154,11 @@ def build(name):
     pj = f"{d}/props.json"
     json.dump(props, open(pj, "w"), ensure_ascii=False)
     out = f"{OUT}/{F['out']}.mp4"
-    subprocess.run(["npx", "remotion", "render", "src/index.ts", "Explainer", out, f"--props={pj}", "--log=error"], cwd=RM, check=True)
+    raw = f"{d}/_render.mp4"
+    subprocess.run(["npx", "remotion", "render", "src/index.ts", "Explainer", raw, f"--props={pj}", "--log=error"], cwd=RM, check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+                    "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
+    os.remove(raw)
     chap = []
     for i, c in enumerate(chapters):
         m, s = divmod(int(c["start"]), 60)

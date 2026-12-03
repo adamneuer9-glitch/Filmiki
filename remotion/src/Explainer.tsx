@@ -1,8 +1,13 @@
 import React from 'react';
 import {AbsoluteFill, Audio, OffthreadVideo, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import '@fontsource/anton/latin-ext.css';
-import '@fontsource/inter/latin-ext-800.css';
-import '@fontsource/inter/latin-ext-600.css';
+import '@fontsource/anton/index.css';
+import '@fontsource/inter/800.css';
+import '@fontsource/inter/600.css';
+import {continueRender, delayRender} from 'remotion';
+
+// czekaj z renderem, aż czcionki (łacińskie + polskie znaki) się załadują
+const fontHandle = delayRender('fonts');
+Promise.all(['104px Anton', '800 40px Inter', '600 34px Inter'].map((f) => document.fonts.load(f, 'ŁŚŻĄĘĆŃÓŹ AZ'))).then(() => continueRender(fontHandle));
 
 // Jedno zdanie lektora: plik audio, start i koniec w sekundach, punkt na ekranie (opcjonalnie)
 type Line = {audio: string; start: number; end: number; text: string; point?: string};
