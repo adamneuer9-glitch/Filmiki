@@ -1,0 +1,138 @@
+﻿BOT OKAZJE - instrukcja
+=======================
+
+Co to jest
+----------
+- Raz dziennie przegląda ok. 500 akcji z USA, ok. 100 z GPW i 30 największych kryptowalut.
+- Wysyła na Discorda najwyżej 5 pomysłów DO SPRAWDZENIA. Każdy ma: fakty, przypuszczenia, ryzyko, linki.
+- Zapisuje każdy pomysł i po 7, 30 i 90 dniach liczy, ile byś zarobił lub stracił.
+- NICZEGO NIE KUPUJE. Nie ma połączenia z żadnym brokerem ani giełdą.
+
+
+INSTALACJA (ok. 15 minut, robisz raz)
+-------------------------------------
+
+KROK 1. Zainstaluj Pythona
+  1. Wejdź na https://www.python.org/downloads/ i kliknij żółty przycisk "Download Python".
+  2. Uruchom pobrany plik.
+  3. WAŻNE: na dole okna zaznacz "Add python.exe to PATH". Dopiero potem "Install Now".
+
+KROK 2. Rozpakuj zip
+  1. Prawy przycisk na pliku zip -> "Wyodrębnij wszystkie".
+  2. Najlepiej do prostego miejsca, np. C:\BotOkazje
+  (Nie uruchamiaj plików prosto z zipa - nie zadziałają.)
+
+KROK 3. Kliknij dwa razy: 1_instaluj.bat
+  - Jeśli Windows pokaże niebieskie okno "System Windows ochronił ten komputer":
+    kliknij "Więcej informacji" -> "Uruchom mimo to".
+  - Poczekaj na napis [OK] Zainstalowane.
+
+KROK 4. Zrób webhook na Discordzie (adres, pod który bot wysyła wiadomości)
+  1. Na swoim serwerze Discorda zrób kanał, np. #okazje.
+  2. Najedź na kanał -> kółko zębate (Edytuj kanał) -> Integracje -> Webhooki -> Nowy webhook.
+  3. Kliknij "Kopiuj adres URL webhooka".
+  4. Otwórz plik ustawienia.ini (dwa kliknięcia, otworzy się w Notatniku).
+  5. Wklej adres po "webhook =" . Ma wyglądać tak:
+       webhook = https://discord.com/api/webhooks/1234567890/AbCdEf...
+  6. Plik -> Zapisz.
+  Nie masz serwera? W Discordzie kliknij "+" po lewej -> "Stwórz własny" -> "Dla mnie i moich znajomych".
+
+KROK 5. Kliknij dwa razy: 2_test.bat
+  - Mają być cztery wiersze [ OK ] i wiadomość próbna na Discordzie.
+  - Jest [BŁĄD]? Zobacz "Gdy coś nie działa" niżej.
+
+KROK 6. Kliknij dwa razy: 3_uruchom_teraz.bat
+  - Trwa ok. 1-2 minuty. Pierwsze pomysły przyjdą na Discorda.
+
+KROK 7. Kliknij dwa razy: 4_wlacz_codziennie.bat
+  - Wpisz godzinę (albo sam Enter = 07:30).
+  - Od teraz bot działa sam. Jeśli komputer był wyłączony - ruszy po włączeniu.
+  - Przez minutę mignie czarne okno. To normalne.
+
+Koniec. Niczego więcej nie musisz robić.
+
+
+NA CO DZIEŃ
+-----------
+- Czytasz wiadomość na Discordzie. Tyle.
+- 5_wyniki.bat      -> bilans bota + plik wyniki.csv do Excela.
+- na_sucho.bat      -> pokazuje, co bot by dziś wysłał. Nic nie zapisuje, nic nie wysyła.
+- wylacz_codziennie.bat -> bot przestaje się sam uruchamiać.
+- ustawienia.ini    -> kwoty, liczba pomysłów, rynki.
+
+
+JAK CZYTAĆ WIADOMOŚĆ
+--------------------
+- FAKTY = liczby ze źródeł (Yahoo Finance, CoinGecko). Można je sprawdzić pod linkiem.
+- PRZYPUSZCZENIA BOTA = gotowe zdania przypisane do sygnału. To nie analiza. Bot nie myśli.
+- Ryzyko niskie / średnie / wysokie = jak mocno skacze kurs i jak duża jest spółka.
+  "Niskie" znaczy "niskie jak na pojedynczą akcję". Kryptowaluty zawsze mają "wysokie".
+- "Na papierze: 300 zł" = udawany zakup. Bot po 7, 30 i 90 dniach napisze, co z tego wyszło.
+- "Rynek w tym czasie" = indeks S&P 500 (akcje USA), WIG20 (akcje PL), Bitcoin (krypto).
+  Jeśli pomysły bota nie są lepsze od rynku, prościej kupić fundusz na cały indeks.
+
+
+PIERWSZY MIESIĄC = TRYB PAPIEROWY
+---------------------------------
+- Bot pisze "TRYB PAPIEROWY: dzień X z 30". Nie inwestuj wtedy prawdziwych pieniędzy.
+- Po 30 dniach napis się zmieni. Bot dalej niczego nie kupuje - decyzja zawsze jest Twoja.
+- UCZCIWIE: miesiąc to mało. Zobaczysz głównie wyniki "po 7 dniach".
+  To pokaże, czy bot jest wyraźnie zły. Nie udowodni, że jest dobry.
+
+
+CZEGO BOT NIE POTRAFI
+---------------------
+- Nie przewiduje cen. To sito, które wyłapuje nietypowe liczby.
+- Nie rozumie wiadomości. Szuka w nagłówkach słów z listy (np. "pozew", "downgrade").
+  Może przeoczyć złą wiadomość albo uznać za złą coś niewinnego. Nagłówki czytasz Ty.
+- Nagłówki o spółkach z USA i krypto są po angielsku.
+- Dane są darmowe i opóźnione: bot widzi wczorajsze zamknięcie sesji.
+  Rano kurs może już być inny niż ten, od którego bot liczy wynik.
+- Yahoo ma czasem zepsute dane dla pojedynczych spółek z GPW. Bot je pomija i o tym pisze.
+- Wynik "na papierze" zakłada koszt 1% (ustawienia.ini). U Twojego brokera może być inny.
+  Przy 300 zł opłata 10 zł to już 3,3% w jedną stronę.
+- Wynik nie uwzględnia podatku (w Polsce 19% od zysku, PIT-38).
+- Limitu łącznego (3000 zł) bot nie pilnuje - tylko go przypomina.
+  Liczy każdy pomysł osobno, jakbyś w każdy włożył 300 zł.
+
+
+CO BOT ODRZUCA (pułapki)
+------------------------
+- Akcje groszowe: poniżej 5 USD lub 2 zł.
+- Spółki z małym obrotem.
+- Kryptowaluty spoza 30 największych, stablecoiny, monety z małym obrotem.
+- Wszystko, co skoczyło +20% w dzień lub +30% w tydzień (krypto: +30% w dobę, +60% w tydzień).
+  Wypisuje je jako "możliwe pompowanie ceny - nie goń".
+- Do tego codziennie jedna "Pułapka dnia".
+
+
+GDY COŚ NIE DZIAŁA
+------------------
+- "Nie znalazłem Pythona": zainstaluj go jeszcze raz i ZAZNACZ "Add python.exe to PATH".
+- [BŁĄD] Discord: adres webhooka źle wklejony. Skopiuj go jeszcze raz (krok 4).
+- [BŁĄD] Yahoo Finance: Yahoo zmienia swoją stronę co kilka miesięcy.
+  Uruchom jeszcze raz 1_instaluj.bat - pobierze nowszą wersję biblioteki. Zwykle pomaga.
+- [BŁĄD] CoinGecko: darmowy limit zapytań. Spróbuj za kilka minut.
+- Brak wiadomości rano: komputer był wyłączony albo uśpiony. Bot ruszy po włączeniu.
+- Raport nie doszedł na Discorda? Kopia jest w folderze "raporty".
+- Szczegóły błędów: folder "logi", plik bot.log.
+- Harmonogram ręcznie (gdy 4_wlacz_codziennie.bat pokaże błąd):
+    Start -> wpisz "Harmonogram zadań" -> Utwórz zadanie podstawowe ->
+    nazwa: BotOkazje -> Codziennie -> godzina -> Uruchom program ->
+    Przeglądaj -> wybierz plik uruchom_w_tle.bat -> Zakończ.
+
+
+PLIKI, KTÓRE MOŻESZ ZMIENIAĆ
+----------------------------
+- ustawienia.ini
+- dane\tickery_usa.txt i dane\tickery_pl.txt - listy spółek, jedna w wierszu.
+Reszty nie ruszaj.
+
+PLIKI, KTÓRE BOT TWORZY SAM
+---------------------------
+- pomysly.db  - wszystkie pomysły i wyniki. Nie kasuj, bo stracisz historię.
+- raporty\   - kopie codziennych wiadomości.
+- logi\      - dziennik pracy.
+- wyniki.csv  - tabela do Excela (po uruchomieniu 5_wyniki.bat).
+
+To nie jest doradztwo inwestycyjne. Inwestuj tylko pieniądze, które możesz stracić w całości.
