@@ -350,3 +350,10 @@ Wnioski:
 5. Brak pomiaru YT/IG; IG nie publikował nic do 5.12.
 
 Zasady od 5.12: jedna zmienna na test; stała: silnik, długość 18–22 s, CTA. Cel testu: ≥60% po 2 s i >2k wyśw.
+
+### LekturyWminute: diagnoza zasięgów i montaż v2 (5.12.2026)
+- **Dane (Metricool, 30.11–4.12):** TikTok 600–1100 wyświetleń na rolkę (wyjątek: Lalka 30.11 = 4110, 105 udostępnień). Instagram: 41–57% widzów przewija w pierwszych 3 s, średni czas oglądania 9–11 s z 40 s. YouTube Shorts: średnio 9–18 s z 45 s (wyjątek: Zbrodnia i kara 35 s). Ruch na YT: 4386 z Shorts, 59 z wyszukiwarki. Film 16:9 Lalka: 5 wyświetleń. Facebook: 0 (nowa strona).
+- **Wniosek:** problemem jest początek (stojąca plansza z tytułem przez 3 s) i długość (40–45 s + plansza „Zapisz/Obserwuj” na końcu, przy której widz wychodzi).
+- **Montaż v2** (`python3 tools/lektury.py <nazwa> v2` → `rolki/lektury/v2/LEK_<nazwa>.mp4`): wejście z przybliżeniem, czerwona obietnica „NA KOŃCU: CO ZAPAMIĘTAĆ NA MATURĘ” (pierwsze 3,6 s), pasek postępu, lekki ruch kamery + pchnięcie i błysk przy zmianie sceny, tempo lektora 1,12x, koniec na planszy maturalnej z plakietką „Zapisz przed sprawdzianem” (bez planszy „Obserwuj”, film się zapętla). Długość 26–35 s. Stare wstępy „X w 40 sekund” (zbrodnia, wesele) wycięte i zastąpione napisem na pierwszej scenie (`V2_HOOKS`).
+- **Podmienione 5.12 ok. 20:10:** 7 postów TikTok+Shorts (5.12 22:30 – 7.12 22:30) i 13 postów IG+FB (6–10.12). Media: sha `db3c815`. Filmy 16:9 na YT (6–8.12) bez zmian.
+- **Do sprawdzenia 7–8.12:** IG „skip rate” i średni czas oglądania v2 vs stare; średni czas na Shorts. Jeśli skip rate nie spadnie poniżej ok. 40%, zmienić sam wygląd (jasne tło/inna kreska) i hak mówiony.
