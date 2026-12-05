@@ -313,3 +313,21 @@ Popularne dźwięki z TikToka można dodać tylko ręcznie w aplikacji (Metricoo
 - Wniosek: wyścig trzyma widza najlepiej z ostatnich rolek (śr. 12–16 s, 18–24% do końca) i ma trochę więcej wyświetleń, ale do 1000 daleko. Problem jest na poziomie konta: pula startowa spadła z ok. 700 (1–2.12) do ok. 200–280 (3–4.12), niezależnie od stylu.
 - Plan 5.12: 17:30 „sen” (Kto pierwszy zaśnie? wygrywa Serial, Rozproszonego budzą myśli; „Co nie daje ci spać?”), 20:30 „pokoj” (Kto pierwszy posprząta? wygrywa „Do szafy”; „Który numer to ty?”). Bez START.
 - Jeśli po 5.12 wyścig dalej stoi na 200–300, zmiana samego stylu nie wystarczy: do rozważenia 1 rolka dziennie zamiast 2–3 i przerwa od tematów, które TikTok już ocenił słabo.
+
+## Wyścig po 24 h (odczyt 5.12 ok. 18:00) – werdykt formatu
+
+| Rolka | Wyświetlenia | Śr. czas | Do końca | Zostaje po 5 s | Polub. | Kom. | Obserw. |
+|---|---|---|---|---|---|---|---|
+| mozgi (4.12 17:30) | 259 | 12,4 s | 18,2% | 41% | 11 | 0 | +2 |
+| wyjscie (4.12 20:30) | 286 | 15,8 s | 24,3% | 49% | 8 | 1 | 0 |
+| sen (5.12 17:30, po ~30 min) | 162 | 13,1 s | 19,7% | 51% | 10 | 0 (1 udost.) | 0 |
+
+Wnioski:
+- Cel >1000 NIE osiągnięty. Po pierwszej nocy mozgi/wyjscie praktycznie stanęły (257→259, 283→286) – TikTok nie puścił ich do drugiej fali.
+- Oglądalność w środku jest najlepsza z ostatnich dni: 18–24% do końca i 12–16 s średnio vs telefon 4,8%, START 4–5%. Porównywalnie z praniem (18%) i deską (26%, 738 wyśw.).
+- Słaby punkt to pierwsze 2 sekundy: po 2 s zostaje 62–69%, po 5 s 41–51%. Tu ucieka połowa ludzi, zanim wyścig ruszy → hak (pierwszy kadr + pierwsze zdanie) do zmiany, nie środek.
+- "Obstaw 1–4" nie generuje komentarzy (0–1 na rolkę) – tak samo jak "napisz START".
+- Sen startuje szybciej (162 w ~30 min) – sprawdzić 6.12 rano, czy to coś zmienia.
+- Zasięg zależy bardziej od konta niż od stylu: 3–4.12 każda rolka kończy na 210–290 niezależnie od formatu.
+
+Decyzja na 6.12: nie robić kolejnych 2 wyścigów na ślepo. Rano 6.12 odczyt sen+pokoj, potem 1 rolka dziennie (test: czy jedna rolka dostaje większą pulę niż dwie) z mocniejszym hakiem w 1. sekundzie.
