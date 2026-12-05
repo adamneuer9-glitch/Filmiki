@@ -363,3 +363,20 @@ Zasady od 5.12: jedna zmienna na test; stała: silnik, długość 18–22 s, CTA
 - Kwadrat łaciński: 6.12 A/B/C, 7.12 B/C/A, 8.12 C/A/B o 12:30/17:00/20:30 (TikTok + IG Reels), YouTube Shorts +1 h.
 - Stare posty IG/YT z 6–8.12 przeniesione do szkiców (nic nie usunięto).
 - Ocena 9.12 (Windsor): cel ≥60% widzów po 2 s, >2k wyświetleń, zapisy ≥1,5%. Wygrany hook zostaje, następny test: CTA (sprzedaż poradnika = 0).
+
+## LekturyWminute: plan 7–20.12 i SEO (zrobione 5.12 wieczorem)
+- **TikTok + YT Shorts**: 3 dziennie (13:30 / 18:00 / 22:30) do 20.12. Każda lektura ma 3 rolki (streszczenie, motyw/scena, zakończenie).
+- **IG + FB Reels**: 3 dziennie (11:00 / 15:30 / 20:00), 11–20.12.
+- **Karuzele IG + FB** (5 slajdów, `rolki/karuzele/`): codziennie 17:30, 7–19.12.
+- **Filmy YT** (pełny ekran, miniatura 1280×720, rozdziały w opisie): codziennie 16:30, 9–20.12.
+- **SEO, czyli żeby wyskakiwać po wpisaniu lektury**:
+  - tytuł zaczyna się od nazwy lektury + „streszczenie” / „opracowanie” + autor;
+  - w opisie pełne frazy i rozdziały;
+  - tekst na ekranie i w napisach zawiera nazwę lektury;
+  - stałe frazy: „X streszczenie”, „X zakończenie”, „X motywy”;
+  - IG: nazwa lektury w pierwszej linii podpisu i karuzele do zapisywania.
+- **Do zrobienia ręcznie**:
+  - playlisty YT dla każdej lektury;
+  - w Shortsach „Powiązany film” wskazujący pełny film;
+  - avatar i bio strony FB.
+- Narzędzia: `tools/lektury_d.py`, `tools/lektury_dane.py`, `tools/ig_karuzela.py`, `tools/yt_miniatura2.py`.
