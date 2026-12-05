@@ -295,3 +295,58 @@ Popularne dźwięki z TikToka można dodać tylko ręcznie w aplikacji (Metricoo
 - Wniosek: zasięg ten sam (ok. 680–740, pula startowa), ale deska trzyma widza 2–3 razy lepiej do końca. Ilustrowane zbierają więcej polubień. Sama retencja deski nie wystarczyła do wyjścia z puli, więc format wyścigu z 4.12 jest testem, nie pewniakiem.
 - Wczesne odczyty 3.12: telefon 206 wyśw. (5,1% do końca), pranie 88 wyśw. po ok. 1 h (14,9% do końca).
 - **3.12 23:05:** IG rozłączył się przy podpinaniu FB (post 22:40 = ERROR, zostawiony). Po ponownym połączeniu marka LekturyWminute ma też **stronę Facebook** (id 1556737074180174). Lalka wyszła 23:05 na IG + FB (facebookData type REEL + title). Wszystkie 19 zaplanowanych postów IG (4–10.12) mają dopisany Facebook (Reels). Nowe rolki: tiktok + youtube + instagram + facebook.
+
+
+## Rolki START po 48 h (odczyt 4.12 18:30)
+- „dwie” (2.12 14:00): 686 wyśw., śr. 7,5 s, 5,4% do końca, 34 polubienia, 0 komentarzy, +1 obserwujący.
+- „godzina” (2.12 17:30): 681 wyśw., śr. 10,3 s, 3,9% do końca, 19 polubień, 1 komentarz, +1 obserwujący.
+- Deska (2.12 21:00) dla porównania: 738 wyśw., śr. 12,9 s, 26,0% do końca, 14 polubień, 1 komentarz, +1 obserwujący. Starsze motywacyjne: schody 235, lina 265.
+- Komentarze START: najwyżej 1 (treści komentarzy Windsor nie pokazuje, do sprawdzenia ręcznie). Wezwanie „napisz START” nie działa: 2 rolki, 1367 wyświetleń, 1 komentarz, a końcówkę ogląda 4–5%.
+- Wniosek: koniec z „napisz START” w lektorze i w opisie. Zostaje pytanie do komentarzy bez sprzedaży. Rolki START „nagroda” i „świadek” zostają w wersjach roboczych.
+- Niepokojące: rolki z 3.12 stanęły dużo niżej niż zwykle: telefon 212 wyśw. (4,8% do końca), pranie 202 wyśw. (18,6% do końca) po ok. dobie. Pula startowa spadła z ok. 700 do ok. 200.
+- Pierwszy odczyt wyścigu: „4 mózgi” po ok. 1 h: 229 wyśw., śr. 10,5 s, 16,4% do końca, 10 polubień, +2 obserwujących. Start szybszy niż pranie (88 po 1 h), ale za wcześnie na ocenę.
+
+## Wyścig po pierwszej nocy (odczyt 5.12 10:00) i plan 5.12
+- „4 mózgi” (4.12 17:30): 257 wyśw., śr. 12,2 s, 18,0% do końca, 11 polubień, 0 komentarzy, +2 obserwujących.
+- „Kto pierwszy wyjdzie z domu” (4.12 20:30): 283 wyśw., śr. 15,8 s, 24,2% do końca, 8 polubień, 1 komentarz.
+- Dla porównania z 3.12: telefon 213 wyśw. (4,8% do końca), pranie 215 wyśw. (18,0%).
+- Wniosek: wyścig trzyma widza najlepiej z ostatnich rolek (śr. 12–16 s, 18–24% do końca) i ma trochę więcej wyświetleń, ale do 1000 daleko. Problem jest na poziomie konta: pula startowa spadła z ok. 700 (1–2.12) do ok. 200–280 (3–4.12), niezależnie od stylu.
+- Plan 5.12: 17:30 „sen” (Kto pierwszy zaśnie? wygrywa Serial, Rozproszonego budzą myśli; „Co nie daje ci spać?”), 20:30 „pokoj” (Kto pierwszy posprząta? wygrywa „Do szafy”; „Który numer to ty?”). Bez START.
+- Jeśli po 5.12 wyścig dalej stoi na 200–300, zmiana samego stylu nie wystarczy: do rozważenia 1 rolka dziennie zamiast 2–3 i przerwa od tematów, które TikTok już ocenił słabo.
+
+## Wyścig po 24 h (odczyt 5.12 ok. 18:00) – werdykt formatu
+
+| Rolka | Wyświetlenia | Śr. czas | Do końca | Zostaje po 5 s | Polub. | Kom. | Obserw. |
+|---|---|---|---|---|---|---|---|
+| mozgi (4.12 17:30) | 259 | 12,4 s | 18,2% | 41% | 11 | 0 | +2 |
+| wyjscie (4.12 20:30) | 286 | 15,8 s | 24,3% | 49% | 8 | 1 | 0 |
+| sen (5.12 17:30, po ~30 min) | 162 | 13,1 s | 19,7% | 51% | 10 | 0 (1 udost.) | 0 |
+
+Wnioski:
+- Cel >1000 NIE osiągnięty. Po pierwszej nocy mozgi/wyjscie praktycznie stanęły (257→259, 283→286) – TikTok nie puścił ich do drugiej fali.
+- Oglądalność w środku jest najlepsza z ostatnich dni: 18–24% do końca i 12–16 s średnio vs telefon 4,8%, START 4–5%. Porównywalnie z praniem (18%) i deską (26%, 738 wyśw.).
+- Słaby punkt to pierwsze 2 sekundy: po 2 s zostaje 62–69%, po 5 s 41–51%. Tu ucieka połowa ludzi, zanim wyścig ruszy → hak (pierwszy kadr + pierwsze zdanie) do zmiany, nie środek.
+- "Obstaw 1–4" nie generuje komentarzy (0–1 na rolkę) – tak samo jak "napisz START".
+- Sen startuje szybciej (162 w ~30 min) – sprawdzić 6.12 rano, czy to coś zmienia.
+- Zasięg zależy bardziej od konta niż od stylu: 3–4.12 każda rolka kończy na 210–290 niezależnie od formatu.
+
+Decyzja na 6.12: nie robić kolejnych 2 wyścigów na ślepo. Rano 6.12 odczyt sen+pokoj, potem 1 rolka dziennie (test: czy jedna rolka dostaje większą pulę niż dwie) z mocniejszym hakiem w 1. sekundzie.
+
+## VintedTips: audyt kanału 5.12 (rola: growth manager)
+Źródło: Windsor tiktok_organic, 37 filmów z 30 dni (trial Windsor nie daje >30 dni; YouTube i Instagram nie są podpięte do Windsor, więc brak ich danych).
+
+**Baza (16 rolek od 30.11):** mediana 850 wyśw., razem +26 obserwujących, śr. oglądanie 5–8 s, ~95–99% ruchu z „Dla Ciebie”.
+**Hity:** NF 76 zł (29.11) 106k, oglądanie 11,2 s, zapisy 5,5%, udost. 0,72%, +400 obs.; literówka (28.11) 27,6k, 12,3 s, zapisy 1,9%.
+
+Retencja (% widzów po 2 s / 3 s / 10 s):
+- hity: NF 62/53/34, literówka 63/56/45; z tej samej partii 28–29.11: okazje 57/51/34, oryginał 63/53/25, negocjuj 61/54/32
+- od 30.11: 43–55 / 32–47 / 14–27; nowe formaty 4–5.12: N1 47/38/20, N2 45/37/18, N3 49/40/22
+
+Wnioski:
+1. Przegrywamy 1–2 s. Hipoteza o montażu obalona: bomber (ten sam silnik co hit) 43% po 2 s, v2 bez narratora (N1) 47%. Różnica jest w treści pierwszego zdania i obrazu, nie w grafice.
+2. Hipoteza z 3.12 „wystarczy zmienić temat” też obalona: 6 nowych formatów 4–5.12 = 627–761 wyśw., gorzej niż „słowa po obcemu”. Mój błąd: zmieniłem naraz temat, montaż, długość i CTA, więc nie wiadomo, co szkodzi.
+3. Hooki hitów = obietnica korzyści dla widza albo luka ciekawości („Ta literówka zarobiła mi 260 zł”, znana marka + szokująco niska cena + „z zagranicy”). Hooki słabe = suche stwierdzenie bez luki („Kurtka bomber za 90 zł”), pytanie o mnie („Ile zapłaciłem”), „Dostałeś taką wiadomość” (N2: tylko 61% po 1 s, najgorzej).
+4. CTA „Obserwuj, przy 1000…” nie działa: 0–1 obserwujący na film. Zapisy/udostępnienia ~0–1%.
+5. Brak pomiaru YT/IG; IG nie publikował nic do 5.12.
+
+Zasady od 5.12: jedna zmienna na test; stała: silnik, długość 18–22 s, CTA. Cel testu: ≥60% po 2 s i >2k wyśw.
