@@ -1,5 +1,8 @@
 # Ekrany właściciela – 5.12.2026, 23:05–23:10 (portfel, zakupy i sprzedaże na Vinted)
 
+**TYLKO dla kanału @vint3dziaarzz (TikTok @vint3dziaarzz, Instagram @vint3dziarz, YouTube). Nie używać na VintedTips ani żadnym innym koncie.**
+
+
 Własne zrzuty ekranu właściciela konta @vint3dziaarzz (iPhone, 1179×2556). Do użycia jako **dowód na ekranie** w rolkach.
 Cudzych loginów ani twarzy na nich nie ma (są tylko zdjęcia kupionych rzeczy). Przed użyciem i tak sprawdź kadr.
 
@@ -39,6 +42,6 @@ Uwaga: to ceny sprzedaży, nie zysk. Nie łączyć ich z cenami zakupu z plików
 Na listach widać tylko miniatury rzeczy, bez loginów kupujących.
 
 Zasady:
-- Na @vint3dziaarzz te ekrany służą do tematów: portfel, blokada środków, weryfikacja tożsamości, kopia danych. Tematy „okazje / tanie zakupy markowe” należą do marki VintedTips (bez wzmianki o @vint3dziaarzz).
+- Ekrany są wyłącznie dla @vint3dziaarzz (decyzja właściciela 6.12). Tematy: portfel, blokada środków, weryfikacja tożsamości, kopia danych, sprzedaże, zakupy.
 - Nie wymyślać, ile na tych rzeczach zarobiono – zakupy są „w toku”, sprzedaży jeszcze nie ma.
 - Kwotę 4995,88 zł można pokazać jako prawdziwy stan portfela z 5.12.2026.

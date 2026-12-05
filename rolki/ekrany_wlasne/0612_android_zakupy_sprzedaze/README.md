@@ -1,5 +1,8 @@
 # Ekrany z Androida (przysłane 6.12.2026) – zakupy, sprzedaże, czat, wiadomości
 
+**TYLKO dla kanału @vint3dziaarzz (TikTok @vint3dziaarzz, Instagram @vint3dziarz, YouTube). Nie używać na VintedTips ani żadnym innym koncie.**
+
+
 Zrzuty przysłane przez właściciela (telefon z Androidem, 1080×2340). Na którym koncie były zrobione, nie podano, więc nie podpisujemy ich jako „moje konto” bez potwierdzenia.
 **Cudze loginy, awatary i zdjęcia twarzy są już zamazane** (strony ogłoszeń, czat, lista wiadomości, miniatury z selfie w zamówieniach). Oryginałów bez zamazania nie ma w repo, a do montażu nie wolno ich używać.
 
@@ -41,6 +44,6 @@ Do czego się nadaje (cały folder):
 - 15 czat z ofertą → rolki o negocjacjach i oszustwach (zachowaj zamazanie loginu).
 - 16 → „tak wygląda skrzynka, gdy sprzedajesz”.
 - 06 → dowód sprzedaży (prawdziwe kwoty).
-- 01–05, 07–14 (tanie zakupy markowe: Missoni za 4,53 zł, Gucci za 49 zł) to temat okazji, czyli marki VintedTips, a nie @vint3dziaarzz.
+- 01–05, 07–14 (tanie zakupy markowe: Missoni za 4,53 zł, Gucci za 49 zł) – też tylko na @vint3dziaarzz (decyzja właściciela 6.12).
 
 Zasady: nie liczyć ani nie podawać zysku (zakupy i sprzedaże to inne rzeczy), nie wymyślać kwot i każdy kadr sprawdzić jeszcze raz pod kątem cudzych danych.
