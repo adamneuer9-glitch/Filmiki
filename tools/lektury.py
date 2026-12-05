@@ -256,6 +256,9 @@ def end_cards(d, t, kind, l1, l2, l3=""):
         d.text((CX, 980), "jutro kolejna lektura", font=font(56), fill=WHITE, anchor="mm")
 
 
+SCENE_TS = []
+
+
 def scenes(ws, keys):
     """keys: [(słowo, nth, fn)] -> funkcja zwracająca (fn, czas_startu_sceny) dla czasu t"""
     ts = []
@@ -266,6 +269,8 @@ def scenes(ws, keys):
             a = last + 1.5
         ts.append((a, fn))
         last = a
+
+    SCENE_TS[:] = [a for a, fn in ts]
 
     def pick(t):
         cur = ts[0]
@@ -1874,12 +1879,127 @@ def przedwiosnie3(ws, dur):
                      ("mature", 1, s_mat), ("Zapisz", 1, cta_end)])
 
 
+
+# ================================================================ MONTAŻ v2 (od 5.12): pod utrzymanie widza
+# Diagnoza z Metricool 5.12: ok. 50% widzów IG przewija w pierwszych 3 s, średnio oglądają 9-11 s z 40 s.
+# v2: (1) wejście z przybliżeniem, bez stojącej planszy; (2) obietnica „na końcu: co zapamiętać na maturę”;
+# (3) pasek postępu; (4) lekkie przybliżenie cały czas + „pchnięcie” i błysk przy zmianie sceny;
+# (5) tempo 1,12x; (6) koniec na planszy maturalnej (bez planszy „Zapisz/Obserwuj”), żeby film się zapętlał.
+V2_SPEED = 1.12
+V2_HOOKS = {  # rolki ze starym wstępem „X w 40 sekund”: wycinamy wstęp i dajemy mocny napis na pierwszej scenie
+    "zbrodnia": (2.80, ["ZABIŁ.", "NIKT GO NIE ZŁAPAŁ.", "SAM SIĘ PRZYZNAŁ."]),
+    "wesele": (None, ["SZANSA NA WOLNOŚĆ", "STRACONA", "PRZEZ CZAPKĘ"]),
+}
+RED = (255, 96, 96)
+PROMISE = "NA KOŃCU: CO ZAPAMIĘTAĆ NA MATURĘ"
+FILM = os.environ.get("V2_FILM") == "1"  # wersja do filmu YT: bez plakietek i paska (film ma własne)
+
+
+def v2_render(name, ws, dur, draw):
+    import numpy as np
+    start, hook = 0.0, None
+    if name in V2_HOOKS:
+        start, hook = V2_HOOKS[name]
+        if start is None:
+            start = find(ws, "Rok", 1, 0.0) - 0.08
+    zs = [a for w, a, b in ws if w.lower().startswith("zapisz")]
+    end = (zs[-1] - 0.12) if zs else dur
+    cuts = sorted(a for a in SCENE_TS if start + 0.5 < a < end)
+    if not cuts:
+        cuts = [start + 4.5 * i for i in range(1, int((end - start) / 4.5))]
+    span = end - start
+    total = span / V2_SPEED + 0.35
+    bookmark_from = cuts[-1] if cuts else end - 5
+
+    def frame(T):
+        t = min(start + T * V2_SPEED, end - 0.02)
+        img = draw(max(t, start + 0.1) if hook else t, 0).convert("RGB")
+        d = ImageDraw.Draw(img)
+        rel = t - start
+        if hook and rel < 3.4:
+            d.rounded_rectangle([50, 372, 870, 372 + 105 * len(hook) + 22], radius=28, fill=(14, 13, 22))
+            for i, l in enumerate(hook):
+                if rel >= 0.45 * i:
+                    f = 84
+                    while d.textlength(l, font=font(f)) > 780:
+                        f -= 4
+                    d.text((CX, 438 + i * 105), l, font=font(f), fill=[YEL, WHITE, RED][i % 3], anchor="mm", stroke_width=5, stroke_fill=(10, 10, 16))
+        if rel < 3.6 and not FILM:  # obietnica: po co zostać do końca
+            k = ease(min(1, rel / 0.25))
+            y = 1292
+            d.rounded_rectangle([CX - 372 * k, y - 38, CX + 372 * k, y + 38], radius=38, fill=RED)
+            if k > 0.9:
+                pf = 34
+                while d.textlength(PROMISE, font=font(pf)) > 700:
+                    pf -= 2
+                d.text((CX, y), PROMISE, font=font(pf), fill=(16, 14, 24), anchor="mm")
+        if t >= bookmark_from + 1.2 and not FILM:  # zamiast planszy „Zapisz”
+            y = 1292
+            d.rounded_rectangle([CX - 335, y - 38, CX + 335, y + 38], radius=38, fill=YEL)
+            d.polygon([(CX - 300, y - 22), (CX - 272, y - 22), (CX - 272, y + 24), (CX - 286, y + 10), (CX - 300, y + 24)], fill=(16, 14, 24))
+            d.text((CX + 30, y), "ZAPISZ PRZED SPRAWDZIANEM", font=font(32), fill=(16, 14, 24), anchor="mm")
+        if not FILM:  # pasek postępu
+            d.rounded_rectangle([60, 284, 860, 296], radius=6, fill=(52, 48, 74))
+            d.rounded_rectangle([60, 284, 60 + max(12, 800 * rel / span), 296], radius=6, fill=YEL)
+        # ruch kamery
+        last = max([start] + [c for c in cuts if c <= t])
+        nxt = min([c for c in cuts if c > t] + [end])
+        z = 1.0 + 0.045 * (t - last) / max(0.5, nxt - last)
+        since = t - last
+        if last == start:
+            z += 0.11 * (1 - ease(min(1, since / 0.45)))
+        elif since < 0.3:
+            z += 0.07 * (1 - ease(since / 0.3))
+        if z > 1.001:
+            cx, cy = 480, 880
+            w, h = W / z, H / z
+            x0 = min(max(cx - w / 2, 0), W - w)
+            y0 = min(max(cy - h / 2, 0), H - h)
+            img = img.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + w, y0 + h))
+        if last != start and since < 0.1:
+            a = 0.35 * (1 - since / 0.1)
+            img = Image.blend(img, Image.new("RGB", (W, H), (255, 255, 255)), a)
+        return img
+
+    if len(sys.argv) > 3 and sys.argv[3] == "still":
+        ts = [float(x) for x in sys.argv[4:]]
+        sheet = Image.new("RGB", (270 * len(ts), 480))
+        for i, T in enumerate(ts):
+            sheet.paste(frame(T).resize((270, 480)), (270 * i, 0))
+        sheet.save(f"/tmp/claude-0/-home-user-Filmiki/62fa47c8-e52f-5625-8e1f-5cbe8459c56b/scratchpad/v2_{name}.png")
+        print("still", name, round(total, 1), "s; ciecia:", [round((c - start) / V2_SPEED, 1) for c in cuts])
+        return
+    sub = "v2film" if FILM else "v2"
+    os.makedirs(f"{OUT}/{sub}", exist_ok=True)
+    voice = f"{OUT}/{name}_voice.mp3"
+    va = f"{OUT}/{sub}/{name}_v.wav"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start:.2f}", "-to", f"{end:.2f}", "-i", voice,
+                    "-af", f"atempo={V2_SPEED},afade=t=out:st={span / V2_SPEED - 0.08:.2f}:d=0.08,apad=pad_dur=0.35", va], check=True)
+    raw = f"{OUT}/{sub}/{name}_raw.mp4"
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+                           "-r", str(anim.FPS), "-i", "-", "-i", va, "-t", f"{total:.2f}",
+                           "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+                           "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", raw], stdin=subprocess.PIPE)
+    for fi in range(int(total * anim.FPS)):
+        ff.stdin.write(frame(fi / anim.FPS).tobytes())
+    ff.stdin.close()
+    ff.wait()
+    subprocess.run(["bash", os.path.join(os.path.dirname(__file__), "mix_music.sh"), raw,
+                    "/home/user/Filmiki/rolki/muzyka/phonk_glodsukcesu.mp3", f"{OUT}/{sub}/LEK_{name}.mp4", "-15"], check=True)
+    os.remove(raw)
+    os.remove(va)
+    print("v2", name, round(total, 1), "s")
+
+
 if __name__ == "__main__":
     name = sys.argv[1]
     voice = f"{OUT}/{name}_voice.mp3"
     ws = words(voice)
     dur = ws[-1][2] + 0.3
     draw = {"lalka": lalka, "zbrodnia": zbrodnia, "wesele": wesele, "pantadeusz": pantadeusz, "pantadeusz2": pantadeusz2, "antygona": antygona, "lalka2": lalka2, "antygona2": antygona2, "lalkakoniec": lalkakoniec, "antygonakoniec": antygonakoniec, "pantadeuszkoniec": pantadeuszkoniec, "zbrodnia2": zbrodnia2, "zbrodnia3": zbrodnia3, "wesele2": wesele2, "wesele3": wesele3, "dziady": dziady, "dziady2": dziady2, "przedwiosnie": przedwiosnie, "przedwiosnie2": przedwiosnie2, "przedwiosnie3": przedwiosnie3}[name](ws, dur)
+    if len(sys.argv) > 2 and sys.argv[2] == "v2":
+        v2_render(name, ws, dur, draw)
+        sys.exit()
     if len(sys.argv) > 2 and sys.argv[2] == "still":
         ts = [float(x) for x in sys.argv[3:]]
         sheet = Image.new("RGB", (270 * len(ts), 480))
