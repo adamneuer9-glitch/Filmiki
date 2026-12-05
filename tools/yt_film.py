@@ -27,7 +27,7 @@ def panel(i):
     while d.textlength(t, font=font(f, True)) > 760 and f > 40: f -= 4
     d.text((X, 200), t, font=font(f, True), fill=YEL, stroke_width=4, stroke_fill=(10, 10, 16))
     d.rounded_rectangle([X, 340, 1880, 760], radius=28, fill=(34, 30, 52, 230), outline=YEL, width=5)
-    d.text((X + 30, 365), "NOTATKA NA MATURĘ", font=font(36, True), fill=YEL)
+    d.text((X + 30, 365), os.environ.get("NOTE_HEAD", "NOTATKA NA MATURĘ"), font=font(36, True), fill=YEL)
     for k, n in enumerate(parts[i][2].split(";")):
         nf = 40
         while d.textlength("• " + n, font=font(nf)) > 690 and nf > 26: nf -= 2
