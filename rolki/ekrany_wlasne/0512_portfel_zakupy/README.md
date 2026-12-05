@@ -1,4 +1,4 @@
-# Ekrany właściciela – 5.12.2026, 23:07–23:10 (portfel i zakupy na Vinted)
+# Ekrany właściciela – 5.12.2026, 23:05–23:10 (portfel, zakupy i sprzedaże na Vinted)
 
 Własne zrzuty ekranu właściciela konta @vint3dziaarzz (iPhone, 1179×2556). Do użycia jako **dowód na ekranie** w rolkach.
 Cudzych loginów ani twarzy na nich nie ma (są tylko zdjęcia kupionych rzeczy). Przed użyciem i tak sprawdź kadr.
@@ -23,6 +23,20 @@ Ceny rzeczy (bez opłaty / z opłatą Vinted):
 - 13 Polo RL hoodie szary, S – 48,10 / 53,41 zł
 - 14 COS sweter moher, M – 45,04 / 50,19 zł
 - 15 Haglöfs kurtka puchowa, XS – 60,13 / 66,04 zł
+
+## Sprzedaże (5.12.2026, 23:05) – zakładka „Sprzedane”
+
+| plik | co widać |
+|---|---|
+| 16_sprzedane_zakonczone_massimo_gucci_polo.png | Zakończone: płaszcz Massimo Dutti 343,17 zł, botki Gucci 120,00 zł, sweter Polo RL kobaltowy 105,81 zł (+ ucięta Charlotte Tilbury) |
+| 17_sprzedane_zakonczone_prada_polo.png | Zakończone: koszula Prada 174,17 zł, sweter Polo RL kremowy 119,00 zł, sweter Polo RL Pima biały 150,00 zł |
+| 18_sprzedane_w_toku_polo_suitsupply.png | W toku: bluza Polo RL zip 188,00 zł (dostarczono), buty Suitsupply 220,69 zł, kapelusz kowbojski 59,08 zł, zestaw 2 przedmiotów 216,95 zł |
+| 19_sprzedane_zakonczone_vagabond_dg_prada.png | Zakończone: botki Vagabond 179,08 zł, kardigan Dolce & Gabbana 99,00 zł, kurtka Prada 431,08 zł, płaszcz Prada Sport (cena ucięta) |
+| 20_sprzedane_polo_bear_399zl.png | Ogłoszenie „Sprzedane”: sweter Polo RL Polo Bear, nowy z metkami, S – 399,00 zł (421,85 zł dla kupującego) |
+
+Wszystkie statusy „Zamówienie zakończone pomyślnie. Osoba kupująca przyjęła przedmiot.” są prawdziwe – można pokazać jako dowód, że konto sprzedaje.
+Uwaga: to ceny sprzedaży, nie zysk. Nie łączyć ich z cenami zakupu z plików 06–15 (to inne rzeczy) i nie podawać wymyślonego zarobku.
+Na listach widać tylko miniatury rzeczy, bez loginów kupujących.
 
 Zasady:
 - Na @vint3dziaarzz te ekrany służą do tematów: portfel, blokada środków, weryfikacja tożsamości, kopia danych. Tematy „okazje / tanie zakupy markowe” należą do marki VintedTips (bez wzmianki o @vint3dziaarzz).
