@@ -12,7 +12,7 @@ type Card = {t0: number; t1: number; title: string; items: {t: number; text: str
 export type ReelProps = {
   voice: string; music: string; words: Word[]; media: {src: string; dur: number}[];
   hook: [string, string]; hookEnd: number; accent: string; cards: Card[]; bioAt: number; bioText: [string, string];
-  total: number; handle: string; hookTop?: number; bioTop?: number; bioScale?: number; ring?: {x: number; y: number; w: number; h: number; t1: number}; sfx: {src: string; t: number; vol: number}[];
+  total: number; handle: string; hookTop?: number; pills?: {t0: number; t1: number; text: string}[]; footer?: {t: number; text: string}; cuts?: number[]; capTop?: number; bioTop?: number; bioScale?: number; ring?: {x: number; y: number; w: number; h: number; t1: number}; sfx: {src: string; t: number; vol: number}[];
 };
 export const reelDefaults: ReelProps = {voice: '', music: '', words: [], media: [], hook: ['', ''], hookEnd: 3, accent: '#EB323C', cards: [],
   bioAt: 99, bioText: ['', ''], total: 10, handle: '', sfx: []};
@@ -34,14 +34,16 @@ const chunks = (ws: Word[]) => {
 
 const Bg: React.FC<{p: ReelProps; dim: number}> = ({p, dim}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig();
-  const per = 3.2 * fps; const idx = Math.floor(f / per) % p.media.length; const m = p.media[idx];
-  const local = f % per;
+  const cuts = (p.cuts ?? []).map((c) => Math.round(c * fps));
+  let per = 3.2 * fps; let idx = Math.floor(f / per) % p.media.length; let start = Math.floor(f / per) * per;
+  if (cuts.length) { const k = cuts.filter((c) => f >= c).length; idx = k % p.media.length; start = k ? cuts[k - 1] : 0; per = (cuts[k] ?? start + 4 * fps) - start; }
+  const m = p.media[idx]; const local = f - start;
   const zoom = interpolate(local, [0, per], idx % 2 ? [1.1, 1.02] : [1.02, 1.1]);
   const punch = interpolate(local, [0, 5], [1.06, 1], {extrapolateRight: 'clamp'});
   return (
     <AbsoluteFill style={{backgroundColor: '#000'}}>
       <AbsoluteFill style={{transform: `scale(${zoom * punch})`, filter: `blur(${dim * 14}px) brightness(${1 - dim * 0.45})`}}>
-        <Sequence from={Math.floor(f / per) * per} layout="none">
+        <Sequence from={start} layout="none">
           <Loop durationInFrames={Math.max(1, Math.floor(m.dur * fps) - 2)} layout="none">
             <OffthreadVideo src={staticFile(m.src)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
           </Loop>
@@ -80,7 +82,7 @@ const Captions: React.FC<{p: ReelProps}> = ({p}) => {
   if (!c) return null;
   const s = spring({frame: f - (c[0][1] - 0.05) * fps, fps, config: {damping: 13, stiffness: 240}});
   return (
-    <div style={{position: 'absolute', top: 1270, left: 60, right: 60, textAlign: 'center', transform: `scale(${interpolate(s, [0, 1], [0.7, 1])})`}}>
+    <div style={{position: 'absolute', top: p.capTop ?? 1270, left: 60, right: 60, textAlign: 'center', transform: `scale(${interpolate(s, [0, 1], [0.7, 1])})`}}>
       {c.map((w, i) => {
         const on = t >= w[1] - 0.03;
         const cur = on && (i === c.length - 1 || t < c[i + 1][1] - 0.03);
@@ -130,6 +132,18 @@ const Bio: React.FC<{p: ReelProps}> = ({p}) => {
   );
 };
 
+const Pills: React.FC<{p: ReelProps}> = ({p}) => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig(); const t = f / fps;
+  const x = (p.pills ?? []).find((q) => t >= q.t0 && t < q.t1);
+  if (!x) return null;
+  const s = spring({frame: f - x.t0 * fps, fps, config: {damping: 11, stiffness: 220}});
+  return (
+    <div style={{position: 'absolute', top: 880, left: 50, right: 50, textAlign: 'center', transform: `scale(${interpolate(s, [0, 1], [0.5, 1])})`}}>
+      <div style={{display: 'inline-block', padding: '10px 36px 18px', borderRadius: 24, background: p.accent, color: '#fff', fontFamily: ANTON, fontSize: 84, lineHeight: 1.12, boxShadow: '0 14px 36px rgba(0,0,0,.6)'}}>{x.text}</div>
+    </div>
+  );
+};
+
 export const Reel: React.FC<ReelProps> = (p) => {
   const f = useCurrentFrame(); const {fps, durationInFrames} = useVideoConfig(); const t = f / fps;
   const inCard = p.cards.some((c) => t >= c.t0 && t < c.t1) || t >= p.bioAt;
@@ -142,6 +156,10 @@ export const Reel: React.FC<ReelProps> = (p) => {
       <Hook p={p} />
       {p.cards.map((c, i) => (t >= c.t0 && t < c.t1 ? <CardView key={i} c={c} accent={p.accent} /> : null))}
       <Bio p={p} />
+      <Pills p={p} />
+      {p.footer && t >= p.footer.t ? <div style={{position: 'absolute', top: 1440, left: 0, right: 0, textAlign: 'center'}}>
+        <span style={{display: 'inline-block', padding: '8px 30px 12px', borderRadius: 20, background: '#FFD600', color: '#111', fontFamily: ANTON, fontSize: 50,
+          transform: `scale(${spring({frame: f - p.footer.t * fps, fps, config: {damping: 10}})})`}}>{p.footer.text}</span></div> : null}
       <Captions p={p} />
       <div style={{position: 'absolute', top: 120, left: 60, right: 60, height: 10, borderRadius: 5, background: 'rgba(255,255,255,.22)'}}>
         <div style={{width: `${(f / durationInFrames) * 100}%`, height: '100%', borderRadius: 5, background: p.accent}} />
