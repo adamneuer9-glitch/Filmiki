@@ -15,7 +15,28 @@ Zrzuty przysłane przez właściciela (telefon z Androidem, 1080×2340). Na któ
 | 15_czat_oferta_616zl_litwa | czat: kupujący z Litwy proponuje 616,57 zł, odpowiedź „If you buy today mogę się zgodzić 🙂” |
 | 16_wiadomosci_lista_kupujacy | lista wiadomości (9+): „Stan”, „Dzień dobry”, „ile pan dał by za ip 12 uszkodz…” |
 
-Do czego się nadaje:
+## Druga partia (17–27)
+
+| plik | co widać |
+|---|---|
+| 17_portfel_301zl_oczekujace_1873zl | Portfel: dostępne 301,00 zł, oczekujące 1873,22 zł (sierpień 2025) |
+| 18_portfel_301zl_oczekujace_1634zl | Portfel: dostępne 301,00 zł, oczekujące 1634,22 zł |
+| 19_portfel_553zl_oczekujace_2758zl | Portfel: dostępne 553,00 zł, **oczekujące 2758,80 zł** (wrzesień 2025) |
+| 20_sprzedane_zakonczone_lv_479_rl_339_northface_500_550zl | Sprzedane: trampki LV 479, kurtka RL 339,16, North Face Nuptse 500 / 550 zł |
+| 21_sprzedane_zakonczone_780_stone_island_310_prada_225zl | Sprzedane: 780 zł (nazwa ucięta), Stone Island 310, kozaki Prada 225,22, RL Polar 199, bluza RL 102 zł |
+| 22_sprzedane_zakonczone_rl_475_northface_200_mis_400_applewatch_399zl | Sprzedane: kurtka RL 475, kamizelka TNF 200, sweter RL z misiem 400, Apple Watch SE 2 399 zł |
+| 23_sprzedane_zakonczone_magma_649_plecak_170_northface_426_applewatch_300zl | Sprzedane: TNF Magma Nuptse 649, plecak TNF 170, TNF damska 426,60, Apple Watch SE 300 zł |
+| 24_sprzedane_zakonczone_iphone12_480_stone_island_746zl | Sprzedane: iPhone 12 480, Stone Island 746,10, kamizelka RL 180, sweter RL 163,95 zł |
+| 25_wlasne_ogloszenia_wyswietlenia_polubienia | własne ogłoszenia z przyciskiem „Podbij”: 549 zł – 346 wyświetleń / 90 polubień; 389 zł – 37 / 7; 349 zł – 154 / 20; 199 zł – 24 / 2. **Widać login konta (premiumclothes3567) – to konto, z którego są zrzuty; jeśli ma nie być widoczny, zamazać.** |
+| 26_spor_kupujacy_odrzucil_zwrot_90zl | **spór**: „Osoba kupująca odrzuciła propozycję zwrotu 90,00 zł”, „znacznie różni się od opisu”, „Wymagane rozwiązanie”, „To moja ostatnia propozycja” (login i awatar kupującego zamazane) |
+| 27_kupione_northface_56zl | kupiona kurtka TNF za 56,75 zł (twarz osoby na zdjęciu, login i awatar sprzedawcy zamazane) |
+
+Najmocniejsze do rolek @vint3dziaarzz:
+- 26 → rolki o sporach („znacznie różni się od opisu”, częściowy zwrot) – pasuje do v13 (pusty karton).
+- 17–19 → „oczekujące środki” – rolki o kasie w portfelu (v05, v06); 2758,80 zł oczekujących to dobry hook.
+- 25 → rolki o sprzedaży: wyświetlenia vs polubienia ogłoszeń.
+
+Do czego się nadaje (cały folder):
 - 05 „Rozpoczęto zwrot” przy torebce Prada → rolki o sporach i zwrotach.
 - 15 czat z ofertą → rolki o negocjacjach i oszustwach (zachowaj zamazanie loginu).
 - 16 → „tak wygląda skrzynka, gdy sprzedajesz”.
