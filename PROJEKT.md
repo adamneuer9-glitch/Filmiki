@@ -305,3 +305,11 @@ Popularne dźwięki z TikToka można dodać tylko ręcznie w aplikacji (Metricoo
 - Wniosek: koniec z „napisz START” w lektorze i w opisie. Zostaje pytanie do komentarzy bez sprzedaży. Rolki START „nagroda” i „świadek” zostają w wersjach roboczych.
 - Niepokojące: rolki z 3.12 stanęły dużo niżej niż zwykle: telefon 212 wyśw. (4,8% do końca), pranie 202 wyśw. (18,6% do końca) po ok. dobie. Pula startowa spadła z ok. 700 do ok. 200.
 - Pierwszy odczyt wyścigu: „4 mózgi” po ok. 1 h: 229 wyśw., śr. 10,5 s, 16,4% do końca, 10 polubień, +2 obserwujących. Start szybszy niż pranie (88 po 1 h), ale za wcześnie na ocenę.
+
+## Wyścig po pierwszej nocy (odczyt 5.12 10:00) i plan 5.12
+- „4 mózgi” (4.12 17:30): 257 wyśw., śr. 12,2 s, 18,0% do końca, 11 polubień, 0 komentarzy, +2 obserwujących.
+- „Kto pierwszy wyjdzie z domu” (4.12 20:30): 283 wyśw., śr. 15,8 s, 24,2% do końca, 8 polubień, 1 komentarz.
+- Dla porównania z 3.12: telefon 213 wyśw. (4,8% do końca), pranie 215 wyśw. (18,0%).
+- Wniosek: wyścig trzyma widza najlepiej z ostatnich rolek (śr. 12–16 s, 18–24% do końca) i ma trochę więcej wyświetleń, ale do 1000 daleko. Problem jest na poziomie konta: pula startowa spadła z ok. 700 (1–2.12) do ok. 200–280 (3–4.12), niezależnie od stylu.
+- Plan 5.12: 17:30 „sen” (Kto pierwszy zaśnie? wygrywa Serial, Rozproszonego budzą myśli; „Co nie daje ci spać?”), 20:30 „pokoj” (Kto pierwszy posprząta? wygrywa „Do szafy”; „Który numer to ty?”). Bez START.
+- Jeśli po 5.12 wyścig dalej stoi na 200–300, zmiana samego stylu nie wystarczy: do rozważenia 1 rolka dziennie zamiast 2–3 i przerwa od tematów, które TikTok już ocenił słabo.

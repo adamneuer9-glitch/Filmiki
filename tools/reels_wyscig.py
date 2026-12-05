@@ -31,6 +31,17 @@ WORDS = {
     "wyjscie_p2": [("Wygrał", 0, .48), ("numer", .6, .72), ("dwa.", .88, 1.2), ("A", 1.68, 1.76), ("numer", 1.84, 2), ("trzy", 2.16, 2.4),
                    ("wracał", 2.64, 3.04), ("trzy", 3.12, 3.36), ("razy.", 3.44, 4.12), ("Po", 4.4, 4.48), ("co", 4.56, 4.64), ("ty", 4.72, 4.88),
                    ("wracasz", 4.92, 5.2), ("najczęściej?", 5.28, 6.24)],
+    "sen_p1": [("Dwudziesta", 0, .4), ("trzecia.", .48, .96), ("Wszyscy", 1.44, 1.84), ("idą", 1.92, 2.08), ("spać.", 2.16, 2.64),
+               ("Obstaw,", 3.04, 3.6), ("kto", 3.64, 3.76), ("zaśnie", 3.84, 4.16), ("pierwszy!", 4.2, 4.88)],
+    "sen_p2": [("Wygrał", 0, .48), ("numer", .6, .72), ("cztery.", .88, 1.6), ("Zasnął", 1.84, 2.24), ("w", 2.28, 2.32), ("połowie", 2.36, 2.64),
+               ("odcinka.", 2.76, 3.56), ("A", 3.84, 3.92), ("tobie", 4, 4.24), ("co", 4.48, 4.64), ("nie", 4.68, 4.72), ("daje", 4.8, 4.96),
+               ("zasnąć?", 5.04, 5.84)],
+    "pokoj_p1": [("Goście", 0, .4), ("będą", .44, .72), ("za", .76, .8), ("godzinę.", .88, 1.56), ("Pokój", 1.76, 2.08), ("wygląda", 2.16, 2.48),
+                 ("jak", 2.56, 2.64), ("po", 2.72, 2.8), ("wybuchu.", 2.88, 3.36), ("Obstaw,", 3.84, 4.36), ("kto", 4.4, 4.56),
+                 ("posprząta", 4.64, 5.04), ("pierwszy!", 5.08, 5.76)],
+    "pokoj_p2": [("Wygrał", 0, .4), ("numer", .52, .64), ("dwa.", .72, 1.04), ("Wszystko", 1.52, 1.92), ("wepchnął", 2, 2.4), ("do", 2.44, 2.48),
+                 ("szafy.", 2.56, 2.96), ("A", 3.36, 3.44), ("ty?", 3.52, 3.92), ("Który", 4.16, 4.4), ("numer", 4.52, 4.64), ("to", 4.72, 4.8),
+                 ("ty?", 4.88, 5.28)],
 }
 
 
@@ -50,8 +61,8 @@ def bubble(d, x, y, s, fill, k=1.0, col=(20, 20, 22)):
     tw = d.textlength(s, font=f)
     w, h = tw + 40, 62
     left = x + 48
-    if left + w > 900:
-        left = x - 48 - w
+    if left + w > 945:
+        left = max(125, x - 48 - w)
     d.rounded_rectangle([left, y - h / 2, left + w, y + h / 2], radius=22, fill=fill)
     d.text((left + w / 2, y), s, font=f, fill=col, anchor="mm")
 
@@ -127,7 +138,7 @@ def race(name, gap, title, badge, names, tracks, bubbles, counter, winner, finis
             text(d, (CX, 580), "OBSTAW: 1, 2, 3 CZY 4?", int(58 * pul), GOLD, stroke=5)
         elif t < G1:
             s, hot = counter(u)
-            text(d, (CX, 580), s, int(92 * (1 + (0.05 * math.sin(t * 14) if hot else 0))), RED if hot else GOLD, stroke=6)
+            text(d, (CX, 580), s, int((92 if len(s) <= 10 else 66) * (1 + (0.05 * math.sin(t * 14) if hot else 0))), RED if hot else GOLD, stroke=6)
         else:
             text(d, (CX, 580), f"WYGRAŁ NR {winner + 1}", int(86 * (0.7 + 0.3 * ease((t - G1) / 0.25))), GOLD, stroke=6)
             confetti(d, t, G1)
@@ -188,6 +199,40 @@ def wyjscie():
           (2, 0.27, 0.42, "KLUCZE!", RED), (2, 0.56, 0.7, "TELEFON!", RED), (2, 0.83, 1, "ŻELAZKO?!", RED),
           (3, 0.32, 0.5, "NIE TA BLUZA", WH), (3, 0.52, 0.72, "JEDNAK TAMTA", WH)],
          counter, 1, "DRZWI", ("PO CO WRACASZ?", "po"), sleepers=(1,))
+
+
+def sen():
+    def counter(u):
+        m = int(u * 239.99)
+        h = (23 + m // 60) % 24
+        return f"{h}:{m % 60:02d}", u > 0.75
+    race("sen", 11.0, ("KTO PIERWSZY", "ZAŚNIE?"), "23:00 · WSZYSCY DO ŁÓŻEK",
+         ["KSIĄŻKA", "TELEFON", "ROZPROSZONY", "SERIAL"],
+         [[(0, 0), (0.4, 0.7), (0.5, 0.76), (0.8, 0.76), (1, 0.86)],
+          [(0, 0), (0.2, 0.35), (0.32, 0.1), (0.58, 0.4), (0.7, 0.15), (1, 0.45)],
+          [(0, 0), (0.24, 0.93), (0.28, 0.93), (0.4, 0.25), (0.54, 0.93), (0.58, 0.93), (0.7, 0.35), (0.84, 0.93), (0.88, 0.93), (1, 0.5)],
+          [(0, 0), (0.15, 0.12), (0.76, 0.16), (1, 1)]],
+         [(0, 0.45, 0.78, "JESZCZE ROZDZIAŁ", WH),
+          (1, 0.2, 0.34, "OSTATNI FILMIK", WH), (1, 0.58, 0.74, "NO, JESZCZE JEDEN", WH),
+          (2, 0.24, 0.4, "ZAMKNĄŁEM DRZWI?", RED), (2, 0.54, 0.7, "POMYSŁ NA BIZNES!", RED), (2, 0.84, 1, "A TAMTO Z 2014?", RED),
+          (3, 0.1, 0.4, "JESZCZE ODCINEK", WH), (3, 0.46, 0.74, "OSTATNI. SERIO.", WH), (3, 0.8, 1, "Zzz...", WH)],
+         counter, 3, "SEN", ("CO NIE DAJE CI SPAĆ?", "co"))
+
+
+def pokoj():
+    def counter(u):
+        return f"GOŚCIE ZA {max(1, 60 - int(u * 59.99))} MIN", u > 0.75
+    race("pokoj", 11.0, ("KTO PIERWSZY", "POSPRZĄTA?"), "GOŚCIE ZA GODZINĘ",
+         ["PO KOLEI", "DO SZAFY", "ROZPROSZONY", "NAJPIERW MUZYKA"],
+         [[(0, 0), (0.5, 0.55), (0.6, 0.6), (0.78, 0.6), (1, 0.88)],
+          [(0, 0), (0.7, 0.04), (0.78, 0.06), (1, 1)],
+          [(0, 0), (0.15, 0.3), (0.3, 0.3), (0.42, 0.12), (0.6, 0.5), (0.72, 0.28), (1, 0.6)],
+          [(0, 0), (0.3, 0), (0.55, 0.3), (0.65, 0.3), (1, 0.7)]],
+         [(0, 0.58, 0.8, "POD ŁÓŻKIEM TEŻ", WH),
+          (1, 0.06, 0.36, "MAM CZAS", WH), (1, 0.42, 0.7, "SPOKOJNIE", WH), (1, 0.78, 1, "DO SZAFY!!!", RED),
+          (2, 0.15, 0.4, "O, STARE ZDJĘCIA!", RED), (2, 0.6, 0.76, "PRZESTAWIĘ MEBLE", RED), (2, 0.82, 1, "GDZIE ŚCIERKA?", WH),
+          (3, 0.04, 0.3, "WYBIERAM PLAYLISTĘ", WH), (3, 0.55, 0.68, "ZŁA PIOSENKA", WH)],
+         counter, 1, "CZYSTO", ("KTÓRY NUMER TO TY?", "ktory"))
 
 
 if __name__ == "__main__":
