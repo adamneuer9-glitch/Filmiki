@@ -46,7 +46,7 @@ def base(left_c, right_c, panel_c1, panel_c2):
 def title_block(d, word, sub, pill, pill_bg, chips=("FABUŁA", "3 MOTYWY", "ZAKOŃCZENIE")):
     tag(d, 40, 40, "LEKTURY W MINUTĘ", YEL, DARK, 30)
     f = 190
-    while d.textlength(word, font=font(f, True)) > 760 and f > 80: f -= 6
+    while d.textlength(word, font=font(f, True)) > 740 and f > 50: f -= 6
     d.text((36, 120), word, font=font(f, True), fill=YEL, stroke_width=10, stroke_fill=(10, 10, 16))
     d.text((44, 150 + f), sub, font=font(84, True), fill=WH, stroke_width=4, stroke_fill=(10, 10, 16))
     y = 290 + f
@@ -166,4 +166,5 @@ def przedwiosnie():
     d.rectangle([0, 706, 1280, 720], fill=(30, 140, 190))
     img.save(f"{OUT}/przedwiosnie2min_miniatura.jpg", quality=93)
 
-{"antygona": antygona, "pantadeusz": pantadeusz, "zbrodnia": zbrodnia, "wesele": wesele, "lalka": lalka, "przedwiosnie": przedwiosnie}[sys.argv[1]]()
+if __name__ == "__main__":
+    {"antygona": antygona, "pantadeusz": pantadeusz, "zbrodnia": zbrodnia, "wesele": wesele, "lalka": lalka, "przedwiosnie": przedwiosnie}[sys.argv[1]]()

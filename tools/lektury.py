@@ -1891,6 +1891,8 @@ V2_HOOKS = {  # rolki ze starym wstępem „X w 40 sekund”: wycinamy wstęp i 
     "wesele": (None, ["SZANSA NA WOLNOŚĆ", "STRACONA", "PRZEZ CZAPKĘ"]),
 }
 RED = (255, 96, 96)
+PROMISE = "NA KOŃCU: CO ZAPAMIĘTAĆ NA MATURĘ"
+FILM = os.environ.get("V2_FILM") == "1"  # wersja do filmu YT: bez plakietek i paska (film ma własne)
 
 
 def v2_render(name, ws, dur, draw):
@@ -1922,20 +1924,23 @@ def v2_render(name, ws, dur, draw):
                     while d.textlength(l, font=font(f)) > 780:
                         f -= 4
                     d.text((CX, 438 + i * 105), l, font=font(f), fill=[YEL, WHITE, RED][i % 3], anchor="mm", stroke_width=5, stroke_fill=(10, 10, 16))
-        if rel < 3.6:  # obietnica: po co zostać do końca
+        if rel < 3.6 and not FILM:  # obietnica: po co zostać do końca
             k = ease(min(1, rel / 0.25))
             y = 1292
             d.rounded_rectangle([CX - 372 * k, y - 38, CX + 372 * k, y + 38], radius=38, fill=RED)
             if k > 0.9:
-                d.text((CX, y), "NA KOŃCU: CO ZAPAMIĘTAĆ NA MATURĘ", font=font(34), fill=(16, 14, 24), anchor="mm")
-        if t >= bookmark_from + 1.2:  # zamiast planszy „Zapisz”
+                pf = 34
+                while d.textlength(PROMISE, font=font(pf)) > 700:
+                    pf -= 2
+                d.text((CX, y), PROMISE, font=font(pf), fill=(16, 14, 24), anchor="mm")
+        if t >= bookmark_from + 1.2 and not FILM:  # zamiast planszy „Zapisz”
             y = 1292
             d.rounded_rectangle([CX - 335, y - 38, CX + 335, y + 38], radius=38, fill=YEL)
             d.polygon([(CX - 300, y - 22), (CX - 272, y - 22), (CX - 272, y + 24), (CX - 286, y + 10), (CX - 300, y + 24)], fill=(16, 14, 24))
             d.text((CX + 30, y), "ZAPISZ PRZED SPRAWDZIANEM", font=font(32), fill=(16, 14, 24), anchor="mm")
-        # pasek postępu
-        d.rounded_rectangle([60, 284, 860, 296], radius=6, fill=(52, 48, 74))
-        d.rounded_rectangle([60, 284, 60 + max(12, 800 * rel / span), 296], radius=6, fill=YEL)
+        if not FILM:  # pasek postępu
+            d.rounded_rectangle([60, 284, 860, 296], radius=6, fill=(52, 48, 74))
+            d.rounded_rectangle([60, 284, 60 + max(12, 800 * rel / span), 296], radius=6, fill=YEL)
         # ruch kamery
         last = max([start] + [c for c in cuts if c <= t])
         nxt = min([c for c in cuts if c > t] + [end])
@@ -1964,12 +1969,13 @@ def v2_render(name, ws, dur, draw):
         sheet.save(f"/tmp/claude-0/-home-user-Filmiki/62fa47c8-e52f-5625-8e1f-5cbe8459c56b/scratchpad/v2_{name}.png")
         print("still", name, round(total, 1), "s; ciecia:", [round((c - start) / V2_SPEED, 1) for c in cuts])
         return
-    os.makedirs(f"{OUT}/v2", exist_ok=True)
+    sub = "v2film" if FILM else "v2"
+    os.makedirs(f"{OUT}/{sub}", exist_ok=True)
     voice = f"{OUT}/{name}_voice.mp3"
-    va = f"{OUT}/v2/{name}_v.wav"
+    va = f"{OUT}/{sub}/{name}_v.wav"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start:.2f}", "-to", f"{end:.2f}", "-i", voice,
                     "-af", f"atempo={V2_SPEED},afade=t=out:st={span / V2_SPEED - 0.08:.2f}:d=0.08,apad=pad_dur=0.35", va], check=True)
-    raw = f"{OUT}/v2/{name}_raw.mp4"
+    raw = f"{OUT}/{sub}/{name}_raw.mp4"
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                            "-r", str(anim.FPS), "-i", "-", "-i", va, "-t", f"{total:.2f}",
                            "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
@@ -1979,7 +1985,7 @@ def v2_render(name, ws, dur, draw):
     ff.stdin.close()
     ff.wait()
     subprocess.run(["bash", os.path.join(os.path.dirname(__file__), "mix_music.sh"), raw,
-                    "/home/user/Filmiki/rolki/muzyka/phonk_glodsukcesu.mp3", f"{OUT}/v2/LEK_{name}.mp4", "-15"], check=True)
+                    "/home/user/Filmiki/rolki/muzyka/phonk_glodsukcesu.mp3", f"{OUT}/{sub}/LEK_{name}.mp4", "-15"], check=True)
     os.remove(raw)
     os.remove(va)
     print("v2", name, round(total, 1), "s")
