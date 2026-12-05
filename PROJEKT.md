@@ -357,3 +357,9 @@ Zasady od 5.12: jedna zmienna na test; stała: silnik, długość 18–22 s, CTA
 - **Montaż v2** (`python3 tools/lektury.py <nazwa> v2` → `rolki/lektury/v2/LEK_<nazwa>.mp4`): wejście z przybliżeniem, czerwona obietnica „NA KOŃCU: CO ZAPAMIĘTAĆ NA MATURĘ” (pierwsze 3,6 s), pasek postępu, lekki ruch kamery + pchnięcie i błysk przy zmianie sceny, tempo lektora 1,12x, koniec na planszy maturalnej z plakietką „Zapisz przed sprawdzianem” (bez planszy „Obserwuj”, film się zapętla). Długość 26–35 s. Stare wstępy „X w 40 sekund” (zbrodnia, wesele) wycięte i zastąpione napisem na pierwszej scenie (`V2_HOOKS`).
 - **Podmienione 5.12 ok. 20:10:** 7 postów TikTok+Shorts (5.12 22:30 – 7.12 22:30) i 13 postów IG+FB (6–10.12). Media: sha `db3c815`. Filmy 16:9 na YT (6–8.12) bez zmian.
 - **Do sprawdzenia 7–8.12:** IG „skip rate” i średni czas oglądania v2 vs stare; średni czas na Shorts. Jeśli skip rate nie spadnie poniżej ok. 40%, zmienić sam wygląd (jasne tło/inna kreska) i hak mówiony.
+
+## VintedTips: test hooków 6–8.12 (zaplanowany 5.12)
+- 9 rolek (rolki/0612h, skrypt tools/reels_0612h.py), jedna zmienna: pierwsze zdanie. A = „Zapłaciłem X za Y. Wszystko przez jedno słowo w tytule.”, B = „Wpisz to jedno słowo na Vinted…”, C = „Nikt w Polsce nie wpisuje tego słowa…”.
+- Kwadrat łaciński: 6.12 A/B/C, 7.12 B/C/A, 8.12 C/A/B o 12:30/17:00/20:30 (TikTok + IG Reels), YouTube Shorts +1 h.
+- Stare posty IG/YT z 6–8.12 przeniesione do szkiców (nic nie usunięto).
+- Ocena 9.12 (Windsor): cel ≥60% widzów po 2 s, >2k wyświetleń, zapisy ≥1,5%. Wygrany hook zostaje, następny test: CTA (sprzedaż poradnika = 0).
