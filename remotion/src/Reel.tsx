@@ -12,7 +12,7 @@ type Card = {t0: number; t1: number; title: string; items: {t: number; text: str
 export type ReelProps = {
   voice: string; music: string; words: Word[]; media: {src: string; dur: number}[];
   hook: [string, string]; hookEnd: number; accent: string; cards: Card[]; bioAt: number; bioText: [string, string];
-  total: number; handle: string; sfx: {src: string; t: number; vol: number}[];
+  total: number; handle: string; hookTop?: number; bioTop?: number; bioScale?: number; ring?: {x: number; y: number; w: number; h: number; t1: number}; sfx: {src: string; t: number; vol: number}[];
 };
 export const reelDefaults: ReelProps = {voice: '', music: '', words: [], media: [], hook: ['', ''], hookEnd: 3, accent: '#EB323C', cards: [],
   bioAt: 99, bioText: ['', ''], total: 10, handle: '', sfx: []};
@@ -46,9 +46,11 @@ const Bg: React.FC<{p: ReelProps; dim: number}> = ({p, dim}) => {
             <OffthreadVideo src={staticFile(m.src)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
           </Loop>
         </Sequence>
+        {p.ring && f < p.ring.t1 * fps ? <div style={{position: 'absolute', left: p.ring.x, top: p.ring.y, width: p.ring.w, height: p.ring.h, borderRadius: 40,
+          border: `10px solid ${p.accent}`, boxShadow: `0 0 ${30 + Math.sin(f / 3) * 18}px ${p.accent}`, transform: `scale(${1 + Math.sin(f / 3) * 0.025})`}} /> : null}
       </AbsoluteFill>
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 58%, rgba(0,0,0,.78) 100%)'}} />
-      {local < 4 && f > 4 ? <AbsoluteFill style={{backgroundColor: '#fff', opacity: interpolate(local, [0, 4], [0.55, 0])}} /> : null}
+      {local < 4 && f > 8 ? <AbsoluteFill style={{backgroundColor: '#fff', opacity: interpolate(local, [0, 4], [0.55, 0])}} /> : null}
     </AbsoluteFill>
   );
 };
@@ -59,13 +61,13 @@ const Hook: React.FC<{p: ReelProps}> = ({p}) => {
   const s1 = spring({frame: f, fps, config: {damping: 11, stiffness: 190}});
   const s2 = spring({frame: f - 7, fps, config: {damping: 12, stiffness: 170}});
   const k = spring({frame: f - p.hookEnd * fps, fps, config: {damping: 200}});
-  const scale = interpolate(k, [0, 1], [1, 0.62]); const top = interpolate(k, [0, 1], [300, 170]);
-  const shake = f < 14 ? Math.sin(f * 2.4) * (14 - f) * 0.9 : 0;
+  const scale = interpolate(k, [0, 1], [1, 0.62]); const top = interpolate(k, [0, 1], [p.hookTop ?? 300, 170]);
+  const shake = f > 1 && f < 12 ? Math.sin(f * 2.4) * (12 - f) * 0.7 : 0;
   return (
     <div style={{position: 'absolute', top, left: 0, right: 0, textAlign: 'center', transform: `translateX(${shake}px) scale(${scale})`, transformOrigin: 'top center'}}>
-      <div style={{fontFamily: ANTON, fontSize: 118, lineHeight: 1.05, color: '#fff', textShadow: STROKE, transform: `scale(${interpolate(s1, [0, 1], [2.2, 1])})`, opacity: Math.min(1, s1 * 1.6)}}>{p.hook[0]}</div>
+      <div style={{fontFamily: ANTON, fontSize: 118, lineHeight: 1.05, color: '#fff', textShadow: STROKE, transform: `scale(${interpolate(s1, [0, 1], [1.16, 1])})`}}>{p.hook[0]}</div>
       <div style={{display: 'inline-block', marginTop: 14, padding: '6px 30px 12px', background: p.accent, borderRadius: 18, fontFamily: ANTON, fontSize: 96, lineHeight: 1.1, color: '#fff',
-        transform: `rotate(-2deg) scale(${interpolate(s2, [0, 1], [0.2, 1])})`, opacity: Math.min(1, s2 * 1.5), boxShadow: '0 12px 30px rgba(0,0,0,.5)'}}>{p.hook[1]}</div>
+        transform: `scale(${interpolate(s2, [0, 1], [1.12, 1])})`, boxShadow: '0 12px 30px rgba(0,0,0,.5)'}}>{p.hook[1]}</div>
       {small ? null : null}
     </div>
   );
@@ -83,7 +85,7 @@ const Captions: React.FC<{p: ReelProps}> = ({p}) => {
         const on = t >= w[1] - 0.03;
         const cur = on && (i === c.length - 1 || t < c[i + 1][1] - 0.03);
         return <span key={i} style={{display: 'inline-block', margin: '0 24px', fontFamily: ANTON, fontSize: 88, lineHeight: 1.15, textTransform: 'uppercase',
-          color: cur ? '#FFD600' : '#fff', opacity: on ? 1 : 0.45, textShadow: STROKE, transform: `scale(${cur ? 1.1 : 1}) rotate(${cur ? -1.5 : 0}deg)`}}>{w[0].replace(/[„”]/g, '')}</span>;
+          color: cur ? '#FFD600' : '#fff', opacity: on ? 1 : 0.45, textShadow: STROKE, transform: `scale(${cur ? 1.06 : 1})`}}>{w[0].replace(/[„”]/g, '')}</span>;
       })}
     </div>
   );
@@ -118,9 +120,9 @@ const Bio: React.FC<{p: ReelProps}> = ({p}) => {
   if (f < p.bioAt * fps) return null;
   const bounce = Math.sin((f - p.bioAt * fps) / 4.5) * 16;
   return (
-    <div style={{position: 'absolute', top: 560, left: 0, right: 0, textAlign: 'center', transform: `scale(${s})`}}>
+    <div style={{position: 'absolute', top: p.bioTop ?? 560, left: 0, right: 0, textAlign: 'center', transform: `scale(${s * (p.bioScale ?? 1)})`, transformOrigin: 'top center'}}>
       <div style={{fontFamily: ANTON, fontSize: 150, lineHeight: 1, color: '#FFD600', textShadow: STROKE, transform: `translateY(${-bounce}px)`}}>↑</div>
-      <div style={{display: 'inline-block', marginTop: 20, padding: '14px 46px 22px', borderRadius: 30, background: '#FFD600', boxShadow: '0 18px 44px rgba(0,0,0,.6)', transform: 'rotate(-2deg)'}}>
+      <div style={{display: 'inline-block', marginTop: 20, padding: '14px 46px 22px', borderRadius: 30, background: '#FFD600', boxShadow: '0 18px 44px rgba(0,0,0,.6)'}}>
         <div style={{fontFamily: ANTON, fontSize: 60, color: '#111'}}>{p.bioText[0]}</div>
         <div style={{fontFamily: ANTON, fontSize: 124, lineHeight: 1.02, color: '#111'}}>{p.bioText[1]}</div>
       </div>
@@ -136,7 +138,7 @@ export const Reel: React.FC<ReelProps> = (p) => {
   return (
     <AbsoluteFill style={{backgroundColor: '#000'}}>
       <Bg p={p} dim={dim} />
-      {f < 5 ? <AbsoluteFill style={{backgroundColor: p.accent, opacity: interpolate(f, [0, 5], [0.8, 0])}} /> : null}
+      {f > 0 && f < 6 ? <AbsoluteFill style={{backgroundColor: p.accent, opacity: interpolate(f, [1, 6], [0.4, 0])}} /> : null}
       <Hook p={p} />
       {p.cards.map((c, i) => (t >= c.t0 && t < c.t1 ? <CardView key={i} c={c} accent={p.accent} /> : null))}
       <Bio p={p} />
