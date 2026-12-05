@@ -239,6 +239,10 @@ def make(job):
         cta_t, cta_kind, cta_word = ws[-1][2] + 0.1, "comment", J["end_cta"]
         hooks = list(hooks) + [(cta_t, "NAPISZ", f"„{cta_word}”")]
         dur += 2.4
+    if J.get("end_bio"):   # po ostatnim słowie: karta „LINK W BIO”
+        cta_t, cta_kind, cta_word = ws[-1][2] + 0.1, "bio", None
+        hooks = list(hooks) + [(cta_t, *J["end_bio"])]
+        dur += 2.2
     vig = vignette()
 
     def draw(t, r):
