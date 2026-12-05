@@ -295,3 +295,21 @@ Popularne dźwięki z TikToka można dodać tylko ręcznie w aplikacji (Metricoo
 - Wniosek: zasięg ten sam (ok. 680–740, pula startowa), ale deska trzyma widza 2–3 razy lepiej do końca. Ilustrowane zbierają więcej polubień. Sama retencja deski nie wystarczyła do wyjścia z puli, więc format wyścigu z 4.12 jest testem, nie pewniakiem.
 - Wczesne odczyty 3.12: telefon 206 wyśw. (5,1% do końca), pranie 88 wyśw. po ok. 1 h (14,9% do końca).
 - **3.12 23:05:** IG rozłączył się przy podpinaniu FB (post 22:40 = ERROR, zostawiony). Po ponownym połączeniu marka LekturyWminute ma też **stronę Facebook** (id 1556737074180174). Lalka wyszła 23:05 na IG + FB (facebookData type REEL + title). Wszystkie 19 zaplanowanych postów IG (4–10.12) mają dopisany Facebook (Reels). Nowe rolki: tiktok + youtube + instagram + facebook.
+
+
+## Rolki START po 48 h (odczyt 4.12 18:30)
+- „dwie” (2.12 14:00): 686 wyśw., śr. 7,5 s, 5,4% do końca, 34 polubienia, 0 komentarzy, +1 obserwujący.
+- „godzina” (2.12 17:30): 681 wyśw., śr. 10,3 s, 3,9% do końca, 19 polubień, 1 komentarz, +1 obserwujący.
+- Deska (2.12 21:00) dla porównania: 738 wyśw., śr. 12,9 s, 26,0% do końca, 14 polubień, 1 komentarz, +1 obserwujący. Starsze motywacyjne: schody 235, lina 265.
+- Komentarze START: najwyżej 1 (treści komentarzy Windsor nie pokazuje, do sprawdzenia ręcznie). Wezwanie „napisz START” nie działa: 2 rolki, 1367 wyświetleń, 1 komentarz, a końcówkę ogląda 4–5%.
+- Wniosek: koniec z „napisz START” w lektorze i w opisie. Zostaje pytanie do komentarzy bez sprzedaży. Rolki START „nagroda” i „świadek” zostają w wersjach roboczych.
+- Niepokojące: rolki z 3.12 stanęły dużo niżej niż zwykle: telefon 212 wyśw. (4,8% do końca), pranie 202 wyśw. (18,6% do końca) po ok. dobie. Pula startowa spadła z ok. 700 do ok. 200.
+- Pierwszy odczyt wyścigu: „4 mózgi” po ok. 1 h: 229 wyśw., śr. 10,5 s, 16,4% do końca, 10 polubień, +2 obserwujących. Start szybszy niż pranie (88 po 1 h), ale za wcześnie na ocenę.
+
+## Wyścig po pierwszej nocy (odczyt 5.12 10:00) i plan 5.12
+- „4 mózgi” (4.12 17:30): 257 wyśw., śr. 12,2 s, 18,0% do końca, 11 polubień, 0 komentarzy, +2 obserwujących.
+- „Kto pierwszy wyjdzie z domu” (4.12 20:30): 283 wyśw., śr. 15,8 s, 24,2% do końca, 8 polubień, 1 komentarz.
+- Dla porównania z 3.12: telefon 213 wyśw. (4,8% do końca), pranie 215 wyśw. (18,0%).
+- Wniosek: wyścig trzyma widza najlepiej z ostatnich rolek (śr. 12–16 s, 18–24% do końca) i ma trochę więcej wyświetleń, ale do 1000 daleko. Problem jest na poziomie konta: pula startowa spadła z ok. 700 (1–2.12) do ok. 200–280 (3–4.12), niezależnie od stylu.
+- Plan 5.12: 17:30 „sen” (Kto pierwszy zaśnie? wygrywa Serial, Rozproszonego budzą myśli; „Co nie daje ci spać?”), 20:30 „pokoj” (Kto pierwszy posprząta? wygrywa „Do szafy”; „Który numer to ty?”). Bez START.
+- Jeśli po 5.12 wyścig dalej stoi na 200–300, zmiana samego stylu nie wystarczy: do rozważenia 1 rolka dziennie zamiast 2–3 i przerwa od tematów, które TikTok już ocenił słabo.
