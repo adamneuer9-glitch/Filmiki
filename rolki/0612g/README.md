@@ -5,7 +5,7 @@ Konto: @vint3dziaarzz (TikTok + Instagram Reels + YouTube Shorts). Głos właśc
 - `*.mp3` – głos jednej rolki: mono 48 kHz, odszumiony, wyrównany do -16 LUFS, długie pauzy skrócone.
 - `*_words.json` – napisy słowo po słowie: `[słowo, start_s, koniec_s]` względem mp3 (tekst poprawiony ręcznie, czasy z Whispera ±0,1 s).
 - `cta_*.mp3` – krótkie końcówki do doklejenia na końcu rolki bez CTA.
-- Zrzuty ekranu właściciela (portfel 4995,88 zł, weryfikacja tożsamości, zakupy, kopia danych): `rolki/ekrany_wlasne/0512_portfel_zakupy/` (opis w README tam).
+- Zrzuty ekranu właściciela (portfel 4995,88 zł, weryfikacja tożsamości, zakupy, kopia danych): `rolki/ekrany_wlasne/0512_portfel_zakupy/` (opis w README tam) oraz `rolki/ekrany_wlasne/0612_android_zakupy_sprzedaze/` (Android: zakupy, sprzedaże, czat z ofertą, zwrot; cudze dane zamazane).
 - Szablon montażu: `remotion/src/Reel.tsx` (przykład propsów: `remotion/public/reels/g3b.json`).
 
 Zasady: hook i dowód na ekranie od klatki 0, napisy proste, tylko prawdziwe nagrania właściciela, cudze loginy i zdjęcia zamazane, bez wymyślonych kwot.
