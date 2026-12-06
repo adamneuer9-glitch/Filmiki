@@ -46,3 +46,12 @@ npx remotion render src/index.ts Noc2347 ../rolki/pro/EXPORTS/Noc2347_master.mp4
 | `FINAL/05_piata_rano.mp4` (21,6 s) | `AUDIO/tt_run.wav` | insp2 (siłownia), 0–21,6 s | frazy 5,17 / 9,37 / 13,64 s, bit od 17,06 s co 0,528 s |
 | `FINAL/06_system.mp4` (12,4 s) | `AUDIO/tt_edit.wav` | insp5 (edit), 17,6–30 s | narastanie ~1,1 s, uderzenia od 1,94 s co 0,731 s |
 Uwaga: to cudze utwory wgrane w plik (nie dźwięk z biblioteki TikToka) – TikTok może je rozpoznać i podpisać, ale może też wyciszyć film lub ograniczyć zasięg. Dźwięków z insp1 (rozmowa) i insp4 (lektor innego twórcy) nie użyto.
+
+## Wersje „sala treningowa” (6.12, po uwagach)
+
+Uwaga właściciela: dźwięki OK, ale tła mają być poważniejsze – mężczyźni ciężko pracujący na sali – plus lepsze przejścia i hak od 1. sekundy.
+
+- `FINAL/07_system_sala.mp4` (GymSystem, dźwięk `tt_edit`), `08_nie_mam_czasu.mp4` (GymCzas, `tt_auto`), `09_piata_sala.mp4` (GymPiata, `tt_run`).
+- Kod: `remotion/src/pro/Gym.tsx` – komponent `Seq` (przejścia: punch, whip L/R/U, zoom-through), `Hit` (słowo na bicie z rozszczepieniem barw), puls kadru na bicie, pasek postępu.
+- Ujęcia: `ASSETS/video/g_*.mp4` – Mixkit (licencja Mixkit, bez atrybucji), pobrane z zestawu `FastVideo/Mixkit-Src` na Hugging Face. Nagrań Davida Gogginsa nie używamy (cudzy wizerunek i prawa autorskie) – tylko ujęcia stockowe w tym klimacie.
+- Jedna gradacja dla wszystkich ujęć (prawie mono, mocny kontrast), ciemne klipy neonowe rozjaśniane osobno (`DARK`, `DARK2`).
