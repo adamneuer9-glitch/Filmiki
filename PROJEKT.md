@@ -438,3 +438,18 @@ Wnioski (wstępne, mała próba):
 - Krótka rolka z sali z hakiem-cytatem („Nie mam czasu na trening”) ma najlepszy stosunek polubień (13/227 = 5,7%) i 12% obejrzeń do końca.
 - Wyścigi mają najdłuższy czas oglądania (11–12 s), ale 0–2 komentarze.
 - Kierunek na 8.12+: tylko krótkie (≤12 s) rolki z sali, tekst-hak od klatki 0, bit od pierwszej sekundy; bez dźwięku `tt_run`.
+
+## LekturyWminute: montaż v3 i 2 posty dziennie na TikToku (6.12)
+- **Problem**: TikTok i Shorts stoją na 740–1180 wyświetleniach (1–6.12).
+  - Rolki trwały 32–45 s.
+  - Obraz: rysowane ludziki na ciemnym tle, dużo pustego miejsca.
+  - Hook pojawiał się dopiero po chwili.
+  - Najlepszy wynik (4,2k) zrobił post-pytanie „Którą lekturę zrobić następną?”.
+- **Nowy montaż v3** (`remotion/src/LekturaV3.tsx`, `tools/lektury_v3.py`):
+  - hook w całości od 1. klatki: czerwony tag („NIE CZYTAŁEŚ DŻUMY? 20 SEKUND”, „TO BĘDZIE NA MATURĘ”, „ZAKOŃCZENIE WYJAŚNIONE”) i 2–3 wielkie linie;
+  - kolor tła i emoji zmieniają się co zdanie, przy cięciu wstrząs, błysk i „whoosh”;
+  - słowa wpadają razem z lektorem, słowo-klucz na żółtym tle;
+  - lektor przyspieszony 1.15x, na końcu „CZĘŚĆ 2 ➜ NA PROFILU” (seria 1/3, 2/3, 3/3).
+- **TikTok + Shorts: 2 dziennie, 10:00 i 18:00** (szczyty z Metricool). Kolejka 42 rolek trwa do ok. 27.12.
+- IG/FB Reels i filmy YT bez zmian.
+- **Ocena 9–10.12**: porównać wyświetlenia i średni czas oglądania v3 z bazą 740–1180.
