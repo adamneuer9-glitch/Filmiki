@@ -96,7 +96,7 @@ const Listing: React.FC<{src: string; seller: string; word: string; reveal: numb
             if (!secret) return <span key={i} style={{fontFamily: INTER, fontWeight: 700, fontSize: 40, color: '#111'}}>{tk}</span>;
             if (done) return <span key={i} style={{fontFamily: INTER, fontWeight: 800, fontSize: 40, color: 'white', background: GREEN, borderRadius: 10, padding: '0 10px'}}>{tk}</span>;
             return <span key={i} style={{fontFamily: INTER, fontWeight: 900, fontSize: 40, color: '#111', background: YEL, borderRadius: 10, padding: '0 16px', letterSpacing: 4, zIndex: 2, position: 'relative', transformOrigin: '0% 50%', marginLeft: 6, marginRight: cu ? 90 : 0,
-              boxShadow: `0 0 0 ${3 + 3 * hl}px #111`, transform: `scale(${1 + 0.06 * Math.sin(f * 0.5) + 0.35 * Math.max(0, 1 - Math.abs(s - 2.2) / 0.15) + (cu ? 0.5 : 0)}) rotate(${12 * Math.max(0, 1 - Math.abs(s - 2.2) / 0.15) * Math.sin(f * 3)}deg)`, display: 'inline-block'}}>???</span>;
+              boxShadow: `0 0 0 ${3 + 3 * hl}px #111`, transform: `scale(${1 + 0.06 * Math.sin(f * 0.5) + 0.35 * Math.max(0, 1 - Math.abs(s - 1.8) / 0.15) + (cu ? 0.5 : 0)}) rotate(${12 * Math.max(0, 1 - Math.abs(s - 1.8) / 0.15) * Math.sin(f * 3)}deg)`, display: 'inline-block'}}>???</span>;
           })}
           <div style={{width: '100%', fontFamily: INTER, fontWeight: 800, fontSize: 46, color: TEAL, marginTop: 2}}>{price},00 zł</div>
         </div>
@@ -160,9 +160,9 @@ export const VT3D3: React.FC<VT3D3Props> = (p) => {
   const hookEnd = tDone + 0.55;
   const s1 = p.words.find((w) => /[.]$/.test(w[0]))?.[2] ?? 2.9; // koniec 1. zdania
   const tytul = p.words.find((w) => /^tytu/i.test(w[0]))?.[1] ?? s1 + 1.4;
-  const CU = s >= 1.5 && s < 2.8; // twarde cięcie na zbliżenie zakrytego słowa w tytule
+  const CU = s >= 1.2 && s < 2.6; // twarde cięcie na zbliżenie zakrytego słowa w tytule
   const nl = Math.min(3, Math.max(1, p.word.length - 5)); const st = (p.say - 0.8 - 0.9) / Math.max(1, nl - 1) * (nl > 1 ? 1 : 0);
-  void st; const locks = [0.9, 2.85, ...Array.from({length: Math.max(0, nl - 2)}, (_, i) => 2.85 + ((i + 1) * (p.say - 3.6)) / (nl - 1))].slice(0, nl);
+  void st; const locks = [0.75, 2.6, ...Array.from({length: Math.max(0, nl - 2)}, (_, i) => 2.6 + ((i + 1) * (p.say - 3.4)) / (nl - 1))].slice(0, nl);
   const beats = [s1 + 0.25, p.say - 0.9].filter((x) => x < p.say - 0.3);
   const cuts = [hookEnd, t.sp, t.dow, t.cta];
   return (
@@ -172,10 +172,10 @@ export const VT3D3: React.FC<VT3D3Props> = (p) => {
       {/* 1. HOOK: 3 elementy – obietnica, zaszyfrowane słowo, ogłoszenie */}
       <Scene a={0} b={hookEnd}>
         <AbsoluteFill style={{perspective: 1600}}><AbsoluteFill style={{transformOrigin: CU ? '430px 1420px' : '50% 45%',
-          transform: CU ? `translateY(${-420 - 15 * ease(s, 1.5, 2.8)}px) scale(${1.5 + 0.1 * ease(s, 1.5, 2.8)}) rotateZ(-1deg)` : `scale(${1.08 - 0.08 * ease(s, 0, 0.27) + 0.07 * ease(s, 0.27, hookEnd)}) rotateX(${7 - 7 * ease(s, 0, hookEnd)}deg) rotateZ(${Math.sin(s * 0.9) * 0.8}deg)`}}>
+          transform: CU ? `translateY(${-420 - 15 * ease(s, 1.2, 2.6)}px) scale(${1.5 + 0.1 * ease(s, 1.2, 2.6)}) rotateZ(-1deg)` : `scale(${1.08 - 0.08 * ease(s, 0, 0.27) + 0.07 * ease(s, 0.27, hookEnd)}) rotateX(${7 - 7 * ease(s, 0, hookEnd)}deg) rotateZ(${Math.sin(s * 0.9) * 0.8}deg)`}}>
         <Headline l1={p.l1} l2={p.l2} y={100} />
         <SecretBar word={p.word} reveal={p.say} y={525} t0={-0.15} locks={locks} zoom={99} />
-        <Listing src={p.photo} seller={p.seller} word={p.word} reveal={p.say} y={715} beats={beats} focus={1.5} price={p.price} cu={CU} />
+        <Listing src={p.photo} seller={p.seller} word={p.word} reveal={p.say} y={715} beats={beats} focus={1.2} price={p.price} cu={CU} />
         <Badge t0={3.3} t1={tytul - 0.15} y={1500} />
         <Pointer t0={tytul - 0.1} t1={p.say - 0.2} y={1505} />
         </AbsoluteFill></AbsoluteFill>
@@ -183,7 +183,7 @@ export const VT3D3: React.FC<VT3D3Props> = (p) => {
           <>
             <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(6,6,10,.96) 0%, rgba(6,6,10,.85) 38%, rgba(6,6,10,0) 52%)'}} />
             <div style={{position: 'absolute', top: 230, left: 0, width: 1000, textAlign: 'center', fontFamily: ANTON, fontSize: 132, lineHeight: 1.05, color: 'white', textShadow: EXTRUDE('#000', 9),
-              transform: `scale(${1.12 - 0.12 * ease(s, 1.5, 1.62)})`}}>TO SŁOWO<br /><span style={{color: YEL}}>ZROBIŁO CENĘ ↓</span></div>
+              transform: `scale(${1.12 - 0.12 * ease(s, 1.2, 1.32)})`}}>TO SŁOWO<br /><span style={{color: YEL}}>ZROBIŁO CENĘ ↓</span></div>
             <SecretBar word={p.word} reveal={p.say} y={1260} t0={-1} locks={locks} zoom={99} />
           </>
         ) : null}
@@ -225,15 +225,15 @@ export const VT3D3: React.FC<VT3D3Props> = (p) => {
         <CTA t0={t.cta + 0.2} />
       </Scene>
       <Flash at={[...cuts, tDone]} />
-      {[1.5, 2.8].some((x) => s >= x && s < x + 2 / fps) ? <AbsoluteFill style={{background: 'white'}} /> : null}
-      <Sequence from={Math.round(2.2 * fps)}><Audio src={staticFile('vt3d/tick.wav')} volume={0.6} /></Sequence>
+      {[1.2, 2.6].some((x) => s >= x && s < x + 2 / fps) ? <AbsoluteFill style={{background: 'white'}} /> : null}
+      <Sequence from={Math.round(1.8 * fps)}><Audio src={staticFile('vt3d/tick.wav')} volume={0.6} /></Sequence>
       <Caps words={p.words} from={hookEnd} to={t.cta - 0.05} />
       <div style={{position: 'absolute', top: 0, left: 0, height: 10, width: `${(s / p.total) * 100}%`, background: `linear-gradient(90deg, ${TEAL}, ${YEL})`}} />
       <Audio src={staticFile(p.voice)} />
       <Audio src={staticFile('vt3d/subhit.wav')} volume={0.7} />
       <Sequence from={Math.round(0.9 * fps)}><Audio src={staticFile('vt3d/pop.wav')} volume={0.45} /></Sequence>
       {locks.map((x, i) => <Sequence key={'l' + i} from={Math.round(x * fps)}><Audio src={staticFile('vt3d/tick.wav')} volume={0.55} /></Sequence>)}
-      {[1.5, 2.8].map((x, i) => <Sequence key={'c' + i} from={Math.round(x * fps)}><Audio src={staticFile('vt3d/whoosh.wav')} volume={0.4} /></Sequence>)}
+      {[1.2, 2.6].map((x, i) => <Sequence key={'c' + i} from={Math.round(x * fps)}><Audio src={staticFile('vt3d/whoosh.wav')} volume={0.4} /></Sequence>)}
       <Sequence from={Math.round(Math.max(0, p.say - 1.6) * fps)}><Audio src={staticFile('vt3d/riser.wav')} volume={0.3} /></Sequence>
       <Sequence from={Math.round(tDone * fps)}><Audio src={staticFile('vt3d/ding.wav')} volume={0.6} /></Sequence>
       {beats.map((c, i) => <Sequence key={'b' + i} from={Math.round(c * fps)}><Audio src={staticFile('vt3d/pop.wav')} volume={0.4} /></Sequence>)}

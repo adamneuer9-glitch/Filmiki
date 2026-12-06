@@ -385,6 +385,14 @@ Zasady od 5.12: jedna zmienna na test; stała: silnik, długość 18–22 s, CTA
 - 7.12 (H4 B 12:30, H5 C 17:00, H6 A 20:30) idą w nowym montażu 3D: Remotion `remotion/src/VT3D.tsx`, assety `tools/vt3d_prep.py`, pliki `rolki/0712t/`.
 - Ten sam lektor, scenariusz, hook, muzyka i opisy co H1–H9 → jedyna zmiana to montaż (tło 3D z pływającymi zdjęciami zamówień, telefon 3D z wyszukiwarką, karta obracana 3D ze znaczeniem słowa, przejścia z rozmyciem + whoosh, napisy słowo po słowie).
 - Test hooków dalej zbalansowany: każdy hook ma 1 rolkę w dniu 3D.
+- **6.12, poprawka hooka (7 rund ślepej oceny 3 modeli: Sonnet, Haiku, Opus):** wersja końcowa to `remotion/src/VT3D3.tsx` (props `public/vt3d/hX_props3.json`). Co weszło:
+  - klatka 0 = pełna obietnica (marka + cena);
+  - pasek-zagadka „ZGADNIESZ TO SŁOWO?” z 1. i ostatnią literą od startu, licznikiem „BRAKUJE N” i literami wskakującymi z tyknięciem (0,75 s, 2,6 s), całe słowo dokładnie wtedy, gdy mówi je lektor;
+  - twarde cięcie z białym błyskiem 1,2–2,6 s na zbliżenie tytułu ogłoszenia z ukrytym „???” i napisem „TO SŁOWO ZROBIŁO CENĘ”;
+  - karta jak w Vinted (zdjęcie bez powiększania, cena), odznaka „DOWÓD: MOJE ZAMÓWIENIE NA KOŃCU” od 3,3 s, spłacona prawdziwym zrzutem zamówienia;
+  - ciemne tło zamiast przypadkowych B-rolli, czytelne CTA „💬 w komentarzu”.
+- Przewidywanie modeli: ok. 52–60% widzów po 2 s (było 43–55%). Dalsze rundy na stopklatkach już nic nie dawały (sprzeczne rady, prośby o zmyśloną cenę sklepową), więc rozstrzygają dane z 7.12. **9.12 sprawdzić w Windsor: % po 2 s rolek 7.12 vs H1–H6.**
+- Odrzucone pomysły: przekreślona cena sklepowa (brak prawdziwej kwoty), B-roll z ludźmi (bez związku z tematem), powiększanie zdjęcia produktu (widać niską jakość).
 - Ocena 9.12: retencja 2 s / średni czas oglądania 7.12 vs 6.12 i 8.12. Filmów stockowych nie było (Pexels/Pixabay/Mixkit zablokowane w sieci, Wikimedia limit zapytań).
 ## Nowy styl „PRO" (6.12) – montaż w Remotion, folder `rolki/pro/`
 
