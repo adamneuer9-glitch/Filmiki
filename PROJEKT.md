@@ -380,3 +380,13 @@ Zasady od 5.12: jedna zmienna na test; stała: silnik, długość 18–22 s, CTA
   - w Shortsach „Powiązany film” wskazujący pełny film;
   - avatar i bio strony FB.
 - Narzędzia: `tools/lektury_d.py`, `tools/lektury_dane.py`, `tools/ig_karuzela.py`, `tools/yt_miniatura2.py`.
+## Nowy styl „PRO" (6.12) – montaż w Remotion, folder `rolki/pro/`
+
+Na prośbę użytkownika (6.12, noc): zupełnie nowy poziom montażu, inspiracja 5 filmikami z TikToka (zapisane w `rolki/pro/ASSETS/inspiracje_tiktok/`).
+Trzy rolki, każda w innym charakterze (opis, źródła i licencje: `rolki/pro/README.md`):
+1. **49 dni** (`FINAL/01_49_dni.mp4`, 24 s, 60 kl./s) – czysty motion design pod bit 120 BPM: telefon 3D, licznik 96, pierścień „co 10 min", karta czasu ekranowego, rok jako 365 kropek, „49 dni".
+2. **23:47** (`FINAL/02_23_47.mp4`, 24 s) – kinowa z lektorem Darkiem, ujęcia stockowe, napisy słowo po słowie, zegar i timer 2:00.
+3. **Dzień 1** (`FINAL/03_dzien_1.mp4`, 19 s) – montaż cięty co do stopy (117 BPM), licznik dni 1→365, drop i finał „1% dziennie = 37,8× po roku".
+
+Ograniczenia: Pexels/Pixabay zablokowane w tej sesji → ujęcia z Mixkit (przez Hugging Face). Dźwięków z TikToka nie da się legalnie wgrać w plik ani podpiąć przez Metricool → własne podkłady (ElevenLabs Music) w tych samych tempach.
+Plan: 6.12 17:30 „49 dni", 20:30 „23:47"; 7.12 17:30 „Dzień 1". Porównać z wyścigiem (210–290 wyśw., 18–24% do końca).
