@@ -19,21 +19,21 @@ export const vt3dDefaults: VT3DProps = {voice: '', words: [], photo: '', card: '
   meaning: '', seller: '', pl: '', t: {word: 6, po: 8, sp: 10, pl: 13, wiec: 14.5, dow: 16.5, cta: 18.4}, bg: [], total: 21};
 export const vt3dDuration = (p: VT3DProps) => Math.ceil(p.total * 30);
 
-const ANTON = 'Anton, sans-serif';
-const INTER = 'Inter, sans-serif';
-const YEL = '#FFD233';
-const GREEN = '#22C55E';
-const PINK = '#FF3D7F';
-const TEAL = '#09B1BA';
-const CX = 500; // treść lekko w lewo (prawa strona = przyciski TikToka)
-const EXTRUDE = (c: string, n = 10) => Array.from({length: n}, (_, i) => `${i + 1}px ${i + 1}px 0 ${c}`).join(',') + ',0 18px 40px rgba(0,0,0,.6)';
+export const ANTON = 'Anton, sans-serif';
+export const INTER = 'Inter, sans-serif';
+export const YEL = '#FFD233';
+export const GREEN = '#22C55E';
+export const PINK = '#FF3D7F';
+export const TEAL = '#09B1BA';
+export const CX = 500; // treść lekko w lewo (prawa strona = przyciski TikToka)
+export const EXTRUDE = (c: string, n = 10) => Array.from({length: n}, (_, i) => `${i + 1}px ${i + 1}px 0 ${c}`).join(',') + ',0 18px 40px rgba(0,0,0,.6)';
 
-const useT = () => { const f = useCurrentFrame(); const {fps} = useVideoConfig(); return {f, fps, s: f / fps}; };
-const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-const ease = (s: number, a: number, b: number) => interpolate(s, [a, b], [0, 1], {...clamp, easing: Easing.bezier(0.2, 0.8, 0.2, 1)});
+export const useT = () => { const f = useCurrentFrame(); const {fps} = useVideoConfig(); return {f, fps, s: f / fps}; };
+export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+export const ease = (s: number, a: number, b: number) => interpolate(s, [a, b], [0, 1], {...clamp, easing: Easing.bezier(0.2, 0.8, 0.2, 1)});
 
 // ---------- TŁO 3D: zorza + podłoga z siatki + pływające karty z prawdziwych zamówień ----------
-const Background: React.FC<{bg: string[]}> = ({bg}) => {
+export const Background: React.FC<{bg: string[]}> = ({bg}) => {
   const {s} = useT();
   const blobs = [[PINK, 0], [TEAL, 2], ['#7C3AED', 4]] as const;
   return (
@@ -60,7 +60,7 @@ const Background: React.FC<{bg: string[]}> = ({bg}) => {
 };
 
 // ---------- przejście: najazd z rozmyciem (wejście) i odjazd w głąb (wyjście) ----------
-const Scene: React.FC<{a: number; b: number; children: React.ReactNode; dir?: number}> = ({a, b, children, dir = 1}) => {
+export const Scene: React.FC<{a: number; b: number; children: React.ReactNode; dir?: number}> = ({a, b, children, dir = 1}) => {
   const {s} = useT();
   if (s < a - 0.01 || s > b + 0.3) return null;
   const pin = a <= 0 ? 1 : ease(s, a, a + 0.32); const pout = ease(s, b - 0.05, b + 0.25);
@@ -76,14 +76,14 @@ const Scene: React.FC<{a: number; b: number; children: React.ReactNode; dir?: nu
   );
 };
 
-const Flash: React.FC<{at: number[]}> = ({at}) => {
+export const Flash: React.FC<{at: number[]}> = ({at}) => {
   const {s} = useT();
   const o = Math.max(0, ...at.map((t) => 1 - Math.abs(s - t) / 0.09)) * 0.45;
   return <AbsoluteFill style={{background: 'white', opacity: o, mixBlendMode: 'screen'}} />;
 };
 
 // nagłówek: słowa wskakują obrotem 3D jedno po drugim
-const Flip3D: React.FC<{text: string; t0: number; size: number; color: string; font?: string; y: number; stagger?: number; ex?: string}> = ({text, t0, size, color, font = ANTON, y, stagger = 0.07, ex = '#000'}) => {
+export const Flip3D: React.FC<{text: string; t0: number; size: number; color: string; font?: string; y: number; stagger?: number; ex?: string}> = ({text, t0, size, color, font = ANTON, y, stagger = 0.07, ex = '#000'}) => {
   const {f, fps} = useT();
   return (
     <div style={{position: 'absolute', top: y, left: 0, width: 1000, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: size * 0.22, perspective: 900}}>
@@ -96,18 +96,18 @@ const Flip3D: React.FC<{text: string; t0: number; size: number; color: string; f
   );
 };
 
-const Price: React.FC<{v: number; t0: number; x: number; y: number; size?: number; count?: boolean}> = ({v, t0, x, y, size = 120, count = true}) => {
+export const Price: React.FC<{v: number; t0: number; x: number; y: number; size?: number; count?: boolean}> = ({v, t0, x, y, size = 120, count = true}) => {
   const {f, fps, s} = useT();
   const p = spring({frame: f - t0 * fps, fps, config: {damping: 9, stiffness: 160}});
   const n = count ? Math.round(v * (0.75 + 0.25 * ease(s, Math.max(0, t0), Math.max(0, t0) + 0.35))) : v;
   return (
     <div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) scale(${p}) rotate(${-8 + Math.sin(s * 3) * 2}deg)`, background: GREEN, borderRadius: 28,
-      padding: '10px 34px', fontFamily: ANTON, fontSize: size, color: 'white', textShadow: '0 4px 0 rgba(0,0,0,.35)', boxShadow: '0 20px 50px rgba(34,197,94,.55), inset 0 -8px 0 rgba(0,0,0,.18)'}}>{n} ZŁ</div>
+      padding: '10px 34px', whiteSpace: 'nowrap', fontFamily: ANTON, fontSize: size, color: 'white', textShadow: '0 4px 0 rgba(0,0,0,.35)', boxShadow: '0 20px 50px rgba(34,197,94,.55), inset 0 -8px 0 rgba(0,0,0,.18)'}}>{n} ZŁ</div>
   );
 };
 
 // zdjęcie produktu jako karta 3D z połyskiem
-const PhotoCard: React.FC<{src: string; t0: number; x: number; y: number; w: number; fromRot?: number}> = ({src, t0, x, y, w, fromRot = -75}) => {
+export const PhotoCard: React.FC<{src: string; t0: number; x: number; y: number; w: number; fromRot?: number}> = ({src, t0, x, y, w, fromRot = -75}) => {
   const {f, fps, s} = useT();
   const p = spring({frame: f - t0 * fps, fps, config: {damping: 14, stiffness: 90}});
   const sheen = ((s - t0) * 0.9) % 2.2;
@@ -123,11 +123,11 @@ const PhotoCard: React.FC<{src: string; t0: number; x: number; y: number; w: num
   );
 };
 
-const Glass: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = ({children, style}) => (
+export const Glass: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = ({children, style}) => (
   <div style={{background: 'rgba(255,255,255,.09)', border: '2px solid rgba(255,255,255,.22)', borderRadius: 38, backdropFilter: 'blur(24px)', boxShadow: '0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.35)', ...style}}>{children}</div>
 );
 
-const Search: React.FC<{text: string; t0: number; cps?: number; w?: number}> = ({text, t0, cps = 14, w = 470}) => {
+export const Search: React.FC<{text: string; t0: number; cps?: number; w?: number}> = ({text, t0, cps = 14, w = 470}) => {
   const {s} = useT();
   const n = Math.max(0, Math.min(text.length, Math.floor((s - t0) * cps)));
   const caret = Math.floor(s * 2.5) % 2 === 0 && n < text.length + 2;
@@ -140,7 +140,7 @@ const Search: React.FC<{text: string; t0: number; cps?: number; w?: number}> = (
 };
 
 // telefon 3D z wyszukiwarką
-const Phone: React.FC<{t0: number; word: string; photo: string; bg: string[]}> = ({t0, word, photo, bg}) => {
+export const Phone: React.FC<{t0: number; word: string; photo: string; bg: string[]}> = ({t0, word, photo, bg}) => {
   const {f, fps, s} = useT();
   const p = spring({frame: f - t0 * fps, fps, config: {damping: 15, stiffness: 80}});
   const shown = s > t0 + 0.3 + word.length / 14 + 0.25;
@@ -168,7 +168,7 @@ const Phone: React.FC<{t0: number; word: string; photo: string; bg: string[]}> =
 };
 
 // karta obracana 3D: przód = słowo, tył = znaczenie
-const FlipCard: React.FC<{t0: number; front: string; label: string; back: string; y: number}> = ({t0, front, label, back, y}) => {
+export const FlipCard: React.FC<{t0: number; front: string; label: string; back: string; y: number}> = ({t0, front, label, back, y}) => {
   const {f, fps} = useT();
   const pin = spring({frame: f - (t0 - 0.35) * fps, fps, config: {damping: 14}});
   const flip = spring({frame: f - (t0 + 0.15) * fps, fps, config: {damping: 12, stiffness: 110}});
@@ -188,7 +188,7 @@ const FlipCard: React.FC<{t0: number; front: string; label: string; back: string
   );
 };
 
-const QueryCard: React.FC<{t0: number; label: string; q: string; y: number; col: string; from: number}> = ({t0, label, q, y, col, from}) => {
+export const QueryCard: React.FC<{t0: number; label: string; q: string; y: number; col: string; from: number}> = ({t0, label, q, y, col, from}) => {
   const {f, fps} = useT();
   const p = spring({frame: f - t0 * fps, fps, config: {damping: 14, stiffness: 100}});
   return (
@@ -201,7 +201,7 @@ const QueryCard: React.FC<{t0: number; label: string; q: string; y: number; col:
   );
 };
 
-const Bars: React.FC<{t0: number}> = ({t0}) => {
+export const Bars: React.FC<{t0: number}> = ({t0}) => {
   const {s} = useT();
   const k = ease(s, t0 + 0.2, t0 + 1.0);
   const bars = [['szukasz po polsku', 1, '#9CA3AF'], ['szukasz po obcemu', 1 - 0.78 * k, GREEN]] as const;
@@ -218,14 +218,14 @@ const Bars: React.FC<{t0: number}> = ({t0}) => {
   );
 };
 
-const Stamp: React.FC<{t0: number; text: string; y: number}> = ({t0, text, y}) => {
+export const Stamp: React.FC<{t0: number; text: string; y: number}> = ({t0, text, y}) => {
   const {f, fps} = useT();
   const p = spring({frame: f - t0 * fps, fps, config: {damping: 10, stiffness: 220}});
   return <div style={{position: 'absolute', left: CX - 300, width: 600, top: y, textAlign: 'center', fontFamily: ANTON, fontSize: 150, color: GREEN,
     transform: `scale(${3 - 2 * p}) rotate(-6deg)`, opacity: Math.min(1, p * 2), border: `10px solid ${GREEN}`, borderRadius: 30, textShadow: '0 0 30px rgba(34,197,94,.6)'}}>{text}</div>;
 };
 
-const Captions: React.FC<{words: Word[]; hideBefore: number}> = ({words, hideBefore}) => {
+export const Captions: React.FC<{words: Word[]; hideBefore: number}> = ({words, hideBefore}) => {
   const {s} = useT();
   if (s < hideBefore) return null;
   const chunks: Word[][] = []; let cur: Word[] = [];
@@ -309,7 +309,7 @@ export const VT3D: React.FC<VT3DProps> = (p) => {
   );
 };
 
-const CTABubble: React.FC<{t0: number}> = ({t0}) => {
+export const CTABubble: React.FC<{t0: number}> = ({t0}) => {
   const {f, fps, s} = useT();
   const p = spring({frame: f - t0 * fps, fps, config: {damping: 8, stiffness: 150}});
   return (

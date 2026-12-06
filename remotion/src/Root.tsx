@@ -2,6 +2,8 @@ import {Composition} from 'remotion';
 import {Explainer, explainerSchemaDefaults, calcDuration} from './Explainer';
 import {Reel, reelDefaults, reelDuration} from './Reel';
 import {VT3D, vt3dDefaults, vt3dDuration} from './VT3D';
+import {VT3D2} from './VT3D2';
+import {VT3D3} from './VT3D3';
 import {Noc2347, NOC_DURATION, NOC_FPS} from './pro/Noc2347';
 import {Dni49, DNI_DURATION, DNI_FPS} from './pro/Dni49';
 import {Dzien1, DZ_DURATION, DZ_FPS} from './pro/Dzien1';
@@ -13,6 +15,12 @@ export const Root = () => (
     <Composition id="Reel" component={Reel} width={1080} height={1920} fps={30}
       durationInFrames={300} defaultProps={reelDefaults}
       calculateMetadata={({props}) => ({durationInFrames: reelDuration(props)})} />
+    <Composition id="VT3D2" component={VT3D2 as any} width={1080} height={1920} fps={30}
+      durationInFrames={600} defaultProps={{...vt3dDefaults, say: 7, broll: {hook: '', word: '', why: '', proof: '', cta: ''}} as any}
+      calculateMetadata={({props}) => ({durationInFrames: vt3dDuration(props as any)})} />
+    <Composition id="VT3D3" component={VT3D3 as any} width={1080} height={1920} fps={30}
+      durationInFrames={600} defaultProps={{...vt3dDefaults, say: 7, l1: '', l2: ''} as any}
+      calculateMetadata={({props}) => ({durationInFrames: vt3dDuration(props as any)})} />
     <Composition id="VT3D" component={VT3D} width={1080} height={1920} fps={30}
       durationInFrames={600} defaultProps={vt3dDefaults}
       calculateMetadata={({props}) => ({durationInFrames: vt3dDuration(props)})} />
