@@ -10,14 +10,14 @@ export type VT3D3Props = VT3DProps & {say: number; l1: string; l2: string};
 
 const GLYPHS = 'ABCDEFGHIJKLMNOPRSTUWZ#%&@$';
 const nn = (x: string) => x.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '');
-const fit = (txt: string, max: number, w = 820) => Math.min(max, w / (0.47 * txt.length));
+const fit = (txt: string, max: number, w = 720) => Math.min(max, w / (0.47 * txt.length));
 
 // nagłówek: CAŁY widoczny od klatki 0, tylko szybki „pop” 1.15 → 1
 const Headline: React.FC<{l1: string; l2: string; y: number}> = ({l1, l2, y}) => {
   const {f, fps, s} = useT();
   const p = spring({frame: f, fps, config: {damping: 14, stiffness: 260}});
   const p2 = spring({frame: f - 3, fps, config: {damping: 12, stiffness: 240}});
-  const s1 = fit(l1, 120), s2 = fit(l2, 200);
+  const s1 = fit(l1, 100), s2 = fit(l2, 150);
   const line = (txt: string, size: number, color: string, k: number, ex: string): React.ReactNode => (
     <div style={{fontFamily: ANTON, fontSize: size, lineHeight: 1.02, color, textTransform: 'uppercase', whiteSpace: 'nowrap', textAlign: 'center',
       transform: `scale(${1.15 - 0.15 * k})`, textShadow: EXTRUDE(ex, 9)}}>{txt}</div>
@@ -49,23 +49,23 @@ const SecretBar: React.FC<{word: string; reveal: number; y: number; t0: number; 
   const caret = Math.floor(s * 3) % 2 === 0;
   const col = done ? GREEN : YEL;
   return (
-    <div style={{position: 'absolute', left: CX - 460, top: y, width: 920,
+    <div style={{position: 'absolute', left: CX - 370, top: y, width: 740,
       transformOrigin: '50% 60%', transform: `translate(${jx}px, ${jy}px) scale(${(0.8 + 0.2 * pin) * (1 + 0.1 * flash + 0.1 * Math.sin(Math.PI * ease(s, zoom, zoom + 0.6)) + (teaseN ? 0.05 : 0) + 0.08 * Math.max(0, 1 - (s - lastLock) / 0.2))})`}}>
-      <div style={{position: 'absolute', top: -74, left: 8, fontFamily: ANTON, fontSize: done ? 66 : 56, color: col, textShadow: EXTRUDE('#000', 5), whiteSpace: 'nowrap'}}>{done ? '✓ TO SŁOWO:' : 'ZGADNIESZ TO SŁOWO?'}</div>
-      <div style={{height: 150, borderRadius: 75, background: '#F4F5F7', display: 'flex', alignItems: 'center', padding: '0 40px', gap: 26,
+      <div style={{position: 'absolute', top: -66, left: 8, fontFamily: ANTON, fontSize: done ? 56 : 48, color: col, textShadow: EXTRUDE('#000', 5), whiteSpace: 'nowrap'}}>{done ? '✓ TO SŁOWO:' : 'ZGADNIESZ TO SŁOWO?'}</div>
+      {!done ? <span style={{position: 'absolute', top: -62, right: 8, fontFamily: ANTON, fontSize: 36, color: '#111', background: YEL, borderRadius: 30, padding: '2px 16px', whiteSpace: 'nowrap'}}>
+          BRAKUJE {word.length - word.split('').filter((_, i) => vis(i)).length}</span> : null}
+      <div style={{height: 124, borderRadius: 62, background: '#F4F5F7', display: 'flex', alignItems: 'center', padding: '0 36px', gap: 22,
         boxShadow: `0 0 0 ${done ? 8 : 6}px ${col}, 0 0 ${60 + 80 * (done ? flash : tension)}px ${done ? 'rgba(34,197,94,.7)' : 'rgba(255,210,51,.55)'}, 0 30px 80px rgba(0,0,0,.7)`}}>
         {done ? (
           <svg style={{flexShrink: 0}} width="62" height="62" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill={GREEN} /><path d="M6.5 12.5l3.5 3.5 7.5-8" stroke="white" strokeWidth="2.8" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
         ) : (
           <svg style={{flexShrink: 0}} width="62" height="62" viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="11" rx="2.5" fill="#111" /><path d="M7.5 10.5V7.5a4.5 4.5 0 0 1 9 0v3" stroke="#111" strokeWidth="2.6" fill="none" /><circle cx="12" cy="16" r="1.8" fill={YEL} /></svg>
         )}
-        <span style={{fontFamily: 'ui-monospace, Menlo, Consolas, monospace', fontWeight: 800, fontSize: Math.min(88, (540 / word.length - 8) / 0.6), color: '#111', letterSpacing: 8, whiteSpace: 'nowrap'}}>
+        <span style={{fontFamily: 'ui-monospace, Menlo, Consolas, monospace', fontWeight: 800, fontSize: Math.min(76, (540 / word.length - 8) / 0.6), color: '#111', letterSpacing: 8, whiteSpace: 'nowrap'}}>
           {chars.map((c, i) => <span key={i} style={{color: vis(i) ? (done ? '#111' : '#b45309') : '#9ca3af', display: 'inline-block',
             transform: `scale(${i === lockN && s - lastLock < 0.25 ? 1.35 - (s - lastLock) * 1.4 : 1})`}}>{c}</span>)}
           {!done && caret ? <span style={{color: TEAL}}>|</span> : null}
         </span>
-        {!done ? <span style={{marginLeft: 'auto', fontFamily: ANTON, fontSize: 38, color: '#111', background: YEL, borderRadius: 30, padding: '4px 18px', whiteSpace: 'nowrap'}}>
-          BRAKUJE {word.length - word.split('').filter((_, i) => vis(i)).length}</span> : null}
       </div>
     </div>
   );
@@ -78,7 +78,7 @@ const Listing: React.FC<{src: string; seller: string; word: string; reveal: numb
   let shake = 0; let whip = 0;
   beats.forEach((t, i) => { const d = s - t; if (d > 0 && d < 0.4) { shake += Math.sin(d * 60) * 16 * (1 - d / 0.4); whip += (i % 2 ? 1 : -1) * 10 * Math.sin((d / 0.4) * Math.PI); } });
   const done = s >= reveal + word.length / 24;
-  const w = 740, ph = 600;
+  const w = 680, ph = 470;
   const hl = ease(s, focus, focus + 0.25); // podświetlenie tytułu, gdy lektor mówi „w tytule”
   const toks = seller.split(' ');
   return (
@@ -95,8 +95,8 @@ const Listing: React.FC<{src: string; seller: string; word: string; reveal: numb
             const secret = nn(tk).startsWith(nn(word).slice(0, 4));
             if (!secret) return <span key={i} style={{fontFamily: INTER, fontWeight: 700, fontSize: 40, color: '#111'}}>{tk}</span>;
             if (done) return <span key={i} style={{fontFamily: INTER, fontWeight: 800, fontSize: 40, color: 'white', background: GREEN, borderRadius: 10, padding: '0 10px'}}>{tk}</span>;
-            return <span key={i} style={{fontFamily: INTER, fontWeight: 900, fontSize: 40, color: '#111', background: YEL, borderRadius: 10, padding: '0 16px', letterSpacing: 4, zIndex: 2, position: 'relative', transformOrigin: '0% 50%', marginLeft: 6, marginRight: cu ? 90 : 0,
-              boxShadow: `0 0 0 ${3 + 3 * hl}px #111`, transform: `scale(${1 + 0.06 * Math.sin(f * 0.5) + 0.35 * Math.max(0, 1 - Math.abs(s - 1.8) / 0.15) + (cu ? 0.5 : 0)}) rotate(${12 * Math.max(0, 1 - Math.abs(s - 1.8) / 0.15) * Math.sin(f * 3)}deg)`, display: 'inline-block'}}>???</span>;
+            return <span key={i} style={{fontFamily: INTER, fontWeight: 900, fontSize: 40, color: '#111', background: YEL, borderRadius: 10, padding: '0 16px', letterSpacing: 4, zIndex: 2, position: 'relative', transformOrigin: '0% 50%', marginLeft: 6, marginRight: cu ? 24 : 0,
+              boxShadow: `0 0 0 ${3 + 3 * hl}px #111`, transform: `scale(${1 + 0.06 * Math.sin(f * 0.5) + 0.35 * Math.max(0, 1 - Math.abs(s - 1.8) / 0.15) + (cu ? 0.12 : 0)}) rotate(${12 * Math.max(0, 1 - Math.abs(s - 1.8) / 0.15) * Math.sin(f * 3)}deg)`, display: 'inline-block'}}>???</span>;
           })}
           <div style={{width: '100%', fontFamily: INTER, fontWeight: 800, fontSize: 46, color: TEAL, marginTop: 2}}>{price},00 zł</div>
         </div>
@@ -112,7 +112,7 @@ const Badge: React.FC<{t0: number; t1: number; y: number}> = ({t0, t1, y}) => {
   if (s < t0 - 0.05 || o <= 0) return null;
   return (
     <div style={{position: 'absolute', left: 0, width: 1000, top: y, display: 'flex', justifyContent: 'center', opacity: o, transform: `scale(${p})`}}>
-      <div style={{background: GREEN, borderRadius: 50, padding: '12px 30px', fontFamily: ANTON, fontSize: 48, color: 'white', whiteSpace: 'nowrap', textShadow: '0 3px 0 rgba(0,0,0,.3)',
+      <div style={{background: GREEN, borderRadius: 50, padding: '12px 30px', fontFamily: ANTON, fontSize: 40, color: 'white', whiteSpace: 'nowrap', textShadow: '0 3px 0 rgba(0,0,0,.3)',
         boxShadow: '0 20px 50px rgba(34,197,94,.45)'}}>✓ DOWÓD: MOJE ZAMÓWIENIE NA KOŃCU</div>
     </div>
   );
@@ -124,7 +124,7 @@ const Pointer: React.FC<{t0: number; t1: number; y: number}> = ({t0, t1, y}) => 
   const o = ease(s, t0, t0 + 0.2) * (1 - ease(s, t1, t1 + 0.2));
   if (o <= 0) return null;
   return (
-    <div style={{position: 'absolute', left: 0, width: 1000, textAlign: 'center', top: y, opacity: o, transform: `translateY(${Math.sin(s * 10) * 8}px)`, fontFamily: ANTON, fontSize: 60, color: YEL,
+    <div style={{position: 'absolute', left: 0, width: 1000, textAlign: 'center', top: y, opacity: o, transform: `translateY(${Math.sin(s * 10) * 8}px)`, fontFamily: ANTON, fontSize: 46, color: YEL,
       textShadow: EXTRUDE('#000', 5), whiteSpace: 'nowrap'}}>↑ WSZYSTKO PRZEZ 1 SŁOWO W TYTULE</div>
   );
 };
@@ -143,10 +143,10 @@ const Caps: React.FC<{words: VT3DProps['words']; from: number; to: number}> = ({
   if (!c) return null;
   const p = ease(s, c[0][1] - 0.05, c[0][1] + 0.08);
   return (
-    <div style={{position: 'absolute', left: 0, width: 1000, top: 1490, display: 'flex', justifyContent: 'center', gap: 34, transform: `scale(${0.85 + 0.15 * p})`}}>
+    <div style={{position: 'absolute', left: 0, width: 1000, top: 1330, display: 'flex', justifyContent: 'center', gap: 26, transform: `scale(${0.85 + 0.15 * p})`}}>
       {c.map(([w, a, b], i) => {
         const on = s >= a && s < b + 0.05;
-        return <span key={i} style={{fontFamily: ANTON, fontSize: 80, color: on ? YEL : 'white', textTransform: 'uppercase', textShadow: EXTRUDE('#000', 6), display: 'inline-block',
+        return <span key={i} style={{fontFamily: ANTON, fontSize: 70, color: on ? YEL : 'white', textTransform: 'uppercase', textShadow: EXTRUDE('#000', 6), display: 'inline-block',
           transform: on ? 'scale(1.08) translateY(-4px)' : 'none'}}>{w.replace(/[.,:]$/, '')}</span>;
       })}
     </div>
@@ -171,28 +171,28 @@ export const VT3D3: React.FC<VT3D3Props> = (p) => {
       {s < hookEnd + 0.4 ? <HookGlow /> : null}
       {/* 1. HOOK: 3 elementy – obietnica, zaszyfrowane słowo, ogłoszenie */}
       <Scene a={0} b={hookEnd}>
-        <AbsoluteFill style={{perspective: 1600}}><AbsoluteFill style={{transformOrigin: CU ? '430px 1420px' : '50% 45%',
-          transform: CU ? `translateY(${-420 - 15 * ease(s, 1.2, 2.6)}px) scale(${1.5 + 0.1 * ease(s, 1.2, 2.6)}) rotateZ(-1deg)` : `scale(${1.08 - 0.08 * ease(s, 0, 0.27) + 0.07 * ease(s, 0.27, hookEnd)}) rotateX(${7 - 7 * ease(s, 0, hookEnd)}deg) rotateZ(${Math.sin(s * 0.9) * 0.8}deg)`}}>
-        <Headline l1={p.l1} l2={p.l2} y={100} />
-        <SecretBar word={p.word} reveal={p.say} y={525} t0={-0.15} locks={locks} zoom={99} />
-        <Listing src={p.photo} seller={p.seller} word={p.word} reveal={p.say} y={715} beats={beats} focus={1.2} price={p.price} cu={CU} />
-        <Badge t0={3.3} t1={tytul - 0.15} y={1500} />
-        <Pointer t0={tytul - 0.1} t1={p.say - 0.2} y={1505} />
+        <AbsoluteFill style={{perspective: 1600}}><AbsoluteFill style={{transformOrigin: CU ? `${CX}px 1300px` : '50% 45%',
+          transform: CU ? `translateY(${-430 - 10 * ease(s, 1.2, 2.6)}px) scale(${1.1 + 0.04 * ease(s, 1.2, 2.6)}) rotateZ(-1deg)` : `scale(${1.08 - 0.08 * ease(s, 0, 0.27) + 0.07 * ease(s, 0.27, hookEnd)}) rotateX(${7 - 7 * ease(s, 0, hookEnd)}deg) rotateZ(${Math.sin(s * 0.9) * 0.8}deg)`}}>
+        <Headline l1={p.l1} l2={p.l2} y={250} />
+        <SecretBar word={p.word} reveal={p.say} y={600} t0={-0.15} locks={locks} zoom={99} />
+        <Listing src={p.photo} seller={p.seller} word={p.word} reveal={p.say} y={760} beats={beats} focus={1.2} price={p.price} cu={CU} />
+        <Badge t0={3.3} t1={tytul - 0.15} y={1385} />
+        <Pointer t0={tytul - 0.1} t1={p.say - 0.2} y={1390} />
         </AbsoluteFill></AbsoluteFill>
         {CU ? (
           <>
-            <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(6,6,10,.96) 0%, rgba(6,6,10,.85) 38%, rgba(6,6,10,0) 52%)'}} />
-            <div style={{position: 'absolute', top: 230, left: 0, width: 1000, textAlign: 'center', fontFamily: ANTON, fontSize: 132, lineHeight: 1.05, color: 'white', textShadow: EXTRUDE('#000', 9),
+            <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(6,6,10,.96) 0%, rgba(6,6,10,.85) 28%, rgba(6,6,10,0) 38%)'}} />
+            <div style={{position: 'absolute', top: 270, left: 0, width: 1000, textAlign: 'center', fontFamily: ANTON, fontSize: 112, lineHeight: 1.05, color: 'white', textShadow: EXTRUDE('#000', 9),
               transform: `scale(${1.12 - 0.12 * ease(s, 1.2, 1.32)})`}}>TO SŁOWO<br /><span style={{color: YEL}}>ZROBIŁO CENĘ ↓</span></div>
-            <SecretBar word={p.word} reveal={p.say} y={1345} t0={-1} locks={locks} zoom={99} />
+            <SecretBar word={p.word} reveal={p.say} y={1130} t0={-1} locks={locks} zoom={99} />
           </>
         ) : null}
       </Scene>
       {/* 2. ZNACZENIE */}
       <Scene a={hookEnd} b={t.sp} dir={-1}>
-        <Flip3D text="WPISZ NA VINTED" t0={hookEnd} size={92} color="white" y={200} />
+        <Flip3D text="WPISZ NA VINTED" t0={hookEnd} size={84} color="white" y={265} />
         <Phone t0={hookEnd - 0.2} word={p.word} photo={p.photo} bg={[p.photo, p.photo, p.photo]} />
-        {s >= t.po - 0.4 ? <FlipCard t0={t.po} front={p.word} label={`po ${p.lang}:`} back={p.meaning} y={1150} /> : null}
+        {s >= t.po - 0.4 ? <AbsoluteFill style={{transformOrigin: `${CX}px 1300px`, transform: 'scale(0.84)'}}><FlipCard t0={t.po} front={p.word} label={`po ${p.lang}:`} back={p.meaning} y={1150} /></AbsoluteFill> : null}
       </Scene>
       {/* 3. DLACZEGO */}
       <Scene a={t.sp} b={t.dow}>
@@ -204,18 +204,18 @@ export const VT3D3: React.FC<VT3D3Props> = (p) => {
         ) : null}
         {s >= t.wiec ? (
           <>
-            <Flip3D text="WIDZI MAŁO KTO" t0={t.wiec + 0.1} size={150} color={PINK} y={560} ex="#3b0016" />
+            <Flip3D text="WIDZI MAŁO KTO" t0={t.wiec + 0.1} size={118} color={PINK} y={560} ex="#3b0016" />
             <Flip3D text="= mniej konkurencji" t0={t.wiec + 0.4} size={76} color="white" font={INTER} y={920} stagger={0.05} />
           </>
         ) : null}
       </Scene>
       {/* 4. DOWÓD */}
       <Scene a={t.dow} b={t.cta} dir={-1}>
-        <Stamp t0={t.dow} text="DOWÓD" y={180} />
-        <div style={{position: 'absolute', left: CX - 470, top: 560, width: 940, perspective: 1300}}>
-          <Img src={staticFile(p.card)} style={{width: 940, borderRadius: 26, boxShadow: `0 0 0 5px ${GREEN}, 0 40px 90px rgba(0,0,0,.7)`,
+        <Stamp t0={t.dow} text="DOWÓD" y={260} />
+        <div style={{position: 'absolute', left: CX - 390, top: 560, width: 780, perspective: 1300}}>
+          <Img src={staticFile(p.card)} style={{width: 780, borderRadius: 26, boxShadow: `0 0 0 5px ${GREEN}, 0 40px 90px rgba(0,0,0,.7)`,
             transform: `rotateX(${(1 - ease(s, t.dow + 0.15, t.dow + 0.55)) * 70 + 8}deg) translateY(${(1 - ease(s, t.dow + 0.15, t.dow + 0.55)) * 300}px) scale(${1 + 0.05 * ease(s, t.dow + 0.5, t.cta)})`}} />
-          <div style={{fontFamily: INTER, fontWeight: 700, fontSize: 44, color: '#e5e7eb', textAlign: 'center', marginTop: 26, opacity: ease(s, t.dow + 0.5, t.dow + 0.8)}}>↑ moje prawdziwe zamówienie z Vinted</div>
+          <div style={{fontFamily: INTER, fontWeight: 700, fontSize: 38, color: '#e5e7eb', textAlign: 'center', marginTop: 26, opacity: ease(s, t.dow + 0.5, t.dow + 0.8)}}>↑ moje prawdziwe zamówienie z Vinted</div>
         </div>
         
       </Scene>
@@ -257,7 +257,7 @@ const CTA: React.FC<{t0: number}> = ({t0}) => {
         </div>
       </div>
       <div style={{position: 'absolute', left: 0, width: 1000, top: 1110, textAlign: 'center', opacity: o, transform: `translateY(${(1 - o) * 30}px)`,
-        fontFamily: INTER, fontWeight: 800, fontSize: 62, color: YEL, whiteSpace: 'nowrap', textShadow: EXTRUDE('#000', 4)}}>a wyślę Ci całą listę słów</div>
+        fontFamily: INTER, fontWeight: 800, fontSize: 50, color: YEL, whiteSpace: 'nowrap', textShadow: EXTRUDE('#000', 4)}}>a wyślę Ci całą listę słów</div>
       <div style={{position: 'absolute', left: 0, width: 1000, top: 1210, textAlign: 'center', opacity: o, fontFamily: INTER, fontWeight: 700, fontSize: 44, color: 'white',
         whiteSpace: 'nowrap'}}>💬 w komentarzu</div>
     </>
