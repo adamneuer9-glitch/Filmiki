@@ -184,7 +184,7 @@ export const VT3D3: React.FC<VT3D3Props> = (p) => {
             <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(6,6,10,.96) 0%, rgba(6,6,10,.85) 38%, rgba(6,6,10,0) 52%)'}} />
             <div style={{position: 'absolute', top: 230, left: 0, width: 1000, textAlign: 'center', fontFamily: ANTON, fontSize: 132, lineHeight: 1.05, color: 'white', textShadow: EXTRUDE('#000', 9),
               transform: `scale(${1.12 - 0.12 * ease(s, 1.2, 1.32)})`}}>TO SŁOWO<br /><span style={{color: YEL}}>ZROBIŁO CENĘ ↓</span></div>
-            <SecretBar word={p.word} reveal={p.say} y={1260} t0={-1} locks={locks} zoom={99} />
+            <SecretBar word={p.word} reveal={p.say} y={1345} t0={-1} locks={locks} zoom={99} />
           </>
         ) : null}
       </Scene>
