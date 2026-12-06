@@ -380,3 +380,9 @@ Zasady od 5.12: jedna zmienna na test; stała: silnik, długość 18–22 s, CTA
   - w Shortsach „Powiązany film” wskazujący pełny film;
   - avatar i bio strony FB.
 - Narzędzia: `tools/lektury_d.py`, `tools/lektury_dane.py`, `tools/ig_karuzela.py`, `tools/yt_miniatura2.py`.
+
+## VintedTips: test montażu 3D 7.12
+- 7.12 (H4 B 12:30, H5 C 17:00, H6 A 20:30) idą w nowym montażu 3D: Remotion `remotion/src/VT3D.tsx`, assety `tools/vt3d_prep.py`, pliki `rolki/0712t/`.
+- Ten sam lektor, scenariusz, hook, muzyka i opisy co H1–H9 → jedyna zmiana to montaż (tło 3D z pływającymi zdjęciami zamówień, telefon 3D z wyszukiwarką, karta obracana 3D ze znaczeniem słowa, przejścia z rozmyciem + whoosh, napisy słowo po słowie).
+- Test hooków dalej zbalansowany: każdy hook ma 1 rolkę w dniu 3D.
+- Ocena 9.12: retencja 2 s / średni czas oglądania 7.12 vs 6.12 i 8.12. Filmów stockowych nie było (Pexels/Pixabay/Mixkit zablokowane w sieci, Wikimedia limit zapytań).
