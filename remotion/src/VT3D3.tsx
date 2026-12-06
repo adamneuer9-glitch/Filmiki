@@ -39,7 +39,8 @@ const SecretBar: React.FC<{word: string; reveal: number; y: number; t0: number; 
   const teaseN = 0;
   const n = Math.max(lockN, Math.min(word.length, Math.floor((s - reveal) * 24)));
   const done = s >= reveal && n >= word.length;
-  const chars = word.toUpperCase().split('').map((c, i) => (i < n ? c : '_')); void k; void GLYPHS;
+  const vis = (i: number) => i === 0 || i === word.length - 1 || i <= lockN || i < Math.floor((s - reveal) * 24) + 1 && s >= reveal; // 1. i ostatnia litera (np. Ė) od klatki 0
+  const chars = word.toUpperCase().split('').map((c, i) => (vis(i) ? c : '_')); void k; void GLYPHS; void n;
   const tDone = reveal + word.length / 24;
   const flash = Math.max(0, 1 - Math.abs(s - tDone) / 0.25);
   const pin = spring({frame: f - t0 * fps, fps, config: {damping: 11, stiffness: 170}});
@@ -50,9 +51,7 @@ const SecretBar: React.FC<{word: string; reveal: number; y: number; t0: number; 
   return (
     <div style={{position: 'absolute', left: CX - 460, top: y, width: 920,
       transformOrigin: '50% 60%', transform: `translate(${jx}px, ${jy}px) scale(${(0.8 + 0.2 * pin) * (1 + 0.1 * flash + 0.1 * Math.sin(Math.PI * ease(s, zoom, zoom + 0.6)) + (teaseN ? 0.05 : 0) + 0.08 * Math.max(0, 1 - (s - lastLock) / 0.2))})`}}>
-      <div style={{fontFamily: ANTON, fontSize: 66, color: col, marginLeft: 8, marginBottom: 12, letterSpacing: 1, textShadow: EXTRUDE('#000', 5)}}>
-        {done ? '✓ TO SŁOWO:' : `ZGADNIESZ TO SŁOWO? (${word.length} LITER)`}
-      </div>
+      {done ? <div style={{position: 'absolute', top: -84, left: 8, fontFamily: ANTON, fontSize: 66, color: col, textShadow: EXTRUDE('#000', 5)}}>✓ TO SŁOWO:</div> : null}
       <div style={{height: 150, borderRadius: 75, background: '#F4F5F7', display: 'flex', alignItems: 'center', padding: '0 40px', gap: 26,
         boxShadow: `0 0 0 ${done ? 8 : 6}px ${col}, 0 0 ${60 + 80 * (done ? flash : tension)}px ${done ? 'rgba(34,197,94,.7)' : 'rgba(255,210,51,.55)'}, 0 30px 80px rgba(0,0,0,.7)`}}>
         {done ? (
@@ -61,22 +60,25 @@ const SecretBar: React.FC<{word: string; reveal: number; y: number; t0: number; 
           <svg width="62" height="62" viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="11" rx="2.5" fill="#111" /><path d="M7.5 10.5V7.5a4.5 4.5 0 0 1 9 0v3" stroke="#111" strokeWidth="2.6" fill="none" /><circle cx="12" cy="16" r="1.8" fill={YEL} /></svg>
         )}
         <span style={{fontFamily: 'ui-monospace, Menlo, Consolas, monospace', fontWeight: 800, fontSize: 88, color: '#111', letterSpacing: 8, whiteSpace: 'nowrap'}}>
-          {chars.map((c, i) => <span key={i} style={{color: i < n ? (done ? '#111' : '#b45309') : '#9ca3af'}}>{c}</span>)}
+          {chars.map((c, i) => <span key={i} style={{color: vis(i) ? (done ? '#111' : '#b45309') : '#9ca3af', display: 'inline-block',
+            transform: `scale(${i === lockN && s - lastLock < 0.25 ? 1.35 - (s - lastLock) * 1.4 : 1})`}}>{c}</span>)}
           {!done && caret ? <span style={{color: TEAL}}>|</span> : null}
         </span>
+        {!done ? <span style={{marginLeft: 'auto', fontFamily: ANTON, fontSize: 44, color: '#111', background: YEL, borderRadius: 30, padding: '4px 20px', whiteSpace: 'nowrap'}}>
+          {word.length - word.split('').filter((_, i) => vis(i)).length} ?</span> : null}
       </div>
     </div>
   );
 };
 
 // ogłoszenie jak w Vinted: małe zdjęcie (bez powiększania), tytuł sprzedającego z ZAKRYTYM słowem
-const Listing: React.FC<{src: string; seller: string; word: string; reveal: number; y: number; beats: number[]; focus: number; price: number}> = ({src, seller, word, reveal, y, beats, focus, price}) => {
+const Listing: React.FC<{src: string; seller: string; word: string; reveal: number; y: number; beats: number[]; focus: number; price: number; cu: boolean}> = ({src, seller, word, reveal, y, beats, focus, price, cu}) => {
   const {f, fps, s} = useT();
   const p = spring({frame: f + 7, fps, config: {damping: 14, stiffness: 120}});
   let shake = 0; let whip = 0;
   beats.forEach((t, i) => { const d = s - t; if (d > 0 && d < 0.4) { shake += Math.sin(d * 60) * 16 * (1 - d / 0.4); whip += (i % 2 ? 1 : -1) * 10 * Math.sin((d / 0.4) * Math.PI); } });
   const done = s >= reveal + word.length / 24;
-  const w = 680, ph = 560;
+  const w = 740, ph = 600;
   const hl = ease(s, focus, focus + 0.25); // podświetlenie tytułu, gdy lektor mówi „w tytule”
   const toks = seller.split(' ');
   return (
@@ -84,7 +86,7 @@ const Listing: React.FC<{src: string; seller: string; word: string; reveal: numb
       <div style={{background: 'white', borderRadius: 34, overflow: 'hidden', boxShadow: '0 0 0 4px rgba(255,255,255,.9), 0 0 60px rgba(255,255,255,.25), 24px 34px 0 rgba(0,0,0,.55), 0 40px 120px rgba(0,0,0,.6)',
         transform: `translateX(${shake}px) translateZ(${(1 - p) * -600}px) rotateY(${(1 - p) * 35 + Math.sin(s * 1.2) * 4 + whip}deg) rotateX(${Math.cos(s * 0.9) * 3}deg) rotateZ(${-2 + whip * 0.2}deg) scale(${1 + 0.04 * ease(s, 0, 6)})`}}>
         <div style={{height: ph, overflow: 'hidden', position: 'relative'}}>
-          <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(1.2) contrast(1.12) saturate(1.15)'}} />
+          <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', filter: cu ? 'blur(10px) brightness(.8)' : 'brightness(1.2) contrast(1.12) saturate(1.15)'}} />
           <div style={{position: 'absolute', top: -300, bottom: -300, width: 160, left: -400 + ((s * 0.8) % 2.2) * 700, transform: 'rotate(20deg)', background: 'linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent)'}} />
         </div>
         <div style={{padding: '22px 28px 26px', display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center',
@@ -94,7 +96,7 @@ const Listing: React.FC<{src: string; seller: string; word: string; reveal: numb
             if (!secret) return <span key={i} style={{fontFamily: INTER, fontWeight: 700, fontSize: 40, color: '#111'}}>{tk}</span>;
             if (done) return <span key={i} style={{fontFamily: INTER, fontWeight: 800, fontSize: 40, color: 'white', background: GREEN, borderRadius: 10, padding: '0 10px'}}>{tk}</span>;
             return <span key={i} style={{fontFamily: INTER, fontWeight: 900, fontSize: 40, color: '#111', background: YEL, borderRadius: 10, padding: '0 16px', letterSpacing: 4,
-              boxShadow: `0 0 0 ${3 + 3 * hl}px #111`, transform: `scale(${1 + 0.06 * Math.sin(f * 0.5)})`, display: 'inline-block'}}>???</span>;
+              boxShadow: `0 0 0 ${3 + 3 * hl}px #111`, transform: `scale(${1 + 0.06 * Math.sin(f * 0.5) + 0.35 * Math.max(0, 1 - Math.abs(s - 2.2) / 0.15)}) rotate(${12 * Math.max(0, 1 - Math.abs(s - 2.2) / 0.15) * Math.sin(f * 3)}deg)`, display: 'inline-block'}}>???</span>;
           })}
           <div style={{width: '100%', fontFamily: INTER, fontWeight: 800, fontSize: 46, color: TEAL, marginTop: 2}}>{price},00 zł</div>
         </div>
@@ -110,7 +112,7 @@ const Badge: React.FC<{t0: number; t1: number; y: number}> = ({t0, t1, y}) => {
   if (s < t0 - 0.05 || o <= 0) return null;
   return (
     <div style={{position: 'absolute', left: 0, width: 1000, top: y, display: 'flex', justifyContent: 'center', opacity: o, transform: `scale(${p})`}}>
-      <div style={{background: GREEN, borderRadius: 50, padding: '14px 36px', fontFamily: ANTON, fontSize: 56, color: 'white', whiteSpace: 'nowrap', textShadow: '0 3px 0 rgba(0,0,0,.3)',
+      <div style={{background: GREEN, borderRadius: 50, padding: '12px 30px', fontFamily: ANTON, fontSize: 48, color: 'white', whiteSpace: 'nowrap', textShadow: '0 3px 0 rgba(0,0,0,.3)',
         boxShadow: '0 20px 50px rgba(34,197,94,.45)'}}>✓ DOWÓD: MOJE ZAMÓWIENIE NA KOŃCU</div>
     </div>
   );
@@ -159,8 +161,8 @@ export const VT3D3: React.FC<VT3D3Props> = (p) => {
   const s1 = p.words.find((w) => /[.]$/.test(w[0]))?.[2] ?? 2.9; // koniec 1. zdania
   const tytul = p.words.find((w) => /^tytu/i.test(w[0]))?.[1] ?? s1 + 1.4;
   const CU = s >= 1.5 && s < 2.8; // twarde cięcie na zbliżenie zakrytego słowa w tytule
-  const nl = Math.max(1, p.word.length - 3); const st = Math.max(0.6, (p.say - 1.1) / nl);
-  const locks = Array.from({length: nl}, (_, i) => 0.6 + i * st);
+  const nl = Math.max(1, p.word.length - 5); const st = (p.say - 0.8 - 0.9) / Math.max(1, nl - 1) * (nl > 1 ? 1 : 0);
+  const locks = Array.from({length: nl}, (_, i) => 0.9 + i * Math.max(st, 0.6)).filter((x) => x < p.say - 0.5 && (x < 1.4 || x > 2.9));
   const beats = [s1 + 0.25, p.say - 0.9].filter((x) => x < p.say - 0.3);
   const cuts = [hookEnd, t.sp, t.dow, t.cta];
   return (
@@ -172,10 +174,10 @@ export const VT3D3: React.FC<VT3D3Props> = (p) => {
         <AbsoluteFill style={{perspective: 1600}}><AbsoluteFill style={{transformOrigin: CU ? '370px 1365px' : '50% 45%',
           transform: CU ? `translateY(${-330 - 20 * ease(s, 1.5, 2.8)}px) scale(${1.75 + 0.12 * ease(s, 1.5, 2.8)}) rotateZ(-1deg)` : `scale(${1.08 - 0.08 * ease(s, 0, 0.27) + 0.07 * ease(s, 0.27, hookEnd)}) rotateX(${7 - 7 * ease(s, 0, hookEnd)}deg) rotateZ(${Math.sin(s * 0.9) * 0.8}deg)`}}>
         <Headline l1={p.l1} l2={p.l2} y={100} />
-        <SecretBar word={p.word} reveal={p.say} y={455} t0={-0.15} locks={locks} zoom={99} />
-        <Listing src={p.photo} seller={p.seller} word={p.word} reveal={p.say} y={760} beats={beats} focus={1.5} price={p.price} />
-        <Badge t0={0.3} t1={1.28} y={1500} />
-        <Pointer t0={2.8} t1={p.say - 0.2} y={1505} />
+        <SecretBar word={p.word} reveal={p.say} y={460} t0={-0.15} locks={locks} zoom={99} />
+        <Listing src={p.photo} seller={p.seller} word={p.word} reveal={p.say} y={660} beats={beats} focus={1.5} price={p.price} cu={CU} />
+        <Badge t0={2.8} t1={tytul - 0.15} y={1470} />
+        <Pointer t0={tytul - 0.1} t1={p.say - 0.2} y={1475} />
         </AbsoluteFill></AbsoluteFill>
         {CU ? (
           <>
@@ -221,7 +223,9 @@ export const VT3D3: React.FC<VT3D3Props> = (p) => {
         <Flip3D text="NAPISZ" t0={t.cta} size={170} color="white" y={330} />
         <CTA t0={t.cta + 0.2} />
       </Scene>
-      <Flash at={[...cuts, tDone, 1.5, 2.8]} />
+      <Flash at={[...cuts, tDone]} />
+      {[1.5, 2.8].some((x) => s >= x && s < x + 2 / fps) ? <AbsoluteFill style={{background: 'white'}} /> : null}
+      <Sequence from={Math.round(2.2 * fps)}><Audio src={staticFile('vt3d/tick.wav')} volume={0.6} /></Sequence>
       <Caps words={p.words} from={hookEnd} to={t.cta - 0.05} />
       <div style={{position: 'absolute', top: 0, left: 0, height: 10, width: `${(s / p.total) * 100}%`, background: `linear-gradient(90deg, ${TEAL}, ${YEL})`}} />
       <Audio src={staticFile(p.voice)} />
