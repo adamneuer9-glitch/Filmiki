@@ -8,6 +8,7 @@ import {Noc2347, NOC_DURATION, NOC_FPS} from './pro/Noc2347';
 import {Dni49, DNI_DURATION, DNI_FPS} from './pro/Dni49';
 import {Dzien1, DZ_DURATION, DZ_FPS} from './pro/Dzien1';
 import {Doba24, DOBA_DURATION, Piata, PIATA_DURATION, SystemReel, SYSTEM_DURATION, TT_FPS} from './pro/TikTokSounds';
+import {GymCzas, GymPiata, GymSystem, GYM_A_DURATION, GYM_B_DURATION, GYM_C_DURATION, GYM_FPS} from './pro/Gym';
 export const Root = () => (
   <>
     <Composition id="Explainer" component={Explainer} width={1920} height={1080} fps={30}
@@ -31,5 +32,8 @@ export const Root = () => (
     <Composition id="Doba24" component={Doba24} width={1080} height={1920} fps={TT_FPS} durationInFrames={DOBA_DURATION} />
     <Composition id="Piata" component={Piata} width={1080} height={1920} fps={TT_FPS} durationInFrames={PIATA_DURATION} />
     <Composition id="SystemReel" component={SystemReel} width={1080} height={1920} fps={TT_FPS} durationInFrames={SYSTEM_DURATION} />
+    <Composition id="GymCzas" component={GymCzas} width={1080} height={1920} fps={GYM_FPS} durationInFrames={GYM_A_DURATION} />
+    <Composition id="GymPiata" component={GymPiata} width={1080} height={1920} fps={GYM_FPS} durationInFrames={GYM_B_DURATION} />
+    <Composition id="GymSystem" component={GymSystem} width={1080} height={1920} fps={GYM_FPS} durationInFrames={GYM_C_DURATION} />
   </>
 );

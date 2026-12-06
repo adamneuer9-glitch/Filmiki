@@ -27,7 +27,7 @@ const Cut: React.FC<{src: string; from: number; to: number; at: number; pos?: st
   );
 };
 
-const Line: React.FC<{text: string; from: number; to: number; top: number; size?: number; weight?: number; spacing?: number; color?: string; italic?: boolean; punch?: boolean}> = ({text, from, to, top, size = 64, weight = 500, spacing = 0, color = '#fff', italic, punch}) => {
+export const Line: React.FC<{text: string; from: number; to: number; top: number; size?: number; weight?: number; spacing?: number; color?: string; italic?: boolean; punch?: boolean}> = ({text, from, to, top, size = 64, weight = 500, spacing = 0, color = '#fff', italic, punch}) => {
   const frame = useCurrentFrame();
   if (frame < from || frame > to) return null;
   const a = interpolate(frame, [from, from + (punch ? 5 : 9)], [0, 1], {...clamp, easing: easeOut});
@@ -58,7 +58,7 @@ const Line: React.FC<{text: string; from: number; to: number; top: number; size?
   );
 };
 
-const Scrim: React.FC = () => (
+export const Scrim: React.FC = () => (
   <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.05) 30%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0.62) 100%)'}} />
 );
 

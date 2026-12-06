@@ -408,3 +408,11 @@ Plan: 6.12 17:30 „49 dni", 20:30 „23:47"; 7.12 17:30 „Dzień 1". Porówna�
 ### Rolki PRO z dźwiękami z TikToka (6.12, prośba użytkownika: „wytnij dźwięki z tych, co wysłałem")
 Trzy kolejne rolki pod dźwięki wycięte z inspiracji: „24 godziny" (dźwięk z filmiku z autem), „5:00 rano" (piosenka z siłowni), „System" (końcówka editu). Szczegóły i ryzyko (wyciszenie przez TikToka) w `rolki/pro/README.md`.
 Plan: 7.12 20:30 „24 godziny"; 8.12 17:30 „5:00 rano", 20:30 „System". Test: własny podkład (01–03) vs dźwięk z TikToka (04–06) – porównać zasięg i sprawdzić, czy TikTok podpisał/wyciszył dźwięk.
+
+## Rolki „sala treningowa” (6.12, uwagi właściciela)
+
+- Uwaga po obejrzeniu 04–06: dźwięk z TikToka jest OK; tła mają być poważniejsze (mężczyźni w ciężkim treningu: ring, worek, sztanga), lepszy montaż i przejścia, hak od 1. sekundy.
+- Zrobione: 07 „System” (sala), 08 „Nie mam czasu na trening” (godzina = 4% doby), 09 „5:00. Sala jest pusta.” – te same trzy dźwięki, nowe ujęcia i przejścia.
+- Nowy rytm publikacji: 3 rolki dziennie – 10:00, 15:00, 20:00.
+- Plan: 6.12 → 07, 08, 09; 7.12 → 49 dni, Dzień 1, 23:47. Stare wersje 04–06 przeniesione do szkiców (te same dźwięki, słabsze tła).
+- Do sprawdzenia 7–9.12: czy wersje „sala” biją dotychczasowe ~210–290 wyświetleń i czy TikTok nie wyciszył dźwięków.
