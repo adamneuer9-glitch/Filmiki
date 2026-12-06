@@ -4,6 +4,7 @@ import {Reel, reelDefaults, reelDuration} from './Reel';
 import {VT3D, vt3dDefaults, vt3dDuration} from './VT3D';
 import {VT3D2} from './VT3D2';
 import {VT3D3} from './VT3D3';
+import {LekturaV3, lv3Defaults, lv3Duration} from './LekturaV3';
 import {Noc2347, NOC_DURATION, NOC_FPS} from './pro/Noc2347';
 import {Dni49, DNI_DURATION, DNI_FPS} from './pro/Dni49';
 import {Dzien1, DZ_DURATION, DZ_FPS} from './pro/Dzien1';
@@ -26,6 +27,9 @@ export const Root = () => (
     <Composition id="VT3D" component={VT3D} width={1080} height={1920} fps={30}
       durationInFrames={600} defaultProps={vt3dDefaults}
       calculateMetadata={({props}) => ({durationInFrames: vt3dDuration(props)})} />
+    <Composition id="LekturaV3" component={LekturaV3 as any} width={1080} height={1920} fps={30}
+      durationInFrames={300} defaultProps={lv3Defaults as any}
+      calculateMetadata={({props}) => ({durationInFrames: lv3Duration(props as any)})} />
     <Composition id="Noc2347" component={Noc2347} width={1080} height={1920} fps={NOC_FPS} durationInFrames={NOC_DURATION} />
     <Composition id="Dni49" component={Dni49} width={1080} height={1920} fps={DNI_FPS} durationInFrames={DNI_DURATION} />
     <Composition id="Dzien1" component={Dzien1} width={1080} height={1920} fps={DZ_FPS} durationInFrames={DZ_DURATION} />
