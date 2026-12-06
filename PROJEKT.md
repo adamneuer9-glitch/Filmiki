@@ -396,3 +396,7 @@ Trzy rolki, każda w innym charakterze (opis, źródła i licencje: `rolki/pro/R
 
 Ograniczenia: Pexels/Pixabay zablokowane w tej sesji → ujęcia z Mixkit (przez Hugging Face). Dźwięków z TikToka nie da się legalnie wgrać w plik ani podpiąć przez Metricool → własne podkłady (ElevenLabs Music) w tych samych tempach.
 Plan: 6.12 17:30 „49 dni", 20:30 „23:47"; 7.12 17:30 „Dzień 1". Porównać z wyścigiem (210–290 wyśw., 18–24% do końca).
+
+### Rolki PRO z dźwiękami z TikToka (6.12, prośba użytkownika: „wytnij dźwięki z tych, co wysłałem")
+Trzy kolejne rolki pod dźwięki wycięte z inspiracji: „24 godziny" (dźwięk z filmiku z autem), „5:00 rano" (piosenka z siłowni), „System" (końcówka editu). Szczegóły i ryzyko (wyciszenie przez TikToka) w `rolki/pro/README.md`.
+Plan: 7.12 20:30 „24 godziny"; 8.12 17:30 „5:00 rano", 20:30 „System". Test: własny podkład (01–03) vs dźwięk z TikToka (04–06) – porównać zasięg i sprawdzić, czy TikTok podpisał/wyciszył dźwięk.

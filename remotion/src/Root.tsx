@@ -7,6 +7,7 @@ import {VT3D3} from './VT3D3';
 import {Noc2347, NOC_DURATION, NOC_FPS} from './pro/Noc2347';
 import {Dni49, DNI_DURATION, DNI_FPS} from './pro/Dni49';
 import {Dzien1, DZ_DURATION, DZ_FPS} from './pro/Dzien1';
+import {Doba24, DOBA_DURATION, Piata, PIATA_DURATION, SystemReel, SYSTEM_DURATION, TT_FPS} from './pro/TikTokSounds';
 export const Root = () => (
   <>
     <Composition id="Explainer" component={Explainer} width={1920} height={1080} fps={30}
@@ -27,5 +28,8 @@ export const Root = () => (
     <Composition id="Noc2347" component={Noc2347} width={1080} height={1920} fps={NOC_FPS} durationInFrames={NOC_DURATION} />
     <Composition id="Dni49" component={Dni49} width={1080} height={1920} fps={DNI_FPS} durationInFrames={DNI_DURATION} />
     <Composition id="Dzien1" component={Dzien1} width={1080} height={1920} fps={DZ_FPS} durationInFrames={DZ_DURATION} />
+    <Composition id="Doba24" component={Doba24} width={1080} height={1920} fps={TT_FPS} durationInFrames={DOBA_DURATION} />
+    <Composition id="Piata" component={Piata} width={1080} height={1920} fps={TT_FPS} durationInFrames={PIATA_DURATION} />
+    <Composition id="SystemReel" component={SystemReel} width={1080} height={1920} fps={TT_FPS} durationInFrames={SYSTEM_DURATION} />
   </>
 );

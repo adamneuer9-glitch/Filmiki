@@ -37,3 +37,12 @@ npx remotion render src/index.ts Noc2347 ../rolki/pro/EXPORTS/Noc2347_master.mp4
 | insp3 | auto, pokaz zdjęć | ~117 BPM, mocny bas | twarde cięcia dokładnie na stopę → wzór dla „Dzień 1" |
 | insp4 | digitalsale – lektor + B-roll | spokojny podkład | cienkie napisy słowo po słowie, ujęcia kinowe → wzór dla „23:47" |
 | insp5 | edit z serialu | ~80/160 BPM | zwolnienia + błysk na drop → wzór dla przerwy i dropu w „Dzień 1" |
+
+## Rolki z dźwiękami wyciętymi z inspiracji (6.12, na wyraźną prośbę użytkownika)
+Źródło: `remotion/src/pro/TikTokSounds.tsx` (kompozycje `Doba24`, `Piata`, `SystemReel`).
+| Rolka | Dźwięk | Skąd | Zgranie |
+|---|---|---|---|
+| `FINAL/04_24_godziny.mp4` (12 s) | `AUDIO/tt_auto.wav` | insp3 (auto), 0–12 s | drop 3,32 s, cięcie co 2 uderzenia (0,519 s) |
+| `FINAL/05_piata_rano.mp4` (21,6 s) | `AUDIO/tt_run.wav` | insp2 (siłownia), 0–21,6 s | frazy 5,17 / 9,37 / 13,64 s, bit od 17,06 s co 0,528 s |
+| `FINAL/06_system.mp4` (12,4 s) | `AUDIO/tt_edit.wav` | insp5 (edit), 17,6–30 s | narastanie ~1,1 s, uderzenia od 1,94 s co 0,731 s |
+Uwaga: to cudze utwory wgrane w plik (nie dźwięk z biblioteki TikToka) – TikTok może je rozpoznać i podpisać, ale może też wyciszyć film lub ograniczyć zasięg. Dźwięków z insp1 (rozmowa) i insp4 (lektor innego twórcy) nie użyto.
