@@ -416,3 +416,25 @@ Plan: 7.12 20:30 „24 godziny"; 8.12 17:30 „5:00 rano", 20:30 „System". Tes
 - Nowy rytm publikacji: 3 rolki dziennie – 10:00, 15:00, 20:00.
 - Plan: 6.12 → 07, 08, 09; 7.12 → 49 dni, Dzień 1, 23:47. Stare wersje 04–06 przeniesione do szkiców (te same dźwięki, słabsze tła).
 - Do sprawdzenia 7–9.12: czy wersje „sala” biją dotychczasowe ~210–290 wyświetleń i czy TikTok nie wyciszył dźwięków.
+
+## Odczyt 6.12 ok. 21:10 (Windsor, dane z pamięci podręcznej)
+
+Uwaga: 6.12 wyszło 5 rolek zamiast 3 (10:15, 15:00, 17:30, 20:00, 20:30) – „49 dni” i „23:47” nie zostały na czas przeniesione na 7.12 (sesja była wstrzymana do wieczora).
+
+| Rolka | Długość | Wyśw. | Śr. czas | Do końca | Polub. | Kom. |
+|---|---|---|---|---|---|---|
+| wyścig „sen” (5.12, ~28 h) | ~30 s | 232 | 12,4 s | 19,3% | 11 | 0 |
+| wyścig „pokój” (5.12, ~25 h) | ~30 s | 202 | 10,8 s | 14,2% | 8 | 2 |
+| sala „Nie mam czasu” (6.12 15:00, ~6 h) | 12 s | 227 | 4,6 s | 12,1% | 13 | 0 |
+| PRO „49 dni” (6.12 17:30, ~3,5 h) | 24 s | 241 | 2,8 s | 1,5% | 0 | 0 |
+| sala „5:00” (6.12 20:00, ~1 h) | 21,7 s | 102 | 1,6 s | 0,9% | 4 | 0 |
+| PRO „23:47” (6.12 20:30, ~0,5 h) | 24 s | 87 | 2,4 s | 1,1% | 2 | 0 |
+
+„System sala” (10:15) nie ma jeszcze w danych Windsor.
+
+Wnioski (wstępne, mała próba):
+- Pula startowa nadal ~200–240 wyświetleń niezależnie od stylu – żaden format jej nie przebił.
+- Długie, nastrojowe rolki (21–24 s, wolny wstęp) przegrywają: średnio 1,6–2,8 s oglądania, ~1% do końca. Wolny wstęp dźwięku `tt_run` (17 s do bitu) zabija retencję.
+- Krótka rolka z sali z hakiem-cytatem („Nie mam czasu na trening”) ma najlepszy stosunek polubień (13/227 = 5,7%) i 12% obejrzeń do końca.
+- Wyścigi mają najdłuższy czas oglądania (11–12 s), ale 0–2 komentarze.
+- Kierunek na 8.12+: tylko krótkie (≤12 s) rolki z sali, tekst-hak od klatki 0, bit od pierwszej sekundy; bez dźwięku `tt_run`.
