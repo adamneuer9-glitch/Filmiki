@@ -416,3 +416,100 @@ Plan: 7.12 20:30 „24 godziny"; 8.12 17:30 „5:00 rano", 20:30 „System". Tes
 - Nowy rytm publikacji: 3 rolki dziennie – 10:00, 15:00, 20:00.
 - Plan: 6.12 → 07, 08, 09; 7.12 → 49 dni, Dzień 1, 23:47. Stare wersje 04–06 przeniesione do szkiców (te same dźwięki, słabsze tła).
 - Do sprawdzenia 7–9.12: czy wersje „sala” biją dotychczasowe ~210–290 wyświetleń i czy TikTok nie wyciszył dźwięków.
+
+## Odczyt 6.12 ok. 21:10 (Windsor, dane z pamięci podręcznej)
+
+Uwaga: 6.12 wyszło 5 rolek zamiast 3 (10:15, 15:00, 17:30, 20:00, 20:30) – „49 dni” i „23:47” nie zostały na czas przeniesione na 7.12 (sesja była wstrzymana do wieczora).
+
+| Rolka | Długość | Wyśw. | Śr. czas | Do końca | Polub. | Kom. |
+|---|---|---|---|---|---|---|
+| wyścig „sen” (5.12, ~28 h) | ~30 s | 232 | 12,4 s | 19,3% | 11 | 0 |
+| wyścig „pokój” (5.12, ~25 h) | ~30 s | 202 | 10,8 s | 14,2% | 8 | 2 |
+| sala „Nie mam czasu” (6.12 15:00, ~6 h) | 12 s | 227 | 4,6 s | 12,1% | 13 | 0 |
+| PRO „49 dni” (6.12 17:30, ~3,5 h) | 24 s | 241 | 2,8 s | 1,5% | 0 | 0 |
+| sala „5:00” (6.12 20:00, ~1 h) | 21,7 s | 102 | 1,6 s | 0,9% | 4 | 0 |
+| PRO „23:47” (6.12 20:30, ~0,5 h) | 24 s | 87 | 2,4 s | 1,1% | 2 | 0 |
+
+„System sala” (10:15) nie ma jeszcze w danych Windsor.
+
+Wnioski (wstępne, mała próba):
+- Pula startowa nadal ~200–240 wyświetleń niezależnie od stylu – żaden format jej nie przebił.
+- Długie, nastrojowe rolki (21–24 s, wolny wstęp) przegrywają: średnio 1,6–2,8 s oglądania, ~1% do końca. Wolny wstęp dźwięku `tt_run` (17 s do bitu) zabija retencję.
+- Krótka rolka z sali z hakiem-cytatem („Nie mam czasu na trening”) ma najlepszy stosunek polubień (13/227 = 5,7%) i 12% obejrzeń do końca.
+- Wyścigi mają najdłuższy czas oglądania (11–12 s), ale 0–2 komentarze.
+- Kierunek na 8.12+: tylko krótkie (≤12 s) rolki z sali, tekst-hak od klatki 0, bit od pierwszej sekundy; bez dźwięku `tt_run`.
+
+## LekturyWminute: montaż v3 i 2 posty dziennie na TikToku (6.12)
+- **Problem**: TikTok i Shorts stoją na 740–1180 wyświetleniach (1–6.12).
+  - Rolki trwały 32–45 s.
+  - Obraz: rysowane ludziki na ciemnym tle, dużo pustego miejsca.
+  - Hook pojawiał się dopiero po chwili.
+  - Najlepszy wynik (4,2k) zrobił post-pytanie „Którą lekturę zrobić następną?”.
+- **Nowy montaż v3** (`remotion/src/LekturaV3.tsx`, `tools/lektury_v3.py`):
+  - hook w całości od 1. klatki: czerwony tag („NIE CZYTAŁEŚ DŻUMY? 20 SEKUND”, „TO BĘDZIE NA MATURĘ”, „ZAKOŃCZENIE WYJAŚNIONE”) i 2–3 wielkie linie;
+  - kolor tła i emoji zmieniają się co zdanie, przy cięciu wstrząs, błysk i „whoosh”;
+  - słowa wpadają razem z lektorem, słowo-klucz na żółtym tle;
+  - lektor przyspieszony 1.15x, na końcu „CZĘŚĆ 2 ➜ NA PROFILU” (seria 1/3, 2/3, 3/3).
+- **TikTok + Shorts: 2 dziennie, 10:00 i 18:00** (szczyty z Metricool). Kolejka 42 rolek trwa do ok. 27.12.
+- IG/FB Reels i filmy YT bez zmian.
+- **Ocena 9–10.12**: porównać wyświetlenia i średni czas oglądania v3 z bazą 740–1180.
+## 7.12 – krótkie rolki z sali (8–9 s)
+
+- Odczyt Windsor 7.12 10:00 (niepełny, tylko 2 wiersze): „49 dni” 242 wyśw., śr. 2,8 s, 1,4% do końca, 0 polubień; „23:47” 222 wyśw., śr. 2,6 s, 1,6% do końca. Rolek z sali z 6.12 nie było w danych – do sprawdzenia przy następnym odczycie.
+- Zrobione 4 krótkie rolki (`Gym.tsx`, komponent `Short`): 10 „3 zasady ludzi, którzy nie odpuszczają” (8,3 s, pytanie „Którą łamiesz? Napisz 1, 2 albo 3”), 11 „Nikt nie przyjdzie Cię uratować” (8,4 s), 12 „Zacznę od jutra” (8,3 s), 13 „Masz dość?” (8,4 s).
+- Dźwięki `tt_edit` / `tt_auto` startują ze środka pliku, żeby pierwsze uderzenie wypadało w ok. 1. sekundzie; tekst-hak jest na ekranie od klatki 0.
+- Plan: 7.12 20:00 → 10 (zamiast starej „5:00”, która trafiła do szkiców); 8.12 → 11 (10:00), 12 (15:00), 13 (20:00).
+
+## GłódSukcesu – AUDYT 30 dni (8.11–7.12, odczyt 7.12 19:35, Windsor)
+
+Zakres: 44 filmy, dane Windsor (wersja próbna = tylko 30 dni wstecz; 90 dni niedostępne). Brak w danych: 3 rolki „sala” z 6.12 (były w odczycie 6.12, teraz ich nie ma w pamięci podręcznej Windsor) i treści komentarzy.
+
+**Konto:** 102 → 174 obserwujących (+72). 46 z nich dały 2 filmy z 17–18.11. Ruch: 90–100% z „Dla Ciebie”, wyszukiwarka i dźwięk ≈ 0%.
+
+**Najlepsze (wyświetlenia / do końca / polubienia / nowi obs.):**
+- 18.11 12:50 „#motywacja” (29 s, wgrane ręcznie przez właściciela): 7022 / 11,8% / 514 (7,3%) / 35, 96 zapisów, 28 udostępnień
+- 27.11 „Kto zostanie na drążku” (23 s): 4559 / 33,1% / 96 (2,1%) / 5
+- 21.11 15:26 „#motywacja #winterarc” (30 s, ręcznie): 2845 / 5,5% / 107 / 3
+- 17.11 20:20 „#mentalność #winterarc” (24,5 s, ręcznie): 2741 / 15,8% / 179 (6,5%) / 11
+- 29.11 „Czterech ludzi, jeden cel” (27,5 s): 2448 / 28,7% / 60 / 4
+Reszta (39 filmów): 190–900 wyświetleń.
+
+**Najgorsze:** 6–7.12 seria „tekst na ciemnym tle” (49 dni, 23:47, Dzień 1, 24 godziny): 196–242 wyśw., po 1. sekundzie zostaje 43–65% (norma konta 74–86%), po 3. sekundzie 14–30% (norma 50–68%), do końca 1,4–1,6% (24 godziny 12,9%, bo trwa 12 s), 0–5 polubień.
+
+**5 problemów:**
+1. Brak jednej niszy. W 30 dni: humor o overthinkingu, bar mleczny, motywacja, finanse, „ADHD”, wyścigi ludzików, typografia, sala. Nazwa konta @oszczedzajmadrze nie pasuje do treści. Dowód: obserwujący rosną tylko po filmach motywacja/winter arc (17–21.11: +33 w 5 dni), filmy „ADHD” 1–5.12 dały 0–3 obs. każdy.
+2. Pierwsze 3 sekundy. Żaden film nie trzyma powyżej 68% po 3 s; dwa filmy z wynikiem ≥ 0,62 po 3 s i ≥ 28% do końca to jedyne wybicia z automatu (4559 i 2448). Seria tekstowa 6–7.12 traci 35–57% widzów w 1. sekundzie.
+3. Spadek puli startowej: 1–2.12 ok. 700 wyśw. na film, od 3.12 ok. 200–290, niezależnie od formatu (wyścigi z 15–24% do końca też utknęły). Przyczyna niepewna; najbardziej prawdopodobna: seria filmów o słabym zaangażowaniu i zmiany tematu. Nie da się tego udowodnić z danych.
+4. Wezwania do działania nie działają. „Napisz START”: 3 filmy, 1 komentarz. Filmy z „link w bio” (28.11): 2–7% do końca, 0 obs. W 30 dni łącznie ok. 45 komentarzy na 44 filmy.
+5. Za długie w stosunku do treści. 24–35 s przy średnim czasie 8–12 s. Do końca ≥ 15% mają prawie wyłącznie filmy ≤ 20 s albo wyścigi z rozstrzygnięciem na końcu.
+
+**Co działa:** (a) estetyka motywacja / winter arc z 17–21.11: polubienia 6–7%, zapisy, obserwacje (5 obs. na 1000 wyśw.); (b) stawka i rozstrzygnięcie na końcu (drążek, wyścig, deska: 26–33% do końca); (c) godziny 14–20 (aktywność obserwujących 42–45; o 10:00 tylko 30).
+
+**Przestać:** tekst na ciemnym tle bez ruchu, „(to nie diagnoza)”/tematy ADHD na tym koncie, „napisz START”, „link w bio” w opisie, filmy 24–35 s bez rozstrzygnięcia, długie opisy z 5 hashtagami.
+
+**Strategia od 7.12:**
+- Jedna nisza: dyscyplina / winter arc / mentalność. Ujęcia z sali, ciężka praca.
+- Długość 7–12 s; wyjątek: wyścig ze stawką do 22 s.
+- Hook: w 1. klatce ruch + duże słowa (cytat/zarzut do widza), bez wstępu.
+- Opis: 1 zdanie + 1 pytanie, 3 hashtagi. Bez linków.
+- 3 dziennie: 10:00, 15:00, 20:00 (życzenie właściciela; dane wskazują, że 10:00 jest najsłabsza, do sprawdzenia po tygodniu).
+- Progi oceny po 24 h: po 3 s ≥ 60%, do końca ≥ 25%, polubienia ≥ 5%. Film poniżej 2 z 3 progów = format/hook do odrzucenia.
+- Jedna zmiana naraz.
+
+**Test 1 (hook, format stały: sala, 8,4 s, opis krótki):** 7.12 20:00 „3 zasady. Żadnej wymówki.” (lista), 8.12 10:00 „Nikt nie przyjdzie.” (zarzut), 8.12 15:00 „Od jutra? Nie.” (wymówka widza), 8.12 20:00 „Masz dość? Dobrze.” (pytanie). Odczyt 9.12.
+
+**Do wyjaśnienia z właścicielem:** co było w 3 filmach wgranych ręcznie 17.11 20:20, 18.11 12:50 i 21.11 15:26 (jakie ujęcia, jaki dźwięk z TikToka). To najlepsze filmy konta i wzorzec do odtworzenia.
+
+## LekturyWminute: format „opowieść” na wzór @olekzcs (7–8.12)
+
+Co robi Olek (4 filmy, klatka co 3 s):
+- Hook od 1. klatki: „Jeśli X, jesteś bezpieczny. Dopóki nie Y.” albo kontrast („W klasie łamaga, w Europie najgroźniejszy”).
+- Historia z czasem i eskalacją (Sobota → Godzina 3 → Tydzień ciszy), zwrot akcji na czerwonym tle, puenta i „część 2?”.
+- 60–120 s, nie 30 s. Nowy obraz co 2–3 s: postać z minami, karta profilu, czat, data, licznik.
+- Napisy 2 linie pod obrazem: powiedziane słowa białe, reszta szara, jedno słowo w kolorze.
+
+U nas:
+- Szablon `remotion/src/LekturaStory.tsx`, skrypt `tools/lektury_story.py` (lektor Azure Marek +20%).
+- Pilot: Lalka (76 s), Zbrodnia i kara (62 s), Kamienie na szaniec (61 s): TikTok+Shorts 8, 9, 10.12 o 18:00.
+- Pozostałe sloty: montaż v3 (10:00 i 18:00 do 28.12).
+- Ocena 11–12.12: wyświetlenia i średni czas oglądania opowieści vs v3. Jeśli opowieść wygrywa, przerabiam kolejne lektury na opowieści i podmieniam sloty v3.
