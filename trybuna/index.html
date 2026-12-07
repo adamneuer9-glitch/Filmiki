@@ -7,39 +7,31 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: a matchday at the stadium. Scoreboard numerals for odds,
-   a picked odd turns into a yellow card, the coupon is a perforated ticket stub.
-   One phone-width column, dock fixed at the bottom. */
+/* Layout idea: matchday under red floodlights. Red page, each match is a poster
+   (players banner + team names), odds are yellow cards, the coupon is a ticket stub.
+   One phone-width column, dock fixed at the bottom. Single theme by choice. */
 :root{
-  --bg:#EDF0E9;          /* chalk */
+  --red:#B3101B;         /* page */
+  --red-deep:#6E0810;    /* top bar, poster fallback */
+  --on-red:#FFF4EC;
+  --bg:#F6F0EA;          /* paper: inputs, sheets */
   --surface:#FFFFFF;
-  --ink:#13241D;         /* tunnel green-black */
-  --muted:#5A6A61;
-  --line:#D3DACF;
-  --card:#F4C61A;        /* yellow card: the accent */
-  --card-ink:#1B1700;
-  --pitch:#0F6B48;       /* won */
-  --miss:#B5372A;        /* lost */
-  --shade:rgba(19,36,29,.14);
+  --ink:#1E0A0C;
+  --muted:#6B5558;
+  --line:#E6DAD3;
+  --card:#FFD21F;        /* yellow card: odds */
+  --card-edge:#E2B300;
+  --card-ink:#231A00;
+  --pitch:#0B7A4B;       /* won */
+  --miss:#C0261D;        /* lost */
+  --shade:rgba(30,10,12,.28);
   --display:"Big Shoulders Display","Arial Narrow","Roboto Condensed",Impact,sans-serif;
   --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0D1613;--surface:#15221D;--ink:#E8EEE6;--muted:#93A39A;--line:#27382F;
-    --card:#F4C61A;--card-ink:#1B1700;--pitch:#3DBB85;--miss:#F07A66;--shade:rgba(0,0,0,.45);
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0D1613;--surface:#15221D;--ink:#E8EEE6;--muted:#93A39A;--line:#27382F;
-  --card:#F4C61A;--card-ink:#1B1700;--pitch:#3DBB85;--miss:#F07A66;--shade:rgba(0,0,0,.45);
-  color-scheme:dark;
-}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%}
+body{background:var(--red);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--card);outline-offset:2px}
@@ -48,47 +40,61 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .num{font-variant-numeric:tabular-nums}
 
 /* top bar */
-.top{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--bg)}
+.top{position:sticky;top:0;z-index:20;background:var(--red-deep);color:var(--on-red)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
 .brand{display:flex;flex-direction:column;line-height:1}
 .brand b{font-family:var(--display);font-weight:900;font-size:30px;letter-spacing:.04em;text-transform:uppercase}
 .brand b i{font-style:normal;color:var(--card)}
-.brand span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-top:2px}
+.brand span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-top:2px}
 .purse{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--bg) 12%,transparent);border-radius:999px;padding:6px 12px 6px 8px}
 .purse svg{flex:none}
 .purse strong{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:.02em}
 .purse small{font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.08em}
 
-main.wrap{padding:14px 16px 150px}
-.note{font-size:13px;color:var(--muted);border-left:4px solid var(--card);padding:2px 0 2px 10px;margin:0 0 14px}
+main.wrap{padding:14px 16px 150px;color:var(--on-red)}
+.note{font-size:13px;color:var(--on-red);opacity:.85;border-left:4px solid var(--card);padding:2px 0 2px 10px;margin:0 0 14px}
 
 /* league filter */
 .filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
 .filters::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;color:var(--muted)}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.filters .chip{border-color:rgba(255,244,236,.45);color:var(--on-red)}
+.filters .chip[aria-pressed="true"]{background:var(--card);border-color:var(--card);color:var(--card-ink)}
 
 /* day header */
 .day{display:flex;align-items:baseline;gap:10px;margin:18px 0 8px}
 .day h2{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:.05em;text-transform:uppercase;margin:0}
-.day span{font-size:13px;color:var(--muted)}
-.day::after{content:"";flex:1;height:2px;background:var(--line);align-self:center}
+.day span{font-size:13px;opacity:.8}
+.day::after{content:"";flex:1;height:2px;background:rgba(255,244,236,.3);align-self:center}
 
 /* match */
-.match{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;display:flex;flex-direction:column;gap:10px}
+.match{background:var(--surface);color:var(--ink);border-radius:16px;margin-bottom:12px;overflow:hidden;box-shadow:0 6px 0 rgba(60,4,10,.35)}
+.ban{position:relative;aspect-ratio:16/8;background-color:var(--red-deep);background-repeat:no-repeat;background-size:cover;background-position:50% 12%;display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px;color:#fff}
+.ban.fb{background-image:url(pilka.jpg)}
+.ban.cs{background-image:url(esport.jpg)}
+.ban.v1{background-size:150%;background-position:0% 10%}
+.ban.v2{background-size:150%;background-position:100% 10%}
+.ban::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,4,8,.35) 0%,rgba(30,4,8,0) 30%,rgba(30,4,8,.25) 52%,rgba(24,3,6,.94) 100%)}
+.ban>*{position:relative;z-index:1}
+.ban-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lg{background:rgba(24,3,6,.72);color:var(--card);border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+.when{background:rgba(24,3,6,.72);border-radius:6px;padding:3px 8px;font-size:12px;font-weight:700}
+.teams{font-family:var(--display);font-weight:900;font-size:28px;line-height:1;letter-spacing:.03em;text-transform:uppercase;display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.teams i{font-style:normal;font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--card);text-shadow:none}
+.mbody{padding:10px 12px 12px;display:flex;flex-direction:column;gap:10px}
 .meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);flex-wrap:wrap}
-.meta .lg{font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink)}
 .tag{border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:11px}
 .tag.own{border-color:var(--pitch);color:var(--pitch)}
 .meta .edit{margin-left:auto;border:0;background:none;color:var(--muted);font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
-.teams{font-weight:700;font-size:17px;line-height:1.25;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
 .odds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.odd{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:48px;padding:6px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);transition:transform .12s ease,background .12s ease}
-.odd em{font-style:normal;font-size:12px;font-weight:700;color:var(--muted)}
-.odd b{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:.02em}
-.odd[aria-pressed="true"]{background:var(--card);border-color:var(--card);color:var(--card-ink);transform:rotate(-2deg) scale(1.03);box-shadow:0 4px 0 var(--shade)}
-.odd[aria-pressed="true"] em{color:var(--card-ink)}
-.odd:disabled{opacity:.45;cursor:default}
+.odds.two{grid-template-columns:repeat(2,1fr)}
+.odd{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:50px;padding:6px 12px;border:2px solid var(--card-edge);border-radius:10px;background:var(--card);color:var(--card-ink);transition:transform .12s ease,background .12s ease}
+.odd em{font-style:normal;font-size:12px;font-weight:700;opacity:.7}
+.odd b{font-family:var(--display);font-weight:800;font-size:25px;letter-spacing:.02em}
+.odd[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--card);transform:rotate(-2deg) scale(1.03);box-shadow:0 4px 0 var(--shade)}
+.odd[aria-pressed="true"] em{opacity:1}
+.odd[aria-pressed="true"] em::before{content:"\2713\00a0"}
 .final{font-size:13px;color:var(--muted)}
 .final b{color:var(--ink)}
 
@@ -105,12 +111,15 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:60
 .btn.warn{border-color:var(--miss);color:var(--miss)}
 .btn.go{background:var(--card);border-color:var(--card);color:var(--card-ink);font-family:var(--display);font-weight:900;font-size:22px;letter-spacing:.06em;text-transform:uppercase;padding:12px 16px;width:100%}
 .btn.go:disabled{opacity:.5;cursor:default}
-.btn.wide{width:100%;border-style:dashed;border-color:var(--line);color:var(--muted);padding:14px}
+.btn.wide{width:100%;border-style:dashed;border-color:rgba(255,244,236,.55);color:var(--on-red);padding:14px}
+#view-kupony>.acts .btn{border-color:rgba(255,244,236,.55);color:var(--on-red)}
+#view-kupony>.acts .btn.solid{background:var(--card);border-color:var(--card);color:var(--card-ink)}
+#view-kupony>.acts .btn.warn{border-color:var(--card);color:var(--card)}
 .err{color:var(--miss);font-size:13px;font-weight:600;margin:0}
 
 /* coupons view */
 .tally{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-.tally div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.tally div{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
 .tally small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .tally b{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:.02em;overflow-wrap:anywhere}
 .plus{color:var(--pitch)}.minus{color:var(--miss)}
@@ -118,8 +127,8 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:60
 .empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
 
 /* ticket stub */
-.ticket{margin-bottom:14px;filter:drop-shadow(0 1px 0 var(--line)) drop-shadow(0 -1px 0 var(--line)) drop-shadow(1px 0 0 var(--line)) drop-shadow(-1px 0 0 var(--line))}
-.tk{background:var(--surface);border-radius:14px;--notch:9px;
+.ticket{margin-bottom:14px;filter:drop-shadow(0 6px 0 rgba(60,4,10,.35))}
+.tk{background:var(--surface);color:var(--ink);border-radius:14px;--notch:9px;
   -webkit-mask:radial-gradient(circle var(--notch) at 0 64px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--notch) at 100% 64px,#0000 98%,#000) right/51% 100% no-repeat;
           mask:radial-gradient(circle var(--notch) at 0 64px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--notch) at 100% 64px,#0000 98%,#000) right/51% 100% no-repeat}
 .tk.plain{-webkit-mask:none;mask:none}
@@ -147,12 +156,12 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:60
 .x{border:0;background:none;color:var(--muted);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:6px 0;align-self:flex-start}
 
 /* dock */
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line)}
-.slipbar{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:0;background:var(--card);color:var(--card-ink);padding:12px 16px;font-weight:700}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);box-shadow:0 -6px 18px rgba(40,2,6,.35)}
+.slipbar{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:0;background:var(--ink);color:var(--card);padding:12px 16px;font-weight:700}
 .slipbar b{font-family:var(--display);font-weight:900;font-size:22px;letter-spacing:.05em;text-transform:uppercase}
 .nav{display:grid;grid-template-columns:1fr 1fr}
 .nav a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;text-decoration:none;color:var(--muted);font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:.08em;text-transform:uppercase;border-top:3px solid transparent}
-.nav a[aria-current="page"]{color:var(--ink);border-top-color:var(--card)}
+.nav a[aria-current="page"]{color:var(--red);border-top-color:var(--red)}
 .nav .count{font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:0;background:var(--ink);color:var(--bg);border-radius:999px;padding:1px 7px}
 
 /* sheets */
@@ -161,7 +170,8 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:60
 @keyframes rise{from{transform:translateY(24px)}to{transform:none}}
 .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .sheet-head h2{font-family:var(--display);font-weight:900;font-size:28px;letter-spacing:.05em;text-transform:uppercase;margin:0}
-.sheet .ticket{margin:0}
+.sheet .ticket{margin:0;filter:none}
+.sheet .tk{border:1px solid var(--line)}
 .quick{display:flex;gap:8px;flex-wrap:wrap}
 .quick .chip{color:var(--ink)}
 .win{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
@@ -201,7 +211,8 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:60
 "use strict";
 var KEY="trybuna-v1", START=1000;
 
-/* Mecze z wyszukiwania w sieci 7.12.2026. src: o = kurs gospodarza z przeglądu serwisów, reszta oszacowana; p = kursy przykładowe. */
+/* Mecze z wyszukiwania w sieci 7.12.2026. src: o = kurs orientacyjny z przeglądu serwisów (bywa stary lub częściowo oszacowany), p = kurs przykładowy.
+   o:[1,X,2]; X = null oznacza mecz bez remisu (CS2). */
 var SEED=[
  {id:"e1",lg:"Ekstraklasa",d:"2026-12-07",t:"19:00",h:"Wisła Płock",a:"Śląsk Wrocław",o:[2.20,3.30,3.30],src:"p"},
  {id:"c1",lg:"Liga Mistrzów",d:"2026-12-08",t:"",h:"Barcelona",a:"Manchester City",o:[2.00,3.70,3.30],src:"o"},
@@ -219,8 +230,50 @@ var SEED=[
  {id:"c13",lg:"Liga Mistrzów",d:"2026-12-09",t:"",h:"PSV",a:"Atlético Madryt",o:[2.90,3.40,2.40],src:"p"},
  {id:"c14",lg:"Liga Mistrzów",d:"2026-12-09",t:"",h:"Real Betis",a:"Como",o:[2.05,3.40,3.60],src:"p"},
  {id:"c15",lg:"Liga Mistrzów",d:"2026-12-09",t:"",h:"Slovan Bratysława",a:"Szachtar Donieck",o:[3.60,3.50,2.05],src:"p"},
+
+ {id:"k1",lg:"CS2 Major",sp:"cs",d:"2026-12-10",t:"10:00",h:"G2",a:"Ninjas in Pyjamas",o:[1.55,null,2.40],src:"p"},
+ {id:"k2",lg:"CS2 Major",sp:"cs",d:"2026-12-10",t:"",h:"FUT",a:"Natus Vincere",o:[2.60,null,1.48],src:"p"},
+ {id:"k3",lg:"CS2 Major",sp:"cs",d:"2026-12-11",t:"",h:"Vitality",a:"The One",o:[1.18,null,4.60],src:"p"},
+ {id:"k4",lg:"CS2 Major",sp:"cs",d:"2026-12-11",t:"",h:"FURIA",a:"Spirit",o:[2.05,null,1.75],src:"p"},
+
+ {id:"e4",lg:"Ekstraklasa",d:"2026-12-11",t:"18:00",h:"Wisła Płock",a:"Raków Częstochowa",o:[3.10,3.30,2.30],src:"p"},
+ {id:"e5",lg:"Ekstraklasa",d:"2026-12-11",t:"20:30",h:"Legia Warszawa",a:"Pogoń Szczecin",o:[1.85,3.60,4.20],src:"p"},
  {id:"e2",lg:"Ekstraklasa",d:"2026-12-12",t:"14:45",h:"Wieczysta Kraków",a:"Radomiak Radom",o:[2.30,3.40,3.00],src:"p"},
- {id:"e3",lg:"Ekstraklasa",d:"2026-12-12",t:"17:30",h:"Motor Lublin",a:"Widzew Łódź",o:[2.60,3.30,2.70],src:"p"}
+ {id:"e3",lg:"Ekstraklasa",d:"2026-12-12",t:"17:30",h:"Motor Lublin",a:"Widzew Łódź",o:[2.60,3.30,2.70],src:"p"},
+ {id:"e6",lg:"Ekstraklasa",d:"2026-12-12",t:"20:15",h:"Śląsk Wrocław",a:"Górnik Zabrze",o:[2.55,3.30,2.75],src:"p"},
+ {id:"e7",lg:"Ekstraklasa",d:"2026-12-13",t:"12:15",h:"Korona Kielce",a:"Jagiellonia Białystok",o:[3.00,3.30,2.35],src:"p"},
+ {id:"e8",lg:"Ekstraklasa",d:"2026-12-13",t:"14:45",h:"Cracovia",a:"Lech Poznań",o:[3.20,3.40,2.20],src:"p"},
+ {id:"e9",lg:"Ekstraklasa",d:"2026-12-13",t:"17:30",h:"GKS Katowice",a:"Wisła Kraków",o:[2.40,3.30,2.90],src:"p"},
+ {id:"e10",lg:"Ekstraklasa",d:"2026-12-14",t:"19:00",h:"Piast Gliwice",a:"Zagłębie Lubin",o:[2.25,3.20,3.30],src:"p"},
+
+ {id:"p1",lg:"Premier League",d:"2026-12-12",t:"",h:"Fulham",a:"Brentford",o:[2.63,3.75,2.60],src:"o"},
+ {id:"p2",lg:"Premier League",d:"2026-12-12",t:"",h:"Ipswich",a:"Newcastle",o:[3.00,3.75,2.25],src:"o"},
+ {id:"p3",lg:"Premier League",d:"2026-12-12",t:"",h:"Liverpool",a:"Leeds",o:[1.67,4.00,5.00],src:"o"},
+ {id:"p4",lg:"Premier League",d:"2026-12-12",t:"18:30",h:"Manchester City",a:"Chelsea",o:[1.53,5.00,5.75],src:"o"},
+ {id:"p5",lg:"Premier League",d:"2026-12-13",t:"",h:"Arsenal",a:"Bournemouth",o:[1.60,4.30,5.70],src:"o"},
+ {id:"p6",lg:"Premier League",d:"2026-12-13",t:"",h:"Brighton",a:"Everton",o:[1.67,4.20,5.40],src:"o"},
+ {id:"p7",lg:"Premier League",d:"2026-12-13",t:"",h:"Coventry",a:"Aston Villa",o:[3.60,3.60,2.00],src:"p"},
+ {id:"p8",lg:"Premier League",d:"2026-12-13",t:"",h:"Crystal Palace",a:"Manchester United",o:[2.80,3.40,2.50],src:"p"},
+ {id:"p9",lg:"Premier League",d:"2026-12-13",t:"",h:"Sunderland",a:"Nottingham Forest",o:[3.15,3.30,2.40],src:"o"},
+
+ {id:"b1",lg:"Bundesliga",d:"2026-12-12",t:"",h:"Borussia Dortmund",a:"Augsburg",o:[1.48,4.60,6.50],src:"o"},
+ {id:"b2",lg:"Bundesliga",d:"2026-12-12",t:"",h:"1. FC Köln",a:"RB Lipsk",o:[4.00,3.90,1.80],src:"o"},
+ {id:"b3",lg:"Bundesliga",d:"2026-12-12",t:"",h:"Stuttgart",a:"Union Berlin",o:[1.75,3.90,4.50],src:"p"},
+ {id:"b4",lg:"Bundesliga",d:"2026-12-12",t:"",h:"Mönchengladbach",a:"Eintracht Frankfurt",o:[2.70,3.60,2.50],src:"p"},
+
+ {id:"s1",lg:"Serie A",d:"2026-12-12",t:"",h:"Como",a:"Bologna",o:[2.20,3.30,3.40],src:"p"},
+ {id:"s2",lg:"Serie A",d:"2026-12-12",t:"",h:"Lecce",a:"Sassuolo",o:[2.70,3.10,2.80],src:"p"},
+ {id:"s3",lg:"Serie A",d:"2026-12-12",t:"",h:"Cagliari",a:"Venezia",o:[2.05,3.30,3.90],src:"p"},
+ {id:"s4",lg:"Serie A",d:"2026-12-13",t:"",h:"Lazio",a:"Roma",o:[2.70,3.10,2.80],src:"p"},
+ {id:"s5",lg:"Serie A",d:"2026-12-13",t:"",h:"Inter",a:"Torino",o:[1.23,6.00,13.00],src:"o"},
+ {id:"s6",lg:"Serie A",d:"2026-12-13",t:"",h:"Parma",a:"Fiorentina",o:[2.90,3.30,2.50],src:"p"},
+ {id:"s7",lg:"Serie A",d:"2026-12-13",t:"",h:"Napoli",a:"AC Milan",o:[2.10,3.30,3.60],src:"p"},
+
+ {id:"l1",lg:"La Liga",d:"2026-12-12",t:"",h:"Villarreal",a:"Rayo Vallecano",o:[1.75,3.80,4.60],src:"p"},
+ {id:"l2",lg:"La Liga",d:"2026-12-12",t:"",h:"Real Betis",a:"Racing Santander",o:[1.60,4.00,5.50],src:"p"},
+ {id:"l3",lg:"La Liga",d:"2026-12-12",t:"",h:"Málaga",a:"Barcelona",o:[8.00,5.25,1.36],src:"p"},
+ {id:"l4",lg:"La Liga",d:"2026-12-13",t:"",h:"Deportivo La Coruña",a:"Athletic Bilbao",o:[3.30,3.20,2.30],src:"p"},
+ {id:"l5",lg:"La Liga",d:"2026-12-13",t:"",h:"Atlético Madryt",a:"Valencia",o:[1.50,4.20,6.50],src:"p"}
 ];
 var SIGN=["1","X","2"];
 
@@ -245,8 +298,9 @@ function matches(){
 }
 function byId(id){var all=matches();for(var i=0;i<all.length;i++)if(all[i].id===id)return all[i];return null;}
 function slipPick(id){for(var i=0;i<state.slip.length;i++)if(state.slip[i].m===id)return state.slip[i].p;return -1;}
-function slipRows(){return state.slip.map(function(s){var m=byId(s.m);return m&&!state.results[m.id]?{m:m,p:s.p,odd:m.o[s.p]}:null;}).filter(Boolean);}
+function slipRows(){return state.slip.map(function(s){var m=byId(s.m);return m&&!state.results[m.id]&&m.o[s.p]!=null?{m:m,p:s.p,odd:m.o[s.p]}:null;}).filter(Boolean);}
 function totalOdd(rows){return rows.reduce(function(a,r){return a*r.odd;},1);}
+function has(o,i){return o[i]!=null;}
 function pickText(p,h,a){return p===0?"1 · "+h:p===1?"X · remis":"2 · "+a;}
 function dayLabel(d){
   var dt=new Date(d+"T12:00:00"), name=dt.toLocaleDateString("pl-PL",{weekday:"long"});
@@ -269,7 +323,7 @@ function resultLocked(id){
   return state.coupons.some(function(c){return c.status!=="open"&&c.sels.some(function(s){return s.m===id;});});
 }
 function draw(o){
-  var inv=o.map(function(x){return 1/x;}), sum=inv[0]+inv[1]+inv[2], r=Math.random()*sum;
+  var inv=o.map(function(x){return x?1/x:0;}), sum=inv[0]+inv[1]+inv[2], r=Math.random()*sum;
   return r<inv[0]?"1":r<inv[0]+inv[1]?"X":"2";
 }
 
@@ -278,28 +332,30 @@ function renderMatches(){
   var all=matches(), leagues=["Wszystkie"];
   all.forEach(function(m){if(leagues.indexOf(m.lg)<0)leagues.push(m.lg);});
   if(leagues.indexOf(ui.filter)<0)ui.filter="Wszystkie";
-  var h='<p class="note">Zabawa na wirtualne żetony, bez prawdziwych pieniędzy. Kursy nie pochodzą od bukmachera. Przy każdym meczu możesz wpisać własne.</p>';
+  var h='<p class="note">Zabawa na wirtualne żetony, bez prawdziwych pieniędzy. Kursy nie pochodzą od bukmachera, a lista meczów może zawierać błędy. Przy każdym meczu możesz wpisać własne kursy.</p>';
   h+='<div class="filters" role="group" aria-label="Rozgrywki">'+leagues.map(function(l){return '<button class="chip" data-act="filter" data-v="'+esc(l)+'" aria-pressed="'+(l===ui.filter)+'">'+esc(l)+'</button>';}).join("")+'</div>';
-  var last="";
+  var last="", shown=0;
   all.forEach(function(m){
     if(ui.filter!=="Wszystkie"&&m.lg!==ui.filter)return;
     if(m.d!==last){last=m.d;var dl=dayLabel(m.d);h+='<div class="day"><h2>'+esc(dl.name)+'</h2><span class="num">'+dl.date+'</span></div>';}
     var res=state.results[m.id], pick=slipPick(m.id);
-    h+='<article class="match"><div class="meta"><span class="lg">'+esc(m.lg)+'</span>'+(m.t?'<span class="num">'+esc(m.t)+'</span>':'')+
-       '<span class="tag'+(m.src==="t"||m.src==="w"?" own":"")+'">'+SRC[m.src]+'</span>'+
-       (res?'':'<button class="edit" data-act="edit" data-id="'+m.id+'">'+(ui.edit===m.id?"Zamknij":"Zmień kursy")+'</button>')+'</div>'+
-       '<div class="teams"><span>'+esc(m.h)+'</span><span>'+esc(m.a)+'</span></div>';
+    var two=!has(m.o,1), n=shown++;
+    h+='<article class="match"><div class="ban '+(m.sp==="cs"?"cs":"fb")+' v'+(n%3)+'"><div class="ban-top"><span class="lg">'+esc(m.lg)+'</span>'+(m.t?'<span class="when num">'+esc(m.t)+'</span>':'')+'</div>'+
+       '<div class="teams"><span>'+esc(m.h)+'</span><i>VS</i><span>'+esc(m.a)+'</span></div></div><div class="mbody">'+
+       '<div class="meta"><span class="tag'+(m.src==="t"||m.src==="w"?" own":"")+'">'+SRC[m.src]+'</span>'+(two?'<span class="tag">bez remisu</span>':'')+
+       (res?'':'<button class="edit" data-act="edit" data-id="'+m.id+'">'+(ui.edit===m.id?"Zamknij":"Zmień kursy")+'</button>')+'</div>';
     if(res){h+='<div class="final">Mecz rozliczony. Wynik: <b>'+res+'</b></div>';}
     else{
-      h+='<div class="odds">'+m.o.map(function(o,i){return '<button class="odd" data-act="pick" data-id="'+m.id+'" data-p="'+i+'" aria-pressed="'+(pick===i)+'" aria-label="'+esc(pickText(i,m.h,m.a))+', kurs '+fOdd(o)+'"><em>'+SIGN[i]+'</em><b class="num">'+fOdd(o)+'</b></button>';}).join("")+'</div>';
+      h+='<div class="odds'+(two?" two":"")+'">'+m.o.map(function(o,i){return has(m.o,i)?'<button class="odd" data-act="pick" data-id="'+m.id+'" data-p="'+i+'" aria-pressed="'+(pick===i)+'" aria-label="'+esc(pickText(i,m.h,m.a))+', kurs '+fOdd(o)+'"><em>'+SIGN[i]+'</em><b class="num">'+fOdd(o)+'</b></button>':'';}).join("")+'</div>';
       if(ui.edit===m.id){
-        h+='<div class="editor"><div class="row3">'+m.o.map(function(o,i){return '<label class="f" for="eo-'+i+'">Kurs na '+SIGN[i]+'<input id="eo-'+i+'" inputmode="decimal" autocomplete="off" value="'+fOdd(o)+'"></label>';}).join("")+'</div>'+
+        h+='<div class="editor"><div class="'+(two?"row2":"row3")+'">'+m.o.map(function(o,i){return has(m.o,i)?'<label class="f" for="eo-'+i+'">Kurs na '+SIGN[i]+'<input id="eo-'+i+'" inputmode="decimal" autocomplete="off" value="'+fOdd(o)+'"></label>':'';}).join("")+'</div>'+
            (ui.err?'<p class="err">'+esc(ui.err)+'</p>':'')+
            '<div class="acts"><button class="btn solid" data-act="save-odds" data-id="'+m.id+'">Zapisz kursy</button>'+
            (m.src==="t"?'<button class="btn quiet" data-act="reset-odds" data-id="'+m.id+'">Przywróć poprzednie</button>':'')+
            (m.src==="w"?'<button class="btn warn" data-act="del-match" data-id="'+m.id+'">Usuń mecz</button>':'')+'</div></div>';
       }
     }
+    h+='</div>';
     h+='</article>';
   });
   h+='<button class="btn wide" data-act="open-add">Dodaj własny mecz</button>';
@@ -323,7 +379,7 @@ function renderCoupons(){
       h+='<div class="sel"><div class="who">'+esc(s.h)+' – '+esc(s.a)+'</div><div class="pick"><span>Twój typ: '+esc(pickText(s.p,s.h,s.a))+'</span><b class="num">'+fOdd(s.odd)+'</b></div><div class="res">';
       if(locked&&r){h+='Wynik: <b>'+r+'</b> <span class="'+(r===SIGN[s.p]?"hit":"nohit")+'">'+(r===SIGN[s.p]?"trafione":"pudło")+'</span>';}
       else if(c.status!=="open"){h+='Bez wyniku';}
-      else{h+='Wynik meczu: <span class="seg" role="group" aria-label="Wynik meczu">'+SIGN.map(function(x){return '<button data-act="result" data-id="'+s.m+'" data-v="'+x+'" aria-pressed="'+(r===x)+'">'+x+'</button>';}).join("")+'</span>'+(r?' <span class="'+(r===SIGN[s.p]?"hit":"nohit")+'">'+(r===SIGN[s.p]?"trafione":"pudło")+'</span>':'');}
+      else{h+='Wynik meczu: <span class="seg" role="group" aria-label="Wynik meczu">'+SIGN.map(function(x,i){return has(s.o||[1,1,1],i)?'<button data-act="result" data-id="'+s.m+'" data-v="'+x+'" aria-pressed="'+(r===x)+'">'+x+'</button>':'';}).join("")+'</span>'+(r?' <span class="'+(r===SIGN[s.p]?"hit":"nohit")+'">'+(r===SIGN[s.p]?"trafione":"pudło")+'</span>':'');}
       h+='</div></div>';
     });
     h+='<div class="sums"><div><small>Stawka</small><b class="num">'+fChips(c.stake)+'</b></div><div><small>Kurs</small><b class="num">'+fOdd(c.odd)+'</b></div><div><small>'+(c.status==="won"?"Wygrana":"Do wygrania")+'</small><b class="num '+(c.status==="won"?"plus":c.status==="lost"?"minus":"")+'">'+fChips(c.status==="lost"?0:r2(c.stake*c.odd))+'</b></div></div>';
@@ -360,7 +416,7 @@ function addSheet(){
   return '<div class="veil" data-act="close-sheet"><form class="sheet" id="add-form" role="dialog" aria-modal="true" aria-labelledby="ad-h" novalidate><div class="sheet-head"><h2 id="ad-h">Własny mecz</h2><button type="button" class="btn quiet" data-act="close-sheet">Zamknij</button></div>'+
   '<div class="row2"><label class="f" for="ad-h1">Gospodarz<input id="ad-h1" autocomplete="off" maxlength="40"></label><label class="f" for="ad-a">Gość<input id="ad-a" autocomplete="off" maxlength="40"></label></div>'+
   '<div class="row2"><label class="f" for="ad-lg">Rozgrywki<input id="ad-lg" autocomplete="off" maxlength="30" value="Moje mecze"></label><label class="f" for="ad-d">Dzień<input id="ad-d" type="date" value="'+isoToday(0)+'"></label></div>'+
-  '<div class="row3"><label class="f" for="ad-o0">Kurs na 1<input id="ad-o0" inputmode="decimal" autocomplete="off" placeholder="2,10"></label><label class="f" for="ad-o1">Kurs na X<input id="ad-o1" inputmode="decimal" autocomplete="off" placeholder="3,40"></label><label class="f" for="ad-o2">Kurs na 2<input id="ad-o2" inputmode="decimal" autocomplete="off" placeholder="3,30"></label></div>'+
+  '<div class="row3"><label class="f" for="ad-o0">Kurs na 1<input id="ad-o0" inputmode="decimal" autocomplete="off" placeholder="2,10"></label><label class="f" for="ad-o1">Kurs na X (lub puste)<input id="ad-o1" inputmode="decimal" autocomplete="off" placeholder="3,40"></label><label class="f" for="ad-o2">Kurs na 2<input id="ad-o2" inputmode="decimal" autocomplete="off" placeholder="3,30"></label></div>'+
   (ui.err?'<p class="err">'+esc(ui.err)+'</p>':'')+
   '<button class="btn go" type="submit">Dodaj mecz</button></form></div>';
 }
@@ -390,9 +446,14 @@ function toast(msg,undo){
   slot._undo=undo||null;
   clearTimeout(toastTimer); toastTimer=setTimeout(function(){slot.innerHTML="";slot._undo=null;},undo?7000:3200);
 }
-function readOdds(ids){
-  var o=ids.map(function(id){return r2(pNum(document.getElementById(id).value));});
-  return o.every(function(x){return x>=1.01&&x<=1000;})?o:null;
+function readOdds(ids,drawOptional){
+  var bad=false, o=ids.map(function(id,i){
+    var el=document.getElementById(id);
+    if(!el)return null;
+    if(i===1&&drawOptional&&!el.value.trim())return null;
+    var x=r2(pNum(el.value)); if(!(x>=1.01&&x<=1000))bad=true; return x;
+  });
+  return bad||o[0]==null||o[2]==null?null:o;
 }
 
 /* ---------- akcje ---------- */
@@ -474,9 +535,9 @@ document.addEventListener("submit",function(ev){
   ev.preventDefault();
   var h=document.getElementById("ad-h1").value.trim(), a=document.getElementById("ad-a").value.trim(),
       lg=document.getElementById("ad-lg").value.trim()||"Moje mecze", d=document.getElementById("ad-d").value||isoToday(0),
-      o=readOdds(["ad-o0","ad-o1","ad-o2"]);
+      o=readOdds(["ad-o0","ad-o1","ad-o2"],true);
   if(!h||!a){ui.err="Wpisz nazwy obu drużyn.";}
-  else if(!o){ui.err="Wpisz trzy kursy, każdy od 1,01 w górę, na przykład 2,10.";}
+  else if(!o){ui.err="Wpisz kursy na 1 i 2, każdy od 1,01 w górę, na przykład 2,10. Kurs na X zostaw pusty tylko dla meczu bez remisu.";}
   else{
     state.seq++;state.custom.push({id:"w"+Date.now().toString(36)+state.seq,lg:lg,d:d,t:"",h:h,a:a,o:o,src:"w"});
     ui.sheet=null;ui.err="";ui.filter="Wszystkie";commit();toast("Mecz dodany");return;
