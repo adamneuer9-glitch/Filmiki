@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trybuna Typera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a matchday at the stadium. Scoreboard numerals for odds,
+   a picked odd turns into a yellow card, the coupon is a perforated ticket stub.
+   One phone-width column, dock fixed at the bottom. */
+:root{
+  --bg:#EDF0E9;          /* chalk */
+  --surface:#FFFFFF;
+  --ink:#13241D;         /* tunnel green-black */
+  --muted:#5A6A61;
+  --line:#D3DACF;
+  --card:#F4C61A;        /* yellow card: the accent */
+  --card-ink:#1B1700;
+  --pitch:#0F6B48;       /* won */
+  --miss:#B5372A;        /* lost */
+  --shade:rgba(19,36,29,.14);
+  --display:"Big Shoulders Display","Arial Narrow","Roboto Condensed",Impact,sans-serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1613;--surface:#15221D;--ink:#E8EEE6;--muted:#93A39A;--line:#27382F;
+    --card:#F4C61A;--card-ink:#1B1700;--pitch:#3DBB85;--miss:#F07A66;--shade:rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1613;--surface:#15221D;--ink:#E8EEE6;--muted:#93A39A;--line:#27382F;
+  --card:#F4C61A;--card-ink:#1B1700;--pitch:#3DBB85;--miss:#F07A66;--shade:rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--card);outline-offset:2px}
+[hidden]{display:none !important}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px}
+.num{font-variant-numeric:tabular-nums}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--bg)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;flex-direction:column;line-height:1}
+.brand b{font-family:var(--display);font-weight:900;font-size:30px;letter-spacing:.04em;text-transform:uppercase}
+.brand b i{font-style:normal;color:var(--card)}
+.brand span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-top:2px}
+.purse{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--bg) 12%,transparent);border-radius:999px;padding:6px 12px 6px 8px}
+.purse svg{flex:none}
+.purse strong{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:.02em}
+.purse small{font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.08em}
+
+main.wrap{padding:14px 16px 150px}
+.note{font-size:13px;color:var(--muted);border-left:4px solid var(--card);padding:2px 0 2px 10px;margin:0 0 14px}
+
+/* league filter */
+.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+/* day header */
+.day{display:flex;align-items:baseline;gap:10px;margin:18px 0 8px}
+.day h2{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:.05em;text-transform:uppercase;margin:0}
+.day span{font-size:13px;color:var(--muted)}
+.day::after{content:"";flex:1;height:2px;background:var(--line);align-self:center}
+
+/* match */
+.match{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;display:flex;flex-direction:column;gap:10px}
+.meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.meta .lg{font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink)}
+.tag{border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:11px}
+.tag.own{border-color:var(--pitch);color:var(--pitch)}
+.meta .edit{margin-left:auto;border:0;background:none;color:var(--muted);font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+.teams{font-weight:700;font-size:17px;line-height:1.25;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
+.odds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.odd{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:48px;padding:6px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);transition:transform .12s ease,background .12s ease}
+.odd em{font-style:normal;font-size:12px;font-weight:700;color:var(--muted)}
+.odd b{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:.02em}
+.odd[aria-pressed="true"]{background:var(--card);border-color:var(--card);color:var(--card-ink);transform:rotate(-2deg) scale(1.03);box-shadow:0 4px 0 var(--shade)}
+.odd[aria-pressed="true"] em{color:var(--card-ink)}
+.odd:disabled{opacity:.45;cursor:default}
+.final{font-size:13px;color:var(--muted)}
+.final b{color:var(--ink)}
+
+/* inline edit + forms */
+.editor{display:flex;flex-direction:column;gap:10px;border-top:1px dashed var(--line);padding-top:10px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted);min-width:0}
+.f input{width:100%;min-width:0;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-size:16px;font-weight:600;color:var(--ink)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1.5px solid var(--ink);background:transparent;border-radius:10px;padding:10px 14px;font-weight:700;font-size:14px}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.quiet{border-color:var(--line);color:var(--muted)}
+.btn.warn{border-color:var(--miss);color:var(--miss)}
+.btn.go{background:var(--card);border-color:var(--card);color:var(--card-ink);font-family:var(--display);font-weight:900;font-size:22px;letter-spacing:.06em;text-transform:uppercase;padding:12px 16px;width:100%}
+.btn.go:disabled{opacity:.5;cursor:default}
+.btn.wide{width:100%;border-style:dashed;border-color:var(--line);color:var(--muted);padding:14px}
+.err{color:var(--miss);font-size:13px;font-weight:600;margin:0}
+
+/* coupons view */
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.tally div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.tally small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.tally b{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:.02em;overflow-wrap:anywhere}
+.plus{color:var(--pitch)}.minus{color:var(--miss)}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:22px 16px;text-align:left;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+
+/* ticket stub */
+.ticket{margin-bottom:14px;filter:drop-shadow(0 1px 0 var(--line)) drop-shadow(0 -1px 0 var(--line)) drop-shadow(1px 0 0 var(--line)) drop-shadow(-1px 0 0 var(--line))}
+.tk{background:var(--surface);border-radius:14px;--notch:9px;
+  -webkit-mask:radial-gradient(circle var(--notch) at 0 64px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--notch) at 100% 64px,#0000 98%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle var(--notch) at 0 64px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--notch) at 100% 64px,#0000 98%,#000) right/51% 100% no-repeat}
+.tk.plain{-webkit-mask:none;mask:none}
+.ticket header{height:64px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 18px;border-bottom:2px dashed var(--line)}
+.ticket header h3{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:.05em;text-transform:uppercase;margin:0}
+.ticket header small{display:block;font-family:var(--body);font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted)}
+.stamp{font-family:var(--display);font-weight:900;font-size:18px;letter-spacing:.1em;text-transform:uppercase;border:2.5px solid currentColor;border-radius:6px;padding:1px 8px;transform:rotate(-4deg);white-space:nowrap}
+.stamp.open{color:var(--muted);transform:none;border-width:1.5px;font-weight:700}
+.stamp.won{color:var(--pitch)}.stamp.lost{color:var(--miss)}
+.sel{padding:12px 18px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.sel .who{font-weight:700;overflow-wrap:anywhere}
+.sel .pick{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted)}
+.sel .pick b{color:var(--ink);font-family:var(--display);font-size:20px;font-weight:800}
+.res{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{border:0;background:transparent;min-width:44px;min-height:36px;font-weight:700;border-left:1.5px solid var(--line)}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.seg button:disabled{cursor:default}
+.hit{font-weight:700;color:var(--pitch)}.nohit{font-weight:700;color:var(--miss)}
+.sums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 18px}
+.sums small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.sums b{font-family:var(--display);font-weight:800;font-size:22px;overflow-wrap:anywhere}
+.ticket .acts{padding:0 18px 14px}
+.x{border:0;background:none;color:var(--muted);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:6px 0;align-self:flex-start}
+
+/* dock */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line)}
+.slipbar{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:0;background:var(--card);color:var(--card-ink);padding:12px 16px;font-weight:700}
+.slipbar b{font-family:var(--display);font-weight:900;font-size:22px;letter-spacing:.05em;text-transform:uppercase}
+.nav{display:grid;grid-template-columns:1fr 1fr}
+.nav a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;text-decoration:none;color:var(--muted);font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:.08em;text-transform:uppercase;border-top:3px solid transparent}
+.nav a[aria-current="page"]{color:var(--ink);border-top-color:var(--card)}
+.nav .count{font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:0;background:var(--ink);color:var(--bg);border-radius:999px;padding:1px 7px}
+
+/* sheets */
+.veil{position:fixed;inset:0;z-index:40;background:rgba(5,12,9,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:520px;max-height:88%;overflow-y:auto;background:var(--bg);border-radius:18px 18px 0 0;padding:16px 16px 22px;display:flex;flex-direction:column;gap:12px;animation:rise .18s ease-out}
+@keyframes rise{from{transform:translateY(24px)}to{transform:none}}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sheet-head h2{font-family:var(--display);font-weight:900;font-size:28px;letter-spacing:.05em;text-transform:uppercase;margin:0}
+.sheet .ticket{margin:0}
+.quick{display:flex;gap:8px;flex-wrap:wrap}
+.quick .chip{color:var(--ink)}
+.win{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.win b{font-family:var(--display);font-weight:900;font-size:30px}
+
+.toast{position:fixed;left:16px;right:16px;top:74px;z-index:50;max-width:488px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;font-size:14px;box-shadow:0 8px 24px var(--shade)}
+.toast button{border:0;background:none;color:var(--card);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="brand"><b>Try<i>buna</i></b><span>typy na żetony</span></div>
+  <div class="purse" aria-label="Twoje żetony">
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#F4C61A"/><circle cx="13" cy="13" r="7.5" fill="none" stroke="#1B1700" stroke-width="1.5" stroke-dasharray="3 2.4"/><circle cx="13" cy="13" r="3" fill="#1B1700"/></svg>
+    <span><strong class="num" id="purse">0</strong> <small>żetonów</small></span>
+  </div>
+</div></div>
+
+<main class="wrap">
+  <section id="view-mecze"></section>
+  <section id="view-kupony" hidden></section>
+</main>
+
+<div class="dock">
+  <button class="slipbar" id="slipbar" data-act="open-slip" hidden></button>
+  <nav class="nav wrap" aria-label="Widoki">
+    <a href="#mecze" id="nav-mecze">Mecze</a>
+    <a href="#kupony" id="nav-kupony">Kupony <span class="count" id="open-count" hidden></span></a>
+  </nav>
+</div>
+<div id="layer"></div>
+<div id="toast-slot" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var KEY="trybuna-v1", START=1000;
+
+/* Mecze z wyszukiwania w sieci 7.12.2026. src: o = kurs gospodarza z przeglądu serwisów, reszta oszacowana; p = kursy przykładowe. */
+var SEED=[
+ {id:"e1",lg:"Ekstraklasa",d:"2026-12-07",t:"19:00",h:"Wisła Płock",a:"Śląsk Wrocław",o:[2.20,3.30,3.30],src:"p"},
+ {id:"c1",lg:"Liga Mistrzów",d:"2026-12-08",t:"",h:"Barcelona",a:"Manchester City",o:[2.00,3.70,3.30],src:"o"},
+ {id:"c2",lg:"Liga Mistrzów",d:"2026-12-08",t:"",h:"Bayern Monachium",a:"Slavia Praga",o:[1.20,7.00,13.00],src:"o"},
+ {id:"c3",lg:"Liga Mistrzów",d:"2026-12-08",t:"",h:"Aston Villa",a:"PSG",o:[3.20,3.60,2.15],src:"p"},
+ {id:"c4",lg:"Liga Mistrzów",d:"2026-12-08",t:"",h:"Manchester United",a:"RB Lipsk",o:[1.95,3.70,3.70],src:"p"},
+ {id:"c5",lg:"Liga Mistrzów",d:"2026-12-08",t:"",h:"Roma",a:"Sporting CP",o:[1.60,4.00,5.50],src:"o"},
+ {id:"c6",lg:"Liga Mistrzów",d:"2026-12-08",t:"",h:"Napoli",a:"Club Brugge",o:[1.74,3.80,4.60],src:"o"},
+ {id:"c7",lg:"Liga Mistrzów",d:"2026-12-08",t:"",h:"AEK Ateny",a:"Galatasaray",o:[2.70,3.30,2.64],src:"o"},
+ {id:"c8",lg:"Liga Mistrzów",d:"2026-12-08",t:"",h:"Villarreal",a:"Sabah",o:[1.22,6.50,12.00],src:"p"},
+ {id:"c9",lg:"Liga Mistrzów",d:"2026-12-08",t:"",h:"Viking",a:"Feyenoord",o:[3.10,3.50,2.25],src:"p"},
+ {id:"c10",lg:"Liga Mistrzów",d:"2026-12-09",t:"",h:"Arsenal",a:"Real Madryt",o:[2.10,3.60,3.30],src:"p"},
+ {id:"c11",lg:"Liga Mistrzów",d:"2026-12-09",t:"",h:"Borussia Dortmund",a:"Inter",o:[2.70,3.40,2.60],src:"p"},
+ {id:"c12",lg:"Liga Mistrzów",d:"2026-12-09",t:"",h:"Liverpool",a:"Porto",o:[1.50,4.50,6.00],src:"o"},
+ {id:"c13",lg:"Liga Mistrzów",d:"2026-12-09",t:"",h:"PSV",a:"Atlético Madryt",o:[2.90,3.40,2.40],src:"p"},
+ {id:"c14",lg:"Liga Mistrzów",d:"2026-12-09",t:"",h:"Real Betis",a:"Como",o:[2.05,3.40,3.60],src:"p"},
+ {id:"c15",lg:"Liga Mistrzów",d:"2026-12-09",t:"",h:"Slovan Bratysława",a:"Szachtar Donieck",o:[3.60,3.50,2.05],src:"p"},
+ {id:"e2",lg:"Ekstraklasa",d:"2026-12-12",t:"14:45",h:"Wieczysta Kraków",a:"Radomiak Radom",o:[2.30,3.40,3.00],src:"p"},
+ {id:"e3",lg:"Ekstraklasa",d:"2026-12-12",t:"17:30",h:"Motor Lublin",a:"Widzew Łódź",o:[2.60,3.30,2.70],src:"p"}
+];
+var SIGN=["1","X","2"];
+
+var state, ui={filter:"Wszystkie",edit:null,sheet:null,err:"",confirmReset:false}, toastTimer=null;
+
+function fresh(){return {balance:START,given:START,odds:{},custom:[],slip:[],stake:50,coupons:[],results:{},seq:0};}
+function load(){try{var r=localStorage.getItem(KEY);if(r){var s=JSON.parse(r);if(s&&typeof s.balance==="number")return Object.assign(fresh(),s);}}catch(e){}return null;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function fOdd(x){return x.toFixed(2).replace(".",",");}
+function fChips(x){var r=Math.round(x*100)/100;return r.toLocaleString("pl-PL",{minimumFractionDigits:r%1?2:0,maximumFractionDigits:2});}
+function pNum(v){var n=parseFloat(String(v).replace(/\s/g,"").replace(",","."));return isFinite(n)?n:NaN;}
+function r2(x){return Math.round(x*100)/100;}
+function isoToday(off){var d=new Date();d.setDate(d.getDate()+(off||0));return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+
+function matches(){
+  return SEED.concat(state.custom).map(function(m){
+    var ov=state.odds[m.id];
+    return ov?Object.assign({},m,{o:ov,src:m.src==="w"?"w":"t"}):m;
+  }).sort(function(a,b){return (a.d+(a.t||"99")).localeCompare(b.d+(b.t||"99"));});
+}
+function byId(id){var all=matches();for(var i=0;i<all.length;i++)if(all[i].id===id)return all[i];return null;}
+function slipPick(id){for(var i=0;i<state.slip.length;i++)if(state.slip[i].m===id)return state.slip[i].p;return -1;}
+function slipRows(){return state.slip.map(function(s){var m=byId(s.m);return m&&!state.results[m.id]?{m:m,p:s.p,odd:m.o[s.p]}:null;}).filter(Boolean);}
+function totalOdd(rows){return rows.reduce(function(a,r){return a*r.odd;},1);}
+function pickText(p,h,a){return p===0?"1 · "+h:p===1?"X · remis":"2 · "+a;}
+function dayLabel(d){
+  var dt=new Date(d+"T12:00:00"), name=dt.toLocaleDateString("pl-PL",{weekday:"long"});
+  if(d===isoToday(0))name="Dziś";else if(d===isoToday(1))name="Jutro";
+  return {name:name,date:dt.getDate()+"."+String(dt.getMonth()+1).padStart(2,"0")};
+}
+var SRC={o:"kurs orientacyjny",p:"kurs przykładowy",t:"twój kurs",w:"twój mecz"};
+
+/* ---------- rozliczanie ---------- */
+function settle(){
+  state.coupons.forEach(function(c){
+    if(c.status!=="open")return;
+    var miss=false, all=true;
+    c.sels.forEach(function(s){var r=state.results[s.m];if(!r)all=false;else if(r!==SIGN[s.p])miss=true;});
+    if(miss){c.status="lost";c.payout=0;}
+    else if(all){c.status="won";c.payout=r2(c.stake*c.odd);state.balance=r2(state.balance+c.payout);}
+  });
+}
+function resultLocked(id){
+  return state.coupons.some(function(c){return c.status!=="open"&&c.sels.some(function(s){return s.m===id;});});
+}
+function draw(o){
+  var inv=o.map(function(x){return 1/x;}), sum=inv[0]+inv[1]+inv[2], r=Math.random()*sum;
+  return r<inv[0]?"1":r<inv[0]+inv[1]?"X":"2";
+}
+
+/* ---------- widoki ---------- */
+function renderMatches(){
+  var all=matches(), leagues=["Wszystkie"];
+  all.forEach(function(m){if(leagues.indexOf(m.lg)<0)leagues.push(m.lg);});
+  if(leagues.indexOf(ui.filter)<0)ui.filter="Wszystkie";
+  var h='<p class="note">Zabawa na wirtualne żetony, bez prawdziwych pieniędzy. Kursy nie pochodzą od bukmachera. Przy każdym meczu możesz wpisać własne.</p>';
+  h+='<div class="filters" role="group" aria-label="Rozgrywki">'+leagues.map(function(l){return '<button class="chip" data-act="filter" data-v="'+esc(l)+'" aria-pressed="'+(l===ui.filter)+'">'+esc(l)+'</button>';}).join("")+'</div>';
+  var last="";
+  all.forEach(function(m){
+    if(ui.filter!=="Wszystkie"&&m.lg!==ui.filter)return;
+    if(m.d!==last){last=m.d;var dl=dayLabel(m.d);h+='<div class="day"><h2>'+esc(dl.name)+'</h2><span class="num">'+dl.date+'</span></div>';}
+    var res=state.results[m.id], pick=slipPick(m.id);
+    h+='<article class="match"><div class="meta"><span class="lg">'+esc(m.lg)+'</span>'+(m.t?'<span class="num">'+esc(m.t)+'</span>':'')+
+       '<span class="tag'+(m.src==="t"||m.src==="w"?" own":"")+'">'+SRC[m.src]+'</span>'+
+       (res?'':'<button class="edit" data-act="edit" data-id="'+m.id+'">'+(ui.edit===m.id?"Zamknij":"Zmień kursy")+'</button>')+'</div>'+
+       '<div class="teams"><span>'+esc(m.h)+'</span><span>'+esc(m.a)+'</span></div>';
+    if(res){h+='<div class="final">Mecz rozliczony. Wynik: <b>'+res+'</b></div>';}
+    else{
+      h+='<div class="odds">'+m.o.map(function(o,i){return '<button class="odd" data-act="pick" data-id="'+m.id+'" data-p="'+i+'" aria-pressed="'+(pick===i)+'" aria-label="'+esc(pickText(i,m.h,m.a))+', kurs '+fOdd(o)+'"><em>'+SIGN[i]+'</em><b class="num">'+fOdd(o)+'</b></button>';}).join("")+'</div>';
+      if(ui.edit===m.id){
+        h+='<div class="editor"><div class="row3">'+m.o.map(function(o,i){return '<label class="f" for="eo-'+i+'">Kurs na '+SIGN[i]+'<input id="eo-'+i+'" inputmode="decimal" autocomplete="off" value="'+fOdd(o)+'"></label>';}).join("")+'</div>'+
+           (ui.err?'<p class="err">'+esc(ui.err)+'</p>':'')+
+           '<div class="acts"><button class="btn solid" data-act="save-odds" data-id="'+m.id+'">Zapisz kursy</button>'+
+           (m.src==="t"?'<button class="btn quiet" data-act="reset-odds" data-id="'+m.id+'">Przywróć poprzednie</button>':'')+
+           (m.src==="w"?'<button class="btn warn" data-act="del-match" data-id="'+m.id+'">Usuń mecz</button>':'')+'</div></div>';
+      }
+    }
+    h+='</article>';
+  });
+  h+='<button class="btn wide" data-act="open-add">Dodaj własny mecz</button>';
+  document.getElementById("view-mecze").innerHTML=h;
+}
+
+function renderCoupons(){
+  var open=0,won=0,inPlay=0;
+  state.coupons.forEach(function(c){if(c.status==="open"){open++;inPlay+=c.stake;}if(c.status==="won")won++;});
+  var net=r2(state.balance+inPlay-state.given);
+  var h='<div class="tally"><div><small>Kupony</small><b class="num">'+state.coupons.length+'</b></div><div><small>Trafione</small><b class="num">'+won+'</b></div>'+
+        '<div><small>Wynik</small><b class="num '+(net>0?"plus":net<0?"minus":"")+'">'+(net>0?"+":"")+fChips(net)+'</b></div></div>';
+  if(!state.coupons.length){
+    h+='<div class="empty"><b>Nie masz jeszcze kuponu</b>Wybierz kursy w zakładce Mecze, a potem postaw kupon za żetony.</div>';
+  }
+  state.coupons.slice().reverse().forEach(function(c){
+    var st=c.status==="open"?["open","W grze"]:c.status==="won"?["won","Wygrany"]:["lost","Przegrany"];
+    h+='<article class="ticket"><div class="tk"><header><h3>Kupon nr '+c.n+'<small>'+esc(c.when)+'</small></h3><span class="stamp '+st[0]+'">'+st[1]+'</span></header>';
+    c.sels.forEach(function(s){
+      var r=state.results[s.m], locked=c.status!=="open"||resultLocked(s.m);
+      h+='<div class="sel"><div class="who">'+esc(s.h)+' – '+esc(s.a)+'</div><div class="pick"><span>Twój typ: '+esc(pickText(s.p,s.h,s.a))+'</span><b class="num">'+fOdd(s.odd)+'</b></div><div class="res">';
+      if(locked&&r){h+='Wynik: <b>'+r+'</b> <span class="'+(r===SIGN[s.p]?"hit":"nohit")+'">'+(r===SIGN[s.p]?"trafione":"pudło")+'</span>';}
+      else if(c.status!=="open"){h+='Bez wyniku';}
+      else{h+='Wynik meczu: <span class="seg" role="group" aria-label="Wynik meczu">'+SIGN.map(function(x){return '<button data-act="result" data-id="'+s.m+'" data-v="'+x+'" aria-pressed="'+(r===x)+'">'+x+'</button>';}).join("")+'</span>'+(r?' <span class="'+(r===SIGN[s.p]?"hit":"nohit")+'">'+(r===SIGN[s.p]?"trafione":"pudło")+'</span>':'');}
+      h+='</div></div>';
+    });
+    h+='<div class="sums"><div><small>Stawka</small><b class="num">'+fChips(c.stake)+'</b></div><div><small>Kurs</small><b class="num">'+fOdd(c.odd)+'</b></div><div><small>'+(c.status==="won"?"Wygrana":"Do wygrania")+'</small><b class="num '+(c.status==="won"?"plus":c.status==="lost"?"minus":"")+'">'+fChips(c.status==="lost"?0:r2(c.stake*c.odd))+'</b></div></div>';
+    if(c.status==="open")h+='<div class="acts"><button class="btn" data-act="simulate" data-n="'+c.n+'">Wylosuj brakujące wyniki</button></div>';
+    h+='</div></article>';
+  });
+  h+='<div class="acts">';
+  if(state.balance<10)h+='<button class="btn solid" data-act="topup">Dobierz 1000 żetonów</button>';
+  h+='<button class="btn '+(ui.confirmReset?"warn":"quiet")+'" data-act="reset">'+(ui.confirmReset?"Na pewno? Dotknij jeszcze raz":"Zacznij od nowa")+'</button></div>';
+  document.getElementById("view-kupony").innerHTML=h;
+}
+
+function slipSheet(){
+  var rows=slipRows(), tot=totalOdd(rows);
+  var h='<div class="veil" data-act="close-sheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sl-h"><div class="sheet-head"><h2 id="sl-h">Twój kupon</h2><button class="btn quiet" data-act="close-sheet">Zamknij</button></div>';
+  h+='<div class="ticket"><div class="tk plain">'+rows.map(function(r){return '<div class="sel"><div class="who">'+esc(r.m.h)+' – '+esc(r.m.a)+'</div><div class="pick"><span>'+esc(pickText(r.p,r.m.h,r.m.a))+'</span><b class="num">'+fOdd(r.odd)+'</b></div><button class="x" data-act="unpick" data-id="'+r.m.id+'">Usuń z kuponu</button></div>';}).join("")+
+     '<div class="sums"><div><small>Typy</small><b class="num">'+rows.length+'</b></div><div><small>Kurs łączny</small><b class="num">'+fOdd(tot)+'</b></div><div><small>Masz</small><b class="num">'+fChips(state.balance)+'</b></div></div></div></div>';
+  h+='<label class="f" for="stake">Stawka w żetonach<input id="stake" inputmode="decimal" autocomplete="off" value="'+esc(String(state.stake).replace(".",","))+'"></label>';
+  h+='<div class="quick">'+[10,50,100].map(function(v){return '<button class="chip" data-act="stake" data-v="'+v+'">'+v+'</button>';}).join("")+'<button class="chip" data-act="stake" data-v="all">Wszystko</button></div>';
+  h+='<div class="win"><span>Do wygrania</span><b class="num" id="slip-win"></b></div><p class="err" id="slip-err" hidden></p>';
+  h+='<button class="btn go" id="place" data-act="place">Postaw kupon</button></div></div>';
+  return h;
+}
+function patchSlip(){
+  var win=document.getElementById("slip-win"); if(!win)return;
+  var rows=slipRows(), st=pNum(state.stake), err="";
+  if(!(st>0))err="Wpisz stawkę większą od zera.";
+  else if(st>state.balance)err="Masz tylko "+fChips(state.balance)+" żetonów.";
+  win.textContent=st>0?fChips(r2(st*totalOdd(rows))):"0";
+  var e=document.getElementById("slip-err"); e.textContent=err; e.hidden=!err;
+  document.getElementById("place").disabled=!!err||!rows.length;
+}
+function addSheet(){
+  return '<div class="veil" data-act="close-sheet"><form class="sheet" id="add-form" role="dialog" aria-modal="true" aria-labelledby="ad-h" novalidate><div class="sheet-head"><h2 id="ad-h">Własny mecz</h2><button type="button" class="btn quiet" data-act="close-sheet">Zamknij</button></div>'+
+  '<div class="row2"><label class="f" for="ad-h1">Gospodarz<input id="ad-h1" autocomplete="off" maxlength="40"></label><label class="f" for="ad-a">Gość<input id="ad-a" autocomplete="off" maxlength="40"></label></div>'+
+  '<div class="row2"><label class="f" for="ad-lg">Rozgrywki<input id="ad-lg" autocomplete="off" maxlength="30" value="Moje mecze"></label><label class="f" for="ad-d">Dzień<input id="ad-d" type="date" value="'+isoToday(0)+'"></label></div>'+
+  '<div class="row3"><label class="f" for="ad-o0">Kurs na 1<input id="ad-o0" inputmode="decimal" autocomplete="off" placeholder="2,10"></label><label class="f" for="ad-o1">Kurs na X<input id="ad-o1" inputmode="decimal" autocomplete="off" placeholder="3,40"></label><label class="f" for="ad-o2">Kurs na 2<input id="ad-o2" inputmode="decimal" autocomplete="off" placeholder="3,30"></label></div>'+
+  (ui.err?'<p class="err">'+esc(ui.err)+'</p>':'')+
+  '<button class="btn go" type="submit">Dodaj mecz</button></form></div>';
+}
+
+function render(){
+  var view=location.hash==="#kupony"?"kupony":"mecze";
+  document.getElementById("view-mecze").hidden=view!=="mecze";
+  document.getElementById("view-kupony").hidden=view!=="kupony";
+  document.getElementById("nav-mecze").setAttribute("aria-current",view==="mecze"?"page":"false");
+  document.getElementById("nav-kupony").setAttribute("aria-current",view==="kupony"?"page":"false");
+  document.getElementById("purse").textContent=fChips(state.balance);
+  var open=state.coupons.filter(function(c){return c.status==="open";}).length, oc=document.getElementById("open-count");
+  oc.hidden=!open; oc.textContent=open;
+  if(view==="mecze")renderMatches(); else renderCoupons();
+  var rows=slipRows(), bar=document.getElementById("slipbar");
+  bar.hidden=!rows.length||ui.sheet==="slip";
+  if(rows.length)bar.innerHTML='<span>'+rows.length+(rows.length===1?" typ":rows.length<5?" typy":" typów")+' · kurs <span class="num">'+fOdd(totalOdd(rows))+'</span></span><b>Kupon</b>';
+  if(ui.sheet==="slip"&&!rows.length)ui.sheet=null;
+  document.getElementById("layer").innerHTML=ui.sheet==="slip"?slipSheet():ui.sheet==="add"?addSheet():"";
+  if(ui.sheet==="slip")patchSlip();
+}
+function commit(){save();render();}
+
+function toast(msg,undo){
+  var slot=document.getElementById("toast-slot");
+  slot.innerHTML='<div class="toast"><span>'+esc(msg)+'</span>'+(undo?'<button data-act="undo">Cofnij</button>':'')+'</div>';
+  slot._undo=undo||null;
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){slot.innerHTML="";slot._undo=null;},undo?7000:3200);
+}
+function readOdds(ids){
+  var o=ids.map(function(id){return r2(pNum(document.getElementById(id).value));});
+  return o.every(function(x){return x>=1.01&&x<=1000;})?o:null;
+}
+
+/* ---------- akcje ---------- */
+var ACT={
+  "filter":function(el){ui.filter=el.dataset.v;render();},
+  "pick":function(el){
+    var id=el.dataset.id,p=+el.dataset.p,cur=slipPick(id);
+    state.slip=state.slip.filter(function(s){return s.m!==id;});
+    if(cur!==p)state.slip.push({m:id,p:p});
+    commit();
+  },
+  "unpick":function(el){state.slip=state.slip.filter(function(s){return s.m!==el.dataset.id;});commit();},
+  "edit":function(el){ui.edit=ui.edit===el.dataset.id?null:el.dataset.id;ui.err="";render();},
+  "save-odds":function(el){
+    var o=readOdds(["eo-0","eo-1","eo-2"]);
+    if(!o){ui.err="Każdy kurs musi być liczbą od 1,01 w górę, na przykład 2,35.";render();return;}
+    var id=el.dataset.id, cm=state.custom.filter(function(m){return m.id===id;})[0];
+    if(cm)cm.o=o; else state.odds[id]=o;
+    ui.edit=null;ui.err="";commit();toast("Kursy zapisane");
+  },
+  "reset-odds":function(el){delete state.odds[el.dataset.id];ui.edit=null;commit();},
+  "del-match":function(el){
+    var id=el.dataset.id;state.custom=state.custom.filter(function(m){return m.id!==id;});
+    state.slip=state.slip.filter(function(s){return s.m!==id;});ui.edit=null;commit();toast("Mecz usunięty");
+  },
+  "open-slip":function(){ui.sheet="slip";render();},
+  "open-add":function(){ui.sheet="add";ui.err="";render();},
+  "close-sheet":function(el,ev){if(el.classList.contains("veil")&&ev.target!==el)return;ui.sheet=null;ui.err="";render();},
+  "stake":function(el){
+    state.stake=el.dataset.v==="all"?Math.floor(state.balance):+el.dataset.v;save();
+    document.getElementById("stake").value=String(state.stake);patchSlip();
+  },
+  "place":function(){
+    var rows=slipRows(), st=r2(pNum(state.stake));
+    if(!rows.length||!(st>0)||st>state.balance)return;
+    state.seq++;
+    state.coupons.push({n:state.seq,when:new Date().toLocaleString("pl-PL",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"}),stake:st,odd:r2(totalOdd(rows)),status:"open",payout:0,
+      sels:rows.map(function(r){return {m:r.m.id,h:r.m.h,a:r.m.a,p:r.p,odd:r.odd,o:r.m.o.slice()};})});
+    state.balance=r2(state.balance-st);state.slip=[];ui.sheet=null;save();
+    if(location.hash==="#kupony")render(); else location.hash="#kupony";
+    toast("Kupon nr "+state.seq+" postawiony");
+  },
+  "result":function(el){
+    var id=el.dataset.id,v=el.dataset.v;
+    if(resultLocked(id))return;
+    var before=JSON.stringify(state);
+    if(state.results[id]===v)delete state.results[id]; else state.results[id]=v;
+    state.slip=state.slip.filter(function(s){return s.m!==id;});
+    settle();commit();
+    var done=state.coupons.filter(function(c){return c.status!=="open";}).length, was=JSON.parse(before).coupons.filter(function(c){return c.status!=="open";}).length;
+    if(done>was)toast("Kupon rozliczony",before);
+  },
+  "simulate":function(el){
+    var c=state.coupons.filter(function(x){return x.n===+el.dataset.n;})[0]; if(!c||c.status!=="open")return;
+    c.sels.forEach(function(s){if(!state.results[s.m]){var m=byId(s.m);state.results[s.m]=draw(m?m.o:s.o);}});
+    state.slip=state.slip.filter(function(s){return !state.results[s.m];});
+    settle();commit();
+    toast(c.status==="won"?"Kupon wygrany: +"+fChips(c.payout)+" żetonów":"Kupon przegrany");
+  },
+  "undo":function(){
+    var slot=document.getElementById("toast-slot"); if(!slot._undo)return;
+    state=JSON.parse(slot._undo);slot.innerHTML="";slot._undo=null;commit();
+  },
+  "topup":function(){state.balance=r2(state.balance+1000);state.given+=1000;commit();toast("Dobrano 1000 żetonów");},
+  "reset":function(){
+    if(!ui.confirmReset){ui.confirmReset=true;render();setTimeout(function(){if(ui.confirmReset){ui.confirmReset=false;render();}},4000);return;}
+    ui.confirmReset=false;state=fresh();commit();toast("Zaczynasz od nowa z 1000 żetonów");
+  }
+};
+document.addEventListener("click",function(ev){
+  var el=ev.target.closest("[data-act]"); if(!el)return;
+  var fn=ACT[el.dataset.act]; if(fn)fn(el,ev);
+});
+document.addEventListener("input",function(ev){
+  if(ev.target.id==="stake"){state.stake=ev.target.value;save();patchSlip();}
+});
+document.addEventListener("submit",function(ev){
+  if(ev.target.id!=="add-form")return;
+  ev.preventDefault();
+  var h=document.getElementById("ad-h1").value.trim(), a=document.getElementById("ad-a").value.trim(),
+      lg=document.getElementById("ad-lg").value.trim()||"Moje mecze", d=document.getElementById("ad-d").value||isoToday(0),
+      o=readOdds(["ad-o0","ad-o1","ad-o2"]);
+  if(!h||!a){ui.err="Wpisz nazwy obu drużyn.";}
+  else if(!o){ui.err="Wpisz trzy kursy, każdy od 1,01 w górę, na przykład 2,10.";}
+  else{
+    state.seq++;state.custom.push({id:"w"+Date.now().toString(36)+state.seq,lg:lg,d:d,t:"",h:h,a:a,o:o,src:"w"});
+    ui.sheet=null;ui.err="";ui.filter="Wszystkie";commit();toast("Mecz dodany");return;
+  }
+  var keep={};["ad-h1","ad-a","ad-lg","ad-d","ad-o0","ad-o1","ad-o2"].forEach(function(id){keep[id]=document.getElementById(id).value;});
+  render();Object.keys(keep).forEach(function(id){document.getElementById(id).value=keep[id];});
+});
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&ui.sheet){ui.sheet=null;render();}});
+window.addEventListener("hashchange",function(){ui.edit=null;render();window.scrollTo(0,0);});
+
+function start(data){
+  state=(data&&data.state)||load()||fresh();
+  settle();render();
+}
+var hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(function(){return {state:state};});
+if(hot&&hot.ready)hot.ready(start); else start((hot&&hot.data)||{});
+})();
+</script>
+</body>
+</html>
