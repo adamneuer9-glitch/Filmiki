@@ -499,3 +499,17 @@ Reszta (39 filmów): 190–900 wyświetleń.
 **Test 1 (hook, format stały: sala, 8,4 s, opis krótki):** 7.12 20:00 „3 zasady. Żadnej wymówki.” (lista), 8.12 10:00 „Nikt nie przyjdzie.” (zarzut), 8.12 15:00 „Od jutra? Nie.” (wymówka widza), 8.12 20:00 „Masz dość? Dobrze.” (pytanie). Odczyt 9.12.
 
 **Do wyjaśnienia z właścicielem:** co było w 3 filmach wgranych ręcznie 17.11 20:20, 18.11 12:50 i 21.11 15:26 (jakie ujęcia, jaki dźwięk z TikToka). To najlepsze filmy konta i wzorzec do odtworzenia.
+
+## LekturyWminute: format „opowieść” na wzór @olekzcs (7–8.12)
+
+Co robi Olek (4 filmy, klatka co 3 s):
+- Hook od 1. klatki: „Jeśli X, jesteś bezpieczny. Dopóki nie Y.” albo kontrast („W klasie łamaga, w Europie najgroźniejszy”).
+- Historia z czasem i eskalacją (Sobota → Godzina 3 → Tydzień ciszy), zwrot akcji na czerwonym tle, puenta i „część 2?”.
+- 60–120 s, nie 30 s. Nowy obraz co 2–3 s: postać z minami, karta profilu, czat, data, licznik.
+- Napisy 2 linie pod obrazem: powiedziane słowa białe, reszta szara, jedno słowo w kolorze.
+
+U nas:
+- Szablon `remotion/src/LekturaStory.tsx`, skrypt `tools/lektury_story.py` (lektor Azure Marek +20%).
+- Pilot: Lalka (76 s), Zbrodnia i kara (62 s), Kamienie na szaniec (61 s): TikTok+Shorts 8, 9, 10.12 o 18:00.
+- Pozostałe sloty: montaż v3 (10:00 i 18:00 do 28.12).
+- Ocena 11–12.12: wyświetlenia i średni czas oglądania opowieści vs v3. Jeśli opowieść wygrywa, przerabiam kolejne lektury na opowieści i podmieniam sloty v3.
