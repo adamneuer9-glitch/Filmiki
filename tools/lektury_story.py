@@ -16,7 +16,7 @@ PUB = f"{ROOT}/remotion/public/ls"
 OUT = f"{ROOT}/rolki/lektury/story"
 TMP = f"{PUB}/_tmp"
 VOICE = "pl-PL-MarekNeural"
-RATE = "+12%"
+RATE = "+20%"
 GAP = 0.12
 MUSIC = f"{ROOT}/rolki/muzyka/lofi_vs_2.mp3"
 
@@ -194,7 +194,7 @@ def build(name):
         ch = []
         for x in wt:
             ch.append(x)
-            if len(ch) >= 6 or (re.search(r"[.,:?!]$", x[0]) and len(ch) >= 2):
+            if len(ch) >= 5 or sum(len(y[0]) + 1 for y in ch) >= 26 or (re.search(r"[.,:?!]$", x[0]) and len(ch) >= 2):
                 chunks.append({"t": ch[0][1], "end": ch[-1][2], "words": ch}); ch = []
         if ch:
             if chunks and len(ch) <= 1 and chunks[-1]["words"][-1][2] > t0:
@@ -205,6 +205,9 @@ def build(name):
         scenes.append(s)
         parts.append((p, t0))
         t = t0 + d + GAP
+    if chunks:
+        chunks[0]["t"] = 0.0
+        chunks[0]["words"][0][1] = 0.0
     total = round(t + 0.9, 2)
     # audio: lektor + muzyka + cichy "whoosh" przy każdej scenie
     audio = f"{PUB}/{name}.mp3"

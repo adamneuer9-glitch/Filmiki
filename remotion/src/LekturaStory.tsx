@@ -25,7 +25,7 @@ const GREEN = '#2ED573';
 const CX = 500;
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const useT = () => {const f = useCurrentFrame(); const {fps} = useVideoConfig(); return {f, fps, s: f / fps};};
-const pop = (f: number, fps: number, t0: number, d = 0) => spring({frame: f - (t0 + d) * fps, fps, config: {damping: 13, stiffness: 170}});
+const pop = (f: number, fps: number, t0: number, d = 0) => t0 < 0.05 ? 1 : spring({frame: f - (t0 + d) * fps, fps, config: {damping: 13, stiffness: 170}});
 
 // ---------- postać (płaska, duże oczy, miny) ----------
 export const Person: React.FC<{c: Char; size?: number; t0?: number}> = ({c, size = 360, t0 = 0}) => {
@@ -100,7 +100,7 @@ const SceneView: React.FC<{sc: Scene; next: number}> = ({sc, next}) => {
   const k = pop(f, fps, sc.t);
   const style: React.CSSProperties = {position: 'absolute', left: CX, top: 700, transform: `translate(-50%,-50%) scale(${0.85 + 0.15 * k})`, opacity: Math.min(1, k * 1.4),
     display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22};
-  const local = s - sc.t;
+  const local = s - sc.t + (sc.t < 0.05 ? 2 : 0); // hook: pierwsza scena pełna od 1. klatki
   const span = Math.max(0.5, next - sc.t);
   switch (sc.kind) {
     case 'char':
@@ -256,7 +256,7 @@ export const LekturaStory: React.FC<LSProps> = (p) => {
   const sc = p.scenes[k];
   const next = p.scenes[k + 1]?.t ?? p.total;
   const red = sc?.bg === 'red';
-  const kick = sc ? spring({frame: f - sc.t * 30, fps: 30, config: {damping: 12}}) : 1;
+  const kick = sc && sc.t > 0.05 ? spring({frame: f - sc.t * 30, fps: 30, config: {damping: 12}}) : 1;
   return (
     <AbsoluteFill style={{background: red ? 'radial-gradient(circle at 50% 40%, #8a1a2c 0%, #3a0a14 75%)' : 'radial-gradient(circle at 50% 38%, #18234a 0%, #0a0f22 70%)'}}>
       <div style={{position: 'absolute', left: CX - 330, top: 330, width: 660, height: 660, borderRadius: 330, background: red ? 'rgba(255,80,100,.18)' : 'rgba(80,130,255,.13)', filter: 'blur(80px)'}} />
