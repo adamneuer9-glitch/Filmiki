@@ -86,7 +86,7 @@ const Seq: React.FC<{clips: Clip[]; end: number}> = ({clips, end}) => {
 };
 
 /** Big word slammed on the beat, with a chromatic split that settles. */
-const Hit: React.FC<{text: string; from: number; to: number; top?: number; size?: number; color?: string; sub?: string}> = ({text, from, to, top = 850, size = 210, color = '#fff', sub}) => {
+const Hit: React.FC<{text: string; from: number; to: number; top?: number; size?: number; color?: string; sub?: string; subSize?: number; subBold?: boolean}> = ({text, from, to, top = 850, size = 210, color = '#fff', sub, subSize = 64, subBold}) => {
   const frame = useCurrentFrame();
   if (frame < from || frame >= to) return null;
   const a = interpolate(frame, [from, from + 5], [0, 1], {...clamp, easing: easeOut});
@@ -108,7 +108,7 @@ const Hit: React.FC<{text: string; from: number; to: number; top?: number; size?
         {text}
       </div>
       {sub ? (
-        <div style={{marginTop: 26, fontSize: 64, fontWeight: 400, fontStyle: 'italic', opacity: interpolate(frame, [from + 4, from + 10], [0, 1], clamp), textShadow: '0 4px 30px rgba(0,0,0,0.9)', color: '#fff'}}>{sub}</div>
+        <div style={{marginTop: 26, fontSize: subSize, fontWeight: subBold ? 800 : 400, fontStyle: subBold ? 'normal' : 'italic', letterSpacing: subBold ? -2 : 0, lineHeight: 1.05, opacity: interpolate(frame, [from + 2, from + 7], [0, 1], clamp), textShadow: '0 4px 30px rgba(0,0,0,0.9)', color: '#fff'}}>{sub}</div>
       ) : null}
     </div>
   );
@@ -382,3 +382,171 @@ export const GymSystem: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/* =====================================================================
+ * Shorts (≤ 9 s) – hook text on frame 0, beat from the first second.
+ * Sounds start mid-file so the first hit lands at ~1.0 s.
+ * ===================================================================== */
+type ShortHit = {text: string; from: number; to: number; size?: number; top?: number; color?: string; sub?: string; subSize?: number; subBold?: boolean};
+type ShortCfg = {audio: string; offset: number; duration: number; beats: number[]; clips: Clip[]; hook: string[]; hookSize?: number; hookEnd: number; hits: ShortHit[]; cta: {text: string; from: number}; flashes: number[]};
+
+const Short: React.FC<{cfg: ShortCfg}> = ({cfg}) => {
+  const frame = useCurrentFrame();
+  const pulse = usePulse(cfg.beats, 0.032);
+  const fade = interpolate(frame, [cfg.duration - 6, cfg.duration], [1, 0], clamp);
+  const hookOut = interpolate(frame, [cfg.hookEnd - 3, cfg.hookEnd], [1, 0], clamp);
+  return (
+    <AbsoluteFill style={{background: '#000'}}>
+      <AbsoluteFill style={{opacity: fade}}>
+        <AbsoluteFill style={{transform: `scale(${pulse})`}}>
+          <Seq clips={cfg.clips} end={cfg.duration} />
+        </AbsoluteFill>
+        <Scrim />
+        <Vignette strength={0.62} />
+        {frame < cfg.hookEnd ? (
+          <div style={{position: 'absolute', top: 760, left: 50, right: 50, textAlign: 'center', fontFamily: FONT, color: '#fff', fontSize: cfg.hookSize ?? 112, fontWeight: 800, letterSpacing: -4, lineHeight: 1.04, opacity: hookOut, textShadow: '0 6px 50px rgba(0,0,0,0.95), 0 2px 6px rgba(0,0,0,0.7)', transform: `scale(${interpolate(frame, [0, cfg.hookEnd], [1, 1.06])})`}}>
+            {cfg.hook.map((l, i) => (
+              <div key={i} style={{color: i === cfg.hook.length - 1 && cfg.hook.length > 1 ? ACCENT : '#fff'}}>{l}</div>
+            ))}
+          </div>
+        ) : null}
+        {cfg.hits.map((h, i) => (
+          <Hit key={i} text={h.text} from={h.from} to={h.to} size={h.size} top={h.top} color={h.color} sub={h.sub} subSize={h.subSize} subBold={h.subBold} />
+        ))}
+        <Line text={cfg.cta.text} from={cfg.cta.from} to={cfg.duration} top={1250} size={52} weight={400} italic />
+        {cfg.flashes.map((fl, i) => (
+          <Flash key={i} at={fl} strength={i === 0 ? 0.85 : 0.5} len={8} />
+        ))}
+        <Bars progress={frame / cfg.duration} />
+        <Grain opacity={0.14} />
+      </AbsoluteFill>
+      <Audio src={asset(cfg.audio)} startFrom={f(cfg.offset)} volume={(fr) => interpolate(fr, [0, 2, cfg.duration - 6, cfg.duration], [0, 1, 1, 0], clamp)} />
+    </AbsoluteFill>
+  );
+};
+
+// tt_edit shifted by 0.9 s → hits at 1.04 + k·0.731 ; tt_auto shifted by 2.3 s → pulses at 1.02 + k·0.519
+const eh = (i: number) => f(1.04 + i * 0.731);
+const ap = (i: number) => f(1.02 + i * 0.519);
+const EDIT_BEATS = Array.from({length: 11}, (_, i) => eh(i));
+const AUTO_BEATS = Array.from({length: 15}, (_, i) => ap(i));
+export const SHORT_EDIT_DURATION = eh(10);
+export const SHORT_AUTO_DURATION = ap(14);
+const VERT = 'grayscale(0.78) sepia(0.16) contrast(1.25) brightness(0.9)';
+
+const NIKT: ShortCfg = {
+  audio: 'AUDIO/tt_edit.wav', offset: 0.9, duration: SHORT_EDIT_DURATION, beats: EDIT_BEATS,
+  hook: ['Nikt nie przyjdzie', 'Cię uratować.'], hookEnd: eh(0),
+  clips: [
+    {src: 'g_bag_v', at: 0.6, from: 0, pos: '50% 30%', zoom: [1.22, 1.08], filter: VERT},
+    {src: 'g_bleed', at: 1.5, from: eh(0), pos: '48% 50%', tr: 'punch'},
+    {src: 'g_hit', at: 3.4, from: eh(1), pos: '42% 50%', tr: 'whipL', rate: 1.25},
+    {src: 'g_ropes', at: 0.8, from: eh(2), pos: '48% 50%', tr: 'zoom', rate: 1.25},
+    {src: 'g_water', at: 2.0, from: eh(3), pos: '45% 50%', tr: 'punch'},
+    {src: 'g_pushup', at: 0.6, from: eh(4), pos: '48% 50%', tr: 'whipU', rate: 1.25},
+    {src: 'g_hoodie', at: 1.6, from: eh(5), pos: '46% 50%', tr: 'zoom', filter: 'grayscale(0.85) contrast(1.3) brightness(0.7)'},
+    {src: 'g_deadlift', at: 2.8, from: eh(6), pos: '40% 50%', tr: 'whipR', rate: 1.25},
+    {src: 'g_overhead', at: 4.2, from: eh(7), pos: '47% 50%', tr: 'punch', rate: 1.25},
+    {src: 'g_ropes', at: 1.6, from: eh(8), pos: '48% 50%', tr: 'zoom', zoom: [1.06, 1.22]},
+  ],
+  hits: [
+    {text: 'NIKT', from: eh(0), to: eh(1), size: 280},
+    {text: 'NIE ZROBI', from: eh(1), to: eh(2), size: 170},
+    {text: 'TEGO', from: eh(2), to: eh(3), size: 280},
+    {text: 'ZA CIEBIE.', from: eh(3), to: eh(4), size: 170, color: ACCENT},
+    {text: 'Wstań.', from: eh(4), to: eh(5), size: 230},
+    {text: 'Idź.', from: eh(5), to: eh(6), size: 280},
+    {text: 'Zrób', from: eh(6), to: eh(7), size: 280},
+    {text: 'swoje.', from: eh(7), to: eh(8), size: 250},
+    {text: 'Dziś.', from: eh(8), to: SHORT_EDIT_DURATION, size: 330, color: ACCENT, top: 800},
+  ],
+  cta: {text: 'Zapisz na dzień, w którym odpuszczasz.', from: eh(9)},
+  flashes: [eh(0), eh(4), eh(8)],
+};
+
+const JUTRO: ShortCfg = {
+  audio: 'AUDIO/tt_auto.wav', offset: 2.3, duration: SHORT_AUTO_DURATION, beats: AUTO_BEATS,
+  hook: ['„Zacznę', 'od jutra.”'], hookSize: 150, hookEnd: ap(0),
+  clips: [
+    {src: 'g_tired', at: 1.0, from: 0, pos: '45% 50%', zoom: [1.22, 1.1], filter: DARK},
+    {src: 'g_rest', at: 0.5, from: ap(0), pos: '38% 50%', tr: 'punch', filter: 'grayscale(0.85) contrast(1.3) brightness(0.7)'},
+    {src: 'g_silhouette', at: 1.0, from: ap(2), pos: '58% 50%', tr: 'whipL', filter: 'contrast(1.2) brightness(0.85) saturate(0.6)'},
+    {src: 'g_kettle', at: 1.2, from: ap(4), pos: '47% 50%', tr: 'zoom'},
+    {src: 'g_pullup', at: 1.6, from: ap(6), pos: '43% 50%', tr: 'punch', rate: 1.25},
+    {src: 'g_hang', at: 2.6, from: ap(7), pos: '45% 50%', tr: 'punch', rate: 1.25},
+    {src: 'g_drop_blue', at: 1.4, from: ap(8), pos: '42% 50%', tr: 'whipU', filter: DARK},
+    {src: 'g_ropes', at: 0.6, from: ap(10), pos: '48% 50%', tr: 'zoom', zoom: [1.06, 1.22]},
+  ],
+  hits: [
+    {text: 'ROK TEMU', from: ap(0), to: ap(2), size: 180},
+    {text: 'MÓWIŁEŚ', from: ap(2), to: ap(4), size: 190},
+    {text: 'TO SAMO.', from: ap(4), to: ap(6), size: 190, color: ACCENT},
+    {text: 'Jutro', from: ap(6), to: ap(7), size: 280},
+    {text: 'nie', from: ap(7), to: ap(8), size: 320},
+    {text: 'istnieje.', from: ap(8), to: ap(10), size: 220},
+    {text: 'Jest tylko', from: ap(10), to: SHORT_AUTO_DURATION, size: 150, top: 790},
+    {text: 'dziś.', from: ap(11), to: SHORT_AUTO_DURATION, size: 320, color: ACCENT, top: 920},
+  ],
+  cta: {text: 'Co zrobisz dziś? Napisz', from: ap(12)},
+  flashes: [ap(0), ap(6), ap(10)],
+};
+
+const DOSC: ShortCfg = {
+  audio: 'AUDIO/tt_edit.wav', offset: 0.9, duration: SHORT_EDIT_DURATION, beats: EDIT_BEATS,
+  hook: ['Masz dość?'], hookSize: 180, hookEnd: eh(0),
+  clips: [
+    {src: 'g_water', at: 0.4, from: 0, pos: '45% 50%', zoom: [1.2, 1.08]},
+    {src: 'g_pushup', at: 2.0, from: eh(0), pos: '48% 50%', tr: 'punch', rate: 1.25},
+    {src: 'g_bar_blue', at: 0.6, from: eh(1), pos: '47% 50%', tr: 'whipR', filter: DARK},
+    {src: 'g_climb', at: 2.6, from: eh(2), pos: '60% 50%', tr: 'whipU', rate: 1.25},
+    {src: 'g_bag', at: 3.6, from: eh(3), pos: '62% 50%', tr: 'punch', rate: 1.25},
+    {src: 'g_deadlift', at: 3.4, from: eh(4), pos: '40% 50%', tr: 'zoom', rate: 1.25},
+    {src: 'g_overhead', at: 3.4, from: eh(5), pos: '47% 50%', tr: 'punch', rate: 1.25},
+    {src: 'g_pullup', at: 3.0, from: eh(6), pos: '43% 50%', tr: 'whipL', rate: 1.25},
+    {src: 'g_hit', at: 2.4, from: eh(7), pos: '42% 50%', tr: 'punch', rate: 1.25},
+    {src: 'g_bleed', at: 3.0, from: eh(8), pos: '48% 50%', tr: 'zoom', zoom: [1.06, 1.22]},
+  ],
+  hits: [
+    {text: 'DOBRZE.', from: eh(0), to: eh(1), size: 220},
+    {text: 'TERAZ', from: eh(1), to: eh(2), size: 260},
+    {text: 'ZACZYNA SIĘ', from: eh(2), to: eh(3), size: 150},
+    {text: 'TRENING.', from: eh(3), to: eh(4), size: 200, color: ACCENT},
+    {text: 'Ostatnie', from: eh(4), to: eh(5), size: 220},
+    {text: 'powtórzenie', from: eh(5), to: eh(6), size: 160},
+    {text: 'robi', from: eh(6), to: eh(7), size: 300},
+    {text: 'różnicę.', from: eh(7), to: eh(8), size: 220, color: ACCENT},
+    {text: 'Kończ,', from: eh(8), to: SHORT_EDIT_DURATION, size: 190, top: 780},
+    {text: 'gdy zrobione.', from: eh(8) + 5, to: SHORT_EDIT_DURATION, size: 150, top: 960, color: ACCENT},
+  ],
+  cta: {text: 'Wyślij komuś, kto odpuszcza.', from: eh(9)},
+  flashes: [eh(0), eh(4), eh(8)],
+};
+
+const ZASADY: ShortCfg = {
+  audio: 'AUDIO/tt_auto.wav', offset: 2.3, duration: SHORT_AUTO_DURATION, beats: AUTO_BEATS,
+  hook: ['3 zasady ludzi,', 'którzy nie odpuszczają'], hookSize: 100, hookEnd: ap(0),
+  clips: [
+    {src: 'g_wrap', at: 0.6, from: 0, pos: '32% 50%', zoom: [1.22, 1.1], filter: MID},
+    {src: 'g_deadlift', at: 2.6, from: ap(0), pos: '40% 50%', tr: 'punch'},
+    {src: 'g_overhead', at: 4.0, from: ap(2), pos: '47% 50%', tr: 'punch', rate: 1.25},
+    {src: 'g_skip', at: 0.5, from: ap(3), pos: '50% 50%', tr: 'whipL'},
+    {src: 'g_climb', at: 2.6, from: ap(5), pos: '60% 50%', tr: 'punch', rate: 1.25},
+    {src: 'g_bag_v', at: 0.6, from: ap(6), pos: '50% 30%', tr: 'whipU', filter: VERT},
+    {src: 'g_bag', at: 2.2, from: ap(8), pos: '62% 50%', tr: 'punch', rate: 1.25},
+    {src: 'g_ropes', at: 0.6, from: ap(9), pos: '48% 50%', tr: 'zoom', zoom: [1.06, 1.22]},
+  ],
+  hits: [
+    {text: '1', from: ap(0), to: ap(3), size: 380, top: 700, color: ACCENT, sub: 'Bez wymówek.', subSize: 120, subBold: true},
+    {text: '2', from: ap(3), to: ap(6), size: 380, top: 700, color: ACCENT, sub: 'Bez publiczności.', subSize: 110, subBold: true},
+    {text: '3', from: ap(6), to: ap(9), size: 380, top: 700, color: ACCENT, sub: 'Bez „od jutra”.', subSize: 120, subBold: true},
+    {text: 'Którą', from: ap(9), to: SHORT_AUTO_DURATION, size: 190, top: 790},
+    {text: 'łamiesz?', from: ap(10), to: SHORT_AUTO_DURATION, size: 210, top: 970, color: ACCENT},
+  ],
+  cta: {text: 'Napisz 1, 2 albo 3', from: ap(11)},
+  flashes: [ap(0), ap(3), ap(6), ap(9)],
+};
+
+export const GymNikt: React.FC = () => <Short cfg={NIKT} />;
+export const GymJutro: React.FC = () => <Short cfg={JUTRO} />;
+export const GymDosc: React.FC = () => <Short cfg={DOSC} />;
+export const GymZasady: React.FC = () => <Short cfg={ZASADY} />;

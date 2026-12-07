@@ -32,8 +32,8 @@ const INTER = 'Inter, system-ui, sans-serif';
 const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
 export const R0712_FPS = 30;
-export const B4_FRAMES = 768;
-export const M6_FRAMES = 768;
+export const B4_FRAMES = 706;
+export const M6_FRAMES = 753;
 export const KARTON_FRAMES = 690;
 
 const Bg: React.FC<{src: string; at: number; dur: number; blur?: number; dim?: number; zoom?: [number, number]}> = ({
