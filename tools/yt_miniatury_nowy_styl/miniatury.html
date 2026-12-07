@@ -1,0 +1,78 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url('../../remotion/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2') format('woff2');}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;font-family:Inter,sans-serif}
+.t{width:1280px;height:720px;position:relative;overflow:hidden;margin-bottom:20px}
+.bg{position:absolute;inset:0;background:url('../../rolki/yt/tla/tlo_nowy_styl_osoba.png') 0 -40px/1420px auto no-repeat;filter:saturate(1.2) contrast(1.06) brightness(1.06)}
+.flip .bg{transform:scaleX(-1)}
+.abs{position:absolute}
+.pill{display:inline-block;color:#fff;font-weight:900;border-radius:36px;line-height:1;letter-spacing:-3px;box-shadow:0 14px 0 rgba(0,0,0,.22),0 26px 50px rgba(0,0,0,.28)}
+.green{background:linear-gradient(180deg,#22d66e,#0db556)}
+.red{background:linear-gradient(180deg,#ff4040,#e01414)}
+.yellow{background:linear-gradient(180deg,#ffe23a,#ffc400);color:#111}
+.box{display:inline-block;font-weight:900;line-height:1;border-radius:14px;padding:14px 22px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.wbox{background:#fff;color:#111}
+.kbox{background:#111;color:#fff}
+.stroke{font-weight:900;color:#fff;line-height:1.04;letter-spacing:0;paint-order:stroke fill;-webkit-text-stroke:12px #111;text-shadow:0 8px 0 rgba(0,0,0,.25)}
+.phone{position:absolute;width:350px;height:760px;border-radius:52px;background:#111;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 3px #3a3a3a inset}
+.phone .scr{width:100%;height:100%;border-radius:42px;overflow:hidden;background:#fff}
+.phone img{width:100%;display:block}
+.card{background:#fff;border-radius:28px;box-shadow:0 20px 50px rgba(0,0,0,.35);padding:22px 34px}
+.tile{width:200px;height:200px;border-radius:46px;display:flex;align-items:center;justify-content:center;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+svg.arrow{position:absolute;overflow:visible}
+</style></head><body>
+
+<!-- A: wielka liczba w zielonej pigułce -->
+<div class="t" id="A"><div class="bg"></div>
+  <div class="abs box wbox" style="left:56px;top:70px;font-size:50px;transform:rotate(-3deg)">SPRZEDAJESZ NA VINTED?</div>
+  <div class="abs pill green" style="left:44px;top:200px;font-size:176px;padding:26px 40px 34px">2 000 €</div>
+  <div class="abs stroke" style="left:56px;top:480px;font-size:82px">= RAPORT DO<br>SKARBÓWKI</div>
+</div>
+
+<!-- B: telefon z prawdziwym ekranem portfela + etykieta ze strzałką -->
+<div class="t" id="B"><div class="bg"></div>
+  <div class="phone" style="left:46px;top:60px;transform:rotate(-7deg)"><div class="scr"><img src="ekran_portfel.png"></div></div>
+  <div class="abs card" style="left:290px;top:310px;transform:rotate(-3deg)">
+    <div style="font-weight:700;font-size:38px;color:#555">Portfel</div>
+    <div style="font-weight:900;font-size:104px;letter-spacing:-4px;color:#0aa84f;line-height:1.05;white-space:nowrap">4 995,88 zł</div>
+  </div>
+  <div class="abs box red" style="left:330px;top:86px;font-size:76px;color:#fff;transform:rotate(-4deg);padding:16px 30px">PODATEK?</div>
+  <svg class="arrow" style="left:680px;top:160px" width="120" height="170" viewBox="0 0 120 170">
+    <path d="M10 10 C 95 20, 100 90, 40 140" fill="none" stroke="#111" stroke-width="26" stroke-linecap="round"/>
+    <path d="M70 150 L18 158 L34 106 Z" fill="#111" stroke="#111" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M10 10 C 95 20, 100 90, 40 140" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+    <path d="M70 150 L18 158 L34 106 Z" fill="#fff"/>
+  </svg>
+</div>
+
+<!-- C: twarz po lewej, wielkie 30 -->
+<div class="t flip" id="C"><div class="bg"></div>
+  <div class="abs" style="left:610px;top:-22px;font-family:Anton;font-size:330px;line-height:1;color:#ffd400;paint-order:stroke fill;-webkit-text-stroke:22px #111;text-shadow:0 14px 0 rgba(0,0,0,.3)">30</div>
+  <div class="abs box kbox" style="left:600px;top:400px;font-size:84px;transform:rotate(-3deg);padding:16px 26px">SPRZEDAŻY</div>
+  <div class="abs box red" style="left:600px;top:556px;font-size:62px;color:#fff;transform:rotate(-2deg);padding:20px 30px;white-space:nowrap">SKARBÓWKA WIE</div>
+</div>
+
+<!-- D: 0 zł podatku -->
+<div class="t" id="D"><div class="bg"></div>
+  <div class="abs box kbox" style="left:60px;top:66px;font-size:56px;transform:rotate(-3deg)">PODATEK Z VINTED</div>
+  <div class="abs pill green" style="left:56px;top:190px;font-size:300px;padding:6px 56px 30px">0 zł</div>
+  <div class="abs box yellow" style="left:90px;top:570px;font-size:66px;transform:rotate(-2deg)">KIEDY NIE PŁACISZ?</div>
+</div>
+
+<!-- E: Vinted -> skarbówka -->
+<div class="t" id="E"><div class="bg"></div>
+  <div class="abs stroke" style="left:56px;top:44px;font-size:100px">TWOJE DANE</div>
+  <div class="abs tile" style="left:60px;top:205px;background:#0b7f86"><span style="font-weight:900;font-size:120px;color:#fff;font-style:italic">V</span></div>
+  <svg class="arrow" style="left:285px;top:260px" width="170" height="90" viewBox="0 0 170 90">
+    <path d="M10 45 H110" stroke="#111" stroke-width="40" stroke-linecap="round"/><path d="M96 4 L164 45 L96 86 Z" fill="#111" stroke="#111" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M10 45 H110" stroke="#fff" stroke-width="24" stroke-linecap="round"/><path d="M96 4 L164 45 L96 86 Z" fill="#fff"/>
+  </svg>
+  <div class="abs tile" style="left:480px;top:205px;background:#c8102e;flex-direction:column">
+    <svg width="96" height="80" viewBox="0 0 96 80"><path d="M48 2 L94 26 H2 Z" fill="#fff"/><rect x="10" y="32" width="12" height="32" fill="#fff"/><rect x="32" y="32" width="12" height="32" fill="#fff"/><rect x="54" y="32" width="12" height="32" fill="#fff"/><rect x="76" y="32" width="12" height="32" fill="#fff"/><rect x="2" y="68" width="92" height="10" fill="#fff"/></svg>
+    <span style="font-weight:900;font-size:22px;color:#fff;margin-top:6px;letter-spacing:.5px">SKARBÓWKA</span>
+  </div>
+  <div class="abs pill yellow" style="left:60px;top:450px;font-size:190px;padding:20px 50px 28px;letter-spacing:-2px">DAC7</div>
+  <div class="abs box kbox" style="left:66px;top:640px;font-size:0;padding:0"></div>
+</div>
+</body></html>
