@@ -459,3 +459,43 @@ Wnioski (wstępne, mała próba):
 - Zrobione 4 krótkie rolki (`Gym.tsx`, komponent `Short`): 10 „3 zasady ludzi, którzy nie odpuszczają” (8,3 s, pytanie „Którą łamiesz? Napisz 1, 2 albo 3”), 11 „Nikt nie przyjdzie Cię uratować” (8,4 s), 12 „Zacznę od jutra” (8,3 s), 13 „Masz dość?” (8,4 s).
 - Dźwięki `tt_edit` / `tt_auto` startują ze środka pliku, żeby pierwsze uderzenie wypadało w ok. 1. sekundzie; tekst-hak jest na ekranie od klatki 0.
 - Plan: 7.12 20:00 → 10 (zamiast starej „5:00”, która trafiła do szkiców); 8.12 → 11 (10:00), 12 (15:00), 13 (20:00).
+
+## GłódSukcesu – AUDYT 30 dni (8.11–7.12, odczyt 7.12 19:35, Windsor)
+
+Zakres: 44 filmy, dane Windsor (wersja próbna = tylko 30 dni wstecz; 90 dni niedostępne). Brak w danych: 3 rolki „sala” z 6.12 (były w odczycie 6.12, teraz ich nie ma w pamięci podręcznej Windsor) i treści komentarzy.
+
+**Konto:** 102 → 174 obserwujących (+72). 46 z nich dały 2 filmy z 17–18.11. Ruch: 90–100% z „Dla Ciebie”, wyszukiwarka i dźwięk ≈ 0%.
+
+**Najlepsze (wyświetlenia / do końca / polubienia / nowi obs.):**
+- 18.11 12:50 „#motywacja” (29 s, wgrane ręcznie przez właściciela): 7022 / 11,8% / 514 (7,3%) / 35, 96 zapisów, 28 udostępnień
+- 27.11 „Kto zostanie na drążku” (23 s): 4559 / 33,1% / 96 (2,1%) / 5
+- 21.11 15:26 „#motywacja #winterarc” (30 s, ręcznie): 2845 / 5,5% / 107 / 3
+- 17.11 20:20 „#mentalność #winterarc” (24,5 s, ręcznie): 2741 / 15,8% / 179 (6,5%) / 11
+- 29.11 „Czterech ludzi, jeden cel” (27,5 s): 2448 / 28,7% / 60 / 4
+Reszta (39 filmów): 190–900 wyświetleń.
+
+**Najgorsze:** 6–7.12 seria „tekst na ciemnym tle” (49 dni, 23:47, Dzień 1, 24 godziny): 196–242 wyśw., po 1. sekundzie zostaje 43–65% (norma konta 74–86%), po 3. sekundzie 14–30% (norma 50–68%), do końca 1,4–1,6% (24 godziny 12,9%, bo trwa 12 s), 0–5 polubień.
+
+**5 problemów:**
+1. Brak jednej niszy. W 30 dni: humor o overthinkingu, bar mleczny, motywacja, finanse, „ADHD”, wyścigi ludzików, typografia, sala. Nazwa konta @oszczedzajmadrze nie pasuje do treści. Dowód: obserwujący rosną tylko po filmach motywacja/winter arc (17–21.11: +33 w 5 dni), filmy „ADHD” 1–5.12 dały 0–3 obs. każdy.
+2. Pierwsze 3 sekundy. Żaden film nie trzyma powyżej 68% po 3 s; dwa filmy z wynikiem ≥ 0,62 po 3 s i ≥ 28% do końca to jedyne wybicia z automatu (4559 i 2448). Seria tekstowa 6–7.12 traci 35–57% widzów w 1. sekundzie.
+3. Spadek puli startowej: 1–2.12 ok. 700 wyśw. na film, od 3.12 ok. 200–290, niezależnie od formatu (wyścigi z 15–24% do końca też utknęły). Przyczyna niepewna; najbardziej prawdopodobna: seria filmów o słabym zaangażowaniu i zmiany tematu. Nie da się tego udowodnić z danych.
+4. Wezwania do działania nie działają. „Napisz START”: 3 filmy, 1 komentarz. Filmy z „link w bio” (28.11): 2–7% do końca, 0 obs. W 30 dni łącznie ok. 45 komentarzy na 44 filmy.
+5. Za długie w stosunku do treści. 24–35 s przy średnim czasie 8–12 s. Do końca ≥ 15% mają prawie wyłącznie filmy ≤ 20 s albo wyścigi z rozstrzygnięciem na końcu.
+
+**Co działa:** (a) estetyka motywacja / winter arc z 17–21.11: polubienia 6–7%, zapisy, obserwacje (5 obs. na 1000 wyśw.); (b) stawka i rozstrzygnięcie na końcu (drążek, wyścig, deska: 26–33% do końca); (c) godziny 14–20 (aktywność obserwujących 42–45; o 10:00 tylko 30).
+
+**Przestać:** tekst na ciemnym tle bez ruchu, „(to nie diagnoza)”/tematy ADHD na tym koncie, „napisz START”, „link w bio” w opisie, filmy 24–35 s bez rozstrzygnięcia, długie opisy z 5 hashtagami.
+
+**Strategia od 7.12:**
+- Jedna nisza: dyscyplina / winter arc / mentalność. Ujęcia z sali, ciężka praca.
+- Długość 7–12 s; wyjątek: wyścig ze stawką do 22 s.
+- Hook: w 1. klatce ruch + duże słowa (cytat/zarzut do widza), bez wstępu.
+- Opis: 1 zdanie + 1 pytanie, 3 hashtagi. Bez linków.
+- 3 dziennie: 10:00, 15:00, 20:00 (życzenie właściciela; dane wskazują, że 10:00 jest najsłabsza, do sprawdzenia po tygodniu).
+- Progi oceny po 24 h: po 3 s ≥ 60%, do końca ≥ 25%, polubienia ≥ 5%. Film poniżej 2 z 3 progów = format/hook do odrzucenia.
+- Jedna zmiana naraz.
+
+**Test 1 (hook, format stały: sala, 8,4 s, opis krótki):** 7.12 20:00 „3 zasady. Żadnej wymówki.” (lista), 8.12 10:00 „Nikt nie przyjdzie.” (zarzut), 8.12 15:00 „Od jutra? Nie.” (wymówka widza), 8.12 20:00 „Masz dość? Dobrze.” (pytanie). Odczyt 9.12.
+
+**Do wyjaśnienia z właścicielem:** co było w 3 filmach wgranych ręcznie 17.11 20:20, 18.11 12:50 i 21.11 15:26 (jakie ujęcia, jaki dźwięk z TikToka). To najlepsze filmy konta i wzorzec do odtworzenia.
