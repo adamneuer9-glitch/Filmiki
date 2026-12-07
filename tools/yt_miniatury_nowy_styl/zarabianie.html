@@ -1,0 +1,79 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url('../../remotion/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2') format('woff2');}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;font-family:Inter,sans-serif}
+.t{width:1280px;height:720px;position:relative;overflow:hidden;margin-bottom:20px}
+.bg{position:absolute;inset:0;background-position:center;background-size:cover;filter:saturate(1.18) contrast(1.05) brightness(1.04)}
+.kasa .bg{background-image:url('../../rolki/yt/tla/tlo_nowy_styl_kasa.png')}
+.palec .bg{background-image:url('../../rolki/yt/tla/tlo_nowy_styl_palec.png')}
+.flip .bg{transform:scaleX(-1)}
+.abs{position:absolute;white-space:nowrap}
+.pill{display:inline-block;color:#fff;font-weight:900;border-radius:36px;line-height:1;letter-spacing:-3px;box-shadow:0 14px 0 rgba(0,0,0,.22),0 26px 50px rgba(0,0,0,.28)}
+.green{background:linear-gradient(180deg,#22d66e,#0db556)}
+.red{background:linear-gradient(180deg,#ff4040,#e01414);color:#fff}
+.yellow{background:linear-gradient(180deg,#ffe23a,#ffc400);color:#111}
+.box{display:inline-block;font-weight:900;line-height:1;border-radius:14px;padding:14px 22px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.wbox{background:#fff;color:#111}
+.kbox{background:#111;color:#fff}
+.stroke{font-weight:900;color:#fff;line-height:1.04;paint-order:stroke fill;-webkit-text-stroke:12px #111;text-shadow:0 8px 0 rgba(0,0,0,.25)}
+.phone{position:absolute;width:330px;height:720px;border-radius:50px;background:#111;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.phone .scr{width:100%;height:100%;border-radius:40px;overflow:hidden;background:#fff}
+.phone img{width:100%;display:block}
+.card{position:absolute;background:#fff;border-radius:28px;box-shadow:0 20px 50px rgba(0,0,0,.35);padding:20px 30px;white-space:nowrap}
+svg.arrow{position:absolute;overflow:visible}
+</style></head><body>
+
+<!-- Z1: 1000 zł dziennie + gotówka -->
+<div class="t kasa" id="Z1"><div class="bg"></div>
+  <div class="abs box wbox" style="left:44px;top:64px;font-size:50px;transform:rotate(-3deg)">OKAZJE NA VINTED</div>
+  <div class="abs pill green" style="left:40px;top:190px;font-size:170px;padding:22px 36px 30px">1000 zł</div>
+  <div class="abs stroke" style="left:48px;top:470px;font-size:124px;letter-spacing:-1px">DZIENNIE</div>
+</div>
+
+<!-- Z2: dostawcy 15 000 zł miesięcznie -->
+<div class="t palec" id="Z2"><div class="bg"></div>
+  <div class="abs box red" style="left:44px;top:60px;font-size:74px;transform:rotate(-3deg);padding:16px 28px">CI DOSTAWCY</div>
+  <div class="abs pill green" style="left:36px;top:228px;font-size:128px;padding:26px 30px 32px">15 000 zł</div>
+  <div class="abs box kbox" style="left:52px;top:470px;font-size:62px;transform:rotate(-2deg)">MIESIĘCZNIE</div>
+  <svg class="arrow" style="left:548px;top:120px" width="120" height="130" viewBox="0 0 120 130">
+    <path d="M10 10 C 90 10, 105 60, 70 100" fill="none" stroke="#111" stroke-width="26" stroke-linecap="round"/>
+    <path d="M100 100 L52 126 L52 70 Z" fill="#111" stroke="#111" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M10 10 C 90 10, 105 60, 70 100" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+    <path d="M100 100 L52 126 L52 70 Z" fill="#fff"/>
+  </svg>
+</div>
+
+<!-- Z3: prawdziwy portfel 4 995,88 zł -->
+<div class="t palec" id="Z3"><div class="bg"></div>
+  <div class="phone" style="left:30px;top:70px;transform:rotate(-7deg)"><div class="scr"><img src="ekran_portfel.png"></div></div>
+  <div class="card" style="left:180px;top:250px;transform:rotate(-3deg)">
+    <div style="font-weight:700;font-size:34px;color:#555">Portfel Vinted</div>
+    <div style="font-weight:900;font-size:86px;letter-spacing:-3px;color:#0aa84f;line-height:1.05">4 995,88 zł</div>
+  </div>
+  <div class="abs box red" style="left:250px;top:60px;font-size:60px;transform:rotate(-4deg);padding:16px 24px">Z OKAZJI NA VINTED</div>
+</div>
+
+<!-- Z4: Gucci za 49 zł (prawdziwy zakup) -->
+<div class="t kasa" id="Z4"><div class="bg"></div>
+  <div class="abs box kbox" style="left:44px;top:64px;font-size:60px;transform:rotate(-3deg)">KURTKA GUCCI</div>
+  <div class="abs pill yellow" style="left:40px;top:196px;font-size:250px;padding:8px 44px 28px;letter-spacing:-6px">49 zł</div>
+  <div class="abs box red" style="left:60px;top:540px;font-size:58px;transform:rotate(-2deg);padding:16px 24px">TAK SZUKAM OKAZJI</div>
+</div>
+
+<!-- Z5: sprzedane 780 zł (prawdziwa sprzedaż) -->
+<div class="t palec" id="Z5"><div class="bg"></div>
+  <div class="phone" style="left:30px;top:50px;transform:rotate(-6deg)"><div class="scr"><img src="ekran_sprzedane.png" style="width:100%"></div></div>
+  <div class="abs box red" style="left:290px;top:70px;font-size:66px;transform:rotate(-4deg);padding:16px 26px">SPRZEDANE</div>
+  <div class="abs pill green" style="left:230px;top:210px;font-size:140px;padding:22px 34px 30px;transform:rotate(-3deg)">780 zł</div>
+  <div class="abs box wbox" style="left:300px;top:440px;font-size:54px;transform:rotate(-2deg)">ZA 1 RZECZ</div>
+</div>
+
+<!-- Z6: 5 dostawców (twarz po lewej) -->
+<div class="t palec flip" id="Z6"><div class="bg"></div>
+  <div class="abs" style="left:700px;top:24px;font-family:Anton;font-size:290px;line-height:1;color:#ffd400;paint-order:stroke fill;-webkit-text-stroke:22px #111;text-shadow:0 14px 0 rgba(0,0,0,.3)">5</div>
+  <div class="abs box kbox" style="left:872px;top:150px;font-size:54px;transform:rotate(-3deg)">DOSTAWCÓW</div>
+  <div class="abs pill green" style="left:700px;top:400px;font-size:96px;padding:22px 28px 26px;letter-spacing:-2px">15 000 zł</div>
+  <div class="abs box wbox" style="left:716px;top:570px;font-size:54px;transform:rotate(-2deg)">MIESIĘCZNIE</div>
+</div>
+</body></html>
