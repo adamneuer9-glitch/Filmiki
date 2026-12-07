@@ -9,8 +9,8 @@ import {Noc2347, NOC_DURATION, NOC_FPS} from './pro/Noc2347';
 import {Dni49, DNI_DURATION, DNI_FPS} from './pro/Dni49';
 import {Dzien1, DZ_DURATION, DZ_FPS} from './pro/Dzien1';
 import {Doba24, DOBA_DURATION, Piata, PIATA_DURATION, SystemReel, SYSTEM_DURATION, TT_FPS} from './pro/TikTokSounds';
-import {GymCzas, GymPiata, GymSystem, GYM_A_DURATION, GYM_B_DURATION, GYM_C_DURATION, GYM_FPS} from './pro/Gym';
 import {R0712B4, R0712M6, R0712Karton, B4_FRAMES, M6_FRAMES, KARTON_FRAMES, R0712_FPS} from './r0712/Hooks';
+import {GymCzas, GymPiata, GymSystem, GYM_A_DURATION, GYM_B_DURATION, GYM_C_DURATION, GYM_FPS, GymNikt, GymJutro, GymDosc, GymZasady, SHORT_EDIT_DURATION, SHORT_AUTO_DURATION} from './pro/Gym';
 export const Root = () => (
   <>
     <Composition id="Explainer" component={Explainer} width={1920} height={1080} fps={30}
@@ -43,5 +43,9 @@ export const Root = () => (
     <Composition id="R0712B4" component={R0712B4} width={1080} height={1920} fps={R0712_FPS} durationInFrames={B4_FRAMES} />
     <Composition id="R0712M6" component={R0712M6} width={1080} height={1920} fps={R0712_FPS} durationInFrames={M6_FRAMES} />
     <Composition id="R0712Karton" component={R0712Karton} width={1080} height={1920} fps={R0712_FPS} durationInFrames={KARTON_FRAMES} />
+    <Composition id="GymNikt" component={GymNikt} width={1080} height={1920} fps={GYM_FPS} durationInFrames={SHORT_EDIT_DURATION} />
+    <Composition id="GymJutro" component={GymJutro} width={1080} height={1920} fps={GYM_FPS} durationInFrames={SHORT_AUTO_DURATION} />
+    <Composition id="GymDosc" component={GymDosc} width={1080} height={1920} fps={GYM_FPS} durationInFrames={SHORT_EDIT_DURATION} />
+    <Composition id="GymZasady" component={GymZasady} width={1080} height={1920} fps={GYM_FPS} durationInFrames={SHORT_AUTO_DURATION} />
   </>
 );

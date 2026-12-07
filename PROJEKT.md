@@ -453,3 +453,9 @@ Wnioski (wstępne, mała próba):
 - **TikTok + Shorts: 2 dziennie, 10:00 i 18:00** (szczyty z Metricool). Kolejka 42 rolek trwa do ok. 27.12.
 - IG/FB Reels i filmy YT bez zmian.
 - **Ocena 9–10.12**: porównać wyświetlenia i średni czas oglądania v3 z bazą 740–1180.
+## 7.12 – krótkie rolki z sali (8–9 s)
+
+- Odczyt Windsor 7.12 10:00 (niepełny, tylko 2 wiersze): „49 dni” 242 wyśw., śr. 2,8 s, 1,4% do końca, 0 polubień; „23:47” 222 wyśw., śr. 2,6 s, 1,6% do końca. Rolek z sali z 6.12 nie było w danych – do sprawdzenia przy następnym odczycie.
+- Zrobione 4 krótkie rolki (`Gym.tsx`, komponent `Short`): 10 „3 zasady ludzi, którzy nie odpuszczają” (8,3 s, pytanie „Którą łamiesz? Napisz 1, 2 albo 3”), 11 „Nikt nie przyjdzie Cię uratować” (8,4 s), 12 „Zacznę od jutra” (8,3 s), 13 „Masz dość?” (8,4 s).
+- Dźwięki `tt_edit` / `tt_auto` startują ze środka pliku, żeby pierwsze uderzenie wypadało w ok. 1. sekundzie; tekst-hak jest na ekranie od klatki 0.
+- Plan: 7.12 20:00 → 10 (zamiast starej „5:00”, która trafiła do szkiców); 8.12 → 11 (10:00), 12 (15:00), 13 (20:00).
