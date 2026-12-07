@@ -4,6 +4,7 @@ import {Reel, reelDefaults, reelDuration} from './Reel';
 import {VT3D, vt3dDefaults, vt3dDuration} from './VT3D';
 import {VT3D2} from './VT3D2';
 import {VT3D3} from './VT3D3';
+import {Zarobki, zarobkiDefaults, zarobkiDuration} from './Zarobki';
 import {Noc2347, NOC_DURATION, NOC_FPS} from './pro/Noc2347';
 import {Dni49, DNI_DURATION, DNI_FPS} from './pro/Dni49';
 import {Dzien1, DZ_DURATION, DZ_FPS} from './pro/Dzien1';
@@ -11,6 +12,9 @@ import {Doba24, DOBA_DURATION, Piata, PIATA_DURATION, SystemReel, SYSTEM_DURATIO
 import {GymCzas, GymPiata, GymSystem, GYM_A_DURATION, GYM_B_DURATION, GYM_C_DURATION, GYM_FPS} from './pro/Gym';
 export const Root = () => (
   <>
+    <Composition id="Zarobki" component={Zarobki as any} width={1920} height={1080} fps={30}
+      durationInFrames={300} defaultProps={zarobkiDefaults as any}
+      calculateMetadata={({props}) => ({durationInFrames: zarobkiDuration(props as any)})} />
     <Composition id="Explainer" component={Explainer} width={1920} height={1080} fps={30}
       durationInFrames={300} defaultProps={explainerSchemaDefaults}
       calculateMetadata={({props}) => ({durationInFrames: calcDuration(props)})} />
