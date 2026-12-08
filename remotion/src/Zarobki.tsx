@@ -10,7 +10,7 @@ import {continueRender, delayRender} from 'remotion';
 const fontHandle = delayRender('fonts');
 Promise.all(['200px Anton', '800 40px Inter', '600 34px Inter'].map((f) => document.fonts.load(f, 'ŁŚŻĄĘĆŃÓŹ AZ 0123'))).then(() => continueRender(fontHandle));
 
-export type Beat = {audio: string; start: number; end: number; text: string; shot?: string; focus?: number; big?: string; tag?: string; sub?: string; color?: string};
+export type Beat = {audio: string; start: number; end: number; text: string; shot?: string; focus?: number; fx?: number; big?: string; tag?: string; sub?: string; color?: string};
 export type ZProps = {lines: Beat[]; total: number; music?: string; handle: string};
 export const zarobkiDefaults: ZProps = {lines: [], total: 10, handle: '@vint3dziaarzz'};
 export const zarobkiDuration = (p: ZProps) => Math.max(30, Math.round(p.total * 30));
@@ -29,7 +29,7 @@ const last = <K extends keyof Beat>(lines: Beat[], i: number, k: K): [Beat[K] | 
 };
 const sp = (t: number, t0: number, fps: number, cfg: object) => (t0 < 0.2 ? 1 : spring({frame: Math.round((t - t0) * fps), fps, config: cfg}));
 
-const Phone: React.FC<{shot: string; focus: number; t0: number; ft0: number; t: number}> = ({shot, focus, t0, ft0, t}) => {
+const Phone: React.FC<{shot: string; focus: number; fx: number; t0: number; ft0: number; t: number}> = ({shot, focus, fx, t0, ft0, t}) => {
   const {fps} = useVideoConfig();
   const enter = t0 < 0 ? 1 : spring({frame: Math.round((t - t0) * fps), fps, config: {damping: 15, stiffness: 140}});
   const z = 1 + 0.38 * ez(t, ft0 + 0.15, ft0 + 0.75) + 0.04 * ez(t, ft0 + 0.75, ft0 + 6);
@@ -40,7 +40,7 @@ const Phone: React.FC<{shot: string; focus: number; t0: number; ft0: number; t: 
       boxShadow: '0 40px 90px rgba(40,30,10,.28), 0 8px 20px rgba(0,0,0,.15)',
       transform: `translateX(${(1 - enter) * 160}px) rotate(${(1 - enter) * 6 + 2.5}deg)`, opacity: Math.min(1, enter * 1.5)}}>
       <div style={{width: W, height: H, borderRadius: 48, overflow: 'hidden', position: 'relative', background: 'white'}}>
-        <Img src={staticFile(shot)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', transformOrigin: `0% ${focus * 100}%`, transform: `scale(${z})`}} />
+        <Img src={staticFile(shot)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', transformOrigin: `${fx * 100}% ${focus * 100}%`, transform: `scale(${z})`}} />
         <div style={{position: 'absolute', left: 14, right: 14, top: focus * H - 62, height: 124, borderRadius: 20, border: `6px solid ${YEL}`,
           boxShadow: `0 0 0 ${4 + 6 * Math.abs(Math.sin(t * 4))}px rgba(255,212,0,.35)`, opacity: hl, transform: `scale(${0.9 + 0.1 * hl})`}} />
       </div>
@@ -83,7 +83,7 @@ export const Zarobki: React.FC<ZProps> = ({lines, total, music, handle}) => {
     <AbsoluteFill style={{background: 'linear-gradient(135deg, #fff7e8 0%, #fdf2f4 45%, #eaf7f0 100%)', overflow: 'hidden'}}>
       <div style={{position: 'absolute', width: 900, height: 900, borderRadius: '50%', left: -250 + 60 * Math.sin(t * 0.3), top: -300, background: 'rgba(255,212,0,.22)', filter: 'blur(90px)'}} />
       <div style={{position: 'absolute', width: 800, height: 800, borderRadius: '50%', left: 1050, top: 500 + 50 * Math.cos(t * 0.25), background: 'rgba(22,163,74,.16)', filter: 'blur(90px)'}} />
-      {shot ? <Phone shot={shot} focus={focus ?? 0.3} t0={shotT0} ft0={focT0} t={t} /> : null}
+      {shot ? <Phone shot={shot} focus={focus ?? 0.3} fx={(fi >= 0 && lines[fi].fx) || 0} t0={shotT0} ft0={focT0} t={t} /> : null}
       <div style={{position: 'absolute', left: 110, top: 150, width: 1060}}>
         {tag ? <div style={{display: 'inline-block', background: RED, color: 'white', fontFamily: 'Inter', fontWeight: 800, fontSize: 44, padding: '10px 28px', borderRadius: 14,
           transform: `translateY(${(1 - tagP) * -30}px) rotate(-2deg)`, opacity: tagP, boxShadow: '0 10px 24px rgba(225,29,46,.3)', textTransform: 'uppercase'}}>{tag}</div> : null}

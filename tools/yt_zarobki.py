@@ -56,10 +56,10 @@ def prep():
         shutil.copy(f"{ROOT}/rolki/muzyka/lofi_vs_2.mp3", f"{PUB}/music.mp3")
 
 
-def B(text, shot=None, focus=None, big=None, tag=None, sub=None, color=None):
+def B(text, shot=None, focus=None, big=None, tag=None, sub=None, color=None, fx=None):
     d = {"text": text}
     if shot: d["shot"] = f"zarobki/shots/{shot}.jpg"
-    for k, v in (("focus", focus), ("big", big), ("tag", tag), ("sub", sub), ("color", color)):
+    for k, v in (("focus", focus), ("fx", fx), ("big", big), ("tag", tag), ("sub", sub), ("color", color)):
         if v is not None: d[k] = v
     return d
 
@@ -67,7 +67,7 @@ def B(text, shot=None, focus=None, big=None, tag=None, sub=None, color=None):
 FILMS = {
     # Film 5 – zablokowany portfel (najmocniejszy temat, publikacja jako pierwszy)
     "portfel": dict(out="YTZ1_portfel_4995_zablokowany", lines=[
-        B("Prawie pięć tysięcy złotych w portfelu na Vinted.", "P02", 0.27, "4 995,88 zł", "Portfel Vinted"),
+        B("Prawie pięć tysięcy złotych w portfelu na Vinted.", "P02", 0.27, "4 995,88 zł", "Portfel Vinted", fx=1),
         B("I jeden komunikat. Potwierdź swoją tożsamość.", "P03", 0.47, "ZABLOKOWANE", "Komunikat", color=RED),
         B("Dopóki tego nie zrobisz, nie wypłacisz ani złotówki."),
         B("Pokażę, dlaczego tak się dzieje i jak ustawić konto, żeby ciebie to nie spotkało.", tag="Zostań do końca"),
@@ -77,15 +77,15 @@ FILMS = {
         B("Im więcej sprzedajesz, tym szybciej o to zapyta."),
         B("Jest też druga pułapka. Kwota, którą widzisz, to nie zawsze kwota, którą możesz wypłacić.", "A19", 0.24, "553 zł", "Dostępne"),
         B("Tu dostępne jest pięćset pięćdziesiąt trzy złote."),
-        B("A oczekujące to dwa tysiące siedemset pięćdziesiąt osiem złotych.", focus=0.14, big="2 758,80 zł", tag="Oczekujące", color=YEL),
+        B("A oczekujące to dwa tysiące siedemset pięćdziesiąt osiem złotych.", focus=0.14, fx=1, big="2 758,80 zł", tag="Oczekujące", color=YEL),
         B("Te pieniądze czekają, aż kupujący odbierze paczkę i potwierdzi, że wszystko jest w porządku."),
-        B("Teraz trzy rzeczy, które robisz od razu.", "P02", 0.27, "3 KROKI", "Co robić"),
+        B("Teraz trzy rzeczy, które robisz od razu.", "P02", 0.27, "3 KROKI", "Co robić", fx=1),
         B("Jeden. Potwierdź tożsamość, zanim uzbierasz dużą kwotę. Wtedy nic cię nie zaskoczy.", big="1", sub="Potwierdź od razu"),
         B("Dwa. Imię, nazwisko i konto bankowe muszą się zgadzać z dowodem osobistym.", big="2", sub="Dane jak w dowodzie"),
         B("Trzy. Wypłacaj regularnie. Nie trzymaj wszystkiego w portfelu.", "A19", 0.52, "3", sub="Wypłacaj regularnie"),
         B("I obiecana rzecz. Nie zakładaj drugiego konta, żeby to obejść.", "P03", 0.47, "NIE", "Nigdy", sub="Drugie konto", color=RED),
         B("Vinted może połączyć konta po urządzeniu i danych. Wtedy możesz stracić oba, razem z pieniędzmi."),
-        B("Masz teraz zablokowany portfel? Napisz w komentarzu, jaki widzisz komunikat. Odpiszę, co z tym zrobić.", "P02", 0.27, "NAPISZ", "W komentarzu", sub="Jaki masz komunikat", color=YEL),
+        B("Masz teraz zablokowany portfel? Napisz w komentarzu, jaki widzisz komunikat. Odpiszę, co z tym zrobić.", "P02", 0.27, "NAPISZ", "W komentarzu", fx=1, sub="Jaki masz komunikat", color=YEL),
         B("A w następnym filmie pokażę, jak kupuję markowe rzeczy za kilkadziesiąt złotych."),
     ]),
     # Film 1 – okazje (Gucci 49 zł)
@@ -135,7 +135,7 @@ FILMS = {
     ]),
     # Film 2 – portfel: sprzedaż to nie zysk (bez kwot dziennych/miesięcznych – brak danych)
     "zarobki": dict(out="YTZ4_portfel_sprzedaz_to_nie_zysk", lines=[
-        B("Cztery tysiące dziewięćset dziewięćdziesiąt pięć złotych. Tyle mam w portfelu na Vinted.", "P02", 0.27, "4 995,88 zł", "Mój portfel Vinted"),
+        B("Cztery tysiące dziewięćset dziewięćdziesiąt pięć złotych. Tyle mam w portfelu na Vinted.", "P02", 0.27, "4 995,88 zł", "Mój portfel Vinted", fx=1),
         B("Pokażę, skąd się to wzięło. I czego ludzie od tysiąca złotych dziennie ci nie mówią."),
         B("Na końcu powiem, dlaczego ta liczba to nie jest zysk.", tag="Zostań do końca"),
         B("To są moje zakończone sprzedaże. Płaszcz Massimo Dutti za trzysta czterdzieści trzy złote.", "P16", 0.42, "343,17 zł", "Massimo Dutti"),
@@ -146,12 +146,12 @@ FILMS = {
         B("Tu siedemdziesiąt złotych. Tu sześćdziesiąt pięć. Tu pięćdziesiąt trzy.", big="70 · 65 · 53 zł", color=YEL),
         B("Portfel pokazuje sprzedaż, a nie zysk. Od każdej kwoty trzeba odjąć cenę zakupu.", big="TO NIE ZYSK", color=RED),
         B("Druga rzecz. Pieniądze, których nie możesz ruszyć.", "A19", 0.24, "553 zł", "Dostępne"),
-        B("Dostępne pięćset pięćdziesiąt trzy. Oczekujące dwa tysiące siedemset pięćdziesiąt osiem.", focus=0.14, big="2 758,80 zł", tag="Oczekujące", color=YEL),
+        B("Dostępne pięćset pięćdziesiąt trzy. Oczekujące dwa tysiące siedemset pięćdziesiąt osiem.", focus=0.14, fx=1, big="2 758,80 zł", tag="Oczekujące", color=YEL),
         B("Oczekujące czekają, aż kupujący odbierze paczkę."),
         B("A czasem Vinted prosi o potwierdzenie tożsamości i wtedy nie wypłacisz nic.", "P03", 0.47, "ZABLOKOWANE", "Weryfikacja", color=RED),
         B("Trzecia rzecz. Spory.", "A26", 0.48, "90 zł", "Zwrot odrzucony", color=RED),
         B("Tu kupujący odrzucił propozycję zwrotu dziewięćdziesięciu złotych. To też jest część tej pracy."),
-        B("Więc uczciwie. Da się na tym zarobić. Ale portfel to nie zysk, a Vinted to praca, a nie przycisk.", "P02", 0.27, "TO PRACA", "Uczciwie"),
+        B("Więc uczciwie. Da się na tym zarobić. Ale portfel to nie zysk, a Vinted to praca, a nie przycisk.", "P02", 0.27, "TO PRACA", "Uczciwie", fx=1),
         B("Napisz w komentarzu PORTFEL, jeśli chcesz zobaczyć cały miesiąc dzień po dniu.", big="PORTFEL", tag="Napisz w komentarzu", color=YEL),
     ]),
 }
