@@ -169,14 +169,14 @@ def build(name):
         lines.append({**b, "audio": f"zarobki/{name}/l{i}.mp3", "start": round(t, 3), "end": round(t + du, 3)})
         t += du + GAP + (0.35 if any(k in F["lines"][min(i + 1, len(F['lines']) - 1)] for k in ("shot",)) else 0)
     total = round(t + 1.2, 3)
-    props = {"lines": lines, "total": total, "music": "zarobki/music.mp3", "handle": "@vint3dziaarzz"}
+    props = {"lines": lines, "total": total, "music": "zarobki/music.mp3", "handle": os.environ.get("HANDLE", "@vint3dziaarzz")}
     pj = f"{d}/props.json"
     json.dump(props, open(pj, "w"), ensure_ascii=False)
     if os.environ.get("NORENDER"):
         print(name, total); return
     raw = f"{d}/_render.mp4"
     subprocess.run(["npx", "remotion", "render", "src/index.ts", "Zarobki", raw, f"--props={pj}", "--log=error", "--concurrency=4"], cwd=RM, check=True)
-    out = f"{OUT}/{F['out']}.mp4"
+    out = f"{OUT}/{F['out']}{os.environ.get('SUFFIX', '')}.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
                     "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
     os.remove(raw)
