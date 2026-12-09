@@ -4,6 +4,7 @@ import {Reel, reelDefaults, reelDuration} from './Reel';
 import {VT3D, vt3dDefaults, vt3dDuration} from './VT3D';
 import {VT3D2} from './VT3D2';
 import {VT3D3} from './VT3D3';
+import {Zarobki, zarobkiDefaults, zarobkiDuration} from './Zarobki';
 import {LekturaV3, lv3Defaults, lv3Duration} from './LekturaV3';
 import {LekturaStory, lsDefaults, lsDuration} from './LekturaStory';
 import {Noc2347, NOC_DURATION, NOC_FPS} from './pro/Noc2347';
@@ -14,6 +15,9 @@ import {R0712B4, R0712M6, R0712Karton, B4_FRAMES, M6_FRAMES, KARTON_FRAMES, R071
 import {GymCzas, GymPiata, GymSystem, GYM_A_DURATION, GYM_B_DURATION, GYM_C_DURATION, GYM_FPS, GymNikt, GymJutro, GymDosc, GymZasady, SHORT_EDIT_DURATION, SHORT_AUTO_DURATION} from './pro/Gym';
 export const Root = () => (
   <>
+    <Composition id="Zarobki" component={Zarobki as any} width={1920} height={1080} fps={30}
+      durationInFrames={300} defaultProps={zarobkiDefaults as any}
+      calculateMetadata={({props}) => ({durationInFrames: zarobkiDuration(props as any)})} />
     <Composition id="Explainer" component={Explainer} width={1920} height={1080} fps={30}
       durationInFrames={300} defaultProps={explainerSchemaDefaults}
       calculateMetadata={({props}) => ({durationInFrames: calcDuration(props)})} />
