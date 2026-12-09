@@ -1,43 +1,50 @@
 """Buduje props (słowa + sceny + sfx) dla 3 rolek o kocu z Action. Sceny przypięte do słów kluczowych."""
 import json, os
 D = os.path.dirname(os.path.abspath(__file__))
+SRC = "screen: Vinted / o2.pl"
+ACTION = dict(t="photo", src="real_action.jpg", h=666, credit="fot. o2.pl")
+KOC = dict(t="photo", src="real_koc.jpg", credit="fot. o2.pl")
+VIN = dict(t="photo", src="real_vinted.jpg", h=714, credit=SRC)
+VIN_SERCA = dict(VIN, fast=True, zs=2.2, zo="38% 52%")
+VIN_130 = dict(VIN, fast=True, zs=2.0, zo="0% 100%")
+VIN_190 = dict(VIN, fast=True, zs=2.0, zo="100% 100%")
+V200 = dict(t="photo", src="real_vinted200.jpg", w=800, h=800, fast=True, zs=1.9, zo="71% 8%", credit=SRC)
 REELS = {
  26: dict(head=["KOC ZA 55 ZŁ", "SPRZEDAJĄ ZA 200 ZŁ 😳"], scenes=[
-   (None, dict(t="photo", src="img_wozek.png", tag="POLACY OSZALELI 🤯")),
-   ("200", dict(t="price", a=200, label="NA VINTED 👀")),
+   (None, dict(ACTION, tag="POLACY OSZALELI 🤯")),
+   ("200", dict(V200, tag="NA VINTED 👀")),
    ("żart", dict(t="emoji", e="😳", txt="TO NIE ŻART")),
-   ("popularny", dict(t="photo", src="img_polka.png")),
-   ("55", dict(t="price", a=55, label="CENA W SKLEPIE")),
-   ("Produkt", dict(t="photo", src="img_wozek.png", tag="WYKUPUJĄ WSZYSTKO")),
-   ("ze", dict(t="photo", src="img_pusto.png", sold=True)),
-   ("wystawili", dict(t="listing", price="200,00 zł")),
+   ("popularny", dict(KOC, tag="TEN KOC")),
+   ("55", dict(t="price", a=55, label="CENA W ACTION")),
+   ("Produkt", dict(VIN_SERCA, tag="43 ❤️ POD JEDNYM")),
+   ("ze", dict(ACTION, sticker="WYPRZEDANE", sx=300, sy=420)),
+   ("wystawili", dict(VIN_130)),
    ("Niektóre", dict(t="price", a=55, b=200, label="TEN SAM KOC")),
-   ("sprzedawały", dict(t="listing", price="200,00 zł", stamp=True)),
-   ("ponieważ", dict(t="photo", src="img_pusto.png", sold=True)),
-   ("czterokrotnie", dict(t="price", a=55, b=200, x4=True, label="CZTERY RAZY DROŻEJ")),
+   ("sprzedawały", dict(VIN_190, tag="202,40 ZŁ 😳")),
+   ("czterokrotnie", dict(t="price", a=55, b=200, x4="≈x4", label="PRAWIE 4 RAZY DROŻEJ")),
    ("teraz", dict(t="poll")),
  ]),
  27: dict(head=["KTOŚ WYKUPIŁ", "WSZYSTKIE KOCE 😤"], scenes=[
-   (None, dict(t="photo", src="img_polka.png")),
-   ("wykupuje", dict(t="photo", src="img_wozek.png", tag="WSZYSTKIE?!")),
+   (None, dict(ACTION)),
+   ("wykupuje", dict(KOC, tag="WSZYSTKIE?!")),
    ("Dlaczego?", dict(t="emoji", e="🤔", txt="DLACZEGO?")),
    ("Znalazł", dict(t="emoji", e="💸", txt="+ KILKASET ZŁ")),
-   ("Chodzi", dict(t="photo", src="img_polka.png")),
-   ("55", dict(t="price", a=55, label="CENA W SKLEPIE")),
-   ("Nagle", dict(t="photo", src="img_wozek.png", tag="PO KILKA SZTUK")),
-   ("wystawiać", dict(t="listing", price="150,00 zł")),
-   ("150,", dict(t="price", a=55, b=200, label="VINTED I ALLEGRO")),
+   ("Chodzi", dict(KOC)),
+   ("55", dict(t="price", a=55, label="CENA W ACTION")),
+   ("Nagle", dict(VIN_SERCA, tag="43 ❤️ POD JEDNYM")),
+   ("wystawiać", dict(VIN_130)),
+   ("150,", dict(VIN_190, tag="202,40 ZŁ 😳")),
    ("Niektórzy", dict(t="versus", l="🛋️ KOC", r="💰 BIZNES")),
    ("pytanie,", dict(t="poll")),
  ]),
  28: dict(head=["ZWYKŁY KOC", "STAŁ SIĘ HITEM 🔥"], scenes=[
-   (None, dict(t="photo", src="img_polka.png", tag="HIT SEZONU 🔥")),
+   (None, dict(KOC, tag="HIT SEZONU 🔥")),
    ("jednak,", dict(t="emoji", e="😮", txt="A JEDNAK")),
-   ("55", dict(t="price", a=55, label="CENA W SKLEPIE")),
-   ("Ludzie", dict(t="photo", src="img_pusto.png", sold=True)),
-   ("niektórzy", dict(t="photo", src="img_wozek.png", tag="PO KILKA SZTUK")),
+   ("55", dict(t="price", a=55, label="CENA W ACTION")),
+   ("Ludzie", dict(ACTION, sticker="WYPRZEDANE", sx=300, sy=420)),
+   ("niektórzy", dict(VIN, tag="PO KILKA SZTUK")),
    ("Ale", dict(t="emoji", e="👀", txt="NIE DLA SIEBIE")),
-   ("wystawić", dict(t="listing", price="200,00 zł")),
+   ("wystawić", dict(V200)),
    ("Pojawiły", dict(t="price", a=55, b=200, label="ZNACZNIE DROŻEJ")),
    ("zastanówmy", dict(t="emoji", e="🤔", txt="A TY?")),
    ("Czy", dict(t="poll")),

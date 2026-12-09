@@ -31,22 +31,28 @@ const pop = (frame: number, fps: number, delay = 0, damping = 11) =>
 const Photo: React.FC<{s: Scene; dur: number}> = ({s, dur}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const zoom = interpolate(f, [0, dur], [1.0, 1.12], {extrapolateRight: 'clamp'});
+  const w = s.w ?? 1000, h = s.h ?? 700;
+  const zs = s.zs ?? 1.12;
+  // fast = szybki "punch-in" na detal (np. cenę), inaczej powolny Ken Burns
+  const zoom = s.fast
+    ? interpolate(f, [10, 22], [1, zs], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: (x) => 1 - Math.pow(1 - x, 3)})
+    : interpolate(f, [0, dur], [1.0, zs], {extrapolateRight: 'clamp'});
   const punch = interpolate(pop(f, fps), [0, 1], [1.12, 1]);
   return (
     <AbsoluteFill>
-      <div style={{position: 'absolute', ...STAGE, borderRadius: 36, overflow: 'hidden',
+      <div style={{position: 'absolute', top: STAGE.top + (700 - h) / 2, left: (1080 - w) / 2, width: w, height: h,
+        borderRadius: 36, overflow: 'hidden', background: '#000',
         transform: `scale(${punch})`, boxShadow: '0 30px 80px rgba(0,0,0,.6)', border: '6px solid #fff'}}>
-        <div style={{position: 'absolute', inset: 0, transform: `scale(${zoom})`, transformOrigin: '50% 60%'}}>
-          <Img src={staticFile(s.src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
-          {s.sold && (
-            <div style={{position: 'absolute', left: 30, top: 470, padding: '16px 30px', background: YEL,
-              color: '#111', fontFamily: FONT, fontSize: 60, transform: `rotate(-6deg) scale(${pop(f, fps, 6)})`,
-              borderRadius: 12, boxShadow: '0 8px 0 #111'}}>WYPRZEDANE</div>
+        <div style={{position: 'absolute', inset: 0, transform: `scale(${zoom})`, transformOrigin: s.zo ?? '50% 50%'}}>
+          <Img src={staticFile(s.src)} style={{width: '100%', height: '100%', objectFit: s.fit ?? 'cover'}} />
+          {s.sticker && (
+            <div style={{position: 'absolute', left: s.sx ?? 30, top: s.sy ?? 470, padding: '14px 28px', background: YEL,
+              color: '#111', fontFamily: FONT, fontSize: 58, transform: `rotate(-6deg) scale(${pop(f, fps, 6)})`,
+              borderRadius: 12, boxShadow: '0 8px 0 #111', whiteSpace: 'nowrap'}}>{s.sticker}</div>
           )}
         </div>
-        <div style={{position: 'absolute', right: 18, bottom: 14, fontFamily: 'InterXB', fontSize: 22,
-          color: 'rgba(255,255,255,.75)', textShadow: '0 1px 3px #000'}}>ilustracja AI</div>
+        {s.credit && <div style={{position: 'absolute', right: 0, bottom: 0, fontFamily: 'InterXB', fontSize: 24,
+          color: '#fff', background: 'rgba(0,0,0,.6)', padding: '6px 14px', borderTopLeftRadius: 14}}>{s.credit}</div>}
       </div>
       {s.tag && (
         <div style={{position: 'absolute', top: STAGE.top - 40, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
@@ -96,9 +102,9 @@ const Price: React.FC<{s: Scene}> = ({s}) => {
       </div>
       {s.x4 && (
         <div style={{position: 'absolute', top: STAGE.top + 230, right: 70, width: 210, height: 210, borderRadius: 105,
-          background: '#fff', color: RED, fontFamily: FONT, fontSize: 110, display: 'flex', alignItems: 'center',
+          background: '#fff', color: RED, fontFamily: FONT, fontSize: typeof s.x4 === 'string' && s.x4.length > 2 ? 76 : 110, display: 'flex', alignItems: 'center',
           justifyContent: 'center', transform: `rotate(${interpolate(pop(f, fps, 30), [0, 1], [-90, 12])}deg) scale(${pop(f, fps, 30)})`,
-          boxShadow: '0 10px 0 rgba(0,0,0,.5)'}}>x4</div>
+          boxShadow: '0 10px 0 rgba(0,0,0,.5)'}}>{typeof s.x4 === 'string' ? s.x4 : 'x4'}</div>
       )}
     </AbsoluteFill>
   );
@@ -132,7 +138,7 @@ const Listing: React.FC<{s: Scene}> = ({s}) => {
       <div style={{position: 'absolute', top: STAGE.top - 30, width: 760, background: '#fff', borderRadius: 34,
         overflow: 'hidden', transform: `translateY(${y}px) rotate(-2deg)`, boxShadow: '0 30px 80px rgba(0,0,0,.6)'}}>
         <div style={{height: 420, overflow: 'hidden', position: 'relative'}}>
-          <Img src={staticFile('img_polka.png')} style={{width: '100%', height: '100%', objectFit: 'cover',
+          <Img src={staticFile('real_koc.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover',
             transform: 'scale(2.1)', transformOrigin: '72% 18%'}} />
         </div>
         <div style={{padding: '22px 34px 30px', fontFamily: 'InterXB', color: '#111'}}>
@@ -228,7 +234,7 @@ const Captions: React.FC<{words: Word[]}> = ({words}) => {
         return (
           <span key={i} style={{fontFamily: FONT, fontSize: 96, lineHeight: 1.12, textTransform: 'uppercase',
             color: active ? YEL : num ? GREEN : '#fff', WebkitTextStroke: '14px #000', paintOrder: 'stroke fill',
-            transform: active ? 'scale(1.08) rotate(-1deg)' : 'none', display: 'inline-block', margin: '0 16px',
+            transform: active ? 'translateY(-6px)' : 'none', display: 'inline-block', margin: '0 18px',
             textShadow: '0 8px 0 rgba(0,0,0,.6)'}}>{w[0].replace(/[,.]$/, '')}</span>
         );
       })}
@@ -256,7 +262,7 @@ export const Reel: React.FC<ReelProps> = ({voice, words, scenes, sfx, head, dura
   const f = useCurrentFrame();
   const flash = scenes.some((s) => s.f > 0 && f >= s.f && f < s.f + 3);
   const cur = [...scenes].reverse().find((s) => f >= s.f) ?? scenes[0];
-  const bgImg = [...scenes].reverse().find((s) => f >= s.f && s.src)?.src ?? 'img_polka.png';
+  const bgImg = [...scenes].reverse().find((s) => f >= s.f && s.src)?.src ?? 'real_koc.jpg';
   const shake = scenes.some((s) => s.f > 0 && f >= s.f && f < s.f + 5) ? Math.sin(f * 9) * 10 : 0;
   return (
     <AbsoluteFill style={{background: '#0c0c0f'}}>
