@@ -47,6 +47,7 @@ const CY = VP_H / 2; // środek "kamery" w oknie
 const srcOf = (k: string) =>
   k === 'grid_a' || k === 'grid_b' ? `r0912/proof/${k}.jpg` : k === 'jem' ? 'r0912/proof/jem_chat.jpg' : `r0912/hl/${k}.jpg`;
 
+const BIG = ['bl', 'bm', 'bs', 'w4']; // krótkie zrzuty: mocniejszy najazd
 const snap = (f: number, at: number) => spring({frame: f - at, fps: FPS, config: {damping: 18, stiffness: 420, mass: 0.5}});
 
 // ---------- efekty ----------
@@ -111,7 +112,7 @@ const Shot: React.FC<ShotP> = ({k, focus, punchAt, z0 = 1, z1 = 1.45, shakeAt, r
     fcy = Math.max(clipBottom - VP_H / 2 + 40, VP_H / 2);
   }
   const p = punchAt === undefined ? 0 : snap(f, punchAt);
-  const raw = k.startsWith('grid') || k === 'jem';
+  const raw = k.startsWith('grid') || k === 'jem' || BIG.includes(k);
   const drift = interpolate(f, [0, 90], [0, raw ? 0.04 : 0.015], cl);
   const a0 = raw ? z0 : Math.min(1 + (z0 - 1) * 0.4, 1.12);
   const a1 = raw ? z1 : Math.min(1 + (z1 - 1) * 0.4, 1.12);
@@ -337,6 +338,7 @@ const Edit: React.FC<{id: string; cuts: Cut[]; fx: Fx[]; total: number; hot: str
 );
 
 const r = (s: number, base: number) => sec(s - base); // czas absolutny -> klatka w ujęciu
+const BAN_SRC = 'r/VintedUS · prawdziwy ekran bana';
 
 // ===== BAN (Apple Watch) =====
 export const DWATCH_FRAMES = sec(19.78) + 15;
@@ -345,35 +347,57 @@ export const DramaWatch: React.FC = () => (
     id="33"
     total={DWATCH_FRAMES}
     hot={['blokadę', '30', 'dolarów', 'zablokowane', 'oszustwa', 'zegarkiem', 'transakcji', 'pierwszy']}
-    flashes={[[2.58, RED], [11.2, RED]]}
+    flashes={[[3.74, RED], [11.26, RED], [13.3, '#fff']]}
     cuts={[
       {
         at: 0,
         el: (
           <>
-            <Shot k="w0" punchAt={r(1.5, 0)} z0={1.05} z1={1.5} />
+            <Shot k="w0" punchAt={r(2.02, 0)} z0={1.05} z1={1.5} />
             <Src />
             <Slam text="BAN 🔒" size={190} y={930} color={RED} box />
           </>
         ),
       },
-      {at: 2.58, el: (<><Shot k="w3" punchAt={r(3.4, 2.58)} z0={1.1} z1={1.55} shakeAt={r(3.44, 2.58)} /><Src /></>)},
-      {at: 4.78, el: (<><Shot k="w1" punchAt={r(6.3, 4.78)} z0={1.05} z1={1.7} /><Src /><Slam text="30 $" at={r(6.4, 4.78)} y={360} size={210} /></>)},
-      {at: 7.36, el: (<><Shot k="w2" punchAt={2} z0={1.1} z1={1.5} /><Src /></>)},
-      {at: 8.12, el: (<><Shot k="w5" punchAt={4} z0={1.1} z1={1.6} /><Src /></>)},
-      {at: 10.14, el: <Black text="A potem..." />},
       {
-        at: 11.2,
+        // "dostajesz blokadę konta" – prawdziwy ekran blokady z aplikacji Vinted
+        at: 3.3,
         el: (
           <>
-            <Shot k="w4" punchAt={0} z0={2.2} z1={1.6} shakeAt={0} />
-            <Src />
-            <Slam text={'zablokowane\nza oszustwo'} at={r(12.3, 11.2)} y={300} size={120} color={RED} box />
+            <Shot k="bl" punchAt={r(3.74, 3.3)} z0={1.05} z1={1.4} shakeAt={r(3.74, 3.3)} />
+            <Src t={BAN_SRC} />
+            <Slam text="🔒 ZABLOKOWANE" at={r(3.74, 3.3)} y={1045} size={100} color={RED} box />
           </>
         ),
       },
-      {at: 13.66, el: (<><Shot k="w6" punchAt={r(14.2, 13.66)} z0={1.05} z1={1.6} /><Src /></>)},
-      {at: 15.06, el: (<><Shot k="w6b" punchAt={3} z0={1.05} z1={1.4} /><Src /></>)},
+      {at: 4.78, el: (<><Shot k="w1" punchAt={r(6.4, 4.78)} z0={1.05} z1={1.7} /><Src /><Slam text="30 $" at={r(6.4, 4.78)} y={360} size={210} /></>)},
+      {at: 7.36, el: (<><Shot k="w2" punchAt={r(7.64, 7.36)} z0={1.1} z1={1.5} /><Src /><Slam text="📦 WYSŁANE" at={r(7.64, 7.36)} y={340} size={100} rot={-3} color="#22c55e" box /></>)},
+      {at: 8.12, el: (<><Shot k="w5" punchAt={r(8.5, 8.12)} z0={1.1} z1={1.6} /><Src /><Slam text="⏳ czeka na 30 $" at={r(9.18, 8.12)} y={340} size={90} rot={0} color="#111" box /></>)},
+      {at: 10.14, el: <Black text="A potem..." />},
+      {
+        // "konto zostało zablokowane z powodu oszustwa" – prawdziwa wiadomość Vinted o banie
+        at: 10.7,
+        el: (
+          <>
+            <Shot k="bm" punchAt={r(11.26, 10.7)} z0={1.05} z1={1.35} shakeAt={r(11.26, 10.7)} />
+            <Src t={BAN_SRC} />
+            <Slam text="OSZUSTWO?!" at={r(12.9, 10.7)} y={1035} size={120} color={RED} box />
+          </>
+        ),
+      },
+      {at: 13.3, el: (<><Shot k="w4" punchAt={0} z0={2.2} z1={1.6} shakeAt={0} /><Src /></>)},
+      {
+        // "pieniądze zostały zablokowane"
+        at: 13.9,
+        el: (
+          <>
+            <Shot k="bs" focus={[0, 0, 1100, 615]} punchAt={r(14.22, 13.9)} z0={1.0} z1={1.15} />
+            <Src t={BAN_SRC} />
+          </>
+        ),
+      },
+      {at: 14.75, el: (<><Shot k="w6" punchAt={2} z0={1.05} z1={1.6} /><Src /><Slam text="30 $ 🔒" at={2} y={340} size={150} color={RED} box /></>)},
+      {at: 15.36, el: (<><Shot k="w6b" punchAt={r(16.14, 15.36)} z0={1.05} z1={1.4} /><Src /></>)},
       {
         at: 16.78,
         el: (
@@ -387,19 +411,26 @@ export const DramaWatch: React.FC = () => (
     ]}
     fx={[
       {at: 0.02, s: 'boom'},
-      {at: 1.5, s: 'hit'},
-      {at: 2.5, s: 'whoosh'},
-      {at: 3.44, s: 'boom'},
-      {at: 4.7, s: 'whoosh'},
+      {at: 2.02, s: 'hit'},
+      {at: 3.28, s: 'msg', v: 0.6},
+      {at: 3.74, s: 'boom', v: 0.7},
+      {at: 4.72, s: 'whoosh'},
       {at: 6.4, s: 'hit'},
       {at: 7.3, s: 'whoosh'},
-      {at: 8.1, s: 'hit'},
+      {at: 7.64, s: 'hit'},
+      {at: 8.08, s: 'whoosh'},
+      {at: 8.5, s: 'hit'},
+      {at: 9.18, s: 'msg', v: 0.35},
       {at: 10.1, s: 'whoosh'},
-      {at: 11.2, s: 'boom', v: 0.7},
-      {at: 12.3, s: 'hit'},
-      {at: 13.6, s: 'whoosh'},
-      {at: 14.2, s: 'hit'},
-      {at: 15.0, s: 'hit'},
+      {at: 10.68, s: 'msg', v: 0.6},
+      {at: 11.26, s: 'boom', v: 0.75},
+      {at: 12.9, s: 'hit'},
+      {at: 13.3, s: 'glitch'},
+      {at: 13.88, s: 'whoosh'},
+      {at: 14.22, s: 'boom', v: 0.45},
+      {at: 14.8, s: 'hit'},
+      {at: 15.34, s: 'whoosh'},
+      {at: 16.14, s: 'hit'},
       {at: 16.75, s: 'msg'},
     ]}
   />
