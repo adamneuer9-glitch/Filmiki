@@ -88,22 +88,24 @@ def cap_chunk(img, ws, t, accent, y=1380):
         return
     s = (i // 3) * 3
     chunk = [w.strip(".,!?").upper() for w, a, b in ws[s:i + 1]]
-    size, sp = 62, 18
+    pop = 1 + 0.12 * max(0, 1 - (t - ws[i][1]) / 0.12)
+    size = 62
     while True:
         f = font(size)
-        tot = sum(f.getlength(c) for c in chunk) + sp * (len(chunk) - 1)
+        gap = int(size * 0.38) + 14          # widoczna spacja mimo obrysu 7 px z obu stron
+        fonts = [font(int(size * pop)) if s + j == i else f for j in range(len(chunk))]
+        widths = [ff.getlength(c) for ff, c in zip(fonts, chunk)]
+        tot = sum(widths) + gap * (len(chunk) - 1)
         if tot <= 760 or size <= 36:
             break
         size -= 2
     x = CX - tot / 2
     shade(img, (x - 28, y - 54, x + tot + 28, y + 54), 0.62)
     d = ImageDraw.Draw(img)
-    pop = 1 + 0.12 * max(0, 1 - (t - ws[i][1]) / 0.12)
     for j, c in enumerate(chunk):
         act = s + j == i
-        ff = font(int(size * pop)) if act else f
-        d.text((x + f.getlength(c) / 2, y), c, font=ff, fill=accent if act else WHITE, anchor="mm", stroke_width=7, stroke_fill=BLK)
-        x += f.getlength(c) + sp
+        d.text((x, y), c, font=fonts[j], fill=accent if act else WHITE, anchor="lm", stroke_width=7, stroke_fill=BLK)
+        x += widths[j] + gap
 
 
 def cap_pill(img, ws, t, accent, y=1380):
@@ -116,7 +118,7 @@ def cap_pill(img, ws, t, accent, y=1380):
         return
     s = (i // 4) * 4
     chunk = [w.strip(".,!?") for w, a, b in ws[s:i + 1]]
-    size, sp = 54, 14
+    size, sp = 54, 18
     while True:
         f = font(size)
         tot = sum(f.getlength(c) for c in chunk) + sp * (len(chunk) - 1)
@@ -233,6 +235,14 @@ def make(job):
     stickers = J.get("stickers", [])
     spots = J.get("spots", []) if S["layout"] == "full" else []
     cta_t, cta_kind, cta_word = J.get("cta") or (99, None, None)
+    if J.get("end_cta"):   # słowo-klucz do komentarza po ostatnim słowie lektora
+        cta_t, cta_kind, cta_word = ws[-1][2] + 0.1, "comment", J["end_cta"]
+        hooks = list(hooks) + [(cta_t, "NAPISZ", f"„{cta_word}”")]
+        dur += 2.4
+    if J.get("end_bio"):   # po ostatnim słowie: karta „LINK W BIO”
+        cta_t, cta_kind, cta_word = ws[-1][2] + 0.1, "bio", None
+        hooks = list(hooks) + [(cta_t, *J["end_bio"])]
+        dur += 2.2
     vig = vignette()
 
     def draw(t, r):

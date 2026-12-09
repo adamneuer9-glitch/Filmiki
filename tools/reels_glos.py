@@ -123,7 +123,7 @@ JOBS = {
                      stickers=[(2.80, 9.00, "1. DZIENNE ŚWIATŁO", 1000, 70, YEL), (9.10, 10.51, "2. MARKA + ROZMIAR", 1000, 70, GR),
                                (10.60, 15.26, "3. CENA TROCHĘ NIŻEJ", 1000, 70, YEL)],
                      cta=(15.36, "bio", None)),
-    "podatki": dict(voice="g5", out="G4_podatek_od_vinted.mp4", disc="Informacja ogólna, nie porada podatkowa.",
+    "podatki": dict(end_cta="PODATKI", voice="g5", out="G4_podatek_od_vinted.mp4", disc="Informacja ogólna, nie porada podatkowa.",
                     fix={"dajesz": "Sprzedajesz", "podajesz": "Sprzedajesz", "sprzedałeś": "sprzedajesz", "duże": "dłużej", "dorożej": "drożej", "używam": "urząd", "sprzedać@4.4": "sprzedajesz"},
                     segs=[("kupione.mp4", 0.0, 8.8, 0.8, 0), ("jpg.mp4", 3.5, 9.2, 1, 0), ("kupione.mp4", 10.8, 12.6, 1, 2.6)],
                     hooks=[(0.00, "BOISZ SIĘ", "PODATKU OD VINTED?"), (14.07, "TRZYMAJ", "DOWODY ZAKUPU")],

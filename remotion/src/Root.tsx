@@ -1,0 +1,59 @@
+import {Composition} from 'remotion';
+import {Explainer, explainerSchemaDefaults, calcDuration} from './Explainer';
+import {Reel, reelDefaults, reelDuration} from './Reel';
+import {VT3D, vt3dDefaults, vt3dDuration} from './VT3D';
+import {VT3D2} from './VT3D2';
+import {VT3D3} from './VT3D3';
+import {Zarobki, zarobkiDefaults, zarobkiDuration} from './Zarobki';
+import {LekturaV3, lv3Defaults, lv3Duration} from './LekturaV3';
+import {LekturaStory, lsDefaults, lsDuration} from './LekturaStory';
+import {Noc2347, NOC_DURATION, NOC_FPS} from './pro/Noc2347';
+import {Dni49, DNI_DURATION, DNI_FPS} from './pro/Dni49';
+import {Dzien1, DZ_DURATION, DZ_FPS} from './pro/Dzien1';
+import {Doba24, DOBA_DURATION, Piata, PIATA_DURATION, SystemReel, SYSTEM_DURATION, TT_FPS} from './pro/TikTokSounds';
+import {R0712B4, R0712M6, R0712Karton, B4_FRAMES, M6_FRAMES, KARTON_FRAMES, R0712_FPS} from './r0712/Hooks';
+import {GymCzas, GymPiata, GymSystem, GYM_A_DURATION, GYM_B_DURATION, GYM_C_DURATION, GYM_FPS, GymNikt, GymJutro, GymDosc, GymZasady, SHORT_EDIT_DURATION, SHORT_AUTO_DURATION} from './pro/Gym';
+export const Root = () => (
+  <>
+    <Composition id="Zarobki" component={Zarobki as any} width={1920} height={1080} fps={30}
+      durationInFrames={300} defaultProps={zarobkiDefaults as any}
+      calculateMetadata={({props}) => ({durationInFrames: zarobkiDuration(props as any)})} />
+    <Composition id="Explainer" component={Explainer} width={1920} height={1080} fps={30}
+      durationInFrames={300} defaultProps={explainerSchemaDefaults}
+      calculateMetadata={({props}) => ({durationInFrames: calcDuration(props)})} />
+    <Composition id="Reel" component={Reel} width={1080} height={1920} fps={30}
+      durationInFrames={300} defaultProps={reelDefaults}
+      calculateMetadata={({props}) => ({durationInFrames: reelDuration(props)})} />
+    <Composition id="VT3D2" component={VT3D2 as any} width={1080} height={1920} fps={30}
+      durationInFrames={600} defaultProps={{...vt3dDefaults, say: 7, broll: {hook: '', word: '', why: '', proof: '', cta: ''}} as any}
+      calculateMetadata={({props}) => ({durationInFrames: vt3dDuration(props as any)})} />
+    <Composition id="VT3D3" component={VT3D3 as any} width={1080} height={1920} fps={30}
+      durationInFrames={600} defaultProps={{...vt3dDefaults, say: 7, l1: '', l2: ''} as any}
+      calculateMetadata={({props}) => ({durationInFrames: vt3dDuration(props as any)})} />
+    <Composition id="VT3D" component={VT3D} width={1080} height={1920} fps={30}
+      durationInFrames={600} defaultProps={vt3dDefaults}
+      calculateMetadata={({props}) => ({durationInFrames: vt3dDuration(props)})} />
+    <Composition id="LekturaV3" component={LekturaV3 as any} width={1080} height={1920} fps={30}
+      durationInFrames={300} defaultProps={lv3Defaults as any}
+      calculateMetadata={({props}) => ({durationInFrames: lv3Duration(props as any)})} />
+    <Composition id="LekturaStory" component={LekturaStory as any} width={1080} height={1920} fps={30}
+      durationInFrames={150} defaultProps={lsDefaults as any}
+      calculateMetadata={({props}) => ({durationInFrames: lsDuration(props as any)})} />
+    <Composition id="Noc2347" component={Noc2347} width={1080} height={1920} fps={NOC_FPS} durationInFrames={NOC_DURATION} />
+    <Composition id="Dni49" component={Dni49} width={1080} height={1920} fps={DNI_FPS} durationInFrames={DNI_DURATION} />
+    <Composition id="Dzien1" component={Dzien1} width={1080} height={1920} fps={DZ_FPS} durationInFrames={DZ_DURATION} />
+    <Composition id="Doba24" component={Doba24} width={1080} height={1920} fps={TT_FPS} durationInFrames={DOBA_DURATION} />
+    <Composition id="Piata" component={Piata} width={1080} height={1920} fps={TT_FPS} durationInFrames={PIATA_DURATION} />
+    <Composition id="SystemReel" component={SystemReel} width={1080} height={1920} fps={TT_FPS} durationInFrames={SYSTEM_DURATION} />
+    <Composition id="GymCzas" component={GymCzas} width={1080} height={1920} fps={GYM_FPS} durationInFrames={GYM_A_DURATION} />
+    <Composition id="GymPiata" component={GymPiata} width={1080} height={1920} fps={GYM_FPS} durationInFrames={GYM_B_DURATION} />
+    <Composition id="GymSystem" component={GymSystem} width={1080} height={1920} fps={GYM_FPS} durationInFrames={GYM_C_DURATION} />
+    <Composition id="R0712B4" component={R0712B4} width={1080} height={1920} fps={R0712_FPS} durationInFrames={B4_FRAMES} />
+    <Composition id="R0712M6" component={R0712M6} width={1080} height={1920} fps={R0712_FPS} durationInFrames={M6_FRAMES} />
+    <Composition id="R0712Karton" component={R0712Karton} width={1080} height={1920} fps={R0712_FPS} durationInFrames={KARTON_FRAMES} />
+    <Composition id="GymNikt" component={GymNikt} width={1080} height={1920} fps={GYM_FPS} durationInFrames={SHORT_EDIT_DURATION} />
+    <Composition id="GymJutro" component={GymJutro} width={1080} height={1920} fps={GYM_FPS} durationInFrames={SHORT_AUTO_DURATION} />
+    <Composition id="GymDosc" component={GymDosc} width={1080} height={1920} fps={GYM_FPS} durationInFrames={SHORT_EDIT_DURATION} />
+    <Composition id="GymZasady" component={GymZasady} width={1080} height={1920} fps={GYM_FPS} durationInFrames={SHORT_AUTO_DURATION} />
+  </>
+);

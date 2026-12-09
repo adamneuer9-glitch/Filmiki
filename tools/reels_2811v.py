@@ -90,6 +90,7 @@ def captions(d, ws, t, y=1380):
     size, sp = 60, 18
     while True:
         f = font(size)
+        sp = int(size * 0.38) + 14
         tot = sum(f.getlength(c) for c in chunk) + sp * (len(chunk) - 1)
         if tot <= 760 or size <= 36:
             break
