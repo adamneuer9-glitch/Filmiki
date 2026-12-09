@@ -2,6 +2,7 @@ import React from 'react';
 import {
   AbsoluteFill,
   Audio,
+  Img,
   Sequence,
   interpolate,
   spring,
@@ -450,69 +451,125 @@ const Reel: React.FC<{id: string; headline: string; emoji: string; tint: string;
   </AbsoluteFill>
 );
 
+// ---------- prawdziwe zrzuty (Reddit) ----------
+const Shot: React.FC<{src: string; w?: number; d?: number; dur: number; rot?: number; style?: React.CSSProperties; pan?: number}> = ({
+  src,
+  w = 740,
+  d = 0,
+  dur,
+  rot = 0,
+  style,
+  pan = 0,
+}) => {
+  const f = useCurrentFrame();
+  const z = interpolate(f, [0, dur], [1, 1.05], cl);
+  const ty = interpolate(f, [0, dur], [0, -pan], cl);
+  return (
+    <Pop d={d} from={0.85} style={style}>
+      <div
+        style={{
+          width: w,
+          borderRadius: 22,
+          overflow: 'hidden',
+          boxShadow: '0 24px 60px rgba(0,0,0,.6)',
+          border: '4px solid #fff',
+          transform: `rotate(${rot}deg) scale(${z})`,
+          background: '#fff',
+        }}
+      >
+        <Img src={staticFile(`r0912/proof/${src}`)} style={{width: '100%', display: 'block', transform: `translateY(${ty}px)`}} />
+      </div>
+    </Pop>
+  );
+};
+
+/** Wycinek wysokiego zrzutu (okno o stałej wysokości z przesuwaniem). */
+const Crop: React.FC<{src: string; w: number; h: number; dur: number; from?: number; to?: number; d?: number}> = ({src, w, h, dur, from = 0, to = 0, d = 0}) => {
+  const f = useCurrentFrame();
+  const ty = interpolate(f, [0, dur], [from, to], cl);
+  return (
+    <Pop d={d} from={0.85}>
+      <div style={{width: w, height: h, borderRadius: 22, overflow: 'hidden', border: '4px solid #fff', boxShadow: '0 24px 60px rgba(0,0,0,.6)', background: '#111'}}>
+        <Img src={staticFile(`r0912/proof/${src}`)} style={{width: '100%', display: 'block', transform: `translateY(${-ty}px)`}} />
+      </div>
+    </Pop>
+  );
+};
+
+const Source: React.FC<{text?: string}> = ({text = 'Reddit · r/vinted'}) => (
+  <div style={{position: 'absolute', top: 345, left: 110, width: 860, display: 'flex', justifyContent: 'center'}}>
+    <div style={{background: '#FF4500', color: '#fff', fontFamily: INTER, fontWeight: 800, fontSize: 30, padding: '6px 18px', borderRadius: 999}}>
+      źródło: {text}
+    </div>
+  </div>
+);
+
+const Tag: React.FC<{text: string; d?: number; color?: string; style?: React.CSSProperties}> = ({text, d = 0, color = YEL, style}) => (
+  <Pop d={d} from={1.8} style={{position: 'absolute', ...style}}>
+    <div style={{background: color, color: color === YEL ? '#111' : '#fff', fontFamily: ANTON, fontSize: 64, padding: '4px 26px', borderRadius: 16, boxShadow: '0 8px 0 rgba(0,0,0,.45)', textTransform: 'uppercase', whiteSpace: 'nowrap'}}>
+      {text}
+    </div>
+  </Pop>
+);
+
 // ===== 32: koc z AI =====
 export const KOC_FRAMES = sec(17.56) + 20;
 const KOC: Scene[] = [
   {
     at: 0,
     el: (d) => (
-      <Stage dur={d}>
-        <Listing emoji="KOC" g={0} title="Koc premium, jak nowy" seller="nowe konto · 0 sprzedaży" flag={sec(0.5)} h={560} />
-        <div style={{position: 'absolute', bottom: 40}}>
-          <Stamp text="coś tu nie gra" d={sec(2.7)} size={70} />
-        </div>
-      </Stage>
+      <>
+        <Stage dur={d}>
+          <Crop src="grid_a.jpg" w={700} h={760} dur={d} from={60} to={200} />
+          <Tag text="AI?" color={RED} d={sec(0.4)} style={{top: 110, left: 60}} />
+          <Tag text="AI?" color={RED} d={sec(0.7)} style={{top: 110, right: 60}} />
+          <div style={{position: 'absolute', bottom: 40}}>
+            <Stamp text="coś tu nie gra" d={sec(2.7)} size={70} />
+          </div>
+        </Stage>
+        <Source />
+      </>
     ),
   },
   {
     at: 3.95,
     sfx: 'whoosh',
     el: (d) => (
-      <Stage dur={d}>
-        <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 22}}>
-          {[0, 1, 2, 3].map((i) => (
-            <Card key={i} style={{width: 330, position: 'relative'}}>
-              <ProductPhoto emoji="KOC" g={i} h={300} />
-              <AiFlag d={sec(2.2 + i * 0.35)} size={32} />
-            </Card>
-          ))}
-        </div>
-        <Pop d={sec(2.6)} style={{marginTop: 30}}>
-          <Big size={78} color={YEL}>
-            zdjęcia z AI?
-          </Big>
-        </Pop>
-      </Stage>
+      <>
+        <Stage dur={d}>
+          <Shot src="koc_title.jpg" w={740} dur={d} />
+          <Shot src="koc_text.jpg" w={740} dur={d} d={4} style={{marginTop: 14}} />
+          <Tag text="koce z AI" d={sec(2.8)} style={{bottom: 50}} />
+        </Stage>
+        <Source />
+      </>
     ),
   },
   {
     at: 8.35,
     sfx: 'whoosh',
     el: (d) => (
-      <Stage dur={d}>
-        <Row icon="🛋️" text="podobne produkty" d={0} right="✅" />
-        <Row icon="🏷️" text="podobne ceny" d={sec(0.9)} right="✅" />
-        <Row icon="👤" text="konto bez historii" d={sec(1.6)} color={RED} right="⚠️" />
-        <Pop d={sec(2.1)}>
-          <Big size={70} color={RED} style={{marginTop: 16}}>
-            0 sprzedaży
-          </Big>
-        </Pop>
-      </Stage>
+      <>
+        <Stage dur={d}>
+          <Crop src="grid_b.jpg" w={700} h={760} dur={d} from={40} to={160} />
+          <Tag text="9–10 $" d={sec(1.1)} style={{top: 60, left: 30}} />
+          <Tag text="0 opinii" color={RED} d={sec(1.9)} style={{bottom: 60, right: 30}} />
+        </Stage>
+        <Source />
+      </>
     ),
   },
   {
     at: 11.5,
     sfx: 'pop',
     el: (d) => (
-      <Stage dur={d} shake={0}>
-        <div style={{fontFamily: EMOJI, fontSize: 200}}>🚨</div>
-        <Big size={118} color={RED}>
-          wyłudzenie
-          <br />
-          pieniędzy?
-        </Big>
-      </Stage>
+      <>
+        <Stage dur={d}>
+          <Crop src="jem_chat.jpg" w={700} h={780} dur={d} from={0} to={120} />
+          <Tag text="wyłudzenie?" color={RED} d={sec(1.6)} style={{bottom: 30}} />
+        </Stage>
+        <Source text="Reddit · r/VintedUS" />
+      </>
     ),
   },
   {at: 15.2, sfx: 'ding', el: (d) => <Question q="Kupiłbyś coś, co istnieje tylko na zdjęciu?" dur={d} />},
@@ -524,174 +581,135 @@ const WATCH: Scene[] = [
   {
     at: 0,
     el: (d) => (
-      <Stage dur={d}>
-        <Big size={104}>pierwsza sprzedaż</Big>
-        <div style={{fontFamily: EMOJI, fontSize: 120, margin: '14px 0'}}>⬇️</div>
-        <Stamp text="blokada konta" d={sec(0.4)} size={96} />
-      </Stage>
+      <>
+        <Stage dur={d}>
+          <Big size={96}>pierwsza sprzedaż</Big>
+          <Shot src="watch_title.jpg" w={740} dur={d} style={{margin: '26px 0'}} />
+          <div style={{marginTop: 40}}>
+            <Stamp text="blokada konta" d={sec(0.4)} size={96} />
+          </div>
+        </Stage>
+        <Source />
+      </>
     ),
   },
   {
     at: 4.7,
     sfx: 'whoosh',
     el: (d) => (
-      <Stage dur={d}>
-        <Listing emoji="⌚" g={1} title="Apple Watch" seller="sprzedany" h={480} />
-        <Pop d={sec(1.6)} style={{position: 'absolute', top: 150, right: 40}}>
-          <div style={{background: GRN, color: '#fff', fontFamily: ANTON, fontSize: 110, padding: '0 40px', borderRadius: 24, boxShadow: '0 10px 0 rgba(0,0,0,.4)'}}>
-            30 $
-          </div>
-        </Pop>
-      </Stage>
+      <>
+        <Stage dur={d}>
+          <Shot src="watch_p1.jpg" w={740} dur={d} />
+          <Tag text="Apple Watch · 30 $" d={sec(1.3)} style={{bottom: 50}} />
+        </Stage>
+        <Source />
+      </>
     ),
   },
   {
     at: 7.25,
     sfx: 'whoosh',
     el: (d) => (
-      <Stage dur={d}>
-        <Row icon="📦" text="Paczka wysłana" d={0} right="✅" />
-        <Row icon="🔢" text="Numer śledzenia" d={sec(0.8)} right="✅" />
-        <Row icon="💰" text="Czeka na pieniądze" d={sec(1.8)} right="⏳" />
-      </Stage>
+      <>
+        <Stage dur={d}>
+          <Shot src="watch_p5.jpg" w={740} dur={d} />
+          <Tag text="wysłane + numer śledzenia" d={sec(0.9)} color={GRN} style={{bottom: 50}} />
+        </Stage>
+        <Source />
+      </>
     ),
   },
   {
     at: 10.05,
     sfx: 'pop',
     el: (d) => (
-      <Stage dur={d} shake={sec(1.1)}>
-        <div style={{fontFamily: EMOJI, fontSize: 210}}>🔒</div>
-        <Pop d={sec(1.1)}>
-          <Big size={112} color={RED}>
-            konto
-            <br />
-            zablokowane
-          </Big>
-        </Pop>
-        <Pop d={sec(2.4)}>
-          <div style={{marginTop: 20, fontFamily: INTER, fontWeight: 800, fontSize: 40, color: '#fff'}}>„podejrzenie oszustwa”</div>
-        </Pop>
-      </Stage>
+      <>
+        <Stage dur={d} shake={sec(1.1)}>
+          <div style={{fontFamily: EMOJI, fontSize: 150, marginBottom: 10}}>🔒</div>
+          <Shot src="watch_p3.jpg" w={740} dur={d} d={sec(0.5)} />
+          <Tag text="konto zablokowane" color={RED} d={sec(1.1)} style={{bottom: 50}} />
+        </Stage>
+        <Source />
+      </>
     ),
   },
   {
     at: 13.6,
     sfx: 'whoosh',
     el: (d) => (
-      <Stage dur={d}>
-        <Row icon="💸" text="Pieniądze: zablokowane" d={0} color={RED} right="❌" />
-        <Row icon="⌚" text="Zegarek: nie wiadomo" d={sec(1.7)} right="❓" />
-      </Stage>
+      <>
+        <Stage dur={d}>
+          <Shot src="watch_p6.jpg" w={740} dur={d} />
+          <Tag text="30 $ wstrzymane" color={RED} d={sec(0.9)} style={{bottom: 50}} />
+        </Stage>
+        <Source />
+      </>
     ),
   },
   {at: 16.7, sfx: 'ding', el: (d) => <Question q="Blokada w trakcie transakcji – w porządku?" dur={d} />},
 ];
 
 // ===== 34: ogłoszenia z AI =====
-export const AI_FRAMES = sec(20.82) + 20;
+export const AI_FRAMES = sec(16.94) + 20;
 const AIS: Scene[] = [
   {
     at: 0,
     el: (d) => (
-      <Stage dur={d}>
-        <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16}}>
-          {['👟', '👜', '🧥', '🎧', 'KOC', '⌚'].map((e, i) => (
-            <Card key={i} style={{width: 228, position: 'relative'}}>
-              <ProductPhoto emoji={e} g={i} h={240} />
-              <AiFlag d={sec(0.15 + i * 0.25)} size={26} />
-            </Card>
-          ))}
-        </div>
-        <Pop d={sec(0.9)} style={{marginTop: 34}}>
-          <Big size={96} color={YEL}>
-            dziesiątki ogłoszeń
-          </Big>
-        </Pop>
-      </Stage>
+      <>
+        <Stage dur={d}>
+          <Crop src="grid_b.jpg" w={700} h={740} dur={d} from={0} to={100} />
+          <Tag text="AI?" color={RED} d={sec(0.3)} style={{top: 90, left: 70}} />
+          <Tag text="AI?" color={RED} d={sec(0.6)} style={{top: 90, right: 70}} />
+        </Stage>
+        <Source />
+      </>
     ),
   },
   {
     at: 2.3,
     sfx: 'whoosh',
-    el: (d) => {
-      return (
+    el: (d) => (
+      <>
         <Stage dur={d}>
-          <Listing emoji="👜" g={4} title="Torebka skórzana" seller="ogłoszenie" h={500} />
+          <Crop src="grid_a.jpg" w={700} h={760} dur={d} from={0} to={90} />
           <div style={{position: 'absolute', bottom: 30, display: 'flex', gap: 24}}>
             <Stamp text="prawdziwe?" color={GRN} d={sec(1.0)} rot={-6} size={60} />
             <Stamp text="AI?" color={RED} d={sec(1.8)} rot={6} size={60} />
           </div>
         </Stage>
-      );
-    },
+        <Source />
+      </>
+    ),
   },
   {
     at: 5.4,
     sfx: 'whoosh',
     el: (d) => (
-      <Stage dur={d}>
-        <Row icon="🚩" text="Zgłoś ogłoszenie" d={0} />
-        <Row icon="🚩" text="Zgłoś ogłoszenie" d={sec(0.6)} />
-        <Row icon="🚩" text="Zgłoś ogłoszenie" d={sec(1.2)} />
-        <Pop d={sec(2.7)}>
-          <Big size={80} color={YEL} style={{marginTop: 10}}>
-            obrazy z AI
-          </Big>
-        </Pop>
-      </Stage>
+      <>
+        <Stage dur={d}>
+          <Shot src="us_text.jpg" w={740} dur={d} />
+          <Tag text="zgłoszone za AI" color={RED} d={sec(1.6)} style={{bottom: 50}} />
+        </Stage>
+        <Source text="Reddit · r/VintedUS" />
+      </>
     ),
   },
   {
-    at: 10.4,
+    at: 10.35,
     sfx: 'pop',
     el: (d) => (
-      <Stage dur={d}>
-        <Card style={{padding: '22px 28px', width: 700, marginBottom: 34}}>
-          <div style={{fontFamily: INTER, fontWeight: 700, fontSize: 28, color: '#8a8f98'}}>komentarz</div>
-          <div style={{fontFamily: INTER, fontWeight: 800, fontSize: 40, color: '#111', marginTop: 6}}>
-            „Zgłaszam nawet 15–20 takich ofert dziennie”
-          </div>
-        </Card>
-        <Pop d={sec(2.1)}>
-          <Big size={190} color={YEL}>
-            15–20
-          </Big>
-        </Pop>
-        <Pop d={sec(2.6)}>
-          <Big size={70}>dziennie</Big>
-        </Pop>
-      </Stage>
+      <>
+        <Stage dur={d}>
+          <Shot src="koc_text.jpg" w={740} dur={d} />
+          <Tag text="nowe konta · 0 opinii" color={RED} d={sec(1.6)} style={{bottom: 50}} />
+        </Stage>
+        <Source />
+      </>
     ),
   },
-  {
-    at: 14.25,
-    sfx: 'whoosh',
-    el: (d) => (
-      <Stage dur={d}>
-        <div style={{display: 'flex', gap: 18}}>
-          {[0, 1, 2].map((i) => (
-            <Pop key={i} d={sec(0.4 + i * 0.45)}>
-              <Card style={{width: 230}}>
-                <ProductPhoto emoji="👟" g={2} h={240} />
-                <div style={{padding: '10px 14px', fontFamily: INTER, fontWeight: 800, fontSize: 24, color: '#111'}}>
-                  nowe konto
-                  <div style={{color: RED, fontSize: 22}}>0 opinii</div>
-                </div>
-              </Card>
-            </Pop>
-          ))}
-        </div>
-        <Pop d={sec(1.9)} style={{marginTop: 34}}>
-          <Big size={80} color={YEL}>
-            ten sam produkt
-          </Big>
-        </Pop>
-      </Stage>
-    ),
-  },
-  {at: 17.75, sfx: 'ding', el: (d) => <Question q="Czy ta rzecz w ogóle istnieje?" dur={d} />},
+  {at: 13.9, sfx: 'ding', el: (d) => <Question q="Czy ta rzecz w ogóle istnieje?" dur={d} />},
 ];
+
 
 export const ReelKoc: React.FC = () => (
   <Reel id="32" headline="Ogłoszenia z AI na Vinted" emoji="🤖" tint="#7c4dff" scenes={KOC} total={KOC_FRAMES}
