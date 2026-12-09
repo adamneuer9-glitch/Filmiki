@@ -4,12 +4,12 @@ import {
   useCurrentFrame, useVideoConfig, Loop,
 } from 'remotion';
 
-const YEL = '#FFE600';
-const RED = '#FF3B3B';
-const GREEN = '#22C55E';
-const FONT = 'InterBlack, "Noto Color Emoji", sans-serif';
+export const YEL = '#FFE600';
+export const RED = '#FF3B3B';
+export const GREEN = '#22C55E';
+export const FONT = 'InterBlack, "Noto Color Emoji", sans-serif';
 
-const fontCss = `
+export const fontCss = `
 @font-face{font-family:InterBlack;src:url(${staticFile('Inter-Black.otf')})}
 @font-face{font-family:InterXB;src:url(${staticFile('Inter-ExtraBold.otf')})}
 `;
@@ -22,13 +22,13 @@ export type ReelProps = {
 };
 
 // stage = obszar na wizualizacje (między nagłówkiem a napisami)
-const STAGE = {top: 400, height: 700, left: 40, width: 1000};
+export const STAGE = {top: 400, height: 700, left: 40, width: 1000};
 
-const pop = (frame: number, fps: number, delay = 0, damping = 11) =>
+export const pop = (frame: number, fps: number, delay = 0, damping = 11) =>
   spring({frame: frame - delay, fps, config: {damping, stiffness: 180, mass: 0.6}});
 
 // ---------- sceny ----------
-const Photo: React.FC<{s: Scene; dur: number}> = ({s, dur}) => {
+export const Photo: React.FC<{s: Scene; dur: number}> = ({s, dur}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const w = s.w ?? 1000, h = s.h ?? 700;
@@ -78,7 +78,7 @@ const Photo: React.FC<{s: Scene; dur: number}> = ({s, dur}) => {
 const SITE_COLORS: Record<string, string> = {'o2.pl': '#1C4FD8', 'biznesinfo.pl': '#E11D48', 'boop.pl': '#7C3AED', 'moj.powiat.pl': '#059669'};
 
 // kaskada prawdziwych nagłówków z artykułów
-const News: React.FC<{s: Scene}> = ({s}) => {
+export const News: React.FC<{s: Scene}> = ({s}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const cards: {site: string; date?: string; title: string; mark?: string}[] = s.cards;
@@ -111,7 +111,7 @@ const News: React.FC<{s: Scene}> = ({s}) => {
   );
 };
 
-const PriceTag: React.FC<{text: string; color: string; scale: number; rot: number; strike?: number}> =
+export const PriceTag: React.FC<{text: string; color: string; scale: number; rot: number; strike?: number}> =
   ({text, color, scale, rot, strike = 0}) => (
   <div style={{position: 'relative', background: color, color: '#111', fontFamily: FONT, fontSize: 170,
     padding: '10px 50px', borderRadius: 30, transform: `rotate(${rot}deg) scale(${scale})`,
@@ -122,7 +122,7 @@ const PriceTag: React.FC<{text: string; color: string; scale: number; rot: numbe
   </div>
 );
 
-const Price: React.FC<{s: Scene}> = ({s}) => {
+export const Price: React.FC<{s: Scene}> = ({s}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const a = pop(f, fps, 0);
