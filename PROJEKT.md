@@ -513,3 +513,20 @@ U nas:
 - Pilot: Lalka (76 s), Zbrodnia i kara (62 s), Kamienie na szaniec (61 s): TikTok+Shorts 8, 9, 10.12 o 18:00.
 - Pozostałe sloty: montaż v3 (10:00 i 18:00 do 28.12).
 - Ocena 11–12.12: wyświetlenia i średni czas oglądania opowieści vs v3. Jeśli opowieść wygrywa, przerabiam kolejne lektury na opowieści i podmieniam sloty v3.
+
+## GłódSukcesu – odczyt 9.12 10:00: test hooków (sala 8,4 s) i muzyka
+
+| Rolka | Wyśw. | Po 1 s | Po 3 s | Do końca | Polub. | Obs. | Inne |
+|---|---|---|---|---|---|---|---|
+| 7.12 20:00 „3 zasady” (lista) | 252 | 65% | 25% | 5,2% | 12 (4,8%) | +3 | |
+| 8.12 10:00 „Nikt nie przyjdzie” (zarzut) | 249 | 71% | 26% | 11,7% | 13 (5,2%) | 0 | 4 udostępnienia |
+| 8.12 15:00 „Od jutra” (wymówka widza) | 193 | 60% | 27% | 11,5% | 15 (7,8%) | +1 | 1 komentarz |
+| 8.12 20:00 „Masz dość” (pytanie, ~14 h) | 214 | 57% | 19% | 10,9% | 8 (3,7%) | 0 | |
+
+Progi (3 s ≥ 60%, do końca ≥ 25%, polubienia ≥ 5%): żadna rolka nie przeszła 2 z 3. Hook nie rozstrzyga: różnice po 3 s to 19–27%, przy normie starszych filmów z lektorem 50–68%.
+- Co zadziałało: polubienia 4–8% (seria tekstowa 0–2%), 4 obserwujących i 4 udostępnienia z 4 filmów; „Nikt nie przyjdzie” najlepiej trzyma 1. sekundę.
+- Co nie: między 1. a 3. sekundą odpada 2/3 widzów; zasięg dalej 190–250.
+- Najbardziej prawdopodobna przyczyna: brak głosu. Wszystkie filmy z lektorem od pierwszej klatki mają po 3 s 49–68%, wszystkie bez lektora (seria tekstowa, sala) 14–30%. To korelacja, nie dowód (różni się też styl obrazu).
+- Test 2 (jedna zmiana): ten sam format sali + lektor Darek od klatki 0. Lektor wygenerowany („Jesteś zmęczony? On też. Różnica jest jedna. On nie przestał. A ty?”, 6,4 s, flow ElevenLabs s3rYho170lk52puyQOAu), montaż NIE zrobiony: polecenia montażu zablokowane przez system uprawnień w tej sesji.
+
+Muzyka własna (01–03) kontra dźwięki w stylu TikToka (04): 242 / 227 / 212 wyśw. kontra 199. Brak oznak wyciszenia (04 opublikowana, status Published). 05 i 06 nie wyszły (szkice), więc porównanie to 3 do 1 i niczego nie rozstrzyga; wszystkie cztery są w tej samej puli ok. 200.
