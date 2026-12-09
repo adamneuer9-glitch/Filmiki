@@ -15,8 +15,12 @@ import {DramaWatch, DramaKoc, DramaAi, DWATCH_FRAMES, DKOC_FRAMES, DAI_FRAMES, D
 import {ReelKoc, ReelWatch, ReelAi, KOC_FRAMES, WATCH_FRAMES, AI_FRAMES, R0912_FPS} from './r0912/AiReels';
 import {R0712B4, R0712M6, R0712Karton, B4_FRAMES, M6_FRAMES, KARTON_FRAMES, R0712_FPS} from './r0712/Hooks';
 import {GymCzas, GymPiata, GymSystem, GYM_A_DURATION, GYM_B_DURATION, GYM_C_DURATION, GYM_FPS, GymNikt, GymJutro, GymDosc, GymZasady, SHORT_EDIT_DURATION, SHORT_AUTO_DURATION} from './pro/Gym';
+import {YtLong, YTL_BAN, YTL_KASA, YTL_ZASADY, ytlDuration} from './ytlong/YtLong';
 export const Root = () => (
   <>
+    <Composition id="YtlBan" component={YtLong as any} width={1920} height={1080} fps={30} durationInFrames={ytlDuration(YTL_BAN)} defaultProps={YTL_BAN as any} />
+    <Composition id="YtlKasa" component={YtLong as any} width={1920} height={1080} fps={30} durationInFrames={ytlDuration(YTL_KASA)} defaultProps={YTL_KASA as any} />
+    <Composition id="YtlZasady" component={YtLong as any} width={1920} height={1080} fps={30} durationInFrames={ytlDuration(YTL_ZASADY)} defaultProps={YTL_ZASADY as any} />
     <Composition id="Zarobki" component={Zarobki as any} width={1920} height={1080} fps={30}
       durationInFrames={300} defaultProps={zarobkiDefaults as any}
       calculateMetadata={({props}) => ({durationInFrames: zarobkiDuration(props as any)})} />

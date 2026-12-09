@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url('../../remotion/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2') format('woff2');}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;font-family:Inter,sans-serif}
+.t{width:1280px;height:720px;position:relative;overflow:hidden;margin-bottom:20px}
+.bg{position:absolute;inset:0;background-position:center;background-size:cover;filter:saturate(1.18) contrast(1.05) brightness(1.04)}
+.kasa .bg{background-image:url('../../rolki/yt/tla/tlo_nowy_styl_kasa.png')}
+.palec .bg{background-image:url('../../rolki/yt/tla/tlo_nowy_styl_palec.png')}
+.flip .bg{transform:scaleX(-1)}
+.abs{position:absolute;white-space:nowrap}
+.pill{display:inline-block;color:#fff;font-weight:900;border-radius:36px;line-height:1;letter-spacing:-3px;box-shadow:0 14px 0 rgba(0,0,0,.22),0 26px 50px rgba(0,0,0,.28)}
+.green{background:linear-gradient(180deg,#22d66e,#0db556)}
+.red{background:linear-gradient(180deg,#ff4040,#e01414);color:#fff}
+.yellow{background:linear-gradient(180deg,#ffe23a,#ffc400);color:#111}
+.box{display:inline-block;font-weight:900;line-height:1;border-radius:14px;padding:14px 22px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.wbox{background:#fff;color:#111}
+.kbox{background:#111;color:#fff}
+.stroke{font-weight:900;color:#fff;line-height:1.04;paint-order:stroke fill;-webkit-text-stroke:12px #111;text-shadow:0 8px 0 rgba(0,0,0,.25)}
+.phone{position:absolute;width:330px;height:720px;border-radius:50px;background:#111;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.phone .scr{width:100%;height:100%;border-radius:40px;overflow:hidden;background:#fff}
+.phone img{width:100%;display:block}
+.card{position:absolute;background:#fff;border-radius:28px;box-shadow:0 20px 50px rgba(0,0,0,.35);padding:20px 30px;white-space:nowrap}
+svg.arrow{position:absolute;overflow:visible}
+.phone{width:280px;height:600px}
+.phone .scr{background:#111}
+.phone img{height:100%;object-fit:cover;object-position:top}
+</style></head><body>
+
+<!-- L1: ban, darmowy sposob -->
+<div class="t palec" id="L1"><div class="bg"></div>
+  <div class="phone" style="left:40px;top:70px;transform:rotate(-7deg)"><div class="scr"><img src="ekran_ban.png"></div></div>
+  <div class="abs box red" style="left:300px;top:60px;font-size:84px;transform:rotate(-4deg);padding:14px 28px">BAN?</div>
+  <div class="abs pill green" style="left:290px;top:236px;font-size:72px;padding:18px 24px 24px;letter-spacing:-2px;transform:rotate(-2deg)">ODBLOKOWANE</div>
+  <div class="abs box yellow" style="left:300px;top:420px;font-size:70px;transform:rotate(-2deg)">ZA DARMO</div>
+</div>
+
+<!-- L2: prawie 2800 zl zablokowane -->
+<div class="t kasa" id="L2"><div class="bg"></div>
+  <div class="phone" style="left:40px;top:70px;transform:rotate(-7deg)"><div class="scr"><img src="ekran_2800.png"></div></div>
+  <div class="abs box kbox" style="left:340px;top:64px;font-size:62px;transform:rotate(-3deg)">VINTED ZABLOKOWAŁ</div>
+  <div class="abs pill red" style="left:320px;top:200px;font-size:190px;padding:14px 40px 30px;letter-spacing:-6px">2800 zł</div>
+  <div class="abs box green" style="left:350px;top:480px;font-size:66px;transform:rotate(-2deg);color:#fff">ODZYSKAŁEM ✓</div>
+</div>
+
+<!-- L3: sprzedajesz duzo, bez bana -->
+<div class="t palec flip" id="L3"><div class="bg"></div>
+  <div class="abs box kbox" style="left:560px;top:64px;font-size:58px;transform:rotate(-3deg)">SPRZEDAJESZ DUŻO?</div>
+  <div class="abs pill yellow" style="left:580px;top:190px;font-size:250px;padding:0 44px 24px;letter-spacing:-6px">7</div>
+  <div class="abs stroke" style="left:800px;top:250px;font-size:110px">ZASAD</div>
+  <div class="abs box red" style="left:520px;top:520px;font-size:48px;transform:rotate(-2deg);padding:14px 20px">ZANIM DOSTANIESZ BANA</div>
+</div>
+</body></html>
