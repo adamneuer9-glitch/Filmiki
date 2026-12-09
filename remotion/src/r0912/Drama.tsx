@@ -111,8 +111,8 @@ const Shot: React.FC<ShotP> = ({k, focus, punchAt, z0 = 1, z1 = 1.45, shakeAt, r
     fcy = Math.max(clipBottom - VP_H / 2 + 40, VP_H / 2);
   }
   const p = punchAt === undefined ? 0 : snap(f, punchAt);
-  const drift = interpolate(f, [0, 90], [0, raw ? 0.04 : 0.015], cl);
   const raw = k.startsWith('grid') || k === 'jem';
+  const drift = interpolate(f, [0, 90], [0, raw ? 0.04 : 0.015], cl);
   const a0 = raw ? z0 : Math.min(1 + (z0 - 1) * 0.4, 1.12);
   const a1 = raw ? z1 : Math.min(1 + (z1 - 1) * 0.4, 1.12);
   const z = a0 + (a1 - a0) * p + drift;
