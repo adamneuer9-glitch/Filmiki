@@ -45,6 +45,17 @@ const Photo: React.FC<{s: Scene; dur: number}> = ({s, dur}) => {
         transform: `scale(${punch})`, boxShadow: '0 30px 80px rgba(0,0,0,.6)', border: '6px solid #fff'}}>
         <div style={{position: 'absolute', inset: 0, transform: `scale(${zoom})`, transformOrigin: s.zo ?? '50% 50%'}}>
           <Img src={staticFile(s.src)} style={{width: '100%', height: '100%', objectFit: s.fit ?? 'cover'}} />
+          {(s.hl ?? []).map((b: number[], i: number) => {
+            // podświetlenie fragmentu zrzutu: [x%, y%, w%, h%, opóźnienie w klatkach]
+            const k = pop(f, fps, b[4] ?? 8, 10);
+            const glow = 0.6 + Math.sin((f - (b[4] ?? 8)) / 4) * 0.4;
+            return (
+              <div key={i} style={{position: 'absolute', left: `${b[0]}%`, top: `${b[1]}%`, width: `${b[2]}%`, height: `${b[3]}%`,
+                border: `8px solid ${YEL}`, borderRadius: 18, opacity: Math.min(1, k),
+                transform: `scale(${interpolate(k, [0, 1], [1.6, 1])})`,
+                boxShadow: `0 0 ${30 * glow}px ${YEL}, inset 0 0 0 4px rgba(0,0,0,.35)`}} />
+            );
+          })}
           {s.sticker && (
             <div style={{position: 'absolute', left: s.sx ?? 30, top: s.sy ?? 470, padding: '14px 28px', background: YEL,
               color: '#111', fontFamily: FONT, fontSize: 58, transform: `rotate(-6deg) scale(${pop(f, fps, 6)})`,
@@ -60,6 +71,42 @@ const Photo: React.FC<{s: Scene; dur: number}> = ({s, dur}) => {
             borderRadius: 14, transform: `rotate(-3deg) scale(${pop(f, fps, 4)})`}}>{s.tag}</div>
         </div>
       )}
+    </AbsoluteFill>
+  );
+};
+
+const SITE_COLORS: Record<string, string> = {'o2.pl': '#1C4FD8', 'biznesinfo.pl': '#E11D48', 'boop.pl': '#7C3AED', 'moj.powiat.pl': '#059669'};
+
+// kaskada prawdziwych nagłówków z artykułów
+const News: React.FC<{s: Scene}> = ({s}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const cards: {site: string; date?: string; title: string; mark?: string}[] = s.cards;
+  const step = s.step ?? 14;
+  return (
+    <AbsoluteFill>
+      {cards.map((c, i) => {
+        const k = pop(f, fps, i * step, 13);
+        const y = interpolate(k, [0, 1], [900, 0]);
+        const rot = [-1.5, 1.2, -1, 1.4][i % 4];
+        const top = STAGE.top - 45 + i * 186;
+        const parts = c.mark ? c.title.split(c.mark) : [c.title];
+        return (
+          <div key={i} style={{position: 'absolute', left: 50, right: 50, top, transform: `translateY(${y}px) rotate(${rot}deg)`,
+            background: '#fff', borderRadius: 24, padding: '16px 26px 20px', boxShadow: '0 24px 60px rgba(0,0,0,.55)'}}>
+            <div style={{display: 'flex', alignItems: 'center', gap: 14, marginBottom: 10}}>
+              <div style={{background: SITE_COLORS[c.site] ?? '#111', color: '#fff', fontFamily: FONT, fontSize: 28,
+                padding: '4px 14px', borderRadius: 8}}>{c.site}</div>
+              {c.date && <div style={{fontFamily: 'InterXB', fontSize: 26, color: '#666'}}>{c.date}</div>}
+            </div>
+            <div style={{fontFamily: FONT, fontSize: 37, lineHeight: 1.12, color: '#111', letterSpacing: -0.5}}>
+              {parts.length > 1
+                ? <>{parts[0]}<span style={{background: YEL, padding: '0 6px'}}>{c.mark}</span>{parts[1]}</>
+                : c.title}
+            </div>
+          </div>
+        );
+      })}
     </AbsoluteFill>
   );
 };
@@ -272,7 +319,7 @@ export const Reel: React.FC<ReelProps> = ({voice, words, scenes, sfx, head, dura
       <div style={{position: 'absolute', inset: 0, transform: `translate(${shake}px, ${shake / 2}px)`}}>
         {scenes.map((s, i) => {
           const end = scenes[i + 1]?.f ?? durationInFrames;
-          const C = {photo: Photo, price: Price, emoji: Emoji, listing: Listing, poll: Poll, versus: Versus}[s.t] as any;
+          const C = {photo: Photo, price: Price, emoji: Emoji, listing: Listing, poll: Poll, versus: Versus, news: News}[s.t] as any;
           return (
             <Sequence key={i} from={s.f} durationInFrames={end - s.f} layout="none">
               <C s={s} dur={end - s.f} />
