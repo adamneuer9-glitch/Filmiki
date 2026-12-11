@@ -530,3 +530,10 @@ Progi (3 s ≥ 60%, do końca ≥ 25%, polubienia ≥ 5%): żadna rolka nie prze
 - Test 2 (jedna zmiana): ten sam format sali + lektor Darek od klatki 0. Lektor wygenerowany („Jesteś zmęczony? On też. Różnica jest jedna. On nie przestał. A ty?”, 6,4 s, flow ElevenLabs s3rYho170lk52puyQOAu), montaż NIE zrobiony: polecenia montażu zablokowane przez system uprawnień w tej sesji.
 
 Muzyka własna (01–03) kontra dźwięki w stylu TikToka (04): 242 / 227 / 212 wyśw. kontra 199. Brak oznak wyciszenia (04 opublikowana, status Published). 05 i 06 nie wyszły (szkice), więc porównanie to 3 do 1 i niczego nie rozstrzyga; wszystkie cztery są w tej samej puli ok. 200.
+
+## Vintage Room (11.12): zmiana tematu konta i rolki-zrzuty
+
+Właściciel przerabia konto na sklep vintageroom.pl (używane ubrania markowe, 1 sztuka). Wzorzec stylu: @vintageszafa.pl (nieruchomy zrzut czatu / uwagi z dziennika / DM, żart zahacza o sklep, 10–15 s, dźwięk z TikToka).
+- Generator: `tools/vr_memy.py` → `rolki/vintageroom/` (wiadomości wskakują po kolei, puenta na końcu, tekst w strefie x 110–860, y 250–1450, podpis vintageroom.pl, muzyka własna lofi).
+- Gotowe: VR1_mama (10,3 s), VR2_babcia (15,4 s), VR3_uwaga (14,8 s), VR4_rozmiar (13,6 s), VR5_tata (11,6 s). Żarty własne, bez kopiowania tekstów wzorca, bez zmyślonych cen i opinii.
+- Niezaplanowane: czeka na decyzję, czy stare konto, czy nowe (Metricool 8412651 jest podpięty do starego).
