@@ -11,10 +11,16 @@ import {Noc2347, NOC_DURATION, NOC_FPS} from './pro/Noc2347';
 import {Dni49, DNI_DURATION, DNI_FPS} from './pro/Dni49';
 import {Dzien1, DZ_DURATION, DZ_FPS} from './pro/Dzien1';
 import {Doba24, DOBA_DURATION, Piata, PIATA_DURATION, SystemReel, SYSTEM_DURATION, TT_FPS} from './pro/TikTokSounds';
+import {DramaWatch, DramaKoc, DramaAi, DWATCH_FRAMES, DKOC_FRAMES, DAI_FRAMES, DR_FPS} from './r0912/Drama';
+import {ReelKoc, ReelWatch, ReelAi, KOC_FRAMES, WATCH_FRAMES, AI_FRAMES, R0912_FPS} from './r0912/AiReels';
 import {R0712B4, R0712M6, R0712Karton, B4_FRAMES, M6_FRAMES, KARTON_FRAMES, R0712_FPS} from './r0712/Hooks';
 import {GymCzas, GymPiata, GymSystem, GYM_A_DURATION, GYM_B_DURATION, GYM_C_DURATION, GYM_FPS, GymNikt, GymJutro, GymDosc, GymZasady, SHORT_EDIT_DURATION, SHORT_AUTO_DURATION} from './pro/Gym';
+import {YtLong, YTL_BAN, YTL_KASA, YTL_ZASADY, ytlDuration} from './ytlong/YtLong';
 export const Root = () => (
   <>
+    <Composition id="YtlBan" component={YtLong as any} width={1920} height={1080} fps={30} durationInFrames={ytlDuration(YTL_BAN)} defaultProps={YTL_BAN as any} />
+    <Composition id="YtlKasa" component={YtLong as any} width={1920} height={1080} fps={30} durationInFrames={ytlDuration(YTL_KASA)} defaultProps={YTL_KASA as any} />
+    <Composition id="YtlZasady" component={YtLong as any} width={1920} height={1080} fps={30} durationInFrames={ytlDuration(YTL_ZASADY)} defaultProps={YTL_ZASADY as any} />
     <Composition id="Zarobki" component={Zarobki as any} width={1920} height={1080} fps={30}
       durationInFrames={300} defaultProps={zarobkiDefaults as any}
       calculateMetadata={({props}) => ({durationInFrames: zarobkiDuration(props as any)})} />
@@ -48,6 +54,12 @@ export const Root = () => (
     <Composition id="GymCzas" component={GymCzas} width={1080} height={1920} fps={GYM_FPS} durationInFrames={GYM_A_DURATION} />
     <Composition id="GymPiata" component={GymPiata} width={1080} height={1920} fps={GYM_FPS} durationInFrames={GYM_B_DURATION} />
     <Composition id="GymSystem" component={GymSystem} width={1080} height={1920} fps={GYM_FPS} durationInFrames={GYM_C_DURATION} />
+    <Composition id="DramaWatch" component={DramaWatch} width={1080} height={1920} fps={DR_FPS} durationInFrames={DWATCH_FRAMES} />
+    <Composition id="DramaKoc" component={DramaKoc} width={1080} height={1920} fps={DR_FPS} durationInFrames={DKOC_FRAMES} />
+    <Composition id="DramaAi" component={DramaAi} width={1080} height={1920} fps={DR_FPS} durationInFrames={DAI_FRAMES} />
+    <Composition id="R0912Koc" component={ReelKoc} width={1080} height={1920} fps={R0912_FPS} durationInFrames={KOC_FRAMES} />
+    <Composition id="R0912Watch" component={ReelWatch} width={1080} height={1920} fps={R0912_FPS} durationInFrames={WATCH_FRAMES} />
+    <Composition id="R0912Ai" component={ReelAi} width={1080} height={1920} fps={R0912_FPS} durationInFrames={AI_FRAMES} />
     <Composition id="R0712B4" component={R0712B4} width={1080} height={1920} fps={R0712_FPS} durationInFrames={B4_FRAMES} />
     <Composition id="R0712M6" component={R0712M6} width={1080} height={1920} fps={R0712_FPS} durationInFrames={M6_FRAMES} />
     <Composition id="R0712Karton" component={R0712Karton} width={1080} height={1920} fps={R0712_FPS} durationInFrames={KARTON_FRAMES} />
