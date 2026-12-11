@@ -1,4 +1,5 @@
 import {Composition} from 'remotion';
+import {R1112Ban, R1112_FPS, R1112_FRAMES} from './R1112Ban';
 import {Explainer, explainerSchemaDefaults, calcDuration} from './Explainer';
 import {Reel, reelDefaults, reelDuration} from './Reel';
 import {VT3D, vt3dDefaults, vt3dDuration} from './VT3D';
@@ -60,6 +61,7 @@ export const Root = () => (
     <Composition id="R0912Koc" component={ReelKoc} width={1080} height={1920} fps={R0912_FPS} durationInFrames={KOC_FRAMES} />
     <Composition id="R0912Watch" component={ReelWatch} width={1080} height={1920} fps={R0912_FPS} durationInFrames={WATCH_FRAMES} />
     <Composition id="R0912Ai" component={ReelAi} width={1080} height={1920} fps={R0912_FPS} durationInFrames={AI_FRAMES} />
+    <Composition id="R1112Ban" component={R1112Ban} width={1080} height={1920} fps={R1112_FPS} durationInFrames={R1112_FRAMES} />
     <Composition id="R0712B4" component={R0712B4} width={1080} height={1920} fps={R0712_FPS} durationInFrames={B4_FRAMES} />
     <Composition id="R0712M6" component={R0712M6} width={1080} height={1920} fps={R0712_FPS} durationInFrames={M6_FRAMES} />
     <Composition id="R0712Karton" component={R0712Karton} width={1080} height={1920} fps={R0712_FPS} durationInFrames={KARTON_FRAMES} />
