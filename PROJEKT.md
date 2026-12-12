@@ -555,3 +555,10 @@ Profilu nie dało się otworzyć (tiktok.com zablokowany w tej sesji), więc bez
 Uwaga właściciela: poprzednie żarty „mało śmieszne”, muzyka z pliku ma zniknąć (dźwięk dodaje sam w TikToku). Od teraz wszystkie rolki Vintage Room renderować BEZ muzyki i efektów (cicha ścieżka).
 Trend grudnia 2026: przesłyszenie w piosence „Dom” Ewy Makówki („I chodź do Rossmann, to czuję, jak lata mi jajo”), „napiszę do premiera”; do tego święta (choinka, ciocia przy stole, prezenty). Żarty grają frazą z trendu, nie obrażają artystki.
 - VR11_jajo (DM), VR12_choinka (mama), VR13_uwaga_jajo (dziennik, muzyka/jasełka), VR14_wycieraczka (DM, prezent), VR15_ciocia (czat), VR16_inwestycja (czat z AI).
+
+### LekturyWminute: upomnienie TikToka i powrót do formatu v2 (12.12)
+- 12.12 TikTok **usunął** rolkę v3 „Makbet – zakończenie” (10:00) z powodem „nieoryginalne treści i prawa własności intelektualnej” (wykryte automatycznie) = **pierwsze upomnienie**, kolejne naruszenie = ostrzeżenie. Rolka v3 „Makbet – motywy” (11.12 18:00) dostała „nie kwalifikuje się do polecania” (7 wyśw.). Do 10.12 rolki robiły 700–900 wyśw.; opowieści (8.12) 715–735, czyli bez przewagi.
+- Przyczyna nieznana (TikTok jej nie podaje). Podejrzenia: `#shorts` w opisie TikToka + ten sam plik na YT w tej samej minucie; masowo powtarzalny szablon v3.
+- **Decyzja właściciela (12.12): wracamy do starego formatu „prezentacji” v2** (`rolki/lektury/v2/LEK_*.mp4`, `tools/lektury_d.py ... v2`), **nie** v3 (LekturaV3) i **nie** opowieści „jak Olek”. W opisach TikToka **bez `#shorts`**.
+- 12.12: Mały Książę v2 ×3 na TT+YT (16:36, 19:30, 22:00). Kolejka TT+YT 13–27.12 przestawiona na v2 (Kordian, Dżuma, Kamienie, Chłopi, Romeo i Julia, Ferdydurke, Balladyna, Tango, Quo vadis, Jądro ciemności), 2 dziennie 10:00/18:00; 28.12 oba sloty = wersje robocze (v3, do podmiany). Pliki v2 z sha `2b6667e`.
+- Właściciel ma złożyć odwołanie od upomnienia w aplikacji TikTok.
