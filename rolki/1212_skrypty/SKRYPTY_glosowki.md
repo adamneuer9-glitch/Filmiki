@@ -1,48 +1,51 @@
-# Skrypty do głosówek – 12.12
+# Skrypty do głosówek – wersja 2 (12.12)
 
-Zasada: 1. zdanie = kwota albo szok. 15–25 s. Na ekranie zawsze to, o czym mówisz. Na końcu jedno pytanie.
-[UZUPEŁNIJ] = powiedz prawdę albo wytnij zdanie.
+Budowa każdej: HOOK z konfliktem (1 zdanie) → "i wtedy…" → zwrot → pytanie, na które każdy ma zdanie.
+Mów wolniej po hooku, zrób pauzę przed zwrotem. [..] = Twoja prawda.
 
-## 1. Gucci za 49 zł
-- "Kurtka Gucci. 49 złotych." → zrzut zamówienia 49,19 zł
-- "Nikt jej nie kupił, bo ogłoszenie było po czesku." → ogłoszenie
-- "Wpisuję nazwy marek w obcych językach i sortuję od najnowszych." → wyszukiwarka
-- "Taka sama na polskim Vinted stoi po [UZUPEŁNIJ] zł."
-- "Chcesz listę słów, które wpisuję? Napisz GUCCI."
+## 1. Gucci za 49 zł – podróbka?
+Hook A: "Kupiłem Gucci za 49 złotych. I od razu wiedziałem, że coś jest nie tak."
+Hook B: "Za 49 złotych nikt nie sprzedaje oryginału. Prawda?"
+> Kurtka Gucci. 49 złotych. Mówię sobie: podróbka, na sto procent.
+> Ale zamawiam. Bo co mi szkodzi.
+> Paczka przychodzi. Otwieram. Sprawdzam metkę, szwy, [..].
+> I…  [..: oryginał / podróbka – co dokładnie zobaczyłeś].
+> Kupiłbyś markową rzecz za 49 zł, czy od razu przewijasz?
 
-## 2. Zgadnij, co sprzedałem za 780 zł
-- "Jedna rzecz. 780 złotych." → zrzut sprzedaży (nazwa zakryta)
-- "Kupiłem ją za [UZUPEŁNIJ] zł."
-- "Większość ludzi przewija takie ogłoszenia, bo [UZUPEŁNIJ: złe zdjęcia / zła nazwa]."
-- "Zgadnij, co to było. Odpowiedź w następnej rolce."
+## 2. Ktoś zapłacił mi 780 zł. Zgadnij za co
+Hook: "Ktoś zapłacił mi 780 złotych za jedną rzecz z Vinted. Zgadniesz, co to było?"
+> Dam ci trzy podpowiedzi.
+> Jeden: [..]. Dwa: [..]. Trzy: kupiłem to za [..] zł.
+> Nie mówię, co to. Kto pierwszy zgadnie w komentarzu – odpiszę mu.
+(odpowiedź w następnej rolce = druga rolka gotowa)
 
-## 3. Missoni za 4,53 zł
-- "4 złote 53 grosze. Za Missoni." → zamówienie
-- "Sprzedawca nie wiedział, co ma." [UZUPEŁNIJ: jak było opisane]
-- "Wartość takiej rzeczy: [UZUPEŁNIJ] zł."
-- "Najtańsza markowa rzecz, jaką kupiłeś? Pochwal się."
+## 3. Zdjęcie przerobione przez AI
+Hook: "Kupujący wysłał mi zdjęcie spalonej rzeczy. Tylko że ja wysłałem ją całą."
+> Wyobraź sobie. Wysyłasz rzecz w idealnym stanie.
+> Dwa dni później kupujący pisze: przyszła zniszczona. I wysyła zdjęcie. Czarne, spalone.
+> Panika. Zwrot. Kasa przepada.
+> I wtedy ktoś patrzy na to zdjęcie z bliska… i mówi: to zrobiła sztuczna inteligencja.
+> Takie sprawy już opisują media. [artykuł na ekranie]
+> Komu uwierzy Vinted: tobie czy zdjęciu? Pisz.
 
-## 4. Zdjęcie od kupującego zrobiło AI
-- "Kupujący wysłał zdjęcie spalonej rzeczy. Tylko że to zdjęcie przerobiła sztuczna inteligencja." → artykuł benchmark.pl
-- "Chciał zwrot pieniędzy i zatrzymać rzecz."
-- "Dlatego przed wysyłką robię zdjęcie rzeczy w paczce i nagrywam pakowanie."
-- "Jak dostaniesz takie zdjęcie – poproś o drugie, z innej strony, z metką."
-- "Spotkało Cię to? Napisz."
+## 4. Bez konsoli i bez pieniędzy
+Hook: "Sprzedał konsolę na Vinted. Dziś nie ma ani konsoli, ani pieniędzy."
+> Wystawił, sprzedał, wysłał. Wszystko normalnie.
+> Kupujący odbiera paczkę… i zgłasza problem.
+> Vinted rozpatruje sprawę. I przyznaje rację kupującemu.
+> Pieniądze wracają do niego. Konsola też zostaje u niego.
+> Wysłałbyś jeszcze coś drogiego przez Vinted? Tak czy nie?
 
-## 5. Bez konsoli i bez pieniędzy
-- "Sprzedał konsolę na Vinted. Nie ma ani konsoli, ani pieniędzy." → artykuł antyweb
-- "Kupujący znalazł lukę w systemie: [UZUPEŁNIJ po przeczytaniu artykułu]."
-- "Vinted przyznał rację kupującemu."
-- "Droga rzecz = nagraj pakowanie i nadanie. Zawsze."
-- "Myślisz, że Vinted chroni sprzedających? Tak / nie."
+## 5. Prawie 5 tysięcy w portfelu
+Hook: "Mam prawie 5 tysięcy złotych w portfelu Vinted. Rodzina myśli, że jestem bogaty."
+> 4 995 złotych. Tak to wygląda. [portfel]
+> Tylko że nikt nie widzi drugiej strony.
+> Na towar wydałem [..]. Paczki, kartony: [..].
+> Na czysto zostaje mi [..].
+> Ile myślałeś, że naprawdę zarabia się na Vinted? Strzelaj.
 
-## 6. Zamówił zegarek, dostał grę
-- "Zamówił zegarek. W paczce była gra na PlayStation." → artykuł bezprawnik
-- "[UZUPEŁNIJ: jak się skończyło – po przeczytaniu artykułu]."
-- "Najdziwniejsza rzecz, jaką dostałeś zamiast zamówienia?"
-
-## 7. 4 995 zł w portfelu – ale to nie zarobek
-- "4 995 złotych w portfelu Vinted." → zrzut portfela
-- "I nie, to nie jest mój zysk."
-- "Towar kosztował [UZUPEŁNIJ] zł. Zostaje mi [UZUPEŁNIJ] zł."
-- "Ile myślałeś, że zarabia się na Vinted?"
+## 6. Zamówił zegarek, w paczce gra
+Hook: "Zapłacił za zegarek. Otwiera paczkę. W środku… gra na PlayStation."
+> Nie żart. Opisały to media. [artykuł]
+> [..: jak się skończyło – przeczytaj artykuł]
+> Co ty byś zrobił na jego miejscu?
