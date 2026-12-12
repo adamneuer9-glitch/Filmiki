@@ -836,3 +836,120 @@ export const NewsUokik: React.FC = () => (
     ]}
   />
 );
+
+// ===== VintedTips (12.12): podróbki, weryfikacja, nowe bez metki =====
+const BP = 'bezprawnik.pl';
+const BW = 'benchmark.pl';
+const OP: React.FC<{children?: React.ReactNode}> = ({children}) => (
+  <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 38%, #3a0d0d, #000 72%)'}}>
+    <Src full="z doświadczenia · moja opinia" bg="#333" />
+    {children}
+  </AbsoluteFill>
+);
+
+export const V23_FRAMES = sec(20.41) + 10;
+export const VtPodrobka: React.FC = () => (
+  <Edit
+    id="23"
+    total={V23_FRAMES}
+    hot={['5', 'lat', 'więzienia.', 'pół', 'pięciu', 'lat.', 'nie', 'przestępstwem,', 'zwykłych', 'osób,', 'PODRÓBKA,']}
+    flashes={[[2.1, RED], [7.26, RED]]}
+    cuts={[
+      {at: 0, el: (<><Shot k="bp_t" punchAt={r(2.1, 0)} z0={1.0} z1={1.35} shakeAt={r(2.1, 0)} /><Src full={BP} bg={NEWS_BG} /><Slam text="5 LAT WIĘZIENIA" at={r(2.1, 0)} y={1030} size={110} color={RED} box /></>)},
+      {at: 3.0, el: (<><Shot k="bp2" punchAt={r(6.82, 3.0)} z0={1.0} z1={1.5} shakeAt={r(7.26, 3.0)} /><Src full={BP + ' · art. 305 PWP'} bg={NEWS_BG} /><Slam text="6 MIES. – 5 LAT" at={r(7.44, 3.0)} y={1030} size={100} color={RED} box /></>)},
+      {at: 8.9, el: (<><Shot k="bp4" punchAt={r(9.82, 8.9)} z0={1.0} z1={1.5} /><Src full={BP} bg={NEWS_BG} /><Slam text="KUPNO ✅  SPRZEDAŻ ❌" at={r(10.76, 8.9)} y={1030} size={88} color="#111" box /></>)},
+      {at: 11.5, el: (<><Shot k="bp3" punchAt={r(12.3, 11.5)} z0={1.0} z1={1.5} shakeAt={r(12.3, 11.5)} /><Src full={BP} bg={NEWS_BG} /><Slam text="TEŻ ZWYKŁE OSOBY" at={r(12.72, 11.5)} y={1030} size={96} color={RED} box /></>)},
+      {at: 13.95, el: <ListCard base={13.95} title="Nie masz pewności?" items={[[14.04, '🤔 nie wiesz, czy oryginał'], [16.02, '❌ nie pisz „oryginał”'], [16.6, '✍️ opisz tylko to, co wiesz']]} />},
+      {at: 17.7, el: <Cta word="PODRÓBKA" />},
+    ]}
+    fx={[
+      {at: 0.02, s: 'whoosh'},
+      {at: 2.1, s: 'boom', v: 0.7},
+      {at: 2.98, s: 'whoosh'},
+      {at: 7.26, s: 'boom', v: 0.55},
+      {at: 8.88, s: 'whoosh'},
+      {at: 10.76, s: 'hit'},
+      {at: 11.48, s: 'whoosh'},
+      {at: 12.3, s: 'hit'},
+      {at: 13.93, s: 'whoosh'},
+      {at: 16.02, s: 'hit'},
+      {at: 17.7, s: 'boom', v: 0.45},
+    ]}
+  />
+);
+
+export const V24_FRAMES = sec(38.81) + 10;
+export const VtWeryfikacja: React.FC = () => (
+  <Edit
+    id="24"
+    total={V24_FRAMES}
+    hot={['45', '450', 'kupujcie', 'tego.', 'totalnie', 'tysięcy,', 'seryjnych', 'Gucci.', 'podróbki,', 'oryginalne,', 'polecam']}
+    flashes={[[0.58, YEL], [14.84, RED], [32.96, RED]]}
+    cuts={[
+      {at: 0, el: (<><Shot k="bw1" punchAt={r(0.58, 0)} z0={1.0} z1={1.6} shakeAt={r(0.58, 0)} /><Src full={BW} bg={NEWS_BG} /><Slam text="45 ZŁ" at={r(0.58, 0)} y={1010} size={130} color={YEL} /><Slam text="ORYGINAŁ CZY PODRÓBKA?" at={r(3.3, 0)} y={860} size={70} color="#111" box rot={3} /></>)},
+      {at: 5.2, el: (<><Shot k="bw2" punchAt={r(6.62, 5.2)} z0={1.0} z1={1.55} /><Src full={BW} bg={NEWS_BG} /><Slam text="OD 450 ZŁ" at={r(6.88, 5.2)} y={1020} size={120} color={YEL} /></>)},
+      {at: 7.8, el: <ListCard base={7.8} title="Co sprawdzają" items={[[7.94, '👕 ubrania'], [8.42, '👟 buty'], [8.78, '👜 torebki'], [9.16, '💍 biżuteria i ⌚ zegarki']]} />},
+      {at: 10.4, el: (<><Shot k="bw3" punchAt={r(10.64, 10.4)} z0={1.0} z1={1.5} /><Src full={BW} bg={NEWS_BG} /></>)},
+      {at: 11.8, el: <ListCard base={11.8} title="Jak to działa" items={[[11.86, '📦 sprzedawca wysyła'], [12.82, '🔍 weryfikacja'], [14.02, '🏠 dopiero do ciebie']]} />},
+      {at: 14.84, el: <Black text="ALE..." />},
+      {at: 15.3, el: (<OP><Slam text="NIE KUPUJCIE TEGO" at={r(15.4, 15.3)} y={560} size={110} color={RED} box /><Slam text="KTO SPRAWDZA? 🤷" at={r(17.24, 15.3)} y={820} size={90} color={YEL} rot={3} /></OP>)},
+      {at: 19.38, el: (<OP><Slam text="KILKA TYSIĘCY ZŁ" at={r(23.3, 19.38)} y={480} size={110} color={YEL} /><Slam text="BEZ KODÓW SERYJNYCH" at={r(26.1, 19.38)} y={700} size={90} color={RED} box rot={2} /></OP>)},
+      {at: 27.3, el: (<OP><Slam text="LOUIS VUITTON" at={r(28.12, 27.3)} y={460} size={110} color="#fff" rot={-3} /><Slam text="GUCCI" at={r(28.82, 27.3)} y={620} size={130} color="#fff" rot={3} /><Slam text="SŁABE PODRÓBKI" at={r(30.06, 27.3)} y={830} size={100} color={RED} box /></OP>)},
+      {at: 32.44, el: (<OP><Slam text="EKSPERT VINTED:" at={r(32.54, 32.44)} y={440} size={90} color="#fff" /><Slam text="ORYGINAŁ ✅" at={r(33.72, 32.44)} y={600} size={120} color="#22c55e" box /><Slam text="A TO PODRÓBKA ❌" at={r(35.3, 32.44)} y={840} size={100} color={RED} box rot={3} /></OP>)},
+      {at: 36.3, el: (<OP><Slam text="NIE POLECAM" at={r(37.02, 36.3)} y={600} size={140} color={RED} box /></OP>)},
+    ]}
+    fx={[
+      {at: 0.02, s: 'whoosh'},
+      {at: 0.58, s: 'boom', v: 0.6},
+      {at: 3.3, s: 'hit'},
+      {at: 5.18, s: 'whoosh'},
+      {at: 6.88, s: 'hit'},
+      {at: 7.78, s: 'whoosh'},
+      {at: 10.38, s: 'whoosh'},
+      {at: 11.78, s: 'whoosh'},
+      {at: 14.84, s: 'boom', v: 0.6},
+      {at: 17.24, s: 'hit'},
+      {at: 23.3, s: 'hit'},
+      {at: 26.1, s: 'glitch'},
+      {at: 28.12, s: 'hit'},
+      {at: 30.06, s: 'boom', v: 0.45},
+      {at: 33.72, s: 'msg'},
+      {at: 35.3, s: 'boom', v: 0.6},
+      {at: 37.02, s: 'boom', v: 0.5},
+    ]}
+  />
+);
+
+export const V25_FRAMES = sec(20.61) + 10;
+export const VtMetka: React.FC = () => (
+  <Edit
+    id="25"
+    total={V25_FRAMES}
+    hot={['nowe', 'metki,', 'lumpeksu.', 'lumpeksach,', 'nowe.', 'oszustwo.', 'nic', 'niezgodną', 'Vinted.']}
+    flashes={[[9.72, RED]]}
+    cuts={[
+      {at: 0, el: (<><Shot k="bo_t" punchAt={r(1.36, 0)} z0={1.0} z1={1.35} /><Src full={BP} bg={NEWS_BG} /><Slam text="„NOWE BEZ METKI”?" at={r(1.36, 0)} y={1030} size={96} color={YEL} /></>)},
+      {at: 2.95, el: (<><Shot k="bo1" punchAt={r(4.4, 2.95)} z0={1.0} z1={1.45} /><Src full={BP} bg={NEWS_BG} /><Slam text="Z LUMPEKSU" at={r(4.46, 2.95)} y={1030} size={110} color={RED} box /></>)},
+      {at: 6.6, el: (<><Shot k="bo1" punchAt={r(7.14, 6.6)} z0={1.25} z1={1.6} /><Src full={BP} bg={NEWS_BG} /><Slam text="→ JAKO NOWE" at={r(8.64, 6.6)} y={1030} size={110} color={YEL} /></>)},
+      {at: 9.25, el: (<><Shot k="bo2" punchAt={r(9.72, 9.25)} z0={1.0} z1={1.6} shakeAt={r(9.72, 9.25)} /><Src full={BP} bg={NEWS_BG} /><Slam text="OSZUSTWO" at={r(9.72, 9.25)} y={1030} size={120} color={RED} box /></>)},
+      {at: 10.3, el: (<><Shot k="bo3" punchAt={r(12.6, 10.3)} z0={1.0} z1={1.45} /><Src full={BP} bg={NEWS_BG} /><Slam text="VINTED: CISZA 🙉" at={r(12.92, 10.3)} y={1030} size={100} color="#111" box /></>)},
+      {at: 13.75, el: <ListCard base={13.75} title="Co robić" items={[[14.32, '📦 dostajesz taką rzecz'], [15.18, '🚩 zgłoś: niezgodna z opisem'], [16.88, '⏳ zanim klikniesz „OK”']]} />},
+      {at: 18.3, el: <Cta word="VINTED" />},
+    ]}
+    fx={[
+      {at: 0.02, s: 'whoosh'},
+      {at: 1.36, s: 'hit'},
+      {at: 2.93, s: 'whoosh'},
+      {at: 4.46, s: 'boom', v: 0.5},
+      {at: 6.58, s: 'whoosh'},
+      {at: 8.64, s: 'hit'},
+      {at: 9.23, s: 'whoosh'},
+      {at: 9.72, s: 'boom', v: 0.7},
+      {at: 10.28, s: 'whoosh'},
+      {at: 12.92, s: 'glitch'},
+      {at: 13.73, s: 'whoosh'},
+      {at: 15.18, s: 'hit'},
+      {at: 18.3, s: 'boom', v: 0.45},
+    ]}
+  />
+);
