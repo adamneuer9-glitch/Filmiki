@@ -1,0 +1,41 @@
+ZBIERACZ MEMÓW Z POSTACIAMI – instrukcja (Windows)
+
+Co robi: z linków, które wpiszesz, sam pobiera i tnie klipy (+0,5 s zapasu, max 12 s),
+robi zrzut klatki, pisze LISTA.md i pakuje do memy_postacie.zip
+(jeśli całość ma ponad 100 MB, robi kilka paczek: _1, _2...).
+Wynik: Pulpit\Filmy\memy_postacie\  oraz  Pulpit\Filmy\memy_postacie.zip
+Niczego nie publikuje.
+
+KROKI
+1. Rozpakuj ten zip gdziekolwiek (np. na Pulpit).
+2. Potrzebny Python (masz go od bota). Jeśli nie: python.org, przy instalacji zaznacz
+   „Add python.exe to PATH”.
+3. Szukaj klipów w TikToku / YouTube / Instagramie (hasła niżej). Gdy znajdziesz dobrą
+   wypowiedź, zanotuj: link, sekundę początku i końca.
+   Najlepiej oryginał z YouTube (bez wypalonego napisu).
+4. Otwórz lista.txt w Notatniku i dopisz klip w jednej linii:
+   link | od | do | postać | krótki opis | dokładne słowa | napis w źródle | propozycja napisu
+   Przykład:
+   https://youtu.be/XXXX | 12:04 | 12:09 | Załęcki | gangster | Jestem gangsterem po prostu | brak | Vinted: skąd masz 150 sprzedaży i zero firmy? / Ja:
+   Zapisz plik (Ctrl+S).
+5. Kliknij dwa razy ZBIERZ.bat. Przy pierwszym razie dociągnie narzędzia (1–2 min).
+6. Na końcu okno pokaże: ile klipów, gdzie folder i zip.
+7. Wyślij zip (albo mp4 + LISTA.md) do czatu w chmurze. Tam zrobię rolki.
+
+GDY TIKTOK / INSTAGRAM NIE CHCE POBRAĆ
+- Otwórz ZBIERZ.bat w Notatniku, w linii „set PRZEGLADARKA=” dopisz przeglądarkę,
+  w której jesteś zalogowany: firefox albo edge (chrome bywa zablokowany, gdy jest otwarty
+  – wtedy zamknij Chrome przed uruchomieniem).
+- Albo poszukaj tego samego fragmentu na YouTube.
+
+HASŁA DO SZUKANIA
+TikTok: pov podcast, mareczek, załęcki, fame mma konferencja, prime mma, kanał sportowy
+podcast, żurnalista, patostreamer, memy podcast (+ konta wrzucające urywki z „pov:”).
+YouTube: konferencje Fame MMA / Prime MMA, Żurnalista, Kanał Sportowy, Bandura, Shorts.
+
+CZEGO SZUKAĆ (3–10 s, jedna osoba, wyraźna twarz i dźwięk)
+wymówki, przechwałki, oburzenie, „nie wiem, o co chodzi”, śmiech, zaprzeczanie,
+groźby w żartach, absurdalne tłumaczenia.
+Pasujące sytuacje: ban, paczka szła 3 tygodnie, wstrzymane środki, kupujący zgłosił problem,
+„ostatnia cena?”, oferta za 10% ceny, 150 sprzedaży bez firmy.
+ODRZUCAJ: przemoc, rasizm, wyśmiewanie niepełnosprawności, treści seksualne, nieletnich.

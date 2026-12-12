@@ -1,0 +1,7 @@
+# WPISZ TU KLIPY – jeden klip = jedna linia. Pola oddziel kreską |
+# link | od | do | postać | krótki opis | dokładne słowa | wypalony napis (brak/góra/środek/dół) | propozycje napisu o Vinted
+#
+# Czas: 1:23 albo 1:23.5 albo 83 (sekundy). Skrypt sam doda 0,5 s zapasu z każdej strony i utnie do max 12 s.
+# Linie zaczynające się od # są pomijane. Przykład (usuń # na początku, żeby użyć):
+# https://www.youtube.com/watch?v=XXXXXXXXXXX | 12:04 | 12:09 | Zalecki | jestem gangsterem | Jestem gangsterem po prostu… Kim jesteś? Gangsterem. | brak | Vinted: skąd masz 150 sprzedaży i zero firmy? / Ja:
+#
