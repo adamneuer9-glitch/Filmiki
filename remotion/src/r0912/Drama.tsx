@@ -992,14 +992,14 @@ const ReplyHook: React.FC<{punch: number}> = ({punch}) => {
   const sh = useShake(punch);
   const p = snap(f, punch);
   const z = 1 + 0.06 * p + interpolate(f, [0, 90], [0, 0.03], cl);
-  const h = (M.bs.h * 940) / M.bs.w;
+  const h = (M.bl.h * 940) / M.bl.w;
   return (
     <AbsoluteFill style={{background: '#0d0d0d', overflow: 'hidden'}}>
-      <Img src={staticFile(srcOf('bs'))} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(40px) brightness(.35) saturate(1.3)', transform: 'scale(1.3)'}} />
-      <div style={{position: 'absolute', left: 70 + sh.x, top: 600 + sh.y, width: 940, height: h, borderRadius: 18, overflow: 'hidden', boxShadow: '0 30px 80px rgba(0,0,0,.7)', transform: `scale(${z})`, background: '#fff'}}>
-        <Img src={staticFile(srcOf('bs'))} style={{width: '100%', height: '100%'}} />
+      <Img src={staticFile(srcOf('bl'))} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(40px) brightness(.35) saturate(1.3)', transform: 'scale(1.3)'}} />
+      <div style={{position: 'absolute', left: 70 + sh.x, top: 640 + sh.y, width: 940, height: h, borderRadius: 18, overflow: 'hidden', boxShadow: '0 30px 80px rgba(0,0,0,.7)', transform: `scale(${z})`, background: '#fff'}}>
+        <Img src={staticFile(srcOf('bl'))} style={{width: '100%', height: '100%'}} />
       </div>
-      <div style={{position: 'absolute', top: 1128, left: 110, fontFamily: INTER, fontWeight: 800, fontSize: 24, color: '#bbb'}}>ekran: {BAN_SRC}</div>
+      <div style={{position: 'absolute', top: 1068, left: 110, fontFamily: INTER, fontWeight: 800, fontSize: 24, color: '#bbb'}}>ekran: {BAN_SRC}</div>
       <CommentSticker text={KOM} />
     </AbsoluteFill>
   );
@@ -1079,13 +1079,13 @@ export const ReplyBan: React.FC = () => (
     hot={['bana', 'sprzedałeś', 'nowego', 'konta', 'blokada', 'odwołanie', 'dowodami', 'odrzuci', 'eck', 'adr', 'człowiek', 'zdjąć']}
     flashes={[[0.55, RED], [4.73, RED], [14.41, RED], [24.03, '#fff']]}
     cuts={[
-      {at: 0, el: (<><ReplyHook punch={r(0.55, 0)} /><Slam text="BAN ZA NIC?" at={r(0.55, 0)} y={985} size={120} color={RED} box /></>)},
-      {at: 2.2, el: (<><Shot k="bs" punchAt={r(2.23, 2.2)} z0={1.0} z1={1.5} /><Src t={BAN_SRC} /><Slam text="TAK, ZDARZA SIĘ" at={r(2.83, 2.2)} y={1030} size={96} color="#111" box rot={3} /></>)},
+      {at: 0, el: (<><ReplyHook punch={r(0.55, 0)} /><Slam text="BAN ZA NIC?" at={r(0.55, 0)} y={900} size={120} color={RED} box /></>)},
+      {at: 2.2, el: (<><Shot k="bl" punchAt={r(2.23, 2.2)} z0={1.0} z1={1.22} /><Src t={BAN_SRC} /><Slam text="TAK, ZDARZA SIĘ" at={r(2.83, 2.2)} y={1030} size={96} color="#111" box rot={3} /></>)},
       {at: 3.6, el: (<Dk tint="#3a0d0d"><CommentSticker text="…nawet konta nie moge zalozyc" small /><Slam text="NIE ZAKŁADAJ" at={r(4.03, 3.6)} y={560} size={130} color="#fff" rot={-3} /><Slam text="NOWEGO KONTA ❌" at={r(4.73, 3.6)} y={760} size={104} color={RED} box rot={2} /></Dk>)},
       {at: 5.37, el: (<Dk><Src full="wzór wiadomości do Vinted" bg="#007782" /><MsgTpl text="Za co dokładnie jest blokada mojego konta?" titleAt={r(6.11, 5.37)} at={r(6.71, 5.37)} /></Dk>)},
       {at: 8.3, el: (<><Shot k="bm" punchAt={r(9.17, 8.3)} z0={1.0} z1={1.4} /><Src t={BAN_SRC} /><Slam text="ODWOŁANIE" at={r(9.17, 8.3)} y={360} size={104} color="#111" box rot={3} /><Slam text="+ DOWODY 📎" at={r(9.73, 8.3)} y={1030} size={110} color={GRN} box /></>)},
       {at: 11.6, el: (<OP><Slam text={'Z MOJEGO\nDOŚWIADCZENIA'} at={r(11.99, 11.6)} y={500} size={112} color="#fff" rot={-3} /></OP>)},
-      {at: 13.8, el: (<><Shot k="bl" punchAt={r(14.41, 13.8)} z0={1.0} z1={1.35} shakeAt={r(14.41, 13.8)} /><Src t={BAN_SRC} /><Slam text={'ODWOŁANIE\nODRZUCONE ❌'} at={r(14.41, 13.8)} y={960} size={92} color={RED} box /></>)},
+      {at: 13.8, el: (<><Shot k="bs" focus={[0, 0, 1100, 615]} punchAt={r(14.41, 13.8)} z0={1.0} z1={1.15} shakeAt={r(14.41, 13.8)} /><Src t={BAN_SRC} /><Slam text={'ODWOŁANIE\nODRZUCONE ❌'} at={r(14.41, 13.8)} y={960} size={92} color={RED} box /></>)},
       {at: 15.2, el: (<><Shot k="uokik" focus={[36, 2680, 1218, 160]} punchAt={r(16.33, 15.2)} z0={1.0} z1={1.5} /><Src full={UK} bg={NEWS_BG} /><Slam text="ECK" at={r(16.33, 15.2)} y={360} size={170} color={NEWS_BG} box /><Slam text="ALBO ADR" at={r(17.53, 15.2)} y={1030} size={120} color="#111" box rot={3} /></>)},
       {at: 18.15, el: <ListCard base={18.15} title="Jak napisać" items={[[18.21, '🌐 ADR → przez stronę'], [19.45, '✉️ ECK → e-mail']]} />},
       {at: 21.1, el: (<OP><Flow base={21.1} a={21.57} b={22.15} c={22.65} /><Slam text="ODPOWIADA CZŁOWIEK" at={r(24.03, 21.1)} y={790} size={90} color={GRN} box rot={-2} /><Slam text="🔓 MOŻE ZDJĄĆ BANA" at={r(25.65, 21.1)} y={960} size={84} color="#111" box rot={2} /></OP>)},
