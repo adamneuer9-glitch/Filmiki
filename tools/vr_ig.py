@@ -103,6 +103,54 @@ SPECS = [
         (M, "czemu?"),
         (D, ""),
         (T, "bo kurwa odeszła do niego")]),
+    dict(name="VR31_matura", dur=11, items=[
+        (T, "boję się że nie zdam matury"),
+        (M, "to kup polar"),
+        (T, "po co kurwa"),
+        (D, ""),
+        (M, "na magazynie jest zimno")]),
+    dict(name="VR32_prawko", dur=11, items=[
+        (T, "nie zdałem prawka szósty raz"),
+        (M, "to kup kurtkę przeciwdeszczową"),
+        (T, "po co kurwa"),
+        (D, ""),
+        (M, "autobus też ci ucieknie")]),
+    dict(name="VR33_szef", dur=11, items=[
+        (T, "szef wezwał mnie jutro na rozmowę"),
+        (M, "to kup polówkę ralph lauren"),
+        (T, "po co kurwa"),
+        (D, ""),
+        (M, "w urzędzie pracy też wypada wyglądać")]),
+    dict(name="VR34_masa", dur=11, items=[
+        (T, "jestem na masie"),
+        (M, "to kup większy sweter"),
+        (T, "po co kurwa"),
+        (D, ""),
+        (M, "bo to nie jest masa")]),
+    dict(name="VR35_crush", dur=11, items=[
+        (T, "zaprosiłem crusha na randkę"),
+        (M, "to kup gruby sweter"),
+        (T, "po co kurwa"),
+        (D, ""),
+        (M, "będzie ci cieplej jak nie przyjdzie")]),
+    dict(name="VR36_mama", dur=11, items=[
+        (T, "mam 30 lat i dalej mieszkam z mamą"),
+        (M, "to kup jej sweter"),
+        (T, "po co kurwa"),
+        (D, ""),
+        (M, "bo to ona ma z tobą przejebane")]),
+    dict(name="VR37_lysy", dur=11, items=[
+        (T, "chyba zaczynam łysieć"),
+        (M, "to kup kurtkę z kapturem"),
+        (T, "po co kurwa"),
+        (D, ""),
+        (M, "wiesz po co")]),
+    dict(name="VR38_nic", dur=11, items=[
+        (T, "starzy mówią że nic ze mnie nie będzie"),
+        (M, "to kup polówkę ralph lauren"),
+        (T, "po co kurwa"),
+        (D, ""),
+        (M, "dalej nic. ale w polówce")]),
 ]
 
 def wrap(d, text):
