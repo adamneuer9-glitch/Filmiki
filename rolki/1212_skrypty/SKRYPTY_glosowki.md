@@ -1,51 +1,22 @@
-# Skrypty do głosówek – wersja 2 (12.12)
+# Skrypty do głosówek – wersja 3 (12.12), w stylu Twoich hitów
 
-Budowa każdej: HOOK z konfliktem (1 zdanie) → "i wtedy…" → zwrot → pytanie, na które każdy ma zdanie.
-Mów wolniej po hooku, zrób pauzę przed zwrotem. [..] = Twoja prawda.
+Wzór z hitów (2800 zł – 5,4 tys., ban – 259 komentarzy, limit płatności):
+problem, który ma dużo ludzi → konkret z aplikacji → co wiem / co robić → "napiszcie X".
 
-## 1. Gucci za 49 zł – podróbka?
-Hook A: "Kupiłem Gucci za 49 złotych. I od razu wiedziałem, że coś jest nie tak."
-Hook B: "Za 49 złotych nikt nie sprzedaje oryginału. Prawda?"
-> Kurtka Gucci. 49 złotych. Mówię sobie: podróbka, na sto procent.
-> Ale zamawiam. Bo co mi szkodzi.
-> Paczka przychodzi. Otwieram. Sprawdzam metkę, szwy, [..].
-> I…  [..: oryginał / podróbka – co dokładnie zobaczyłeś].
-> Kupiłbyś markową rzecz za 49 zł, czy od razu przewijasz?
+## 1. Zdjęcia przerobione w AI
+Kupujący zaczęli przerabiać zdjęcia w AI. Dostają paczkę, robią zdjęcie, a AI dorabia dziurę albo przypalenie. Wysyłają to do Vinted i dostają zwrot kasy, a rzecz zostaje u nich. Media już o tym piszą. Dlatego nagrywajcie pakowanie od początku do zaklejenia, jednym ujęciem. A jak dostaliście takie zdjęcie, nie akceptujcie zwrotu od razu. Napiszcie AI, to podeślę, co odpisać do supportu.
 
-## 2. Ktoś zapłacił mi 780 zł. Zgadnij za co
-Hook: "Ktoś zapłacił mi 780 złotych za jedną rzecz z Vinted. Zgadniesz, co to było?"
-> Dam ci trzy podpowiedzi.
-> Jeden: [..]. Dwa: [..]. Trzy: kupiłem to za [..] zł.
-> Nie mówię, co to. Kto pierwszy zgadnie w komentarzu – odpiszę mu.
-(odpowiedź w następnej rolce = druga rolka gotowa)
+## 2. Słowo przeciw słowu
+Na Vinted w sporze słowo przeciw słowu prawie zawsze wygrywa kupujący. Piszą o tym sprzedający w całej Polsce: ktoś sprzedał konsolę i dziś nie ma ani konsoli, ani pieniędzy. Kupujący zgłosił problem, Vinted przyznał mu rację i kasa wróciła do niego. Jedyne, co was ratuje, to dowody: nagranie pakowania i zdjęcie paczki przy nadaniu. Napiszcie SPÓR, to podeślę, jak się odwołać.
 
-## 3. Zdjęcie przerobione przez AI
-Hook: "Kupujący wysłał mi zdjęcie spalonej rzeczy. Tylko że ja wysłałem ją całą."
-> Wyobraź sobie. Wysyłasz rzecz w idealnym stanie.
-> Dwa dni później kupujący pisze: przyszła zniszczona. I wysyła zdjęcie. Czarne, spalone.
-> Panika. Zwrot. Kasa przepada.
-> I wtedy ktoś patrzy na to zdjęcie z bliska… i mówi: to zrobiła sztuczna inteligencja.
-> Takie sprawy już opisują media. [artykuł na ekranie]
-> Komu uwierzy Vinted: tobie czy zdjęciu? Pisz.
+## 3. Ktoś prosi o numer albo WhatsApp
+Ktoś chce kupić waszą rzecz i prosi o numer telefonu albo o rozmowę na WhatsAppie? Uciekajcie. Za chwilę dostaniecie link, że kupujący już zapłacił i musicie tylko potwierdzić. Strona wygląda jak Vinted, a to oszustwo na dane karty. Vinted nigdy nie każe klikać w link poza aplikacją, żeby odebrać pieniądze. Wszystko załatwiacie tylko w aplikacji. Spotkaliście się z tym? Napiszcie.
 
-## 4. Bez konsoli i bez pieniędzy
-Hook: "Sprzedał konsolę na Vinted. Dziś nie ma ani konsoli, ani pieniędzy."
-> Wystawił, sprzedał, wysłał. Wszystko normalnie.
-> Kupujący odbiera paczkę… i zgłasza problem.
-> Vinted rozpatruje sprawę. I przyznaje rację kupującemu.
-> Pieniądze wracają do niego. Konsola też zostaje u niego.
-> Wysłałbyś jeszcze coś drogiego przez Vinted? Tak czy nie?
+## 4. UOKiK ukarał Vinted
+UOKiK ukarał Vinted na ponad 5 milionów złotych. Za niejasne informacje przy zakupach i to, jak przedstawiali ochronę kupujących. Co to znaczy dla was? Jak Vinted blokuje wam kasę albo odpisuje tylko automatami, to nie jesteście bez szans. Są instytucje, które Vinted musi traktować poważnie. Napiszcie UOKIK, to podeślę, gdzie i jak to zgłosić.
 
-## 5. Prawie 5 tysięcy w portfelu
-Hook: "Mam prawie 5 tysięcy złotych w portfelu Vinted. Rodzina myśli, że jestem bogaty."
-> 4 995 złotych. Tak to wygląda. [portfel]
-> Tylko że nikt nie widzi drugiej strony.
-> Na towar wydałem [..]. Paczki, kartony: [..].
-> Na czysto zostaje mi [..].
-> Ile myślałeś, że naprawdę zarabia się na Vinted? Strzelaj.
+## 5. "Nie dostałem paczki"
+Kupujący pisze, że nie dostał paczki, a śledzenie pokazuje, że dostarczona. Sprzedawca w Anglii stracił tak PlayStation 5 i jeszcze 400 funtów, to około 2 tysiące złotych. Jak was to spotka: nie akceptujcie zwrotu od razu. Weźcie od przewoźnika potwierdzenie doręczenia albo zdjęcie skrytki i wyślijcie to do Vinted. Napiszcie PACZKA, to wytłumaczę krok po kroku.
 
-## 6. Zamówił zegarek, w paczce gra
-Hook: "Zapłacił za zegarek. Otwiera paczkę. W środku… gra na PlayStation."
-> Nie żart. Opisały to media. [artykuł]
-> [..: jak się skończyło – przeczytaj artykuł]
-> Co ty byś zrobił na jego miejscu?
+## 6. Kupujący nie klika "wszystko OK"
+Kupujący odebrał paczkę, nie kliknął "wszystko OK", a wy czekacie na kasę? Nie musicie go o nic prosić. Vinted sam zamyka zamówienie 2 dni po dostarczeniu, jeśli kupujący nie zgłosi problemu, i pieniądze wpadają do portfela. Jak minęło więcej, a kasy nie ma, piszcie do supportu. Napiszcie KASA, to podeślę gotową wiadomość.
