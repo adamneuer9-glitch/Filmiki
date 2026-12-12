@@ -549,3 +549,9 @@ Profilu nie dało się otworzyć (tiktok.com zablokowany w tej sesji), więc bez
 6. Dźwięk z trendu dodany w aplikacji.
 - Nowe: VR6_paczka (DM), VR7_szkola (DM, nawiązuje do uwagi z WF), VR8_ostatecznie (DM, targowanie), VR9_babcia_sklep (czat), VR10_uwaga_matma (druga uwaga = seria). Generator DM: `tools/vr_dm.py` (bez muzyki w pliku, dźwięk dodaje właściciel).
 - Profilowe: `rolki/vintageroom/profilowe/` (A monogram, B napis, C wieszak; generator `tools/vr_profil.py`).
+
+## Vintage Room (12.12 wieczór): rolki pod trendy, bez dźwięku w pliku
+
+Uwaga właściciela: poprzednie żarty „mało śmieszne”, muzyka z pliku ma zniknąć (dźwięk dodaje sam w TikToku). Od teraz wszystkie rolki Vintage Room renderować BEZ muzyki i efektów (cicha ścieżka).
+Trend grudnia 2026: przesłyszenie w piosence „Dom” Ewy Makówki („I chodź do Rossmann, to czuję, jak lata mi jajo”), „napiszę do premiera”; do tego święta (choinka, ciocia przy stole, prezenty). Żarty grają frazą z trendu, nie obrażają artystki.
+- VR11_jajo (DM), VR12_choinka (mama), VR13_uwaga_jajo (dziennik, muzyka/jasełka), VR14_wycieraczka (DM, prezent), VR15_ciocia (czat), VR16_inwestycja (czat z AI).
