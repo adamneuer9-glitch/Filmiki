@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(__file__))
 from anim import font
 out = sys.argv[1]; parts = [a.split("|") for a in sys.argv[2:]]
-W = os.path.dirname(out) + "/tmp"; os.makedirs(W, exist_ok=True)
+W = os.path.abspath(os.path.dirname(out)) + "/tmp"; os.makedirs(W, exist_ok=True)
 dur = lambda f: float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f]))
 ds = [dur(p[0]) for p in parts]; T = sum(ds); n = len(parts)
 YEL=(255,214,70)
