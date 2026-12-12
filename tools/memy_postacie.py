@@ -9,7 +9,7 @@ OUT = "/home/user/Filmiki/rolki/1212_postacie"; S = 1080/576
 JOBS = [
  dict(name="P1_ziomek_paczka_3_tygodnie", src="1fa59d8a", end=14.05, crop=(185,330,576,575),
       caps=[(0, ["pov: sprzedawca z Vinted tłumaczy,", "czemu paczka szła *3 tygodnie* 📦"])]),
- dict(name="P2_gangster_vinted_pyta", src="316fe440", end=6.05, crop=(170,225,576,660),
+ dict(name="P2_gangster_vinted_pyta", src="316fe440", end=6.05, crop=(170,225,576,615),
       caps=[(0, ["Vinted: skąd masz *150 sprzedaży*", "w miesiąc i *zero firmy?* 🤨", "Ja:"])]),
  dict(name="P4_obiad_przed_po_wstrzymaniu", src="d5f2e180", end=10.28, crop=(0,0,576,452), crop2=(5.8,(0,604,428,1024)),
       caps=[(0, ["Obiad, kiedy Vinted", "*wypłacił kasę* 💸"]), (5.8, ["Obiad, kiedy Vinted napisał", "*„środki wstrzymane”* 🥲"])]),
@@ -53,36 +53,51 @@ def cap_png(lines, path):
     while max(i.width for i in ims) > 1030 and size > 40:
         size -= 3; F = font(size, True); ims = [draw_line(l, F, size) for l in lines]
     H = sum(i.height for i in ims) - 10 * (len(ims) - 1)
-    im = Image.new("RGBA", (1080, 290), (0, 0, 0, 0)); y = 290 - H - 10
+    im = Image.new("RGBA", (1080, H + 30), (0, 0, 0, 0)); y = 0
     layer = Image.new("RGBA", im.size, (0, 0, 0, 0))
     for i in ims: layer.alpha_composite(i, ((1080 - i.width) // 2, y)); y += i.height - 10
     sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh.putalpha(layer.getchannel("A").point(lambda v: int(v * 0.45)))
     sh = sh.filter(ImageFilter.GaussianBlur(10)); im.alpha_composite(sh, (0, 8)); im.alpha_composite(layer)
-    im.save(path)
+    im.save(path); return H
+ESR_W = "/tmp/claude-0/-home-user-Filmiki/4823958a-0f90-53ee-a2d2-a09c5f598f73/scratchpad/esr.pth"
+WORK = "/tmp/claude-0/-home-user-Filmiki/4823958a-0f90-53ee-a2d2-a09c5f598f73/scratchpad/esr_work"
+def upscaled(src, crop, t0, t1, tag):
+    """wycina kadr, powiększa AI (Real-ESRGAN x4) klatka po klatce, zwraca mp4 bez dźwięku"""
+    x0,y0,x1,y1 = crop; d = f"{WORK}/{tag}"; os.makedirs(d + "/in", exist_ok=True)
+    out = f"{d}/up.mp4"
+    if os.path.exists(out): return out
+    if not os.listdir(d + "/in"):
+        subprocess.run(["ffmpeg","-v","error","-y","-ss",str(t0),"-to",str(t1),"-i",src,"-vf",f"fps=30,crop={x1-x0}:{y1-y0}:{x0}:{y0}",f"{d}/in/%05d.png"],check=True)
+    subprocess.run([sys.executable, os.path.dirname(os.path.abspath(__file__)) + "/esr_onnx.py", ESR_W, d + "/in", d + "/out"], check=True, stdout=subprocess.DEVNULL)
+    subprocess.run(["ffmpeg","-v","error","-y","-framerate","30","-i",f"{d}/out/%05d.png","-c:v","libx264","-crf","14","-preset","slow","-pix_fmt","yuv420p",out],check=True)
+    return out
+CAP_Y = 330          # pod górnym paskiem TikToka (Dla Ciebie / szukaj)
+MAX_H = 980
 for j in JOBS:
     src = [f for f in os.listdir(U) if f.startswith(j["src"])][0]; src = f"{U}/{src}"
-    x0,y0,x1,y1 = j["crop"]; w,h = x1-x0, y1-y0; H = round(1080*h/w/2)*2
-    top = max(300, (1920-H)//2 + 60)          # obraz trochę niżej, napis nad nim
-    inputs = ["-i", src]
-    fc = [f"[0:v]crop={w}:{h}:{x0}:{y0},scale=1080:{H}:flags=lanczos,unsharp=5:5:0.9:5:5:0.0,setsar=1[f]",
-          "color=black:s=1080x1920:r=30[bg]", f"[bg][f]overlay=0:{top}:shortest=1[v0]"]
-    if j.get("crop2"):
-        t2,(a0,b0,a1,b1) = j["crop2"]; H2 = round(1080*(b1-b0)/(a1-a0)/2)*2
-        fc[0] = fc[0].replace("[0:v]","[0:v]split[s1][s2];[s1]",1)
-        fc.append(f"[s2]crop={a1-a0}:{b1-b0}:{a0}:{b0},scale=1080:{H2}:flags=lanczos,unsharp=5:5:0.9:5:5:0.0,setsar=1[f2]")
-        fc.append(f"[v0][f2]overlay=0:{top}:enable='gte(t,{t2})'[v0b]")
-        fc.append("[v0b]null[v0c]"); fc[2] = fc[2]
-        fc = [x.replace("[v0b]null[v0c]","[v0b]copy[v0c]") for x in fc]
-    last = "v0c" if j.get("crop2") else "v0"; caps = j["caps"]
+    caps = j["caps"]; capH = 0
+    for i,(t0,txt) in enumerate(caps): capH = max(capH, cap_png(txt, f"{OUT}/_cap{i}.png"))
+    top = CAP_Y + capH + 28
+    parts = [(0, j.get("crop2", (j["end"],))[0], j["crop"])]
+    if j.get("crop2"): parts.append((j["crop2"][0], j["end"], j["crop2"][1]))
+    inputs = ["-i", src]; fc = ["color=black:s=1080x1920:r=30[bg]"]; last = "bg"
+    for k,(a0,a1,cr) in enumerate(parts):
+        up = upscaled(src, cr, a0, a1, f"{j['name']}_{k}")
+        w, h = cr[2]-cr[0], cr[3]-cr[1]; W = 1080; H = round(W*h/w/2)*2
+        if H > MAX_H: H = MAX_H; W = round(H*w/h/2)*2
+        inputs += ["-itsoffset", str(a0), "-i", up]; n = sum(1 for x in inputs if x == "-i") - 1
+        fc.append(f"[{n}:v]scale={W}:{H}:flags=lanczos,unsharp=3:3:0.4,setsar=1[f{k}]")
+        fc.append(f"[{last}][f{k}]overlay={(1080-W)//2}:{top}:eof_action=pass:enable='between(t,{a0},{a1})'[b{k}]"); last = f"b{k}"
     for i,(t0,txt) in enumerate(caps):
-        p = f"{OUT}/_cap{i}.png"; cap_png(txt, p); inputs += ["-loop", "1", "-i", p]
+        inputs += ["-loop", "1", "-i", f"{OUT}/_cap{i}.png"]
+        idx = sum(1 for x in inputs if x == "-i") - 1
         t1 = caps[i+1][0] if i+1 < len(caps) else 99
-        fc.append(f"[{i+1}:v]format=rgba,fade=t=in:st={t0}:d=0.18:alpha=1[cp{i}]")
-        fc.append(f"[{last}][cp{i}]overlay=0:'{max(top-300,230)}+max(0,40*(1-(t-{t0})/0.18))':enable='between(t,{t0},{t1-0.001})'[v{i+1}]"); last=f"v{i+1}"
+        fc.append(f"[{idx}:v]format=rgba,fade=t=in:st={t0}:d=0.18:alpha=1[cp{i}]")
+        fc.append(f"[{last}][cp{i}]overlay=0:'{CAP_Y}+max(0,40*(1-(t-{t0})/0.18))':enable='between(t,{t0},{t1-0.001})'[c{i}]"); last=f"c{i}"
     fc.append(f"[0:a]afade=t=out:st={j['end']-0.35}:d=0.35[au]")
     out = f"{OUT}/{j['name']}.mp4"
     subprocess.run(["ffmpeg","-v","error","-y",*inputs,"-filter_complex",";".join(fc),"-map",f"[{last}]","-map","[au]",
-        "-t",str(j["end"]),"-r","30","-c:v","libx264","-crf","16","-preset","slow","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-movflags","+faststart",out],check=True)
-    print(out, H, top)
+        "-t",str(j["end"]),"-r","30","-c:v","libx264","-crf","15","-preset","slow","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-movflags","+faststart",out],check=True)
+    print(out, top, flush=True)
 for f in os.listdir(OUT):
     if f.startswith("_cap"): os.remove(f"{OUT}/{f}")
