@@ -953,3 +953,171 @@ export const VtMetka: React.FC = () => (
     ]}
   />
 );
+
+// ===== Odpowiedź na komentarz (13.12): ban bez sprzedawania =====
+const KOM = 'A czemu ja nigdy nic nie sprzedawalem, raz kupilem cos i dostalem bana na urzadzenie nawet konta nie moge zalozyc';
+const CommentSticker: React.FC<{text: string; at?: number; y?: number; small?: boolean}> = ({text, at = 0, y = 270, small}) => {
+  const f = useCurrentFrame();
+  if (f < at) return null;
+  const p = spring({frame: f - at, fps: FPS, config: {damping: 13, stiffness: 300, mass: 0.5}});
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: y,
+        left: 110,
+        width: small ? 640 : 800,
+        transform: `scale(${interpolate(p, [0, 1], [0.6, 1])}) rotate(-1.5deg)`,
+        transformOrigin: '0 0',
+        opacity: p,
+        background: '#fff',
+        borderRadius: 28,
+        padding: '20px 26px 24px',
+        boxShadow: '0 16px 40px rgba(0,0,0,.55)',
+        display: 'flex',
+        gap: 18,
+      }}
+    >
+      <div style={{width: 72, height: 72, borderRadius: '50%', background: '#c9ccd1', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: EMOJI, fontSize: 40}}>👤</div>
+      <div>
+        <div style={{fontFamily: INTER, fontWeight: 800, fontSize: 28, color: '#8a8b91'}}>Odpowiedź na komentarz</div>
+        <div style={{fontFamily: INTER, fontWeight: 800, fontSize: small ? 34 : 40, lineHeight: 1.18, color: '#161823', marginTop: 6}}>{text}</div>
+      </div>
+    </div>
+  );
+};
+
+const ReplyHook: React.FC<{punch: number}> = ({punch}) => {
+  const f = useCurrentFrame();
+  const sh = useShake(punch);
+  const p = snap(f, punch);
+  const z = 1 + 0.06 * p + interpolate(f, [0, 90], [0, 0.03], cl);
+  const h = (M.bl.h * 940) / M.bl.w;
+  return (
+    <AbsoluteFill style={{background: '#0d0d0d', overflow: 'hidden'}}>
+      <Img src={staticFile(srcOf('bl'))} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(40px) brightness(.35) saturate(1.3)', transform: 'scale(1.3)'}} />
+      <div style={{position: 'absolute', left: 70 + sh.x, top: 640 + sh.y, width: 940, height: h, borderRadius: 18, overflow: 'hidden', boxShadow: '0 30px 80px rgba(0,0,0,.7)', transform: `scale(${z})`, background: '#fff'}}>
+        <Img src={staticFile(srcOf('bl'))} style={{width: '100%', height: '100%'}} />
+      </div>
+      <div style={{position: 'absolute', top: 1068, left: 110, fontFamily: INTER, fontWeight: 800, fontSize: 24, color: '#bbb'}}>ekran: {BAN_SRC}</div>
+      <CommentSticker text={KOM} />
+    </AbsoluteFill>
+  );
+};
+
+const Dk: React.FC<{children?: React.ReactNode; tint?: string}> = ({children, tint = '#1f2937'}) => (
+  <AbsoluteFill style={{background: `radial-gradient(circle at 50% 38%, ${tint}, #000 72%)`}}>{children}</AbsoluteFill>
+);
+
+const MsgTpl: React.FC<{text: string; titleAt: number; at: number}> = ({text, titleAt, at}) => {
+  const f = useCurrentFrame();
+  const tp = f < titleAt ? 0 : spring({frame: f - titleAt, fps: FPS, config: {damping: 12, stiffness: 300, mass: 0.5}});
+  const p = f < at ? 0 : spring({frame: f - at, fps: FPS, config: {damping: 13, stiffness: 320, mass: 0.5}});
+  const n = Math.round(interpolate(f, [at + 2, at + 24], [0, text.length], cl));
+  return (
+    <>
+      <div style={{position: 'absolute', top: 380, left: 110, width: 860, textAlign: 'center', fontFamily: ANTON, fontSize: 130, color: YEL, WebkitTextStroke: '5px #000', paintOrder: 'stroke fill', transform: `scale(${interpolate(tp, [0, 1], [2, 1])})`, opacity: tp}}>
+        1 PYTANIE
+      </div>
+      <div style={{position: 'absolute', top: 600, left: 110, width: 860, display: 'flex', justifyContent: 'flex-end'}}>
+        <div style={{maxWidth: 760, background: '#007782', color: '#fff', fontFamily: INTER, fontWeight: 800, fontSize: 62, lineHeight: 1.2, padding: '30px 36px', borderRadius: '36px 36px 8px 36px', boxShadow: '0 14px 0 rgba(0,0,0,.45)', transform: `scale(${interpolate(p, [0, 1], [0.5, 1])})`, transformOrigin: '100% 100%', opacity: p}}>
+          {text.slice(0, n)}
+          <span style={{opacity: n < text.length ? 1 : 0}}>|</span>
+        </div>
+      </div>
+    </>
+  );
+};
+
+const Flow: React.FC<{base: number; a: number; b: number; c: number}> = ({base, a, b, c}) => {
+  const f = useCurrentFrame();
+  const pop = (at: number) => {
+    const fr = sec(at - base);
+    return f < fr ? 0 : spring({frame: f - fr, fps: FPS, config: {damping: 12, stiffness: 320, mass: 0.5}});
+  };
+  const card = (p: number, top: number, bg: string, col: string, text: string) => (
+    <div style={{position: 'absolute', top, left: 190, width: 700, textAlign: 'center', background: bg, color: col, fontFamily: ANTON, fontSize: 84, padding: '14px 0 20px', borderRadius: 26, boxShadow: '0 12px 0 rgba(0,0,0,.45)', transform: `scale(${interpolate(p, [0, 1], [1.5, 1])})`, opacity: p}}>
+      {text}
+    </div>
+  );
+  const pb = pop(b);
+  return (
+    <>
+      {card(pop(a), 345, '#fff', '#111', 'ECK / ADR')}
+      <div style={{position: 'absolute', top: 500, left: 190, width: 700, textAlign: 'center', fontFamily: INTER, fontWeight: 900, fontSize: 46, color: '#fff', opacity: pb, transform: `translateY(${interpolate(pb, [0, 1], [-30, 0])}px)`}}>
+        <span style={{fontFamily: EMOJI}}>⬇️</span> oficjalne pismo <span style={{fontFamily: EMOJI}}>✉️</span>
+      </div>
+      {card(pop(c), 585, '#007782', '#fff', 'VINTED')}
+    </>
+  );
+};
+
+const EndQ: React.FC = () => {
+  const f = useCurrentFrame();
+  const p = spring({frame: f, fps: FPS, config: {damping: 11, stiffness: 280, mass: 0.6}});
+  return (
+    <Dk tint="#3b2a00">
+      <div style={{position: 'absolute', top: 430, left: 110, width: 860, textAlign: 'center', fontFamily: ANTON, fontSize: 118, lineHeight: 1.08, color: '#fff', textTransform: 'uppercase', transform: `scale(${interpolate(p, [0, 1], [1.6, 1])})`}}>
+        Też ban <span style={{color: YEL}}>bez powodu?</span>
+      </div>
+      <div style={{position: 'absolute', top: 760, left: 110, width: 860, display: 'flex', justifyContent: 'center'}}>
+        <div style={{background: YEL, color: '#111', fontFamily: ANTON, fontSize: 92, padding: '10px 40px 18px', borderRadius: 26, boxShadow: '0 14px 0 rgba(0,0,0,.5)', transform: `rotate(-2deg) scale(${1 + Math.sin(f / 4) * 0.03})`}}>
+          NAPISZCIE <span style={{fontFamily: EMOJI}}>👇</span>
+        </div>
+      </div>
+    </Dk>
+  );
+};
+
+const UK = 'uokik.gov.pl · pomoc dla konsumentów';
+const GRN = '#16a34a';
+export const R26_FRAMES = sec(27.8);
+export const ReplyBan: React.FC = () => (
+  <Edit
+    id="26"
+    total={R26_FRAMES}
+    hot={['bana', 'sprzedałeś', 'nowego', 'konta', 'blokada', 'odwołanie', 'dowodami', 'odrzuci', 'eck', 'adr', 'człowiek', 'zdjąć']}
+    flashes={[[0.55, RED], [4.73, RED], [14.41, RED], [24.03, '#fff']]}
+    cuts={[
+      {at: 0, el: (<><ReplyHook punch={r(0.55, 0)} /><Slam text="BAN ZA NIC?" at={r(0.55, 0)} y={900} size={120} color={RED} box /></>)},
+      {at: 2.2, el: (<><Shot k="bl" punchAt={r(2.23, 2.2)} z0={1.0} z1={1.22} /><Src t={BAN_SRC} /><Slam text="TAK, ZDARZA SIĘ" at={r(2.83, 2.2)} y={1030} size={96} color="#111" box rot={3} /></>)},
+      {at: 3.6, el: (<Dk tint="#3a0d0d"><CommentSticker text="…nawet konta nie moge zalozyc" small /><Slam text="NIE ZAKŁADAJ" at={r(4.03, 3.6)} y={560} size={130} color="#fff" rot={-3} /><Slam text="NOWEGO KONTA ❌" at={r(4.73, 3.6)} y={760} size={104} color={RED} box rot={2} /></Dk>)},
+      {at: 5.37, el: (<Dk><Src full="wzór wiadomości do Vinted" bg="#007782" /><MsgTpl text="Za co dokładnie jest blokada mojego konta?" titleAt={r(6.11, 5.37)} at={r(6.71, 5.37)} /></Dk>)},
+      {at: 8.3, el: (<><Shot k="bm" punchAt={r(9.17, 8.3)} z0={1.0} z1={1.4} /><Src t={BAN_SRC} /><Slam text="ODWOŁANIE" at={r(9.17, 8.3)} y={360} size={104} color="#111" box rot={3} /><Slam text="+ DOWODY 📎" at={r(9.73, 8.3)} y={1030} size={110} color={GRN} box /></>)},
+      {at: 11.6, el: (<OP><Slam text={'Z MOJEGO\nDOŚWIADCZENIA'} at={r(11.99, 11.6)} y={500} size={112} color="#fff" rot={-3} /></OP>)},
+      {at: 13.8, el: (<><Shot k="bs" focus={[0, 0, 1100, 615]} punchAt={r(14.41, 13.8)} z0={1.0} z1={1.15} shakeAt={r(14.41, 13.8)} /><Src t={BAN_SRC} /><Slam text={'ODWOŁANIE\nODRZUCONE ❌'} at={r(14.41, 13.8)} y={960} size={92} color={RED} box /></>)},
+      {at: 15.2, el: (<><Shot k="uokik" focus={[36, 2680, 1218, 160]} punchAt={r(16.33, 15.2)} z0={1.0} z1={1.5} /><Src full={UK} bg={NEWS_BG} /><Slam text="ECK" at={r(16.33, 15.2)} y={360} size={170} color={NEWS_BG} box /><Slam text="ALBO ADR" at={r(17.53, 15.2)} y={1030} size={120} color="#111" box rot={3} /></>)},
+      {at: 18.15, el: <ListCard base={18.15} title="Jak napisać" items={[[18.21, '🌐 ADR → przez stronę'], [19.45, '✉️ ECK → e-mail']]} />},
+      {at: 21.1, el: (<OP><Flow base={21.1} a={21.57} b={22.15} c={22.65} /><Slam text="ODPOWIADA CZŁOWIEK" at={r(24.03, 21.1)} y={790} size={90} color={GRN} box rot={-2} /><Slam text="🔓 MOŻE ZDJĄĆ BANA" at={r(25.65, 21.1)} y={960} size={84} color="#111" box rot={2} /></OP>)},
+      {at: 26.35, el: <EndQ />},
+    ]}
+    fx={[
+      {at: 0.02, s: 'whoosh'},
+      {at: 0.55, s: 'boom', v: 0.7},
+      {at: 2.18, s: 'whoosh'},
+      {at: 2.83, s: 'hit'},
+      {at: 3.58, s: 'whoosh'},
+      {at: 4.73, s: 'boom', v: 0.55},
+      {at: 5.35, s: 'whoosh'},
+      {at: 6.71, s: 'msg'},
+      {at: 8.28, s: 'whoosh'},
+      {at: 9.17, s: 'hit'},
+      {at: 9.73, s: 'hit'},
+      {at: 11.58, s: 'whoosh'},
+      {at: 13.78, s: 'whoosh'},
+      {at: 14.41, s: 'boom', v: 0.6},
+      {at: 15.18, s: 'whoosh'},
+      {at: 16.33, s: 'hit'},
+      {at: 17.53, s: 'hit'},
+      {at: 18.13, s: 'whoosh'},
+      {at: 18.21, s: 'msg'},
+      {at: 19.45, s: 'msg'},
+      {at: 21.08, s: 'whoosh'},
+      {at: 21.57, s: 'msg'},
+      {at: 22.65, s: 'msg'},
+      {at: 24.03, s: 'hit'},
+      {at: 25.65, s: 'hit'},
+      {at: 26.35, s: 'boom', v: 0.45},
+    ]}
+  />
+);
