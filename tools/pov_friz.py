@@ -1,5 +1,5 @@
 import math,sys,glob
-from PIL import Image,ImageDraw,ImageFont
+from PIL import Image,ImageDraw,ImageFont,ImageFilter
 S=sys.argv[1]; R='/home/user/Filmiki/rolki/ekrany_wlasne/0512_portfel_zakupy/'
 W,H,FPS=1080,1920,30; CUT=6.4
 def prep(f,y0):
@@ -22,7 +22,7 @@ for i,f in enumerate(fs):
     t=i/FPS
     if t<CUT: z=1+0.05*t/CUT; bg=A; cy=448
     else: z=1.03+0.04*(t-CUT)/3; bg=B; cy=710
-    bw,bh=round(W*z),round(H*z); b=bg.resize((bw,bh),Image.BILINEAR)
+    bw,bh=round(W*z),round(H*z); b=bg.resize((bw,bh),Image.LANCZOS)
     ox=(bw-W)//2; oy=round(cy*z-cy); fr=b.crop((ox,oy,ox+W,oy+H)).convert('RGBA')
     fr.alpha_composite(PANEL)
     p=Image.open(f).convert('RGBA')
@@ -31,11 +31,12 @@ for i,f in enumerate(fs):
     m=np.zeros(mx.shape,bool)
     reg=np.zeros(mx.shape,bool); reg[560:,430:]=True
     m|=reg&(((sat<45)&((mx>150)|(mx<70)))|((rgb[...,0]>170)&(rgb[...,2]<120))|((rgb[...,1]>170)&(rgb[...,0]<90)))
-    from PIL import ImageFilter
+    ear=np.zeros(mx.shape,bool); ear[330:560,310:]=True
+    m|=ear&(sat<32)&(mx>70)
     mm=Image.fromarray((m*255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5))
     q[...,3]=np.where(np.array(mm)>0,0,q[...,3]); p=Image.fromarray(q.astype(np.uint8),'RGBA')
     s=K*(1.0 if t<CUT else 1.0+0.06*min(1,(t-CUT)/2))
-    pw,ph=round(576*s),round(864*s); p=p.resize((pw,ph),Image.BILINEAR)
+    pw,ph=round(576*s),round(864*s); p=p.resize((pw,ph),Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=2.2,percent=140,threshold=2))
     x=(W-pw)//2; y=H-ph+60
     if CUT<=t<CUT+0.3: x+=round(16*math.sin(t*90))
     fr.alpha_composite(p,(x,y))
@@ -46,5 +47,5 @@ for i,f in enumerate(fs):
     for k,l in enumerate(POV):
         w=d.textlength(l,font=F); d.text(((W-w)/2,y0+round(118*s)/2-62+k*64),l,font=F,fill='black')
     if CUT<=t<CUT+0.12: fr.alpha_composite(Image.new('RGBA',(W,H),(255,255,255,int(255*(1-(t-CUT)/0.12)*0.85))))
-    fr.convert('RGB').save(f'{S}/ff/{i:04d}.jpg',quality=92)
+    fr.convert('RGB').save(f'{S}/ff/{i:04d}.jpg',quality=97)
 print(len(fs))
