@@ -49,6 +49,60 @@ SPECS = [
         (M, "jak to jeszcze?"),
         (D, ""),
         (T, "no kurwa. żona właśnie liczy ile u was wydałem")]),
+    dict(name="VR23_studia", dur=12, items=[
+        (T, "boję się powiedzieć starym że rzuciłem studia"),
+        (M, "to kup kurtkę north face"),
+        (T, "po co kurwa"),
+        (D, ""),
+        (M, "bo będziesz spał na dworze")]),
+    dict(name="VR24_wigilia", dur=12, items=[
+        (T, "hej, macie sweter na wigilię u teściów?"),
+        (M, "elegancki czy na luzie?"),
+        (T, "taki żeby nie było widać krwi"),
+        (M, "co kurwa"),
+        (D, ""),
+        (T, "teść znowu zapyta kiedy wnuki")]),
+    dict(name="VR25_kieszen", dur=12, items=[
+        (T, "hej, po kim jest ta kurtka co kupiłem?"),
+        (M, "nie wiemy. a co?"),
+        (T, "w kieszeni był numer telefonu"),
+        (M, "i zadzwoniłeś?"),
+        (D, ""),
+        (T, "no kurwa. odebrała moja żona")]),
+    dict(name="VR26_maz", dur=12, items=[
+        (T, "hej, skupujecie vintage?"),
+        (M, "zależy. co masz?"),
+        (T, "męża. rocznik 83"),
+        (M, "w jakim stanie?"),
+        (D, ""),
+        (T, "ślady użytkowania. nie działa od 2019")]),
+    dict(name="VR27_paczkomat", dur=12, items=[
+        (T, "hej, ta kurtka zmieści się do paczkomatu?"),
+        (M, "zmieści. czemu pytasz?"),
+        (T, "a ja?"),
+        (M, "co kurwa"),
+        (D, ""),
+        (T, "żona wymieniła zamki")]),
+    dict(name="VR28_wiezienie", dur=13, items=[
+        (T, "hej, ile kosztuje wysyłka?"),
+        (M, "14,99 paczkomatem"),
+        (T, "a do więzienia?"),
+        (M, "co"),
+        (D, ""),
+        (T, "chłopak siedzi za kradzież kurtki north face. mówiłam kurwa żeby kupił u was")]),
+    dict(name="VR29_bogaty", dur=12, items=[
+        (T, "hej, macie coś żeby wyglądać na bogatego?"),
+        (M, "polówka ralph lauren"),
+        (T, "a żeby być bogatym?"),
+        (D, ""),
+        (M, "gdybyśmy kurwa wiedzieli, nie sprzedawalibyśmy używanych swetrów")]),
+    dict(name="VR30_stary", dur=12, items=[
+        (T, "dziewczyna mówi że ubieram się jak mój stary"),
+        (M, "i chcesz coś młodszego?"),
+        (T, "nie. coś lepszego niż on"),
+        (M, "czemu?"),
+        (D, ""),
+        (T, "bo kurwa odeszła do niego")]),
 ]
 
 def wrap(d, text):
