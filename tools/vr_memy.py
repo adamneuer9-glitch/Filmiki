@@ -188,6 +188,23 @@ SPECS = [
         ("them", "Bo od tygodnia nie ma jej w szafie."),
         ("them", "ODDAWAJ."),
     ]),
+    dict(name="VR9_babcia_sklep", title="Babcia", me="green", size=38, gaps=[1.7, 1.5, 1.7, 1.5, 1.9], hold=3.8, msgs=[
+        ("them", "Wnusiu widzialam twoj sklep w internecie"),
+        ("me", "i jak babciu"),
+        ("them", "Ladne. Ale czemu sprzedajesz stare rzeczy"),
+        ("me", "bo to vintage"),
+        ("them", "To ja mam cala szafe vintage. I dziadka."),
+        ("me", "babciu nie"),
+        ("them", "Dziadek tez w jednym egzemplarzu."),
+    ]),
+    dict(name="VR10_uwaga_matma", kind="uwaga", start=1, gaps=[3.4, 3.4, 3.6], hold=4.2,
+         meta=[("Data", "14.12.2026"), ("Kategoria", "Niewłaściwe zachowanie"), ("Przedmiot", "Matematyka")],
+         paras=[
+             "Uczeń na pytanie, ile to 240 minus 140, odpowiedział, że „zależy od stanu i metki”.",
+             "Zadanie o dwóch pociągach rozwiązał stwierdzeniem, że paczkomatem będzie szybciej.",
+             "Podczas kartkówki mierzył koledze sweter „pacha–pacha”, twierdząc, że to geometria.",
+             "Proszę o rozmowę z synem. Sweter kolegi rzeczywiście miał 56 cm.",
+         ]),
 ]
 
 if __name__ == "__main__":

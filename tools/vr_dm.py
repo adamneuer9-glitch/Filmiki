@@ -96,8 +96,26 @@ SPECS = [
         ("them", "3 swetry Ralph Lauren. Powiedziałem że to prezent dla niej"),
         ("me", "TO BYŁY MĘSKIE XL. POWODZENIA KURWA"),
     ]),
+    dict(name="VR8_ostatecznie", dur=10.5, msgs=[
+        ("them", "Witam ostatecznie ile"),
+        ("me", "Cena jest w opisie"),
+        ("them", "a ostatecznie ostatecznie"),
+        ("me", "ta sama"),
+        ("them", "ok to wezme jak bedzie za pol ceny"),
+        ("me", "TO POCZEKAJ 20 LAT. BĘDZIE JESZCZE BARDZIEJ VINTAGE I DROŻSZA"),
+    ]),
+    dict(name="VR7_szkola", dur=10.0, msgs=[
+        ("them", "siema ile kosztuje wysylka"),
+        ("me", "14,99 zł, paczkomat"),
+        ("them", "a da sie do szkoly"),
+        ("me", "po co do szkoły xd"),
+        ("them", "bo matka nie moze wiedziec ze znowu kupilem kurtke"),
+        ("me", "PANI OD WF JUŻ NAS ZNA. BIERZ PACZKOMAT"),
+    ]),
 ]
 
 if __name__ == "__main__":
+    import sys
     for s in SPECS:
-        build(s)
+        if len(sys.argv) < 2 or sys.argv[1] in s["name"]:
+            build(s)

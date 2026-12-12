@@ -537,3 +537,15 @@ Właściciel przerabia konto na sklep vintageroom.pl (używane ubrania markowe, 
 - Generator: `tools/vr_memy.py` → `rolki/vintageroom/` (wiadomości wskakują po kolei, puenta na końcu, tekst w strefie x 110–860, y 250–1450, podpis vintageroom.pl, muzyka własna lofi).
 - Gotowe: VR1_mama (10,3 s), VR2_babcia (15,4 s), VR3_uwaga (14,8 s), VR4_rozmiar (13,6 s), VR5_tata (11,6 s). Żarty własne, bez kopiowania tekstów wzorca, bez zmyślonych cen i opinii.
 - Niezaplanowane: czeka na decyzję, czy stare konto, czy nowe (Metricool 8412651 jest podpięty do starego).
+
+## Vintage Room (12.12): co wybija @vintageszafa.pl i kolejne rolki
+
+Profilu nie dało się otworzyć (tiktok.com zablokowany w tej sesji), więc bez liczb wyświetleń. Wnioski z 7 filmów i 4 zrzutów przysłanych przez właściciela:
+1. Jeden nieruchomy zrzut, 10–15 s: czyta się raz-dwa, łatwo obejrzeć do końca i drugi raz.
+2. Znajomy interfejs (czat z mamą, uwaga z dziennika, komentarze, DM, czat z AI): wygląda jak prawdziwy zrzut.
+3. Sklep jest w środku żartu, nigdy jako reklama.
+4. Polskie realia i przekleństwo w puencie (mama, wychowawczyni, wycieczka).
+5. Własne „uniwersum”: powracające postacie, odpowiedzi na komentarze widzów jako osobne filmy, serie w odcinkach (Halinka).
+6. Dźwięk z trendu dodany w aplikacji.
+- Nowe: VR6_paczka (DM), VR7_szkola (DM, nawiązuje do uwagi z WF), VR8_ostatecznie (DM, targowanie), VR9_babcia_sklep (czat), VR10_uwaga_matma (druga uwaga = seria). Generator DM: `tools/vr_dm.py` (bez muzyki w pliku, dźwięk dodaje właściciel).
+- Profilowe: `rolki/vintageroom/profilowe/` (A monogram, B napis, C wieszak; generator `tools/vr_profil.py`).
