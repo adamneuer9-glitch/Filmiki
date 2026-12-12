@@ -148,9 +148,57 @@ SPECS = [
     dict(name="VR38_nic", dur=11, items=[
         (T, "starzy mówią że nic ze mnie nie będzie"),
         (M, "to kup polówkę ralph lauren"),
-        (T, "po co kurwa"),
+        (T, "i coś ze mnie będzie?"),
         (D, ""),
         (M, "dalej nic. ale w polówce")]),
+    dict(name="VR39_rzucila", dur=11, items=[
+        (T, "rzuciła mnie dziewczyna"),
+        (M, "to kup sweter ralph lauren"),
+        (T, "i wróci?"),
+        (D, ""),
+        (M, "nie. ale jej nowy też u nas kupuje")]),
+    dict(name="VR40_oszczednosci", dur=11, items=[
+        (T, "mam 25 lat i zero oszczędności"),
+        (M, "to kup polówkę ralph lauren"),
+        (T, "za co??"),
+        (D, ""),
+        (M, "no właśnie")]),
+    dict(name="VR41_osiemnastka", dur=11, items=[
+        (T, "nikt nie przyszedł na moją osiemnastkę"),
+        (M, "to kup dwa swetry"),
+        (T, "czemu dwa"),
+        (D, ""),
+        (M, "jeden powieś na krześle. będzie was więcej")]),
+    dict(name="VR42_poprawka", dur=11, items=[
+        (T, "mam poprawkę z matmy"),
+        (M, "to kup kurtkę z dużymi kieszeniami"),
+        (T, "na ściągi?"),
+        (D, ""),
+        (M, "na CV")]),
+    dict(name="VR43_przystojny", dur=11, items=[
+        (T, "mama mówi że jestem przystojny"),
+        (M, "to nic nie kupuj"),
+        (T, "czemu?"),
+        (D, ""),
+        (M, "szkoda kasy. tylko ona tak uważa")]),
+    dict(name="VR44_nowe_zycie", dur=11, items=[
+        (T, "chcę zacząć nowe życie"),
+        (M, "to kup kurtkę z drugiej ręki"),
+        (T, "czemu z drugiej?"),
+        (D, ""),
+        (M, "poprzedni właściciel jakoś sobie radził")]),
+    dict(name="VR45_klasowe", dur=11, items=[
+        (T, "idę na spotkanie klasowe po 10 latach"),
+        (M, "to kup polówkę ralph lauren"),
+        (T, "żeby wyglądać na kogoś?"),
+        (D, ""),
+        (M, "żeby nie pytali gdzie pracujesz")]),
+    dict(name="VR46_ojciec", dur=11, items=[
+        (T, "jutro poznaję jej ojca"),
+        (M, "to kup polar"),
+        (T, "polar??"),
+        (D, ""),
+        (M, "lekki. dobrze się w nim ucieka")]),
 ]
 
 def wrap(d, text):
