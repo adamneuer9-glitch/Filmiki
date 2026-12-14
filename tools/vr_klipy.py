@@ -67,12 +67,26 @@ def clip_box(path, d):
     y0, y1 = best; cols = a[y0:y1].mean(axis=0) > 10; xs = np.where(cols)[0]
     x0, x1 = int(xs.min()), int(xs.max()) + 1
     return x0, y0 + 2, (x1 - x0) // 2 * 2, (y1 - y0 - 4) // 2 * 2
+# klipy z rozmytym tlem (rolki/1512_memy4, rolki/1312_memy3): klip ma 1080x810, gora podana recznie
+A, B = "rolki/1512_memy4", "rolki/1312_memy3"
+JOBS += [
+ ("VR73_stanowski_wycena", "R_14_stanowski_warte_6_milionow", ["Kolega: wystawiłeś sweter", "po dziadku *za 20 zł?* 😂", "Ja:"], A, 548),
+ ("VR74_ferdek_ostatnia_paczka", "R_16_kiepscy_wodki_do_ust_nie_wezme", ["Ja do niej po *piątej paczce*", "z vintageroom.pl w tym miesiącu 📦"], A, 548),
+ ("VR75_pazdzioch_brat", "R_18_kiepscy_pazdzioch_wszystko_powiem", ["Młodszy brat, jak zobaczył,", "że kurier *znowu* przyniósł mi paczkę 👀"], A, 548),
+ ("VR76_boczek_wyciag", "R_17_kiepscy_boczek_jest_pan_aresztowany", ["Ona, jak zobaczyła *wyciąg z konta*", "po dostawie na vintageroom.pl 🚨"], B, 602),
+ ("VR77_halinka_nie_mam_kasy", "R_19_kiepscy_koperta_jakie_400", ["Ja: nie mam kasy, *nie idę* na miasto 😔", "Ona, co widziała moją nową kurtkę:"], B, 640),
+ ("VR78_fame_pacha_pacha", "R_fame01_normalny_dzien_w_biurze", ["Ja o *3 w nocy,* jak mierzę", "czterdziesty sweter *pacha–pacha* 📏"], B, 576),
+ ("VR79_fame_ile_za_kurtke", "R_13_fame_tylko_po_milion", ["Klient: ile chcesz", "za tę *kurtkę North Face?* 🤔", "Ja:"], A, 576),
+ ("VR80_fame_jedna_sztuka", "R_11_fame_no_to_sie_poplacz", ["Klient: czemu jest *tylko jedna sztuka*", "i akurat nie w moim rozmiarze 😤", "Ja:"], A, 494),
+ ("VR81_sejm_oddam_kase", "R_06b_holownia_spor_3_tygodnie", ["Ona: kiedy oddasz mi kasę,", "którą pożyczyłeś *na kurtkę?* 🙄", "Ja:"], A, 504),
+]
 sel = sys.argv[1] if len(sys.argv) > 1 else ""
-for name, src, caps in JOBS:
+for job in JOBS:
+    name, src, caps = job[:3]
     if sel not in name: continue
-    sp = os.path.join(SRC, src + ".mp4")
+    sp = os.path.join(ROOT, job[3], src + ".mp4") if len(job) > 3 else os.path.join(SRC, src + ".mp4")
     d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", sp], capture_output=True, text=True).stdout)
-    x, y, w, h = clip_box(sp, d); cp = tempfile.mktemp(suffix=".png"); ch = cap_png(caps, cp); top = CAP_Y + ch + 28
+    x, y, w, h = (0, job[4] + 4, 1080, 800) if len(job) > 3 else clip_box(sp, d); cp = tempfile.mktemp(suffix=".png"); ch = cap_png(caps, cp); top = CAP_Y + ch + 28
     wm = tempfile.mktemp(suffix=".png"); im = Image.new("RGBA", (1080, 60), (0, 0, 0, 0)); F = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Medium.otf", 34)
     dr = ImageDraw.Draw(im); t = "vintageroom.pl"; dr.text(((1080 - dr.textlength(t, font=F)) / 2, 8), t, font=F, fill=(255, 255, 255, 170)); im.save(wm)
     tot = d + 1.0
