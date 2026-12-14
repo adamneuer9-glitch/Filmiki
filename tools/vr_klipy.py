@@ -1,25 +1,57 @@
 #!/usr/bin/env python3
 """Memy Vintage Room na gotowych klipach z rolki/1312_postacie: wycina sam klip (bez starego napisu),
 doklada nowy napis w stylu TikToka, zostawia dzwiek klipu, dodaje 1 s stopklatki na koncu."""
-import os, sys, subprocess, tempfile, importlib.util
+import os, sys, subprocess, tempfile
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "rolki/1312_postacie"); OUT = os.path.join(ROOT, "rolki/vintageroom")
-# funkcje napisow z memy_postacie_1312.py (bez uruchamiania jego zadan)
-code = open(os.path.join(ROOT, "tools/memy_postacie_1312.py")).read()
-code = code[code.index("from PIL import ImageFont, ImageFilter"):code.index("ESR_W =")]
-sys.path.insert(0, os.path.join(ROOT, "tools")); from anim import font
-ns = dict(font=font, Image=Image, ImageDraw=ImageDraw); exec(code, ns); cap_png = ns["cap_png"]
+# wlasny styl napisow Vintage Room: butelkowa zielen, kremowe wersaliki (Anton), wyroznienie na zloto
+from PIL import ImageFilter
+EMO = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", 109)
+GREEN, CREAM, GOLD = (24, 66, 48), (246, 238, 220), (226, 186, 96)
+def is_emo(ch): return ord(ch) > 0x2600 and ch not in "\u201e\u201d"
+def draw_line(line, F, size):
+    pieces = []
+    for k, part in enumerate(line.split("*")):
+        buf = ""
+        for ch in part:
+            if is_emo(ch):
+                if buf: pieces.append(("t", buf, k % 2)); buf = ""
+                pieces.append(("e", ch, 0))
+            else: buf += ch
+        if buf: pieces.append(("t", buf, k % 2))
+    d0 = ImageDraw.Draw(Image.new("RGB", (1, 1))); es = int(size * 0.95)
+    W = sum(d0.textlength(t.upper(), font=F) if k == "t" else es + 8 for k, t, _ in pieces)
+    padx, h = 28, int(size * 1.5)
+    im = Image.new("RGBA", (int(W) + 2 * padx, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, im.width - 1, h - 1], radius=10, fill=GREEN + (255,), outline=GOLD + (255,), width=3)
+    x = padx
+    for k, t, hl in pieces:
+        if k == "t":
+            d.text((x, h // 2 + 2), t.upper(), font=F, fill=GOLD if hl else CREAM, anchor="lm"); x += d.textlength(t.upper(), font=F)
+        else:
+            e = Image.new("RGBA", (136, 128), (0, 0, 0, 0)); ImageDraw.Draw(e).text((0, 0), t, font=EMO, embedded_color=True)
+            e = e.crop(e.getbbox()).resize((es, es)); im.alpha_composite(e, (int(x) + 4, (h - es) // 2)); x += es + 8
+    return im
+def cap_png(lines, path):
+    size = 66; mk = lambda: ImageFont.truetype(os.path.join(ROOT, "tools/fonts/Anton-PL.ttf"), size)
+    ims = [draw_line(l, mk(), size) for l in lines]
+    while max(i.width for i in ims) > 980 and size > 40:
+        size -= 3; ims = [draw_line(l, mk(), size) for l in lines]
+    gap = 10; H = sum(i.height for i in ims) + gap * (len(ims) - 1)
+    im = Image.new("RGBA", (1080, H + 30), (0, 0, 0, 0)); y = 0
+    for i in ims: im.alpha_composite(i, ((1080 - i.width) // 2, y)); y += i.height + gap
+    im.save(path); return H
 CAP_Y = 330
 JOBS = [
- ("VR59_pudzian_pol_ceny", "M09_pudzian_tanio_skory_nie_sprzedam", ["Klient: dasz tę kurtkę", "*za pół ceny?* 🥺", "Ja:"]),
- ("VR60_najman_sweter", "M03_najman_tu_nikogo_nie_ma", ["pov: wracasz po sweter,", "nad którym myślałeś *3 dni* 😭"]),
- ("VR61_adamek_mama", "M11_adamek_chleb_z_szynka_jest", ["Mama: co ty jesz, jak wszystko", "wydajesz *na ubrania?* 🤨", "Ja:"]),
- ("VR62_materna_czwarta", "M13_materna_zajebiste_pytanie", ["Dziewczyna: po co ci", "*czwarta kurtka* North Face? 🤨", "Ja:"]),
- ("VR63_boxdel_znowu", "M14_boxdel_oczywiscie_ze_tak", ["Kolega: znowu coś kupiłeś", "na *vintageroom.pl?* 😳", "Ja:"]),
- ("VR64_materna_portfel", "M15_materna_boli_mnie_wszystko", ["Mój portfel po *nowej dostawie*", "na vintageroom.pl 💸"]),
- ("VR65_simlat_galeria", "M18_simlat_godnosc_mi_nie_pozwala", ["Kolega: kup nową w galerii", "*za pełną cenę* 🤡", "Ja:"]),
+ ("VR66_pudzian_skora", "M09_pudzian_tanio_skory_nie_sprzedam", ["Klient: *20 zł* za skórzaną", "kurtkę i biorę od ręki 🤝", "Ja:"]),
+ ("VR67_najman_statystyki", "M03_najman_tu_nikogo_nie_ma", ["Ja: mam *sklep internetowy* 😎", "Mój sklep o 3 w nocy:"]),
+ ("VR68_adamek_kolacja", "M11_adamek_chleb_z_szynka_jest", ["Ona: zabierzesz mnie *na kolację?* 🥺", "Ja po zakupach na vintageroom.pl:"]),
+ ("VR69_materna_czynsz", "M13_materna_zajebiste_pytanie", ["Mama: a z czego zapłacisz *czynsz,*", "jak kupiłeś trzy kurtki? 🤨", "Ja:"]),
+ ("VR70_boxdel_prezent", "M14_boxdel_oczywiscie_ze_tak", ["Ona: serio wydałeś kasę na *mój prezent*", "na sweter dla siebie? 😡", "Ja:"]),
+ ("VR71_materna_salon", "M15_materna_boli_mnie_wszystko", ["Ja, jak zobaczę cenę *nowej*", "kurtki North Face w salonie 💸"]),
+ ("VR72_simlat_po_bracie", "M18_simlat_godnosc_mi_nie_pozwala", ["Mama: weź kurtkę *po bracie,* za darmo", "Ja, co kupuję używane *od obcych:*"]),
 ]
 def clip_box(path, d):
     tmp = tempfile.mktemp(suffix=".png")
