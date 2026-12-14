@@ -12,7 +12,7 @@ font = ImageFont.truetype(F % "Regular", FS)
 small = ImageFont.truetype(F % "Regular", 28)
 MAXW = 540
 
-T, M, D = "them", "me", "div"
+T, M, D, TM = "them", "me", "div", "time"
 SPECS = [
     dict(name="VR18_polowka", dur=12, items=[
         (T, "hej, sprzedaliście wczoraj polówkę ralph lauren w rozmiarze L?"),
@@ -103,6 +103,155 @@ SPECS = [
         (M, "czemu?"),
         (D, ""),
         (T, "bo kurwa odeszła do niego")]),
+    dict(name="VR31_matura", dur=11, items=[
+        (T, "boję się że nie zdam matury"),
+        (M, "to kup polar"),
+        (T, "po co kurwa"),
+        (D, ""),
+        (M, "na magazynie jest zimno")]),
+    dict(name="VR32_prawko", dur=11, items=[
+        (T, "nie zdałem prawka szósty raz"),
+        (M, "to kup kurtkę przeciwdeszczową"),
+        (T, "po co kurwa"),
+        (D, ""),
+        (M, "autobus też ci ucieknie")]),
+    dict(name="VR33_szef", dur=11, items=[
+        (T, "szef wezwał mnie jutro na rozmowę"),
+        (M, "to kup polówkę ralph lauren"),
+        (T, "po co kurwa"),
+        (D, ""),
+        (M, "w urzędzie pracy też wypada wyglądać")]),
+    dict(name="VR34_masa", dur=11, items=[
+        (T, "jestem na masie"),
+        (M, "to kup większy sweter"),
+        (T, "po co kurwa"),
+        (D, ""),
+        (M, "bo to nie jest masa")]),
+    dict(name="VR35_crush", dur=11, items=[
+        (T, "zaprosiłem crusha na randkę"),
+        (M, "to kup gruby sweter"),
+        (T, "po co kurwa"),
+        (D, ""),
+        (M, "będzie ci cieplej jak nie przyjdzie")]),
+    dict(name="VR36_mama", dur=11, items=[
+        (T, "mam 30 lat i dalej mieszkam z mamą"),
+        (M, "to kup jej sweter"),
+        (T, "po co kurwa"),
+        (D, ""),
+        (M, "bo to ona ma z tobą przejebane")]),
+    dict(name="VR37_lysy", dur=11, items=[
+        (T, "chyba zaczynam łysieć"),
+        (M, "to kup kurtkę z kapturem"),
+        (T, "po co kurwa"),
+        (D, ""),
+        (M, "wiesz po co")]),
+    dict(name="VR38_nic", dur=11, items=[
+        (T, "starzy mówią że nic ze mnie nie będzie"),
+        (M, "to kup polówkę ralph lauren"),
+        (T, "i coś ze mnie będzie?"),
+        (D, ""),
+        (M, "dalej nic. ale w polówce")]),
+    dict(name="VR39_rzucila", dur=11, items=[
+        (T, "rzuciła mnie dziewczyna"),
+        (M, "to kup sweter ralph lauren"),
+        (T, "i wróci?"),
+        (D, ""),
+        (M, "nie. ale jej nowy też u nas kupuje")]),
+    dict(name="VR40_oszczednosci", dur=11, items=[
+        (T, "mam 25 lat i zero oszczędności"),
+        (M, "to kup polówkę ralph lauren"),
+        (T, "za co??"),
+        (D, ""),
+        (M, "no właśnie")]),
+    dict(name="VR41_osiemnastka", dur=11, items=[
+        (T, "nikt nie przyszedł na moją osiemnastkę"),
+        (M, "to kup dwa swetry"),
+        (T, "czemu dwa"),
+        (D, ""),
+        (M, "jeden powieś na krześle. będzie was więcej")]),
+    dict(name="VR42_poprawka", dur=11, items=[
+        (T, "mam poprawkę z matmy"),
+        (M, "to kup kurtkę z dużymi kieszeniami"),
+        (T, "na ściągi?"),
+        (D, ""),
+        (M, "na CV")]),
+    dict(name="VR43_przystojny", dur=11, items=[
+        (T, "mama mówi że jestem przystojny"),
+        (M, "to nic nie kupuj"),
+        (T, "czemu?"),
+        (D, ""),
+        (M, "szkoda kasy. tylko ona tak uważa")]),
+    dict(name="VR44_nowe_zycie", dur=11, items=[
+        (T, "chcę zacząć nowe życie"),
+        (M, "to kup kurtkę z drugiej ręki"),
+        (T, "czemu z drugiej?"),
+        (D, ""),
+        (M, "poprzedni właściciel jakoś sobie radził")]),
+    dict(name="VR45_klasowe", dur=11, items=[
+        (T, "idę na spotkanie klasowe po 10 latach"),
+        (M, "to kup polówkę ralph lauren"),
+        (T, "żeby wyglądać na kogoś?"),
+        (D, ""),
+        (M, "żeby nie pytali gdzie pracujesz")]),
+    dict(name="VR46_ojciec", dur=11, items=[
+        (T, "jutro poznaję jej ojca"),
+        (M, "to kup polar"),
+        (T, "polar??"),
+        (D, ""),
+        (M, "lekki. dobrze się w nim ucieka")]),
+    dict(name="VR47_babcia", dur=11, y=520, items=[
+        (T, "hej, usuniecie moją opinię spod kurtki?"),
+        (M, "jasne! coś nie tak z kurtką?"),
+        (T, "kurtka super. ale rodzina myśli że zbierałem na operację babci")]),
+    dict(name="VR48_pietro", dur=13, items=[
+        (T, "hej, mogę zmienić adres dostawy?"),
+        (M, "jasne, na jaki?"),
+        (T, "ten sam blok, piętro wyżej"),
+        (M, "przeprowadzka?"),
+        (D, ""),
+        (T, "NIE KURWA. SWETER BYŁ DLA MĘŻA, A ON OD WCZORAJ MIESZKA U SĄSIADKI")]),
+    dict(name="VR49_ojciec_xl", dur=13, items=[
+        (T, "hej, mogę wymienić sweter z M na XL?"),
+        (M, "jasne! chłopak urósł?"),
+        (T, "nie. zmienił się"),
+        (M, "przytył?"),
+        (D, ""),
+        (T, "ZMIENIŁ SIĘ NA SWOJEGO OJCA. NIE OCENIAJ MNIE KURWA")]),
+    dict(name="VR50_rocznica", dur=13, items=[
+        (T, "hej, do kiedy mogę zwrócić sweter?"),
+        (M, "14 dni. nie pasuje?"),
+        (T, "pasuje. to był prezent na rocznicę"),
+        (M, "nie spodobał się?"),
+        (D, ""),
+        (T, "SPODOBAŁ. JEGO ŻONIE TEŻ. NIE WIEDZIAŁAM ŻE JĄ MA KURWA")]),
+    dict(name="VR51_fundacja", dur=13, items=[
+        (T, "hej, wystawicie fakturę na firmę?"),
+        (M, "jasne. na kogo?"),
+        (T, "na fundację dla bezdomnych piesków"),
+        (M, "..."),
+        (D, ""),
+        (T, "spokojnie. pieski nie umieją czytać wyciągów")]),
+    dict(name="VR52_mleko", dur=12, items=[
+        (TM, "wczoraj, 18:41"),
+        (T, "kiedy dacie mi coś za darmo"),
+        (M, "jak twój stary wróci z mlekiem"),
+        (TM, "Dzisiaj, 14:26"),
+        (T, "wrócił"),
+        (T, "z drugą rodziną"),
+        (M, "dobra kurwa. podaj rozmiar")]),
+    dict(name="VR53_siostra", dur=14, y=360, items=[
+        (T, "hej, ile osób kupiło u was ten zielony sweter?"),
+        (M, "jedna. każda rzecz jest u nas tylko jedna"),
+        (T, "na pewno?"),
+        (M, "na pewno. czemu?"),
+        (D, ""),
+        (T, "BO KUPIŁAM GO MĘŻOWI. A NA ZDJĘCIU MA GO MOJA SIOSTRA. W ŁÓŻKU KURWA")]),
+    dict(name="VR54_kurier", dur=14, y=500, title="Tata", me=(42, 122, 250), items=[
+        (T, "Ile razy w tym miesiącu był u nas kurier?"),
+        (M, "ze 3. to moje paczki z vintage room"),
+        (T, "A zamawiałeś coś na wtorek?"),
+        (M, "nie. czemu"),
+        (T, "BO BYŁ 40 MINUT I WYSZEDŁ BEZ PACZKI. GDZIE JEST MATKA")]),
 ]
 
 def wrap(d, text):
@@ -139,8 +288,17 @@ def avatar(img, x, y, s=64):
 def frame(spec):
     img = background()
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
-    y = 400; items = spec["items"]; BX = X0 + 84
+    y = spec.get("y", 400); items = spec["items"]; BX = X0 + 84
+    mecol = spec.get("me", (106, 52, 228)) + (255,)
+    if spec.get("title"):
+        cx = (X0 + X1) // 2; hf = ImageFont.truetype(F % "SemiBold", 44)
+        d.ellipse((cx - 46, y - 190, cx + 46, y - 98), fill=(150, 150, 160, 255))
+        ini = spec["title"][0]; d.text((cx - d.textlength(ini, font=hf) / 2, y - 172), ini, font=hf, fill=(255, 255, 255, 255))
+        d.text((cx - d.textlength(spec["title"], font=small) / 2, y - 86), spec["title"], font=small, fill=(235, 235, 240, 255))
     for i, (who, text) in enumerate(items):
+        if who == TM:
+            y += 10; tw = d.textlength(text, font=small)
+            d.text(((X0 + X1) / 2 - tw / 2, y), text, font=small, fill=(190, 186, 200, 255)); y += 36 + 30; continue
         if who == D:
             y += 14; lab = "Nowe wiadomości"; tw = d.textlength(lab, font=small); cx = (X0 + X1) // 2
             d.text((cx - tw / 2, y), lab, font=small, fill=(200, 196, 210, 255))
@@ -151,7 +309,7 @@ def frame(spec):
         bh = len(lines) * LH + 2 * PY
         x = BX if who == T else X1 - bw
         assert x + bw <= X1 and x >= X0, (spec["name"], text)
-        d.rounded_rectangle((x, y, x + bw, y + bh), radius=R, fill=(255, 255, 255, 26) if who == T else (106, 52, 228, 255))
+        d.rounded_rectangle((x, y, x + bw, y + bh), radius=R, fill=(255, 255, 255, 26) if who == T else mecol)
         for k, l in enumerate(lines):
             d.text((x + PX, y + PY + k * LH + 2), l, font=font, fill=(255, 255, 255, 255))
         nxt = items[i + 1][0] if i + 1 < len(items) else None
