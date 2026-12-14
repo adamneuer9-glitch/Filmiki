@@ -252,6 +252,28 @@ SPECS = [
         (T, "A zamawiałeś coś na wtorek?"),
         (M, "nie. czemu"),
         (T, "BO BYŁ 40 MINUT I WYSZEDŁ BEZ PACZKI. GDZIE JEST MATKA")]),
+    dict(name="VR55_nic_krotka", reveal=True, hold=3.0, y=520, items=[
+        (T, "starzy mówią że nic ze mnie nie będzie"),
+        (M, "to kup polówkę ralph lauren"),
+        (T, "i coś ze mnie będzie?"),
+        (D, ""),
+        (M, "dalej nic. ale w polówce")]),
+    dict(name="VR56_osiemnastka_krotka", reveal=True, hold=3.2, y=520, items=[
+        (T, "nikt nie przyszedł na moją osiemnastkę"),
+        (M, "to kup dwa swetry"),
+        (T, "czemu dwa"),
+        (D, ""),
+        (M, "jeden powieś na krześle. będzie was więcej")]),
+    dict(name="VR57_oszczednosci_krotka", reveal=True, hold=2.8, y=520, items=[
+        (T, "mam 25 lat i zero oszczędności"),
+        (M, "to kup polówkę ralph lauren"),
+        (T, "za co??"),
+        (D, ""),
+        (M, "no właśnie")]),
+    dict(name="VR58_babcia_krotka", reveal=True, hold=3.6, step=1.5, y=520, items=[
+        (T, "hej, usuniecie moją opinię spod kurtki?"),
+        (M, "jasne! coś nie tak z kurtką?"),
+        (T, "kurtka super. ale rodzina myśli że zbierałem na operację babci")]),
 ]
 
 def wrap(d, text):
@@ -285,7 +307,7 @@ def avatar(img, x, y, s=64):
     a.paste(b, (0, 0), Image.composite(b.split()[3], Image.new("L", (S, S), 0), m))
     img.alpha_composite(a.resize((s, s), Image.LANCZOS), (x, y))
 
-def frame(spec):
+def frame(spec, n=None):
     img = background()
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
     y = spec.get("y", 400); items = spec["items"]; BX = X0 + 84
@@ -295,7 +317,11 @@ def frame(spec):
         d.ellipse((cx - 46, y - 190, cx + 46, y - 98), fill=(150, 150, 160, 255))
         ini = spec["title"][0]; d.text((cx - d.textlength(ini, font=hf) / 2, y - 172), ini, font=hf, fill=(255, 255, 255, 255))
         d.text((cx - d.textlength(spec["title"], font=small) / 2, y - 86), spec["title"], font=small, fill=(235, 235, 240, 255))
+    shown = 0
     for i, (who, text) in enumerate(items):
+        if n is not None:
+            nb = sum(1 for w, _ in items[:i + 1] if w in (T, M)) + (1 if who in (D, TM) else 0)
+            if nb > n: break
         if who == TM:
             y += 10; tw = d.textlength(text, font=small)
             d.text(((X0 + X1) / 2 - tw / 2, y), text, font=small, fill=(190, 186, 200, 255)); y += 36 + 30; continue
@@ -321,13 +347,21 @@ def frame(spec):
     img.alpha_composite(ov); return img.convert("RGB")
 
 def build(spec, prev):
-    tmp = tempfile.mkdtemp(); fp = os.path.join(tmp, "f.png"); im = frame(spec); im.save(fp)
+    tmp = tempfile.mkdtemp(); out = os.path.join(ROOT, "rolki/vintageroom", spec["name"] + ".mp4")
+    if spec.get("reveal"):
+        steps = sum(1 for w, _ in spec["items"] if w in (T, M)); lst = []
+        for k in range(1, steps + 1):
+            fp = os.path.join(tmp, f"{k}.png"); im = frame(spec, k); im.save(fp)
+            lst += [f"file '{fp}'", f"duration {spec['hold'] if k == steps else spec.get('step', 1.3)}"]
+        lst.append(f"file '{fp}'"); lp = os.path.join(tmp, "l.txt"); open(lp, "w").write("\n".join(lst))
+        src = ["-f", "concat", "-safe", "0", "-i", lp]; dur = spec.get("step", 1.3) * (steps - 1) + spec["hold"]
+    else:
+        fp = os.path.join(tmp, "f.png"); im = frame(spec); im.save(fp); src = ["-loop", "1", "-i", fp]; dur = spec["dur"]
     if prev: im.save(os.path.join(prev, spec["name"] + ".jpg"), quality=90)
-    out = os.path.join(ROOT, "rolki/vintageroom", spec["name"] + ".mp4")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", fp, "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
-                    "-t", str(spec["dur"]), "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-crf", "17",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *src, "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
+                    "-t", f"{dur:.2f}", "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-crf", "17",
                     "-c:a", "aac", "-movflags", "+faststart", out], check=True)
-    print(out)
+    print(out, round(dur, 2))
 
 if __name__ == "__main__":
     sel = sys.argv[1] if len(sys.argv) > 1 else ""

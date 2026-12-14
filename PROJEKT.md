@@ -562,3 +562,19 @@ Trend grudnia 2026: przesłyszenie w piosence „Dom” Ewy Makówki („I chod�
 - **Decyzja właściciela (12.12): wracamy do starego formatu „prezentacji” v2** (`rolki/lektury/v2/LEK_*.mp4`, `tools/lektury_d.py ... v2`), **nie** v3 (LekturaV3) i **nie** opowieści „jak Olek”. W opisach TikToka **bez `#shorts`**.
 - 12.12: Mały Książę v2 ×3 na TT+YT (16:36, 19:30, 22:00). Kolejka TT+YT 13–27.12 przestawiona na v2 (Kordian, Dżuma, Kamienie, Chłopi, Romeo i Julia, Ferdydurke, Balladyna, Tango, Quo vadis, Jądro ciemności), 2 dziennie 10:00/18:00; 28.12 oba sloty = wersje robocze (v3, do podmiany). Pliki v2 z sha `2b6667e`.
 - Właściciel ma złożyć odwołanie od upomnienia w aplikacji TikTok.
+
+## Vintage Room – odczyt 14.12 23:50 (Windsor, konto sklepu) i zmiana formatu
+
+Opublikowane ręcznie przez właściciela (dźwięk z TikToka), 5 postów:
+
+| Publikacja | Długość | Wyświetlenia | Zasięg | Śr. czas | Do końca | Polubienia |
+|---|---|---|---|---|---|---|
+| 12.12 11:57 (9,5 s, czat DM „paczka”) | 9,5 s | 1292 | 1175 | 8,1 s | 34% | 13 |
+| 12.12 15:17 (post ze zdjęć) | – | 292 | 277 | – | 12% | 7 |
+| 12.12 22:23 („Płakał”, 11,4 s) | 11,4 s | 217 | 111 | 5,5 s | 16% | 0 |
+| 12.12 22:51 (czat „matura”, 11 s) | 11,0 s | 321 | 24 (?) | 5,5 s | 8% | 31 |
+| 13.12 09:41 (czat, 12 s) | 12,0 s | 159 | brak | 7,7 s | 17% | 5 |
+
+Wniosek (hipoteza, próba 5 postów): w czatach 11–12 s widz czyta 4 krótkie linijki w ok. 5 s i wychodzi, więc „do końca” spada do 8–17%. Jedyny film z 34% miał 9,5 s i więcej tekstu (czas czytania ≈ długość). Dwa posty wyszły po 22:00 w odstępie 28 minut. Zasięg 24 przy 321 wyświetleniach i 31 polubieniach wygląda na błąd/opóźnienie danych.
+
+Zmiana od 15.12: czaty 6,5–7 s, wiadomości wskakują po kolei (puenta ok. 4. sekundy), tryb `reveal` w tools/vr_ig.py. Pliki: VR55–VR58. Publikacja 12:00, 16:00, 19:00; nie później niż 20:00, odstęp min. 3 h. Progi po 24 h: do końca ≥ 30%, wyświetlenia ≥ 500.
