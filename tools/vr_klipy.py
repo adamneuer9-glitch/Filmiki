@@ -12,6 +12,7 @@ EMO = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", 10
 GREEN, CREAM, GOLD = (24, 66, 48), (246, 238, 220), (226, 186, 96)
 def is_emo(ch): return ord(ch) > 0x2600 and ch not in "\u201e\u201d"
 def draw_line(line, F, size):
+    """Styl 3 (15.12): biale litery Inter Black z czarnym obrysem i cieniem, wyroznienie zolte, bez ramek."""
     pieces = []
     for k, part in enumerate(line.split("*")):
         buf = ""
@@ -21,25 +22,27 @@ def draw_line(line, F, size):
                 pieces.append(("e", ch, 0))
             else: buf += ch
         if buf: pieces.append(("t", buf, k % 2))
-    d0 = ImageDraw.Draw(Image.new("RGB", (1, 1))); es = int(size * 0.95)
-    W = sum(d0.textlength(t.upper(), font=F) if k == "t" else es + 8 for k, t, _ in pieces)
-    padx, h = 28, int(size * 1.5)
-    im = Image.new("RGBA", (int(W) + 2 * padx, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.rounded_rectangle([0, 0, im.width - 1, h - 1], radius=10, fill=GREEN + (255,), outline=GOLD + (255,), width=3)
-    x = padx
+    d0 = ImageDraw.Draw(Image.new("RGB", (1, 1))); es = int(size * 1.0); st = max(6, size // 8)
+    W = sum(d0.textlength(t, font=F) if k == "t" else es + 10 for k, t, _ in pieces)
+    pad, h = st + 14, int(size * 1.42)
+    im = Image.new("RGBA", (int(W) + 2 * pad, h), (0, 0, 0, 0))
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ds = ImageDraw.Draw(sh); d = ImageDraw.Draw(im); x = pad
     for k, t, hl in pieces:
         if k == "t":
-            d.text((x, h // 2 + 2), t.upper(), font=F, fill=GOLD if hl else CREAM, anchor="lm"); x += d.textlength(t.upper(), font=F)
+            ds.text((x + 4, h // 2 + 7), t, font=F, fill=(0, 0, 0, 210), anchor="lm", stroke_width=st, stroke_fill=(0, 0, 0, 210))
+            d.text((x, h // 2), t, font=F, fill=YELLOW if hl else (255, 255, 255), anchor="lm", stroke_width=st, stroke_fill=(0, 0, 0))
+            x += d0.textlength(t, font=F)
         else:
             e = Image.new("RGBA", (136, 128), (0, 0, 0, 0)); ImageDraw.Draw(e).text((0, 0), t, font=EMO, embedded_color=True)
-            e = e.crop(e.getbbox()).resize((es, es)); im.alpha_composite(e, (int(x) + 4, (h - es) // 2)); x += es + 8
-    return im
+            e = e.crop(e.getbbox()).resize((es, es), Image.LANCZOS); im.alpha_composite(e, (int(x) + 5, (h - es) // 2)); x += es + 10
+    sh = sh.filter(ImageFilter.GaussianBlur(5)); sh.alpha_composite(im); return sh
+YELLOW = (255, 221, 51)
 def cap_png(lines, path):
-    size = 66; mk = lambda: ImageFont.truetype(os.path.join(ROOT, "tools/fonts/Anton-PL.ttf"), size)
+    size = 68; mk = lambda: ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Black.otf", size)
     ims = [draw_line(l, mk(), size) for l in lines]
-    while max(i.width for i in ims) > 980 and size > 40:
+    while max(i.width for i in ims) > 1000 and size > 40:
         size -= 3; ims = [draw_line(l, mk(), size) for l in lines]
-    gap = 10; H = sum(i.height for i in ims) + gap * (len(ims) - 1)
+    gap = -6; H = sum(i.height for i in ims) + gap * (len(ims) - 1)
     im = Image.new("RGBA", (1080, H + 30), (0, 0, 0, 0)); y = 0
     for i in ims: im.alpha_composite(i, ((1080 - i.width) // 2, y)); y += i.height + gap
     im.save(path); return H
@@ -114,9 +117,9 @@ for job in JOBS:
     wm = tempfile.mktemp(suffix=".png"); im = Image.new("RGBA", (1080, 60), (0, 0, 0, 0)); F = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Medium.otf", 34)
     dr = ImageDraw.Draw(im); t = "vintageroom.pl"; dr.text(((1080 - dr.textlength(t, font=F)) / 2, 8), t, font=F, fill=(255, 255, 255, 170)); im.save(wm)
     tot = d + 1.0
-    fc = (f"color=black:s=1080x1920:r=30:d={tot}[bg];[0:v]{pre or f"crop={w}:{h}:{x}:{y}"},tpad=stop_mode=clone:stop_duration=1,setsar=1[v];"
+    fc = (f"color=0x11141c:s=1080x1920:r=30:d={tot}[bg];[0:v]{pre or f"crop={w}:{h}:{x}:{y}"},tpad=stop_mode=clone:stop_duration=1,setsar=1[v];"
           f"[bg][v]overlay={(1080 - w) // 2}:{top}[b];[b][1:v]overlay=0:{CAP_Y}[c];[c][2:v]overlay=0:{top + h + 24}[o];[0:a]apad=pad_dur=1[a]")
-    out = os.path.join(OUT, name + ".mp4")
+    out = os.path.join(OUT, name + os.environ.get("VR_SUFFIX", "") + ".mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", sp, "-loop", "1", "-i", cp, "-loop", "1", "-i", wm, "-filter_complex", fc, "-map", "[o]", "-map", "[a]",
                     "-t", f"{tot:.2f}", "-r", "30", "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
     print(out, round(tot, 1), (x, y, w, h), top + h)
