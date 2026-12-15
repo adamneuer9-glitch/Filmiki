@@ -80,17 +80,41 @@ JOBS += [
  ("VR80_fame_jedna_sztuka", "R_11_fame_no_to_sie_poplacz", ["Klient: czemu jest *tylko jedna sztuka*", "i akurat nie w moim rozmiarze 😤", "Ja:"], A, 494),
  ("VR81_sejm_oddam_kase", "R_06b_holownia_spor_3_tygodnie", ["Ona: kiedy oddasz mi kasę,", "którą pożyczyłeś *na kurtkę?* 🙄", "Ja:"], A, 504),
 ]
+# surowe klipy z rolki/vintageroom/klipy (spis wypowiedzi: KLIPY.md); pionowe tniemy do kwadratu (ulamek = gdzie w pionie)
+K = "rolki/vintageroom/klipy"
+JOBS += [
+ ("VR82_tusk_rumakowac", "tusk_po_co_rumakowac", ["Ja do siebie, jak po wypłacie zamówiłem", "*trzy kurtki,* a do pierwszego zostało 12 zł 💀"], K, 0.25),
+ ("VR83_tusk_powazne_sprawy", "tusk_zamach_stanu", ["Ona: musimy *poważnie* porozmawiać 😠", "Ja, jak właśnie oglądam kurtki", "na vintageroom.pl:"], K, 0.25),
+ ("VR84_gessler_po_swietach", "gessler_jestem_za_gruby", ["Ja *po świętach,* jak próbuję", "wejść w sweter w rozmiarze M 🎄"], K, 0.3),
+ ("VR85_ksiazulo_sieciowka", "ksiazulo_niedobry", ["Ja, jak przymierzam *nowy* sweter", "z sieciówki za 300 zł 🧶"], K, 0.3),
+ ("VR86_zalecki_30_zl", "zalecki_za_marzenia_nie_karaja", ["Klient: dam *30 zł z wysyłką*", "za tę kurtkę North Face 🤝", "Ja:"], K, 0),
+ ("VR87_labryga_mama", "labryga_pytac_sie_mozesz", ["Ja: mamo, mogę zamówić", "*jeszcze jedną* kurtkę? 🥺", "Mama:"], K, 0),
+ ("VR88_marcon_zamawiales", "marcon_czy_cos_brales", ["Ona: powiedz szczerze, *znowu* coś", "zamówiłeś na vintageroom.pl? 🤨", "Ja:"], K, 0),
+ ("VR89_waldus_ile_kurtek", "waldus_z_iloma_krajami", ["Ona: ile ty właściwie", "masz *tych kurtek?* 🧥", "Ja:"], K, 0),
+ ("VR90_makowka_szosta_paczka", "makowka_prosze_wyprowadzic_sie", ["Mama, jak kurier przyniósł mi", "*szóstą paczkę* w tym tygodniu 📦"], K, 0.35),
+ ("VR91_szachta_oszczedzanie", "szachta_nie_bede_sie_tlumaczyl", ["Ona: mieliśmy *oszczędzać,*", "skąd ta nowa kurtka w szafie? 😡", "Ja:"], K, 0.2),
+ ("VR92_szachta_ile_wydales", "szachta_ciezkie_pytanie", ["Mama: a ile ty wydałeś *na ubrania*", "w tym miesiącu? 💸", "Ja:"], K, 0),
+]
 sel = sys.argv[1] if len(sys.argv) > 1 else ""
 for job in JOBS:
     name, src, caps = job[:3]
     if sel not in name: continue
     sp = os.path.join(ROOT, job[3], src + ".mp4") if len(job) > 3 else os.path.join(SRC, src + ".mp4")
     d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", sp], capture_output=True, text=True).stdout)
-    x, y, w, h = (0, job[4] + 4, 1080, 800) if len(job) > 3 else clip_box(sp, d); cp = tempfile.mktemp(suffix=".png"); ch = cap_png(caps, cp); top = CAP_Y + ch + 28
+    pre = None
+    if len(job) > 3 and job[3] == K:
+        W0, H0 = map(int, subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", sp], capture_output=True, text=True).stdout.strip().split(",")[:2])
+        if H0 > W0 * 1.1:
+            w = h = 900; x = y = 0; pre = f"crop={W0}:{W0}:0:{int((H0 - W0) * job[4])},scale=900:900"
+        else:
+            w = 1080; h = int(H0 * 1080 / W0 / 2) * 2; x = y = 0; pre = f"scale={w}:{h}"
+    elif len(job) > 3: x, y, w, h = 0, job[4] + 4, 1080, 800
+    else: x, y, w, h = clip_box(sp, d)
+    cp = tempfile.mktemp(suffix=".png"); ch = cap_png(caps, cp); top = CAP_Y + ch + 28
     wm = tempfile.mktemp(suffix=".png"); im = Image.new("RGBA", (1080, 60), (0, 0, 0, 0)); F = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Medium.otf", 34)
     dr = ImageDraw.Draw(im); t = "vintageroom.pl"; dr.text(((1080 - dr.textlength(t, font=F)) / 2, 8), t, font=F, fill=(255, 255, 255, 170)); im.save(wm)
     tot = d + 1.0
-    fc = (f"color=black:s=1080x1920:r=30:d={tot}[bg];[0:v]crop={w}:{h}:{x}:{y},tpad=stop_mode=clone:stop_duration=1,setsar=1[v];"
+    fc = (f"color=black:s=1080x1920:r=30:d={tot}[bg];[0:v]{pre or f"crop={w}:{h}:{x}:{y}"},tpad=stop_mode=clone:stop_duration=1,setsar=1[v];"
           f"[bg][v]overlay={(1080 - w) // 2}:{top}[b];[b][1:v]overlay=0:{CAP_Y}[c];[c][2:v]overlay=0:{top + h + 24}[o];[0:a]apad=pad_dur=1[a]")
     out = os.path.join(OUT, name + ".mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", sp, "-loop", "1", "-i", cp, "-loop", "1", "-i", wm, "-filter_complex", fc, "-map", "[o]", "-map", "[a]",
