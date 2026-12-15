@@ -578,3 +578,19 @@ Opublikowane ręcznie przez właściciela (dźwięk z TikToka), 5 postów:
 Wniosek (hipoteza, próba 5 postów): w czatach 11–12 s widz czyta 4 krótkie linijki w ok. 5 s i wychodzi, więc „do końca” spada do 8–17%. Jedyny film z 34% miał 9,5 s i więcej tekstu (czas czytania ≈ długość). Dwa posty wyszły po 22:00 w odstępie 28 minut. Zasięg 24 przy 321 wyświetleniach i 31 polubieniach wygląda na błąd/opóźnienie danych.
 
 Zmiana od 15.12: czaty 6,5–7 s, wiadomości wskakują po kolei (puenta ok. 4. sekundy), tryb `reveal` w tools/vr_ig.py. Pliki: VR55–VR58. Publikacja 12:00, 16:00, 19:00; nie później niż 20:00, odstęp min. 3 h. Progi po 24 h: do końca ≥ 30%, wyświetlenia ≥ 500.
+
+## Vintage Room – panel 10 jurorów (15.12, memy z klipów)
+
+19 memów (VR82–VR91 = A1–A10, VR93–VR101 = B1–B9) oceniło niezależnie 10 agentów-widzów (licealista 16, studentka 21, mechanik 34, mama 45, admin konta z memami, uczennica 14, kurier 28 bez dźwięku, sprzedawczyni 52, marketingowiec, student 19). Próg: min. 6 głosów „nadaje się”.
+
+| Mem | Głosy | Średnia |
+|---|---|---|
+| VR93 Skolim „nie ma takiej” | 8/10 | 6,8 |
+| VR101 Goździalska „to jest moje życie” | 7/10 | 6,1 |
+| VR95 Czarzasty „rok ma 12 miesięcy” | 7/10 | 6,0 |
+| VR97 Oliwka Brazil „do Żabki na kasę” | 6/10 | 5,9 |
+| VR90 scenka Makówki „proszę wyprowadzić się” | 6/10 | 5,6 (marketingowiec: 1/10, ryzyko prawne) |
+| VR91 Szachta „nie będę się tłumaczył” | 6/10 | 5,5 |
+
+Odpadły: VR83 Tusk ping-pong (1/10), VR100 piłkarz (1/10), VR89 Walduś, VR98, VR99, VR94, VR82, VR85 (po 3/10), reszta 5/10.
+Wnioski jurorów: puenta musi odpowiadać wprost na napis; krótki napis; osoba znana albo reakcja zrozumiała bez niej; polityka, wulgaryzmy i kpina z klienta obniżają ocenę; bez napisów w klipie puenta ginie przy wyłączonym dźwięku.

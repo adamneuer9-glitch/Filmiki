@@ -98,6 +98,18 @@ JOBS += [
  ("VR91_szachta_oszczedzanie", "szachta_nie_bede_sie_tlumaczyl", ["Ona: mieliśmy *oszczędzać,*", "skąd ta nowa kurtka w szafie? 😡", "Ja:"], K, 0.2),
  ("VR92_szachta_ile_wydales", "szachta_ciezkie_pytanie", ["Mama: a ile ty wydałeś *na ubrania*", "w tym miesiącu? 💸", "Ja:"], K, 0),
 ]
+# tura 2 klipow (15.12, aktualne momenty z grudnia 2026)
+JOBS += [
+ ("VR93_skolim_kwota", "skolim_taka_ktorej_nie_posiadam", ["Ona: ile *max* wydasz na ciuchy? 🙄", "Ja:"], K, 0),
+ ("VR94_czarzasty_oszczedzanie", "czarzasty_nic_mnie_to_nie_interesuje", ["Ona: w tym miesiącu *oszczędzamy* 😤", "Ja, jak zobaczę nową kurtkę:"], K, 0.12),
+ ("VR95_czarzasty_kiedy_oddasz", "czarzasty_rok_ma_12_miesiecy", ["Mama: *kiedy oddasz* mi kasę", "za tę kurtkę? 💸", "Ja:"], K, 0.1),
+ ("VR96_burnat_pies", "burnat_psy_louis_vuitton", ["Ja, jak w szafie *nie ma już miejsca*", "i zaczynam ubierać psa 🐶"], K, 0.3),
+ ("VR97_brazil_do_wyplaty", "brazil_do_zabki_na_kase", ["Ja, gdy widzę *idealną kurtkę*", "tydzień przed wypłatą 😭"], K, 0.15),
+ ("VR98_jablczynska_grudzien", "jablczynska_praca_ktora_przynosi_kase", ["Ja, jak policzyłem, ile wydałem", "*na ubrania* w grudniu 🧾"], K, 0.12),
+ ("VR99_czarzasty_jedna_sztuka", "czarzasty_troche_sie_spieszymy", ["Klient: zastanowię się *do jutra* 🤔", "Ja, bo ta kurtka jest *tylko jedna:*"], K, 0.42),
+ ("VR100_lubik_20_zl", "lubik_musze_uwazac_co_powiem", ["Klient: dam *20 zł* za tę kurtkę", "i wysyłka gratis 🤝", "Ja:"], K, 0.25),
+ ("VR101_gozdzialska_uzywane", "gozdzialska_to_jest_moje_zycie", ["Mama: ludzie pomyślą, że", "*nie stać cię* na nowe 😳", "Ja:"], K, 0.2),
+]
 sel = sys.argv[1] if len(sys.argv) > 1 else ""
 for job in JOBS:
     name, src, caps = job[:3]
@@ -110,7 +122,7 @@ for job in JOBS:
         if H0 > W0 * 1.1:
             w = h = 900; x = y = 0; pre = f"crop={W0}:{W0}:0:{int((H0 - W0) * job[4])},scale=900:900"
         else:
-            w = 1080; h = int(H0 * 1080 / W0 / 2) * 2; x = y = 0; pre = f"scale={w}:{h}"
+            w = 900 if H0 > W0 * 0.8 else 1080; h = int(H0 * w / W0 / 2) * 2; x = y = 0; pre = f"scale={w}:{h}"
     elif len(job) > 3: x, y, w, h = 0, job[4] + 4, 1080, 800
     else: x, y, w, h = clip_box(sp, d)
     cp = tempfile.mktemp(suffix=".png"); ch = cap_png(caps, cp); top = CAP_Y + ch + 28
