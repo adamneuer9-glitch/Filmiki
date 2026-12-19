@@ -109,6 +109,9 @@ JOBS += [
  ("VR99_czarzasty_jedna_sztuka", "czarzasty_troche_sie_spieszymy", ["Klient: zastanowię się *do jutra* 🤔", "Ja, bo ta kurtka jest *tylko jedna:*"], K, 0.42),
  ("VR100_lubik_20_zl", "lubik_musze_uwazac_co_powiem", ["Klient: dam *20 zł* za tę kurtkę", "i wysyłka gratis 🤝", "Ja:"], K, 0.25),
  ("VR101_gozdzialska_uzywane", "gozdzialska_to_jest_moje_zycie", ["Mama: ludzie pomyślą, że", "*nie stać cię* na nowe 😳", "Ja:"], K, 0.2),
+ ("VR104_czarzasty_20_zl", "czarzasty_chcialem_byc_dowcipny", ["Ja, jak napisałem sprzedawcy:", "*dam 20 zł* z wysyłką 🤝"], K, 0.1),
+ ("VR105_skolim_mniej_ubran", "skolim_kurcze_nie_wiem", ["Ona: w tym roku kupisz", "*mniej ubrań* niż rok temu? 🙄", "Ja:"], K, 0),
+ ("VR106_sadownik_ciocia", "sadownik_maz_pod_choinka", ["Ciocia przy wigilii 🎄", "A ja pod choinkę chcę *tylko kurtkę*"], K, 0.15),
 ]
 sel = sys.argv[1] if len(sys.argv) > 1 else ""
 for job in JOBS:

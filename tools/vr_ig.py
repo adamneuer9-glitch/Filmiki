@@ -270,6 +270,30 @@ SPECS = [
         (T, "i ciocia przestanie pytać o dziewczynę?"),
         (D, ""),
         (M, "nie. ale zapyta skąd masz taki sweter")]),
+    dict(name="VR107_stary_wyprowadzka", reveal=True, hold=3.0, y=470, banner=("Nowa dostawa:", "vintageroom.pl"), items=[
+        (T, "stary powiedział że mam się wyprowadzić"),
+        (M, "to kup kurtkę the north face"),
+        (T, "serio?"),
+        (D, ""),
+        (M, "jest grudzień. przyda się")]),
+    dict(name="VR108_premia", reveal=True, hold=3.2, y=470, banner=("Nowa dostawa:", "vintageroom.pl"), items=[
+        (T, "szef nie dał premii na święta"),
+        (M, "to kup kurtkę north face"),
+        (T, "za co?"),
+        (D, ""),
+        (M, "właśnie. dlatego mamy używane")]),
+    dict(name="VR109_rzucila", reveal=True, hold=3.4, y=470, banner=("Nowa dostawa:", "vintageroom.pl"), items=[
+        (T, "dziewczyna rzuciła mnie w święta"),
+        (M, "wbij na vintageroom.pl i weź kurtkę north face"),
+        (T, "i wróci?"),
+        (D, ""),
+        (M, "nie. ale nie zmarzniesz pod jej blokiem")]),
+    dict(name="VR110_skarpety", reveal=True, hold=3.4, y=470, banner=("Wbijaj na:", "vintageroom.pl"), items=[
+        (T, "babcia znowu da mi skarpety pod choinkę"),
+        (M, "to sam sobie kup sweter na vintageroom.pl"),
+        (T, "a co powiem babci?"),
+        (D, ""),
+        (M, "że skarpety pasują do swetra")]),
     dict(name="VR56_osiemnastka_krotka", reveal=True, hold=3.2, y=520, items=[
         (T, "nikt nie przyszedł na moją osiemnastkę"),
         (M, "to kup dwa swetry"),
