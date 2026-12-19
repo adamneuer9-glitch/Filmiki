@@ -258,6 +258,18 @@ SPECS = [
         (T, "i coś ze mnie będzie?"),
         (D, ""),
         (M, "dalej nic. ale w polówce")]),
+    dict(name="VR102_sesja_dostawa", reveal=True, hold=3.2, y=470, banner=("Nowa dostawa:", "vintageroom.pl"), items=[
+        (T, "boję się że obleję sesję"),
+        (M, "to wbij na vintageroom.pl. dziś nowa dostawa"),
+        (T, "i zdam?"),
+        (D, ""),
+        (M, "nie. ale oblejesz w ralph laurenie")]),
+    dict(name="VR103_wigilia_dostawa", reveal=True, hold=3.4, y=470, banner=("Nowa dostawa:", "vintageroom.pl"), items=[
+        (T, "nie mam co ubrać na wigilię"),
+        (M, "vintageroom.pl. dziś wjechała nowa dostawa"),
+        (T, "i ciocia przestanie pytać o dziewczynę?"),
+        (D, ""),
+        (M, "nie. ale zapyta skąd masz taki sweter")]),
     dict(name="VR56_osiemnastka_krotka", reveal=True, hold=3.2, y=520, items=[
         (T, "nikt nie przyszedł na moją osiemnastkę"),
         (M, "to kup dwa swetry"),
@@ -342,8 +354,14 @@ def frame(spec, n=None):
         if who == T and nxt != T: avatar(ov, X0, y + bh - 64)
         y += bh + (8 if nxt == who else 26)
     assert y <= Y1 - 80, (spec["name"], y)
-    t = "vintageroom.pl"
-    d.text((X1 - d.textlength(t, font=small), Y1 - 40), t, font=small, fill=(255, 255, 255, 110))
+    if spec.get("banner"):  # duzy podpis sklepu na dole (strefa bezpieczna)
+        bf = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Black.otf", 54); a, b = spec["banner"]
+        wa, wb = d.textlength(a + " ", font=bf), d.textlength(b, font=bf); bx = (W - wa - wb) / 2 if "W" in globals() else (1080 - wa - wb) / 2
+        d.text((bx, Y1 - 70), a, font=bf, fill=(255, 255, 255, 255), stroke_width=6, stroke_fill=(0, 0, 0, 255))
+        d.text((bx + wa, Y1 - 70), b, font=bf, fill=(255, 221, 51, 255), stroke_width=6, stroke_fill=(0, 0, 0, 255))
+    else:
+        t = "vintageroom.pl"
+        d.text((X1 - d.textlength(t, font=small), Y1 - 40), t, font=small, fill=(255, 255, 255, 110))
     img.alpha_composite(ov); return img.convert("RGB")
 
 def build(spec, prev):

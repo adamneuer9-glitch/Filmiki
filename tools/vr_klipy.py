@@ -126,8 +126,16 @@ for job in JOBS:
     elif len(job) > 3: x, y, w, h = 0, job[4] + 4, 1080, 800
     else: x, y, w, h = clip_box(sp, d)
     cp = tempfile.mktemp(suffix=".png"); ch = cap_png(caps, cp); top = CAP_Y + ch + 28
-    wm = tempfile.mktemp(suffix=".png"); im = Image.new("RGBA", (1080, 60), (0, 0, 0, 0)); F = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Medium.otf", 34)
-    dr = ImageDraw.Draw(im); t = "vintageroom.pl"; dr.text(((1080 - dr.textlength(t, font=F)) / 2, 8), t, font=F, fill=(255, 255, 255, 170)); im.save(wm)
+    wm = tempfile.mktemp(suffix=".png"); im = Image.new("RGBA", (1080, 110), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
+    if os.environ.get("VR_BANNER"):  # duzy podpis: "Nowa dostawa: vintageroom.pl"
+        F = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Black.otf", 54); a, b = os.environ["VR_BANNER"] + " ", "vintageroom.pl"
+        wa, wb = dr.textlength(a, font=F), dr.textlength(b, font=F); bx = (1080 - wa - wb) / 2
+        dr.text((bx, 18), a, font=F, fill=(255, 255, 255), stroke_width=6, stroke_fill=(0, 0, 0))
+        dr.text((bx + wa, 18), b, font=F, fill=YELLOW, stroke_width=6, stroke_fill=(0, 0, 0))
+    else:
+        F = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Medium.otf", 34); t = "vintageroom.pl"
+        dr.text(((1080 - dr.textlength(t, font=F)) / 2, 8), t, font=F, fill=(255, 255, 255, 170))
+    im.save(wm)
     tot = d + 1.0
     fc = (f"color=0x11141c:s=1080x1920:r=30:d={tot}[bg];[0:v]{pre or f"crop={w}:{h}:{x}:{y}"},tpad=stop_mode=clone:stop_duration=1,setsar=1[v];"
           f"[bg][v]overlay={(1080 - w) // 2}:{top}[b];[b][1:v]overlay=0:{CAP_Y}[c];[c][2:v]overlay=0:{top + h + 24}[o];[0:a]apad=pad_dur=1[a]")
