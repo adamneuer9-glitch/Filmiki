@@ -260,3 +260,138 @@ REELS.update({
     ("sprawdzian", 1, spr("najważniejsze", "jest niewidoczne", "dla oczu")),
 ]),
 })
+
+# ================================================================ 19.12 partia 3 (na 28.12–1.01)
+QUIZ3 = {
+"romeo_kart": ("ROMEO I JULIA", "Romea i Julii", [
+    ("Gdzie toczy się akcja?", "W Weronie, we Włoszech.", "w Weronie"),
+    ("Dlaczego miłość Romea i Julii jest zakazana?", "Bo ich rody, Montekowie i Kapuleci, są skłócone.", "rody Monteków i Kapuletów są skłócone"),
+    ("Kto udziela im ślubu?", "Ojciec Laurenty, zakonnik.", "Ojciec Laurenty"),
+    ("Za co Romeo zostaje wygnany?", "Za zabicie Tybalta, kuzyna Julii.", "za zabicie Tybalta"),
+    ("Co pogodziło rody?", "Śmierć Romea i Julii.", "śmierć Romea i Julii"),
+]),
+"przedwiosnie_kart": ("PRZEDWIOŚNIE", "Przedwiośnia", [
+    ("Kim jest główny bohater?", "Cezarym Baryką, synem Seweryna.", "Cezary Baryka"),
+    ("Czym są szklane domy?", "Wymysłem ojca Cezarego o nowoczesnej, szczęśliwej Polsce.", "mit ojca o idealnej Polsce"),
+    ("Gdzie Cezary przeżywa rewolucję?", "W Baku.", "w Baku"),
+    ("Co Cezary widzi w Nawłoci?", "Beztroskie życie ziemiaństwa i biedę chłopów.", "beztroskie ziemiaństwo i biedę chłopów"),
+    ("Jak kończy się powieść?", "Cezary idzie na czele robotniczego marszu na Belweder.", "marsz na Belweder"),
+]),
+"chlopi_kart": ("CHŁOPI", "Chłopów", [
+    ("Gdzie toczy się akcja?", "We wsi Lipce.", "we wsi Lipce"),
+    ("Jak podzielona jest powieść?", "Na cztery tomy: jesień, zima, wiosna i lato.", "4 tomy = 4 pory roku"),
+    ("Kogo poślubia Maciej Boryna?", "Jagnę, młodą i piękną dziewczynę.", "Jagnę"),
+    ("O co walczą Lipczanie z dworem?", "O las.", "o las"),
+    ("Jak kończy się historia Jagny?", "Wieś wywozi ją na wozie z gnojem.", "wywieziona na wozie z gnojem"),
+]),
+"ferdydurke_kart": ("FERDYDURKE", "Ferdydurke", [
+    ("Kto zamienia Józia w ucznia?", "Profesor Pimko.", "profesor Pimko"),
+    ("Co to jest pupa?", "Upupienie, czyli traktowanie dorosłego jak dziecko.", "traktowanie jak dziecko"),
+    ("Co to jest gęba?", "Narzucona przez innych forma, której nie da się zdjąć.", "forma narzucona przez innych"),
+    ("U kogo Józio mieszka na stancji?", "U Młodziaków, nowoczesnej rodziny.", "u Młodziaków"),
+    ("Z kim ucieka Józio na końcu?", "Z kuzynką Zosią.", "z kuzynką Zosią"),
+]),
+"quovadis_kart": ("QUO VADIS", "Quo vadis", [
+    ("W jakim mieście toczy się akcja?", "W Rzymie, za panowania Nerona.", "Rzym, czasy Nerona"),
+    ("Kim jest Ligia?", "Chrześcijanką, córką króla Ligów.", "chrześcijanka, córka króla Ligów"),
+    ("Kto obronił Ligię na arenie?", "Ursus, który pokonał tura.", "Ursus – pokonał tura"),
+    ("Kogo Neron oskarżył o podpalenie Rzymu?", "Chrześcijan.", "chrześcijan"),
+    ("Co znaczy Quo vadis?", "Dokąd idziesz, Panie.", "„Dokąd idziesz, Panie?”"),
+]),
+}
+for name, (title, gen, qas) in QUIZ3.items():
+    txt = f"Kartkówka z {gen}. Pięć pytań, które dają nauczyciele. "
+    for i, (q, a, _) in enumerate(qas):
+        txt += f"Pytanie {NUM[i]}: {q} Odpowiedź: {a} "
+    TEXTS[name] = txt + "Zapisz przed kartkówką."
+    keys = [("", 1, dict(h=["KARTKÓWKA:", title, "5 PYTAŃ + ODPOWIEDZI"]))]
+    for i, (q, a, ad) in enumerate(qas):
+        keys.append(("Pytanie", i + 1, dict(q=(i + 1, q))))
+        keys.append(("Odpowiedź", i + 1, dict(q=(i + 1, q), a=ad)))
+    REELS[name] = (f"{title} · kartkówka", keys)
+
+TEXTS.update({
+"romeo_min": "Całe Romeo i Julia w minutę. Werona. Dwa rody, Montekowie i Kapuleci, od lat się nienawidzą. Romeo Monteki zakrada się na bal u Kapuletów i zakochuje się w Julii. Nocą pod balkonem wyznają sobie miłość. Następnego dnia Ojciec Laurenty potajemnie udziela im ślubu. Ale w bójce Tybalt, kuzyn Julii, zabija Merkucja, przyjaciela Romea. Romeo w gniewie zabija Tybalta i zostaje wygnany. Rodzice chcą wydać Julię za hrabiego Parysa. Laurenty daje jej napój, po którym wygląda jak martwa. Romeo nie dostaje listu z wyjaśnieniem. Widzi Julię w grobowcu, myśli, że nie żyje, i wypija truciznę. Julia budzi się, widzi go martwego i przebija się sztyletem. Nad ich ciałami rody się godzą. Na sprawdzian zapamiętaj: miłość silniejsza niż nienawiść. Zapisz przed sprawdzianem.",
+"przedwiosnie_min": "Całe Przedwiośnie w minutę. Baku, rewolucja rosyjska. Młody Cezary Baryka widzi chaos i przemoc, a jego matka umiera. Ojciec, Seweryn, wraca z wojny i opowiada mu o szklanych domach, nowoczesnej Polsce. Ojciec umiera w drodze. Cezary dociera do Polski i nie widzi żadnych szklanych domów, tylko biedę. Walczy w wojnie z bolszewikami. Przyjaciel Hipolit zabiera go do dworu w Nawłoci. Tam ziemiaństwo żyje beztrosko, a chłopi w nędzy. Cezary romansuje z Laurą, a zakochuje się w nim Karusia. Wraca do Warszawy. Słucha komunisty Lulka i Gajowca, który chce reform powoli. Na końcu Cezary idzie na czele robotniczego marszu na Belweder. Na maturę zapamiętaj: rewolucja czy reformy. Zapisz przed maturą.",
+"chlopi_min": "Cali Chłopi w minutę. Wieś Lipce, jeden rok, cztery pory roku. Jesień. Bogaty gospodarz Maciej Boryna, wdowiec, żeni się z młodą i piękną Jagną. Jego syn Antek, żonaty z Hanką, jest wściekły, bo chodzi o ziemię, a do tego sam kocha Jagnę. Zima. Ojciec przyłapuje Antka z Jagną i wyrzuca go z domu. Dwór wycina chłopski las. Wiosna. Lipczanie biją się z dworem o las. Boryna zostaje ciężko ranny, a Antek trafia do więzienia, bo zabił gajowego. Hanka sama prowadzi gospodarstwo. Boryna umiera na polu, siejąc ziemię. Lato. Jagna romansuje z wójtem. Wieś wywozi ją na wozie z gnojem. Antek wraca i wybacza mu Hanka. Na maturę zapamiętaj: ziemia i rytm natury. Zapisz przed maturą.",
+"ferdydurke_min": "Całe Ferdydurke w minutę. Józio ma trzydzieści lat. Pewnego dnia przychodzi do niego profesor Pimko i zamienia go w ucznia. Józio trafia do szkoły, gdzie wszystkich traktuje się jak dzieci. To upupienie. Uczniowie spierają się o to, czy być niewinnym chłopiętą, czy parobkiem. Miętus i Syfon staczają pojedynek na miny. Potem Pimko umieszcza Józia na stancji u Młodziaków, nowoczesnej rodziny. Józio zakochuje się w ich córce, pensjonarce Zucie. Ośmiesza ich, wywołując nocną awanturę. Następnie razem z Miętusem jedzie na wieś do dworu wujostwa. Miętus chce bratać się z parobkiem, a cały dwór wpada w chaos. Józio ucieka z kuzynką Zosią, ale wie, że przed gębą nie da się uciec. Na maturę zapamiętaj: forma, gęba i pupa. Zapisz przed maturą.",
+"quovadis_min": "Całe Quo vadis w minutę. Rzym za panowania Nerona. Patrycjusz Marek Winicjusz zakochuje się w Ligii, chrześcijance, córce króla Ligów. Chce ją porwać, ale jej siłacz, Ursus, ją broni. Winicjusz szuka jej z pomocą Chilona i trafia na spotkanie chrześcijan, gdzie naucza Piotr Apostoł. Zostaje ranny, a chrześcijanie go leczą. Ich dobroć go zmienia. Neron podpala Rzym, żeby zobaczyć pożar jak w Troi. Winnych szuka wśród chrześcijan. Na arenie giną tysiące. Ligię przywiązują do grzbietu tura, ale Ursus łamie mu kark. Lud domaga się łaski i Ligia zostaje uratowana. Piotr ucieka z Rzymu, ale w drodze spotyka Chrystusa i pyta: Quo vadis, Domine? Wraca i ginie na krzyżu. Neron popełnia samobójstwo. Na maturę zapamiętaj: chrześcijaństwo zwycięża przemoc. Zapisz przed maturą.",
+})
+
+REELS.update({
+"romeo_min": ("ROMEO I JULIA · cała lektura w 1 minutę", [
+    ("", 1, dict(h=["CAŁE ROMEO I JULIA", "W 1 MINUTĘ", "OD POCZĄTKU DO KOŃCA"], p=[(330, "ROMEO", "b", ""), (590, "JULIA", "p", "")])),
+    ("Werona", 1, dict(n="Werona, Włochy", o=[("city", 460, F)])),
+    ("Montekowie", 1, dict(n="Montekowie i Kapuleci nienawidzą się od lat", p=[(300, "MONTEKI", "b", "fight"), (620, "KAPULET", "r", "fight")])),
+    ("bal", 1, dict(n="na balu Romeo zakochuje się w Julii", p=[(330, "ROMEO", "b", "dance"), (590, "JULIA", "p", "dance")], o=[("heart", 460, 800, 0.6)])),
+    ("balkonem", 1, dict(n="scena balkonowa", o=[("balcony", 620, F, 1.0)], p=[(300, "ROMEO", "b", "up")])),
+    ("Laurenty", 1, dict(n="Ojciec Laurenty potajemnie udziela ślubu", p=[(460, "LAURENTY", "k", "up")], o=[("rings", 460, 820, 0.8)])),
+    ("Tybalt", 1, dict(n="Tybalt zabija Merkucja", p=[(300, "TYBALT", "r", "fight"), (620, "MERKUCJO", "o", "lie", 0.8)], o=[("sword", 460, F - 100, 0.8)])),
+    ("wygnany", 1, dict(n="Romeo zabija Tybalta – wygnanie", p=[(460, "ROMEO", "b", "sad")], o=[("gate", 720, F, 0.7)])),
+    ("Parysa", 1, dict(n="rodzice chcą wydać Julię za Parysa", p=[(300, "JULIA", "p", "sad"), (620, "PARYS", "y", "")])),
+    ("napój", 1, dict(n="napój: Julia wygląda jak martwa", p=[(460, "JULIA", "p", "lie", 0.8)], o=[("bottle", 720, 1000, 0.8)])),
+    ("listu", 1, dict(n="Romeo nie dostaje listu", o=[("letter", 460, 900, 1.0), ("excl", 720, 820)])),
+    ("truciznę", 1, dict(n="Romeo wypija truciznę, Julia przebija się sztyletem", o=[("bottle", 330, 1000, 0.8), ("dagger", 620, 1000, 0.8)])),
+    ("godzą", 1, dict(n="nad ich ciałami rody się godzą", p=[(300, "MONTEKI", "b", "sad"), (620, "KAPULET", "r", "sad")], o=[("heart", 460, 800, 0.6)])),
+    ("sprawdzian", 1, spr("miłość", "silniejsza", "niż nienawiść")),
+]),
+"przedwiosnie_min": ("PRZEDWIOŚNIE · cała lektura w 1 minutę", [
+    ("", 1, dict(h=["CAŁE PRZEDWIOŚNIE", "W 1 MINUTĘ", "OD POCZĄTKU DO KOŃCA"], p=[(460, "CEZARY", "b", "")])),
+    ("Baku", 1, dict(n="Baku, rewolucja rosyjska", o=[("city", 460, F), ("fire", 700, F, 0.7)])),
+    ("chaos", 1, dict(n="Cezary widzi przemoc, umiera matka", p=[(360, "CEZARY", "b", "sad")], o=[("grave", 680, F, 0.9)])),
+    ("szklanych", 1, dict(n="ojciec opowiada o szklanych domach", p=[(300, "SEWERYN", "gr", "point"), (600, "CEZARY", "b", "")], o=[("house", 460, 700, 0.5)])),
+    ("biedę", 1, dict(n="w Polsce nie ma szklanych domów – tylko bieda", p=[(460, "CEZARY", "b", "shrug")], o=[("question", 720, 860)])),
+    ("bolszewikami", 1, dict(n="wojna z bolszewikami", o=[("rifles", 460, F)])),
+    ("Nawłoci", 1, dict(n="dwór w Nawłoci: beztroskie ziemiaństwo", o=[("house", 460, F, 1.0)], p=[(260, "HIPOLIT", "o", "")])),
+    ("Laurą", 1, dict(n="romans z Laurą, zakochana Karusia", p=[(230, "LAURA", "v", ""), (460, "CEZARY", "b", ""), (690, "KARUSIA", "p", "sad")])),
+    ("Lulka", 1, dict(n="komunista Lulek kontra Gajowiec (reformy)", p=[(300, "LULEK", "r", "point"), (620, "GAJOWIEC", "gr", "think")])),
+    ("Belweder", 1, dict(n="marsz robotników na Belweder", p=[(260, "", "gr", "walk"), (460, "CEZARY", "b", "walk"), (660, "", "gr", "walk")], o=[("flag", 460, 800, 0.7)])),
+    ("maturę", 1, mat("rewolucja", "czy", "reformy")),
+]),
+"chlopi_min": ("CHŁOPI · cała lektura w 1 minutę", [
+    ("", 1, dict(h=["CALI CHŁOPI", "W 1 MINUTĘ", "OD POCZĄTKU DO KOŃCA"], o=[("field", 460, F)])),
+    ("Lipce", 1, dict(n="wieś Lipce, jeden rok", o=[("seasons", 460, 900)])),
+    ("Boryna", 1, dict(n="jesień: Boryna żeni się z Jagną", p=[(300, "BORYNA", "br", ""), (620, "JAGNA", "p", "")], o=[("rings", 460, 820, 0.8)])),
+    ("Antek", 1, dict(n="Antek wściekły – chodzi o ziemię i o Jagnę", p=[(460, "ANTEK", "b", "fight")], o=[("field", 460, F, 0.8)])),
+    ("przyłapuje", 1, dict(n="zima: ojciec wyrzuca Antka z domu", p=[(300, "BORYNA", "br", "point"), (620, "ANTEK", "b", "walk")], o=[("snow", 460, 700)])),
+    ("las", 1, dict(n="dwór wycina chłopski las", o=[("forest", 460, F)])),
+    ("biją", 1, dict(n="wiosna: bitwa o las", p=[(260, "", "br", "fight"), (460, "BORYNA", "br", "fight"), (660, "", "gr", "fight")])),
+    ("więzienia", 1, dict(n="Boryna ranny, Antek w więzieniu", o=[("bars", 460, F, 1.0)])),
+    ("Hanka", 2, dict(n="Hanka sama prowadzi gospodarstwo", p=[(460, "HANKA", "o", "hold")], o=[("house", 720, F, 0.7)])),
+    ("siejąc", 1, dict(n="Boryna umiera na polu, siejąc ziemię", o=[("field", 460, F), ("seed", 460, 900, 0.8)])),
+    ("wójtem", 1, dict(n="lato: Jagna i wójt", p=[(300, "JAGNA", "p", ""), (620, "WÓJT", "y", "")])),
+    ("gnojem", 1, dict(n="wieś wywozi Jagnę na wozie z gnojem", o=[("cart", 460, F, 1.0)])),
+    ("wybacza", 1, dict(n="Antek wraca, Hanka mu wybacza", p=[(330, "ANTEK", "b", ""), (590, "HANKA", "o", "")], o=[("heart", 460, 800, 0.6)])),
+    ("maturę", 1, mat("ziemia", "i rytm", "natury")),
+]),
+"ferdydurke_min": ("FERDYDURKE · cała lektura w 1 minutę", [
+    ("", 1, dict(h=["CAŁE FERDYDURKE", "W 1 MINUTĘ", "OD POCZĄTKU DO KOŃCA"], p=[(460, "JÓZIO", "w", "")])),
+    ("trzydzieści", 1, dict(n="Józio ma 30 lat", p=[(460, "JÓZIO", "w", "")], o=[("big", 720, 860, 0.7, "30")])),
+    ("Pimko", 1, dict(n="profesor Pimko zamienia go w ucznia", p=[(300, "PIMKO", "gr", "point"), (620, "JÓZIO", "w", "shrug")])),
+    ("szkoły", 1, dict(n="szkoła: wszyscy traktowani jak dzieci", o=[("school", 460, F)])),
+    ("upupienie", 1, dict(n="UPUPIENIE", o=[("pupa", 460, 900, 1.0)])),
+    ("Miętus", 1, dict(n="pojedynek na miny: Miętus kontra Syfon", p=[(300, "MIĘTUS", "o", "fight"), (620, "SYFON", "g", "fight")], o=[("mask", 460, 780, 0.7)])),
+    ("Młodziaków", 1, dict(n="stancja u Młodziaków, nowoczesnej rodziny", o=[("house", 460, F, 1.0)])),
+    ("Zucie", 1, dict(n="Józio zakochuje się w pensjonarce Zucie", p=[(330, "JÓZIO", "w", ""), (590, "ZUTA", "p", "")], o=[("heart", 460, 800, 0.6)])),
+    ("awanturę", 1, dict(n="nocna awantura ośmiesza Młodziaków", o=[("excl", 460, 860), ("bed", 460, F, 0.9)])),
+    ("wieś", 1, dict(n="wyjazd na wieś do wujostwa", o=[("field", 460, F), ("house", 680, F, 0.6)])),
+    ("parobkiem", 2, dict(n="Miętus brata się z parobkiem – chaos", p=[(300, "MIĘTUS", "o", "hold"), (620, "PAROBEK", "br", "")])),
+    ("Zosią", 1, dict(n="ucieczka z Zosią… ale od gęby nie uciekniesz", p=[(330, "JÓZIO", "w", "walk"), (590, "ZOSIA", "p", "walk")], o=[("mask", 460, 780, 0.7)])),
+    ("maturę", 1, mat("forma,", "gęba", "i pupa")),
+]),
+"quovadis_min": ("QUO VADIS · cała lektura w 1 minutę", [
+    ("", 1, dict(h=["CAŁE QUO VADIS", "W 1 MINUTĘ", "OD POCZĄTKU DO KOŃCA"], o=[("cross", 460, F, 1.0)])),
+    ("Rzym", 1, dict(n="Rzym za panowania Nerona", o=[("city", 460, F)], p=[(460, "NERON", "y", "", 0.8)], o2=[("crown", 460, 742, 0.6)])),
+    ("Winicjusz", 1, dict(n="Winicjusz zakochuje się w Ligii", p=[(330, "WINICJUSZ", "r", ""), (590, "LIGIA", "p", "")], o=[("heart", 460, 800, 0.6)])),
+    ("Ursus", 1, dict(n="siłacz Ursus broni Ligii", p=[(330, "URSUS", "br", "fight"), (590, "LIGIA", "p", "")])),
+    ("Piotr", 1, dict(n="spotkanie chrześcijan, naucza Piotr Apostoł", p=[(460, "PIOTR", "w", "up")], o=[("cross", 720, F, 0.8)])),
+    ("leczą", 1, dict(n="ranny Winicjusz – chrześcijanie go leczą", p=[(460, "WINICJUSZ", "r", "lie", 0.8)], o=[("heart", 460, 800, 0.6)])),
+    ("podpala", 1, dict(n="Neron podpala Rzym", o=[("city", 460, F), ("fire", 460, F, 1.0)])),
+    ("Winnych", 1, dict(n="winni? Chrześcijanie", p=[(460, "NERON", "y", "point")], o=[("cross", 720, F, 0.7)])),
+    ("arenie", 1, dict(n="na arenie giną tysiące", o=[("arena", 460, F)])),
+    ("tura", 1, dict(n="Ursus łamie kark turowi i ratuje Ligię", o=[("bull", 620, F, 0.9)], p=[(280, "URSUS", "br", "fight")])),
+    ("Domine", 1, dict(n="„Quo vadis, Domine?” – Dokąd idziesz, Panie?", p=[(460, "PIOTR", "w", "kneel")], o=[("sun", 740, 700, 0.7)])),
+    ("krzyżu", 1, dict(n="Piotr wraca i ginie na krzyżu", o=[("cross", 460, F, 1.1)])),
+    ("maturę", 1, mat("chrześcijaństwo", "zwycięża", "przemoc")),
+]),
+})
