@@ -395,3 +395,138 @@ REELS.update({
     ("maturę", 1, mat("chrześcijaństwo", "zwycięża", "przemoc")),
 ]),
 })
+
+# ================================================================ 20.12 partia 4 (na 2–6.01)
+QUIZ4 = {
+"balladyna_kart": ("BALLADYNA", "Balladyny", [
+    ("Dlaczego Balladyna zabiła Alinę?", "Bo Alina zebrała więcej malin i to ona miała poślubić Kirkora.", "Alina zebrała więcej malin"),
+    ("Jaki znak zostaje Balladynie po zbrodni?", "Krwawa plama na czole, której nie da się zmyć.", "krwawa plama na czole"),
+    ("Kim jest Goplana?", "Nimfą, królową jeziora Gopło, zakochaną w Grabcu.", "nimfa jeziora Gopło"),
+    ("Kim naprawdę jest Pustelnik?", "Wygnanym królem Popielem Trzecim.", "wygnany król Popiel III"),
+    ("Jak ginie Balladyna?", "Skazuje samą siebie na śmierć i zabija ją piorun.", "sama się skazuje, ginie od pioruna"),
+]),
+"zemsta_kart": ("ZEMSTA", "Zemsty", [
+    ("O co kłócą się Cześnik i Rejent?", "O mur graniczny w zamku, który dzielą.", "o mur graniczny w zamku"),
+    ("Kim jest Papkin?", "Tchórzliwym samochwałą, sługą Cześnika.", "tchórzliwy samochwała"),
+    ("Kogo kocha Wacław?", "Klarę, bratanicę Cześnika.", "Klarę, bratanicę Cześnika"),
+    ("Na czym polega zemsta Cześnika?", "Zmusza Wacława, syna Rejenta, do ślubu z Klarą.", "zmusza Wacława do ślubu z Klarą"),
+    ("Jak kończy się komedia?", "Zgodą, a Bóg wtedy rękę poda.", "„Zgoda, a Bóg wtedy rękę poda”"),
+]),
+"kordian_kart": ("KORDIAN", "Kordiana", [
+    ("Ile lat ma Kordian w pierwszym akcie?", "Piętnaście.", "15 lat"),
+    ("Gdzie Kordian wygłasza swój monolog?", "Na szczycie Mont Blanc.", "na szczycie Mont Blanc"),
+    ("Co Kordian chce zrobić w Warszawie?", "Zabić cara podczas koronacji.", "zabić cara"),
+    ("Co powstrzymuje go przed drzwiami cara?", "Strach i Imaginacja.", "Strach i Imaginacja"),
+    ("Przez co Kordian przeskakuje na koniu?", "Przez piramidę z bagnetów.", "przez piramidę z bagnetów"),
+]),
+"tango_kart": ("TANGO", "Tanga", [
+    ("Kto jest autorem Tanga?", "Sławomir Mrożek.", "Sławomir Mrożek"),
+    ("Przeciw czemu buntuje się Artur?", "Przeciw braku zasad i swobodzie rodziców.", "przeciw braku zasad"),
+    ("Jak Artur chce przywrócić porządek?", "Przez tradycyjny ślub z Alą.", "tradycyjny ślub z Alą"),
+    ("Kto zabija Artura?", "Edek, prostak.", "Edek"),
+    ("Jaki taniec kończy dramat?", "Tango La Cumparsita, które Edek tańczy z Eugeniuszem.", "tango La Cumparsita"),
+]),
+"jadro_kart": ("JĄDRO CIEMNOŚCI", "Jądra ciemności", [
+    ("Kto opowiada historię?", "Marlow, marynarz, na statku na Tamizie.", "Marlow"),
+    ("Dokąd płynie Marlow?", "Do Konga, w głąb Afryki.", "do Konga"),
+    ("Czym handlował Kurtz?", "Kością słoniową.", "kością słoniową"),
+    ("Jakie są ostatnie słowa Kurtza?", "Zgroza! Zgroza!", "„Zgroza! Zgroza!”"),
+    ("Co Marlow mówi narzeczonej Kurtza?", "Kłamie, że Kurtz na koniec wypowiedział jej imię.", "kłamie, że ostatnie było jej imię"),
+]),
+}
+for name, (title, gen, qas) in QUIZ4.items():
+    txt = f"Kartkówka z {gen}. Pięć pytań, które dają nauczyciele. "
+    for i, (q, a, _) in enumerate(qas):
+        txt += f"Pytanie {NUM[i]}: {q} Odpowiedź: {a} "
+    TEXTS[name] = txt + "Zapisz przed kartkówką."
+    keys = [("", 1, dict(h=["KARTKÓWKA:", title, "5 PYTAŃ + ODPOWIEDZI"]))]
+    for i, (q, a, ad) in enumerate(qas):
+        keys.append(("Pytanie", i + 1, dict(q=(i + 1, q))))
+        keys.append(("Odpowiedź", i + 1, dict(q=(i + 1, q), a=ad)))
+    REELS[name] = (f"{title} · kartkówka", keys)
+
+TEXTS.update({
+"balladyna_min": "Cała Balladyna w minutę. Nad jeziorem Gopło w chacie mieszka wdowa z córkami, Balladyną i Aliną. Przyjeżdża hrabia Kirkor i szuka żony. Obie mu się podobają, więc matka wymyśla próbę: która zbierze więcej malin, ta zostanie żoną. Alina zbiera szybciej, a Balladyna zabija ją nożem. Na czole zostaje jej krwawa plama. Balladyna poślubia Kirkora i zamieszkuje w zamku. Ma romans z Kostrynem. Wyrzuca własną matkę z zamku w czasie burzy. Zabija Grabca, który nosi koronę, i Pustelnika, który zna jej tajemnicę. Kirkor ginie w bitwie, a Balladyna zostaje królową i otruwa Kostryna. Jako królowa sądzi zbrodnie. Za każdą z nich skazuje na śmierć, czyli samą siebie. Wtedy trafia ją piorun. Na maturę zapamiętaj: zbrodnia nie ujdzie bez kary. Zapisz przed maturą.",
+"zemsta_min": "Cała Zemsta w minutę. Stary zamek podzielony na pół. W jednej części mieszka Cześnik Raptusiewicz, w drugiej Rejent Milczek. Wrogowie. Kłócą się o mur graniczny, który Rejent chce naprawić. Cześnik wysyła na negocjacje Papkina, tchórzliwego samochwałę, ale Rejent go wyrzuca. Tymczasem syn Rejenta, Wacław, kocha Klarę, bratanicę Cześnika. Cześnik chce się żenić z bogatą Podstoliną, a ona woli Wacława. Rejent z chciwości swata ją synowi. Murarze Rejenta biorą się do pracy, a ludzie Cześnika do nich strzelają. Wtedy Cześnik wymyśla zemstę: porywa Wacława i zmusza go do ślubu z Klarą. Wszystko kończy się zgodnie z planem zakochanych. Wrogowie się godzą: Zgoda, a Bóg wtedy rękę poda. Na sprawdzian zapamiętaj: wady szlachty w krzywym zwierciadle. Zapisz przed sprawdzianem.",
+"kordian_min": "Cały Kordian w minutę. Rok tysiąc siedemset dziewięćdziesiąt dziewięć. Kordian ma piętnaście lat, jest smutny i nieszczęśliwie zakochany w Laurze. Nie widzi sensu życia. Potem wyrusza w podróż po Europie. W Londynie widzi, że wszystko można kupić. We Włoszech Wioletta kocha tylko jego złoto. Papież nie chce pomóc Polsce. Na szczycie Mont Blanc Kordian postanawia walczyć o wolność ojczyzny. Wraca do Warszawy na koronację cara. Spiskowcy w podziemiach katedry nie chcą zabijać, więc Kordian idzie sam. Pod drzwiami sypialni cara zatrzymują go Strach i Imaginacja. Mdleje. Trafia do szpitala dla obłąkanych, a potem przed sąd. Wielki Książę każe mu przeskoczyć na koniu przez piramidę z bagnetów. Kordian skacze i przeżywa, ale i tak zostaje skazany. Na maturę zapamiętaj: romantyczny bohater i spisek. Zapisz przed maturą.",
+"tango_min": "Całe Tango w minutę. W domu Stomila i Eleonory nie ma żadnych zasad. Rodzice to artyści, którzy kiedyś walczyli o wolność. Babcia Eugenia gra w karty, wujek Eugeniusz chodzi w starym fraku, a w domu rządzi prostak Edek. Syn Artur ma dość tego bałaganu. Chce przywrócić porządek. Najpierw planuje tradycyjny ślub z kuzynką Alą. Rodzina przebiera się w stare stroje. Ale Artur rozumie, że sama forma jest pusta. Postanawia, że rządzić musi siła i władza. Wtedy Ala wyznaje, że zdradziła go z Edkiem. Artur wpada w szał, a Edek zabija go ciosem w kark. Władzę przejmuje Edek. Na koniec tańczy z wujkiem Eugeniuszem tango La Cumparsita. Na maturę zapamiętaj: kryzys wartości i władza siły. Zapisz przed maturą.",
+"jadro_min": "Całe Jądro ciemności w minutę. Statek na Tamizie. Marynarz Marlow opowiada swoją historię. Kiedyś dostał pracę w belgijskiej kompanii handlowej w Kongu. W Afryce widzi, jak biali wyzyskują czarnych robotników. Słyszy o Kurtzu, najlepszym agencie, który zdobywa najwięcej kości słoniowej. Marlow płynie parowcem w górę rzeki, przez dżunglę. Wreszcie dociera do stacji Kurtza. Wokół domu stoją pale z ludzkimi głowami. Kurtz rządzi tubylcami jak bóg. Jest ciężko chory. Marlow zabiera go na statek, ale Kurtz umiera. Jego ostatnie słowa to: Zgroza! Zgroza! Po powrocie do Europy Marlow odwiedza narzeczoną Kurtza. Kłamie, że Kurtz na koniec wypowiedział jej imię. Na maturę zapamiętaj: zło ukryte w każdym człowieku. Zapisz przed maturą.",
+})
+
+REELS.update({
+"balladyna_min": ("BALLADYNA · cała lektura w 1 minutę", [
+    ("", 1, dict(h=["CAŁA BALLADYNA", "W 1 MINUTĘ", "OD POCZĄTKU DO KOŃCA"], p=[(460, "BALLADYNA", "r", "")])),
+    ("Gopło", 1, dict(n="nad Gopłem: wdowa, Balladyna i Alina", p=[(260, "BALLADYNA", "r", ""), (460, "WDOWA", "gr", ""), (660, "ALINA", "p", "")])),
+    ("Kirkor", 1, dict(n="hrabia Kirkor szuka żony", p=[(460, "KIRKOR", "b", "walk")], o=[("heart", 720, 820, 0.6)])),
+    ("malin", 1, dict(n="próba: kto zbierze więcej malin", o=[("basket", 330, F, 0.9), ("basket", 620, F, 0.9)])),
+    ("zabija", 1, dict(n="Balladyna zabija Alinę", p=[(300, "BALLADYNA", "r", "fight")], o=[("dagger", 600, 1000, 0.9)])),
+    ("plama", 1, dict(n="krwawa plama na czole", p=[(460, "BALLADYNA", "r", "sad")], o=[("blood", 720, 860, 0.7)])),
+    ("poślubia", 1, dict(n="ślub z Kirkorem, zamek", o=[("castle", 460, F)])),
+    ("Kostrynem", 1, dict(n="romans z Kostrynem", p=[(330, "BALLADYNA", "r", ""), (590, "KOSTRYN", "k", "")])),
+    ("matkę", 1, dict(n="wyrzuca matkę w czasie burzy", p=[(460, "WDOWA", "gr", "walk")], o=[("lightning", 740, 1060)])),
+    ("Grabca", 1, dict(n="zabija Grabca i Pustelnika", o=[("grave", 330, F, 0.9), ("grave", 620, F, 0.9)])),
+    ("królową", 1, dict(n="zostaje królową, otruwa Kostryna", p=[(400, "BALLADYNA", "r", "up")], o2=[("crown", 400, 742, 0.8)], o=[("bottle", 720, 1000, 0.8)])),
+    ("sądzi", 1, dict(n="sądzi zbrodnie – skazuje samą siebie", p=[(460, "BALLADYNA", "r", "point")], o=[("excl", 720, 860)])),
+    ("piorun", 1, dict(n="trafia ją piorun", o=[("lightning", 460, 900, 1.2)])),
+    ("maturę", 1, mat("zbrodnia", "nie ujdzie", "bez kary")),
+]),
+"zemsta_min": ("ZEMSTA · cała lektura w 1 minutę", [
+    ("", 1, dict(h=["CAŁA ZEMSTA", "W 1 MINUTĘ", "OD POCZĄTKU DO KOŃCA"], o=[("wall", 460, F)])),
+    ("zamek", 1, dict(n="zamek podzielony na pół", o=[("castle", 460, F)])),
+    ("Cześnik", 1, dict(n="Cześnik kontra Rejent", p=[(300, "CZEŚNIK", "r", "fight"), (620, "REJENT", "k", "")])),
+    ("mur", 1, dict(n="spór o mur graniczny", o=[("wall", 460, F)])),
+    ("Papkina", 1, dict(n="Papkin, tchórzliwy samochwała", p=[(460, "PAPKIN", "y", "up")], o=[("sword", 720, F - 100, 0.7)])),
+    ("Wacław", 1, dict(n="Wacław kocha Klarę", p=[(330, "WACŁAW", "b", ""), (590, "KLARA", "p", "")], o=[("heart", 460, 800, 0.6)])),
+    ("Podstoliną", 1, dict(n="Cześnik chce Podstolinę, ona woli Wacława", p=[(300, "CZEŚNIK", "r", ""), (620, "PODSTOLINA", "v", "")], o=[("coins", 460, 1060, 0.8)])),
+    ("Murarze", 1, dict(n="murarze przy pracy, ludzie Cześnika strzelają", o=[("wall", 460, F), ("excl", 460, 800)])),
+    ("zemstę", 1, dict(n="zemsta: przymusowy ślub Wacława z Klarą", p=[(330, "WACŁAW", "b", ""), (590, "KLARA", "p", "")], o=[("rings", 460, 820, 0.8)])),
+    ("godzą", 1, dict(n="„Zgoda, a Bóg wtedy rękę poda”", p=[(300, "CZEŚNIK", "r", "hold"), (620, "REJENT", "k", "hold")])),
+    ("sprawdzian", 1, spr("wady szlachty", "w krzywym", "zwierciadle")),
+]),
+"kordian_min": ("KORDIAN · cała lektura w 1 minutę", [
+    ("", 1, dict(h=["CAŁY KORDIAN", "W 1 MINUTĘ", "OD POCZĄTKU DO KOŃCA"], p=[(460, "KORDIAN", "w", "")])),
+    ("piętnaście", 1, dict(n="1799: Kordian ma 15 lat, kocha Laurę", p=[(330, "KORDIAN", "w", "sad"), (590, "LAURA", "p", "")], o=[("broken", 460, 800, 0.6)])),
+    ("podróż", 1, dict(n="podróż po Europie", o=[("boat", 460, F, 1.0)])),
+    ("Londynie", 1, dict(n="Londyn: wszystko można kupić", o=[("city", 460, F), ("coins", 720, 1060, 0.7)])),
+    ("Wioletta", 1, dict(n="Wioletta kocha tylko złoto", p=[(330, "WIOLETTA", "v", "")], o=[("money", 640, 1000, 0.8)])),
+    ("Papież", 1, dict(n="papież nie pomaga Polsce", o=[("pope", 460, F)])),
+    ("Mont", 1, dict(n="Mont Blanc: walka o wolność ojczyzny", o=[("mountain", 460, F)], p=[(460, "KORDIAN", "w", "up", 0.7)])),
+    ("koronację", 1, dict(n="Warszawa, koronacja cara", o=[("crown", 460, 900, 1.2)])),
+    ("Spiskowcy", 1, dict(n="spiskowcy nie chcą zabijać", p=[(260, "", "gr", "shrug"), (460, "KORDIAN", "w", "point"), (660, "", "gr", "shrug")])),
+    ("Strach", 1, dict(n="Strach i Imaginacja – Kordian mdleje", o=[("door", 620, F)], p=[(330, "KORDIAN", "w", "lie", 0.8)])),
+    ("szpitala", 1, dict(n="szpital dla obłąkanych, potem sąd", p=[(460, "KORDIAN", "w", "sad")], o=[("bed", 460, F, 0.9)])),
+    ("bagnetów", 1, dict(n="skok przez piramidę z bagnetów", o=[("bayonets", 460, F)])),
+    ("skazany", 1, dict(n="przeżywa, ale zostaje skazany", p=[(460, "KORDIAN", "w", "")], o=[("question", 720, 860)])),
+    ("maturę", 1, mat("romantyczny", "bohater", "i spisek")),
+]),
+"tango_min": ("TANGO · cała lektura w 1 minutę", [
+    ("", 1, dict(h=["CAŁE TANGO", "W 1 MINUTĘ", "OD POCZĄTKU DO KOŃCA"], p=[(330, "", "br", "dance"), (590, "", "k", "dance")])),
+    ("zasad", 1, dict(n="dom bez zasad", o=[("house", 460, F)], p=[(240, "", "gr", "shrug")])),
+    ("artyści", 1, dict(n="rodzice: Stomil i Eleonora", p=[(330, "STOMIL", "o", "dance"), (590, "ELEONORA", "v", "dance")])),
+    ("Babcia", 1, dict(n="babcia gra w karty, wujek we fraku, rządzi Edek", o=[("cards", 300, 1000, 0.8)], p=[(620, "EDEK", "br", "up")])),
+    ("Artur", 1, dict(n="Artur ma dość bałaganu", p=[(460, "ARTUR", "b", "point")], o=[("excl", 720, 860)])),
+    ("ślub", 1, dict(n="plan: tradycyjny ślub z Alą", p=[(330, "ARTUR", "b", ""), (590, "ALA", "p", "")], o=[("rings", 460, 820, 0.8)])),
+    ("pusta", 1, dict(n="forma jest pusta", o=[("mask", 460, 900, 1.0)])),
+    ("władza", 1, dict(n="rządzić musi siła i władza", p=[(460, "ARTUR", "b", "up")], o2=[("crown", 460, 742, 0.7)])),
+    ("zdradziła", 1, dict(n="Ala zdradziła go z Edkiem", p=[(300, "ALA", "p", ""), (620, "EDEK", "br", "")], o=[("broken", 460, 800, 0.6)])),
+    ("zabija", 1, dict(n="Edek zabija Artura", p=[(300, "EDEK", "br", "fight"), (620, "ARTUR", "b", "lie", 0.8)])),
+    ("przejmuje", 1, dict(n="władzę przejmuje Edek", p=[(460, "EDEK", "br", "up")], o2=[("crown", 460, 742, 0.7)])),
+    ("tango", 2, dict(n="tango La Cumparsita", p=[(340, "EDEK", "br", "dance"), (580, "EUGENIUSZ", "k", "dance")])),
+    ("maturę", 1, mat("kryzys wartości", "i władza", "siły")),
+]),
+"jadro_min": ("JĄDRO CIEMNOŚCI · cała lektura w 1 minutę", [
+    ("", 1, dict(h=["CAŁE JĄDRO", "CIEMNOŚCI W 1 MINUTĘ", "OD POCZĄTKU DO KOŃCA"], o=[("jungle", 460, F)])),
+    ("Tamizie", 1, dict(n="statek na Tamizie: Marlow opowiada", o=[("boat", 460, F, 1.0)])),
+    ("kompanii", 1, dict(n="praca w belgijskiej kompanii w Kongu", o=[("coins", 460, 1000, 1.0)])),
+    ("wyzyskują", 1, dict(n="biali wyzyskują czarnych robotników", o=[("chain", 460, 950, 1.0)])),
+    ("Kurtzu", 1, dict(n="Kurtz – najlepszy agent", p=[(400, "KURTZ", "gr", "up")], o=[("tusk", 720, F, 0.9)])),
+    ("parowcem", 1, dict(n="parowcem w górę rzeki", o=[("river", 460, F), ("boat", 460, 1050, 0.8)])),
+    ("pale", 1, dict(n="pale z ludzkimi głowami", o=[("stakes", 460, F)])),
+    ("bóg", 1, dict(n="Kurtz rządzi tubylcami jak bóg", p=[(460, "KURTZ", "gr", "up")], o2=[("crown", 460, 742, 0.6)])),
+    ("chory", 1, dict(n="Kurtz jest ciężko chory", p=[(460, "KURTZ", "gr", "lie", 0.8)])),
+    ("Zgroza", 1, dict(n="„Zgroza! Zgroza!”", o=[("big", 460, 900, 0.6, "ZGROZA!")])),
+    ("narzeczoną", 1, dict(n="Europa: narzeczona Kurtza", p=[(330, "MARLOW", "w", ""), (590, "NARZECZONA", "k", "sad")])),
+    ("Kłamie", 1, dict(n="kłamstwo: „ostatnie było twoje imię”", p=[(330, "MARLOW", "w", "sad"), (590, "NARZECZONA", "k", "")], o=[("bubble", 460, 820, 0.7)])),
+    ("maturę", 1, mat("zło ukryte", "w każdym", "człowieku")),
+]),
+})
