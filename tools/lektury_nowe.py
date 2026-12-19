@@ -121,3 +121,142 @@ REELS.update({
     ("maturę", 1, mat("tęsknota", "za ojczyzną", "zgoda")),
 ]),
 })
+
+# ================================================================ 19.12 partia 2 (na 23–27.12)
+from lektury_dane import spr  # noqa: E402
+
+QUIZ2 = {
+"antygona_kart": ("ANTYGONA", "Antygony", [
+    ("Dlaczego Antygona złamała zakaz Kreona?", "Bo prawo bogów nakazywało pochować brata, Polinejkesa.", "prawo bogów kazało pochować brata"),
+    ("Na czym polega tragizm Antygony?", "Każdy wybór kończy się źle: albo zdradzi bogów i brata, albo złamie prawo króla i zginie.", "każdy wybór prowadzi do klęski"),
+    ("Kim jest Tejrezjasz?", "Ślepym wróżbitą, który ostrzega Kreona przed gniewem bogów.", "ślepy wróżbita, ostrzega Kreona"),
+    ("Jaką karę Kreon wymierzył Antygonie?", "Zamurowanie żywcem w grocie.", "zamurowanie żywcem w grocie"),
+    ("Kto ponosi największą klęskę?", "Kreon, bo traci syna i żonę.", "Kreon – traci syna i żonę"),
+]),
+"dziady_kart": ("DZIADY CZ. III", "Dziadów", [
+    ("Kim był Konrad przed przemianą?", "Gustawem, nieszczęśliwym kochankiem z czwartej części Dziadów.", "Gustawem z IV części"),
+    ("Czym jest Wielka Improwizacja?", "Monologiem Konrada, w którym buntuje się przeciw Bogu i żąda władzy nad duszami.", "monolog Konrada – bunt przeciw Bogu"),
+    ("Kto ratuje Konrada przed potępieniem?", "Ksiądz Piotr, który odprawia egzorcyzm.", "ksiądz Piotr – egzorcyzm"),
+    ("Co oznacza liczba czterdzieści i cztery?", "Przyszłego wybawcę narodu z widzenia księdza Piotra.", "przyszły wybawca narodu"),
+    ("Czym jest mesjanizm?", "Wiarą, że Polska cierpi za inne narody jak Chrystus i je zbawi.", "Polska = Chrystus narodów"),
+]),
+"dzuma_kart": ("DŻUMA", "Dżumy", [
+    ("Kto jest narratorem Dżumy?", "Doktor Bernard Rieux, który ujawnia się dopiero na końcu.", "doktor Rieux (ujawnia się na końcu)"),
+    ("Gdzie toczy się akcja?", "W Oranie, w Algierii.", "Oran, Algieria"),
+    ("Dlaczego Rambert zostaje w mieście?", "Uznał, że wstyd być szczęśliwym w pojedynkę.", "wstyd być szczęśliwym w pojedynkę"),
+    ("Co mówi Paneloux w pierwszym kazaniu?", "Że dżuma to kara Boża za grzechy.", "dżuma = kara za grzechy"),
+    ("Co symbolizuje dżuma?", "Każde zło, także wojnę i totalitaryzm, które może wrócić.", "zło, wojnę, totalitaryzm"),
+]),
+"kamienie_kart": ("KAMIENIE NA SZANIEC", "Kamieni na szaniec", [
+    ("Kim byli Rudy, Alek i Zośka?", "Jan Bytnar, Aleksy Dawidowski i Tadeusz Zawadzki, harcerze z Szarych Szeregów.", "Bytnar, Dawidowski, Zawadzki – harcerze"),
+    ("Na czym polegał mały sabotaż?", "Na malowaniu kotwic i napisów oraz zrywaniu niemieckich flag i tablic.", "kotwice, napisy, zrywanie flag"),
+    ("Czym była akcja pod Arsenałem?", "Odbiciem Rudego z rąk gestapo w marcu tysiąc dziewięćset czterdziestego trzeciego roku.", "odbicie Rudego z rąk gestapo (1943)"),
+    ("Gdzie zginął Zośka?", "W ataku na niemiecki posterunek w Sieczychach.", "w Sieczychach"),
+    ("Skąd pochodzi tytuł?", "Z wiersza Juliusza Słowackiego Testament mój.", "z wiersza Słowackiego „Testament mój”"),
+]),
+"ksiaze_kart": ("MAŁY KSIĄŻĘ", "Małego Księcia", [
+    ("Gdzie pilot spotyka Małego Księcia?", "Na Saharze, po awarii samolotu.", "na Saharze, po awarii samolotu"),
+    ("O co dbał Mały Książę na swojej planecie?", "O różę i o to, żeby baobaby nie zarosły planety.", "o różę i wyrywanie baobabów"),
+    ("Jaki sekret zdradza lis?", "Dobrze widzi się tylko sercem, najważniejsze jest niewidoczne dla oczu.", "dobrze widzi się tylko sercem"),
+    ("Co znaczy oswoić?", "Stworzyć więzi, czyli stać się dla kogoś jedynym na świecie.", "stworzyć więzi"),
+    ("Jak Mały Książę wraca na swoją planetę?", "Pozwala, żeby ukąsił go wąż.", "pozwala ukąsić się wężowi"),
+]),
+}
+for name, (title, gen, qas) in QUIZ2.items():
+    txt = f"Kartkówka z {gen}. Pięć pytań, które dają nauczyciele. "
+    for i, (q, a, _) in enumerate(qas):
+        txt += f"Pytanie {NUM[i]}: {q} Odpowiedź: {a} "
+    TEXTS[name] = txt + "Zapisz przed kartkówką."
+    keys = [("", 1, dict(h=["KARTKÓWKA:", title, "5 PYTAŃ + ODPOWIEDZI"]))]
+    for i, (q, a, ad) in enumerate(qas):
+        keys.append(("Pytanie", i + 1, dict(q=(i + 1, q))))
+        keys.append(("Odpowiedź", i + 1, dict(q=(i + 1, q), a=ad)))
+    REELS[name] = (f"{title} · kartkówka", keys)
+
+TEXTS.update({
+"antygona_min": "Cała Antygona w minutę. Teby. Bracia Antygony, Eteokles i Polinejkes, giną w walce o władzę, zabijając się nawzajem. Nowy król Kreon wyprawia pogrzeb Eteoklesowi, ale ciała Polinejkesa, zdrajcy, zakazuje chować. Kto je pochowa, zginie. Antygona prosi o pomoc siostrę Ismenę, ale ta się boi. Antygona sama posypuje ciało brata ziemią. Strażnik ją łapie. Przed Kreonem mówi, że prawo bogów jest ważniejsze niż rozkaz króla. Kreon skazuje ją na zamurowanie w grocie. Jego syn Hajmon, narzeczony Antygony, błaga o litość, ale ojciec nie słucha. Wróżbita Tejrezjasz ostrzega Kreona przed gniewem bogów. Kreon zmienia zdanie, ale jest za późno. Antygona odbiera sobie życie, Hajmon też, a z rozpaczy umiera żona Kreona, Eurydyka. Na maturę zapamiętaj: prawo boskie kontra prawo ludzkie. Zapisz przed maturą.",
+"dziady_min": "Całe Dziady, część trzecia, w minutę. Wilno, rok tysiąc osiemset dwadzieścia trzy. Rosjanie więżą młodych Polaków, filomatów, w klasztorze bazylianów. Więzień Gustaw przemienia się w celi w Konrada. W Wigilię więźniowie opowiadają o carskich represjach. Konrad wygłasza Wielką Improwizację. Chce rządzić duszami, żeby uszczęśliwić naród, i wyzywa Boga. Mdleje, zanim nazwie Boga carem. Diabły opętują jego duszę, a ksiądz Piotr odprawia egzorcyzm. Potem ksiądz Piotr ma widzenie: Polska jest Chrystusem narodów, a ocali ją wybawca o imieniu czterdzieści i cztery. W salonie warszawskim elity nie interesują się losem więźniów. W Wilnie senator Nowosilcow prowadzi okrutne śledztwa i wydaje bal. Ślepa pani Rollison błaga go o litość dla syna. Na maturę zapamiętaj: martyrologia, prometeizm i mesjanizm. Zapisz przed maturą.",
+"dzuma_min": "Cała Dżuma w minutę. Oran w Algierii, lata czterdzieste. Na ulicach umierają szczury, potem zaczynają chorować ludzie. Doktor Bernard Rieux rozpoznaje dżumę. Władze zamykają bramy i miasto zostaje odcięte od świata. Dziennikarz Rambert chce uciec do ukochanej w Paryżu, ale w końcu zostaje i pomaga. Tarrou zakłada ochotnicze oddziały sanitarne. Ojciec Paneloux w kazaniu mówi, że dżuma to kara za grzechy. Ale gdy patrzy na śmierć niewinnego dziecka, synka sędziego Othona, jego wiara się chwieje. Cottard cieszy się z zarazy, bo zarabia na przemycie. Po prawie roku dżuma ustępuje i bramy się otwierają. Ale umiera Tarrou, a Rieux dowiaduje się o śmierci żony. Okazuje się, że to on jest narratorem kroniki. Na maturę zapamiętaj: dżuma to symbol zła, które może wrócić. Zapisz przed maturą.",
+"kamienie_min": "Całe Kamienie na szaniec w minutę. Warszawa pod okupacją niemiecką. Trzech przyjaciół z harcerstwa: Rudy, Alek i Zośka. Zaczynają od małego sabotażu: malują kotwice Polski Walczącej i zrywają niemieckie flagi. Alek zdejmuje niemiecką tablicę z pomnika Kopernika. Potem walczą w Szarych Szeregach. Rudy zostaje aresztowany i torturowany przez gestapo na alei Szucha. Zośka dowodzi akcją pod Arsenałem i odbija go z więziennego auta. Rudy umiera jednak od ran kilka dni później. Tego samego dnia umiera Alek, ranny w akcji. Zośka walczy dalej i ginie w ataku na niemiecki posterunek w Sieczychach. Tytuł pochodzi z wiersza Słowackiego. Na sprawdzian zapamiętaj: przyjaźń, braterstwo i poświęcenie. Zapisz przed sprawdzianem.",
+"ksiaze_min": "Cały Mały Książę w minutę. Pilot rozbija samolot na Saharze. Rano budzi go chłopiec: narysuj mi baranka. To Mały Książę z planety B sześćset dwanaście. Na swojej planecie wyrywał baobaby i opiekował się dumną różą. Pokłócił się z nią i odleciał. Odwiedził planety dorosłych: króla, próżnego, pijaka, bankiera, latarnika i geografa. Każdy był zajęty czymś bezsensownym. Na Ziemi spotyka węża, a potem ogród pełen róż i płacze, bo myślał, że jego róża jest jedyna. Lis prosi, żeby go oswoić, i zdradza mu sekret: dobrze widzi się tylko sercem. Książę rozumie, że jego róża jest jedyna, bo ją oswoił. Po roku na Ziemi pozwala, żeby ukąsił go wąż, i wraca do swojej róży. Pilot patrzy w gwiazdy i słyszy jego śmiech. Na sprawdzian zapamiętaj: najważniejsze jest niewidoczne dla oczu. Zapisz przed sprawdzianem.",
+})
+
+REELS.update({
+"antygona_min": ("ANTYGONA · cała lektura w 1 minutę", [
+    ("", 1, dict(h=["CAŁA ANTYGONA", "W 1 MINUTĘ", "OD POCZĄTKU DO KOŃCA"], p=[(460, "ANTYGONA", "p", "")])),
+    ("Teby", 1, dict(n="Teby, starożytna Grecja", o=[("city", 460, F)])),
+    ("Bracia", 1, dict(n="bracia Eteokles i Polinejkes zabijają się nawzajem", p=[(300, "ETEOKLES", "b", "fight"), (620, "POLINEJKES", "r", "fight")], o=[("sword", 460, F - 100, 0.8)])),
+    ("Kreon", 1, dict(n="król Kreon: Polinejkesa nie wolno pochować", p=[(460, "KREON", "y", "point")], o2=[("crown", 460, 742, 0.8)])),
+    ("Ismenę", 1, dict(n="Ismena boi się pomóc", p=[(300, "ANTYGONA", "p", "point"), (640, "ISMENA", "v", "shrug")])),
+    ("posypuje", 1, dict(n="Antygona sama grzebie brata", p=[(330, "ANTYGONA", "p", "kneel")], o=[("grave", 680, F, 1.0)])),
+    ("Strażnik", 1, dict(n="strażnik ją łapie", p=[(300, "STRAŻNIK", "gr", "fight"), (640, "ANTYGONA", "p", "")])),
+    ("bogów", 1, dict(n="prawo bogów ważniejsze niż rozkaz króla", p=[(460, "ANTYGONA", "p", "up")], o=[("big", 460, 720, 0.5, "BOGOWIE > KRÓL")])),
+    ("zamurowanie", 1, dict(n="kara: zamurowanie w grocie", o=[("wall", 460, F)])),
+    ("Hajmon", 1, dict(n="Hajmon, syn Kreona i narzeczony Antygony, błaga o litość", p=[(300, "HAJMON", "g", "kneel"), (640, "KREON", "y", "point")])),
+    ("Tejrezjasz", 1, dict(n="wróżbita Tejrezjasz ostrzega przed gniewem bogów", p=[(400, "TEJREZJASZ", "gr", "point")], o=[("lightning", 740, 1060)])),
+    ("późno", 1, dict(n="Kreon zmienia zdanie… za późno. Ginie Antygona, Hajmon i Eurydyka", p=[(460, "KREON", "y", "sad")], o=[("clock", 740, 860, 0.8)])),
+    ("maturę", 1, mat("prawo boskie", "kontra", "prawo ludzkie")),
+]),
+"dziady_min": ("DZIADY CZ. III · cała lektura w 1 minutę", [
+    ("", 1, dict(h=["CAŁE DZIADY CZ. III", "W 1 MINUTĘ", "OD POCZĄTKU DO KOŃCA"], p=[(460, "KONRAD", "w", "")])),
+    ("Wilno", 1, dict(n="Wilno, rok 1823", o=[("city", 460, F)])),
+    ("Rosjanie", 1, dict(n="Rosjanie więżą filomatów w klasztorze", o=[("bars", 460, F, 1.0)])),
+    ("Gustaw", 1, dict(n="Gustaw przemienia się w Konrada", p=[(300, "GUSTAW", "gr", "sad"), (620, "KONRAD", "w", "up")])),
+    ("Wigilię", 1, dict(n="Wigilia w celi: opowieści o represjach", p=[(260, "", "b", ""), (460, "KONRAD", "w", "think"), (660, "", "g", "")])),
+    ("Improwizację", 1, dict(n="Wielka Improwizacja: Konrad wyzywa Boga", p=[(400, "KONRAD", "w", "up")], o=[("lightning", 740, 1060)])),
+    ("Mdleje", 1, dict(n="mdleje, zanim nazwie Boga carem", p=[(460, "KONRAD", "w", "lie", 0.8)])),
+    ("Diabły", 1, dict(n="diabły opętują jego duszę", o=[("fire", 460, F, 0.8)], p=[(460, "KONRAD", "w", "shrug")])),
+    ("Piotr", 1, dict(n="ksiądz Piotr odprawia egzorcyzm", p=[(380, "KS. PIOTR", "k", "up")], o=[("cross", 720, F, 0.9)])),
+    ("widzenie", 1, dict(n="widzenie: Polska = Chrystus narodów, wybawca „44”", o=[("cross", 460, F, 1.0), ("big", 740, 860, 0.8, "44")])),
+    ("salonie", 1, dict(n="salon warszawski: elity obojętne na los więźniów", p=[(300, "", "v", "shrug"), (620, "", "p", "")], o=[("table", 460, F)])),
+    ("Nowosilcow", 1, dict(n="senator Nowosilcow: okrutne śledztwa i bal", p=[(460, "NOWOSILCOW", "r", "point")])),
+    ("Rollison", 1, dict(n="ślepa pani Rollison błaga o litość dla syna", p=[(320, "ROLLISON", "gr", "kneel"), (640, "NOWOSILCOW", "r", "")])),
+    ("maturę", 1, mat("martyrologia", "prometeizm", "mesjanizm")),
+]),
+"dzuma_min": ("DŻUMA · cała lektura w 1 minutę", [
+    ("", 1, dict(h=["CAŁA DŻUMA", "W 1 MINUTĘ", "OD POCZĄTKU DO KOŃCA"], o=[("rat", 460, F, 1.2)])),
+    ("Oran", 1, dict(n="Oran, Algieria, lata 40.", o=[("city", 460, F), ("sun", 760, 700, 0.7)])),
+    ("szczury", 1, dict(n="umierają szczury, potem ludzie", o=[("rat", 300, F), ("rat", 620, F)])),
+    ("Doktor", 1, dict(n="doktor Rieux rozpoznaje dżumę", p=[(360, "RIEUX", "w", "point")], o=[("redcross", 700, 900, 1.0)])),
+    ("bramy", 1, dict(n="bramy zamknięte – miasto odcięte od świata", o=[("gate", 460, F, 1.0)])),
+    ("Rambert", 1, dict(n="Rambert chce uciec do ukochanej… ale zostaje", p=[(320, "RAMBERT", "b", "walk")], o=[("heart", 680, 800, 0.6)])),
+    ("Tarrou", 1, dict(n="Tarrou: ochotnicze oddziały sanitarne", p=[(260, "TARROU", "o", "up"), (460, "", "gr", ""), (660, "", "gr", "")])),
+    ("Paneloux", 1, dict(n="Paneloux: „dżuma to kara za grzechy”", p=[(400, "PANELOUX", "k", "up")], o=[("cross", 720, F, 0.9)])),
+    ("niewinnego", 1, dict(n="śmierć dziecka – wiara Paneloux się chwieje", p=[(460, "PANELOUX", "k", "kneel")], o=[("question", 720, 860)])),
+    ("Cottard", 1, dict(n="Cottard zarabia na przemycie i cieszy się z zarazy", p=[(400, "COTTARD", "br", "up")], o=[("coins", 700, 1060, 0.9)])),
+    ("ustępuje", 1, dict(n="po roku dżuma ustępuje, bramy otwarte", o=[("gate", 460, F, 0.8), ("sun", 760, 700, 0.7)])),
+    ("narratorem", 1, dict(n="narrator kroniki = doktor Rieux", p=[(400, "RIEUX", "w", "")], o=[("excl", 720, 860)])),
+    ("maturę", 1, mat("dżuma", "= zło,", "które wraca")),
+]),
+"kamienie_min": ("KAMIENIE NA SZANIEC · cała lektura w 1 minutę", [
+    ("", 1, dict(h=["CAŁE KAMIENIE", "NA SZANIEC W 1 MINUTĘ", "OD POCZĄTKU DO KOŃCA"], p=[(260, "RUDY", "o", ""), (460, "ALEK", "b", ""), (660, "ZOŚKA", "w", "")])),
+    ("Warszawa", 1, dict(n="Warszawa pod okupacją niemiecką", o=[("city", 460, F)])),
+    ("Trzech", 1, dict(n="trzech przyjaciół z harcerstwa", p=[(260, "RUDY", "o", "hold"), (460, "ALEK", "b", "hold"), (660, "ZOŚKA", "w", "hold")])),
+    ("sabotażu", 1, dict(n="mały sabotaż: kotwice Polski Walczącej", o=[("wall", 460, F), ("anchor", 460, 1000, 1.0)])),
+    ("Kopernika", 1, dict(n="Alek zdejmuje tablicę z pomnika Kopernika", o=[("monument", 600, F)], p=[(300, "ALEK", "b", "up")])),
+    ("Szarych", 1, dict(n="walka w Szarych Szeregach", o=[("flag", 460, F, 1.0)])),
+    ("aresztowany", 1, dict(n="Rudy aresztowany i torturowany przez gestapo", p=[(460, "RUDY", "o", "sad")], o=[("bars", 460, F, 1.0)])),
+    ("Arsenałem", 1, dict(n="akcja pod Arsenałem: odbicie Rudego", o=[("truck", 620, F, 0.9)], p=[(260, "ZOŚKA", "w", "fight")])),
+    ("umiera", 1, dict(n="Rudy i Alek umierają od ran", o=[("grave", 330, F, 0.9), ("grave", 620, F, 0.9)])),
+    ("Sieczychach", 1, dict(n="Zośka ginie w Sieczychach", o=[("grave", 460, F, 1.1)])),
+    ("Tytuł", 1, dict(n="tytuł: z wiersza Słowackiego", o=[("big", 460, 900, 0.55, "JAK KAMIENIE…")])),
+    ("sprawdzian", 1, spr("przyjaźń", "braterstwo", "poświęcenie")),
+]),
+"ksiaze_min": ("MAŁY KSIĄŻĘ · cała lektura w 1 minutę", [
+    ("", 1, dict(h=["CAŁY MAŁY KSIĄŻĘ", "W 1 MINUTĘ", "OD POCZĄTKU DO KOŃCA"], p=[(460, "KSIĄŻĘ", "y", "", 0.8)])),
+    ("Pilot", 1, dict(n="pilot rozbija samolot na Saharze", o=[("dunes", 460, F), ("plane", 460, 950, 0.8)])),
+    ("baranka", 1, dict(n="„narysuj mi baranka”", p=[(320, "KSIĄŻĘ", "y", "point", 0.8)], o=[("sheep", 660, F, 0.9)])),
+    ("planety", 1, dict(n="Mały Książę z planety B-612", o=[("planet", 460, 950, 1.0)])),
+    ("baobaby", 1, dict(n="wyrywał baobaby, dbał o dumną różę", o=[("baobab", 300, F, 0.8), ("rose", 640, F, 1.0)])),
+    ("odleciał", 1, dict(n="kłótnia z różą – odlatuje", o=[("rose", 360, F, 0.9), ("broken", 660, 800, 0.7)])),
+    ("króla", 1, dict(n="planety dorosłych: król, próżny, pijak, bankier, latarnik, geograf", o=[("planet", 300, 950, 0.6), ("crown", 300, 840, 0.6), ("planet", 640, 950, 0.6)])),
+    ("bezsensownym", 1, dict(n="każdy zajęty czymś bez sensu", p=[(400, "KSIĄŻĘ", "y", "shrug", 0.8)], o=[("question", 720, 860)])),
+    ("węża", 1, dict(n="na Ziemi spotyka węża", o=[("dunes", 460, F), ("snake", 460, F, 1.0)])),
+    ("ogród", 1, dict(n="ogród pełen róż – płacze", o=[("roses", 460, F)], p=[(220, "KSIĄŻĘ", "y", "sad", 0.8)])),
+    ("Lis", 1, dict(n="lis: „dobrze widzi się tylko sercem”", o=[("fox", 600, F, 1.0), ("heart", 460, 800, 0.6)], p=[(280, "KSIĄŻĘ", "y", "", 0.8)])),
+    ("oswoił", 1, dict(n="jego róża jest jedyna, bo ją oswoił", o=[("rose", 460, F, 1.2), ("heart", 460, 780, 0.7)])),
+    ("ukąsił", 1, dict(n="wąż… i powrót do róży", o=[("snake", 400, F, 1.0), ("stars", 460, 800)])),
+    ("gwiazdy", 1, dict(n="pilot słyszy w gwiazdach jego śmiech", o=[("stars", 460, 850)], p=[(460, "PILOT", "w", "up")])),
+    ("sprawdzian", 1, spr("najważniejsze", "jest niewidoczne", "dla oczu")),
+]),
+})
