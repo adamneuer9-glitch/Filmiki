@@ -56,3 +56,7 @@ T.update({
     "jadro2": "Kim stał się Kurtz w dżungli? Motyw pierwszy: kolonializm. Biali mówią o cywilizowaniu, a naprawdę rabują kość słoniową. Motyw drugi: zło w człowieku. Kurtz, wykształcony Europejczyk, staje się bogiem dla tubylców. Wokół jego domu stoją pale z ludzkimi głowami. Motyw trzeci: ciemność w każdym z nas. Na maturę zapamiętaj trzy słowa: kolonializm, zło, ciemność. Zapisz przed sprawdzianem.",
     "jadro3": "Jakie były ostatnie słowa Kurtza? Marlow zabiera chorego Kurtza na parowiec. Kurtz umiera, szepcząc: Zgroza! Zgroza! W Europie Marlow odwiedza narzeczoną Kurtza. Ona pyta o jego ostatnie słowa. Marlow kłamie, że było to jej imię. Na maturę zapamiętaj: kłamstwo Marlowa chroni złudzenia Europy. Zapisz przed sprawdzianem.",
 })
+
+# 19.12.2026: serie „w 1 minutę” i „kartkówka”
+from lektury_nowe import TEXTS as _NOWE  # noqa: E402
+T.update(_NOWE)
