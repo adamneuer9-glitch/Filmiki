@@ -594,3 +594,10 @@ Zmiana od 15.12: czaty 6,5–7 s, wiadomości wskakują po kolei (puenta ok. 4. 
 
 Odpadły: VR83 Tusk ping-pong (1/10), VR100 piłkarz (1/10), VR89 Walduś, VR98, VR99, VR94, VR82, VR85 (po 3/10), reszta 5/10.
 Wnioski jurorów: puenta musi odpowiadać wprost na napis; krótki napis; osoba znana albo reakcja zrozumiała bez niej; polityka, wulgaryzmy i kpina z klienta obniżają ocenę; bez napisów w klipie puenta ginie przy wyłączonym dźwięku.
+
+### LekturyWminute: serie „cała lektura w 1 minutę” i „kartkówka” (19.12)
+- Decyzja właściciela: robimy tylko całe streszczenia w 1 minutę oraz kartkówki (5 pytań nauczyciela + odpowiedzi). Części „motywy” i „zakończenie” odpadają. Dane: „X w minutę” z 1.12 miały 1000–1300 wyśw., części 13–18.12 tylko 200–850.
+- Silnik: `tools/lektury_nowe.py` (teksty i sceny; kartkówki generowane z listy pytań), `tools/lektury_tts.py` (lektor Azure Marek, pauzy przed „Pytanie”/„Odpowiedź”), `tools/align_words.py`, `tools/lektury_d.py <nazwa> v2` (nowa scena `q`/`a` = karta pytania i zielona odpowiedź).
+- Zrobione: Lalka, Zbrodnia i kara, Wesele, Pan Tadeusz (`_min` i `_kart`), pliki `rolki/lektury/v2/LEK_*_min.mp4` / `LEK_*_kart.mp4`.
+- Plan TT+Shorts: 19.12 18:00 Lalka min (opublikowane), 21:30 Lalka kart; 20.12 Zbrodnia; 21.12 Wesele; 22.12 Pan Tadeusz (10:00 min, 18:00 kart). IG/FB Reels: te same filmy 19.12 20:00, 20.12 11:00/15:30/20:00, 21–22.12 11:00 i 20:00.
+- Do zrobienia: od 23.12 w kolejce TT+Shorts są jeszcze stare części (Balladyna, Tango, Quo vadis, Jądro ciemności) – podmienić na nowe serie.
