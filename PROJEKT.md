@@ -601,3 +601,4 @@ Wnioski jurorów: puenta musi odpowiadać wprost na napis; krótki napis; osoba 
 - Zrobione: Lalka, Zbrodnia i kara, Wesele, Pan Tadeusz (`_min` i `_kart`), pliki `rolki/lektury/v2/LEK_*_min.mp4` / `LEK_*_kart.mp4`.
 - Plan TT+Shorts: 19.12 18:00 Lalka min (opublikowane), 21:30 Lalka kart; 20.12 Zbrodnia; 21.12 Wesele; 22.12 Pan Tadeusz (10:00 min, 18:00 kart). IG/FB Reels: te same filmy 19.12 20:00, 20.12 11:00/15:30/20:00, 21–22.12 11:00 i 20:00.
 - Do zrobienia: od 23.12 w kolejce TT+Shorts są jeszcze stare części (Balladyna, Tango, Quo vadis, Jądro ciemności) – podmienić na nowe serie.
+- 19.12 wieczorem, partia 2: Antygona, Dziady III, Dżuma, Kamienie na szaniec, Mały Książę (`_min` i `_kart`). TT+Shorts 23–27.12 o 10:00 (min) i 18:00 (kart) – zaplanowane. IG/FB: zaplanowany tylko 23.12 (11:00, 20:00); 24–27.12 jeszcze nie (właściciel odrzucił okienko zgody).
