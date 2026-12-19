@@ -113,10 +113,52 @@ JOBS += [
  ("VR105_skolim_mniej_ubran", "skolim_kurcze_nie_wiem", ["Ona: w tym roku kupisz", "*mniej ubrań* niż rok temu? 🙄", "Ja:"], K, 0),
  ("VR106_sadownik_ciocia", "sadownik_maz_pod_choinka", ["Ciocia przy wigilii 🎄", "A ja pod choinkę chcę *tylko kurtkę*"], K, 0.15),
 ]
+# tura 3 (19.12): pozostale klipy z rolki/vintageroom/klipy
+JOBS += [
+ ("VR111_czarzasty_portfel", "czarzasty_pan_jeszcze_nie_zaczal", ["Ja: mogę zamówić", "*jeszcze jedną* kurtkę? 🥺", "Mój portfel:"], K, 0.3),
+ ("VR112_gessler_10_sekund", "gessler_nie_ma_grzanek", ["Zastanawiałem się 10 sekund nad kurtką,", "która była *tylko jedna* ⏳"], K, 0.25),
+ ("VR113_kowalski_oczka", "kowalski_sikorski_oczka_puszcza", ["Kurtka North Face w moim rozmiarze,", "jak mam *12 zł* na koncie 😳", "Ja:"], K, 0.22),
+ ("VR114_makowka_40_kurtek", "makowka_basen_chce_sie_pic", ["Mam *40 kurtek* w szafie,", "a i tak chcę następną 🧥"], K, 0.2),
+ ("VR115_makowka_lustro", "makowka_dziesiec_na_dziesiec", ["Ja do lustra w kurtce", "z *vintageroom.pl* 😎"], K, 0.2),
+ ("VR116_makowka_azyl", "makowka_ja_stad_nie_wychodze", ["Ja, jak pierwszy raz wszedłem", "na *vintageroom.pl* 🏠"], K, 0.2),
+ ("VR117_dawid_dostawa", "dawid_zalecki_wybil_z_rytmu", ["Ja: w tym miesiącu *nic nie kupuję* 💪", "Powiadomienie: nowa dostawa 🔔", "Ja:"], K, 0),
+ ("VR118_zalecki_gust", "zalecki_saszetki_gust", ["Kolega: ja bym nie założył", "*używanej* kurtki 🙄", "Ja:"], K, 0),
+ ("VR119_brazil_karma", "brazil_moj_jedyny_komentarz", ["Kolega, co śmiał się z *używanych ubrań,*", "przepłacił w galerii 😌", "Ja:"], K, 0.1),
+ ("VR120_burnat_jedzenie", "burnat_wiecej_na_psy_niz_dzieci", ["Mama: wydajesz *więcej na ubrania*", "niż na jedzenie 😤", "Ja:"], K, 0.3),
+ ("VR121_czarzasty_opanuj", "czarzasty_okularow_nie_opanuje", ["Ona: *opanuj się*", "z tymi zakupami 😡", "Ja:"], K, 0.3),
+ ("VR122_janachowska_jedna_paczka", "janachowska_takze_bomba", ["Ona: kurier przyniósł dziś", "*tylko jedną* paczkę, przeżyjesz? 📦", "Ja:"], K, 0.15),
+ ("VR123_tusk_gips", "tusk_gipsu_nie_starczy", ["Ja do kuriera, co niesie po lodzie", "moją *nową kurtkę* 📦❄️"], K, 0.15),
+ ("VR124_tusk_demonstracja", "tusk_dziekuje_za_demonstracje", ["Ona rzuca na łóżko *wszystkie moje kurtki*", "i pyta: po co ci tyle? 😡", "Ja:"], K, 0.1),
+ ("VR125_lewandowski_metka", "lewandowski_pod_tym_jest_lod", ["Ja, jak widzę *cenę* kurtki", "na vintageroom.pl 😳"], K, 0.3),
+ ("VR126_lewandowski_galeria", "lewandowski_pizza_dla_turystow", ["Ja tłumaczę jej,", "czemu *nie kupuję* w galerii 🛍️"], K, 0.3),
+ ("VR127_gessler_sieciowka", "gessler_pogrzeb_kultury_jedzenia", ["Ja w sieciówce, jak widzę", "sweter *z plastiku* za 300 zł 🧶"], K, 0.25),
+ ("VR128_tusk_ile", "tusk_ile_niemozliwe", ["Ja, jak zobaczyłem cenę", "*nowej* kurtki w galerii 💸"], K, 0.1),
+ ("VR129_sadownik_singiel", "sadownik_przytulas_nie", ["Singielka od 2 lat,", "ale za to z *pełną szafą* 🧥"], K, 0.15),
+ ("VR130_tusk_koszyk", "tusk_czekam_na_podpis", ["Ja z pełnym koszykiem", "pod drzwiami *taty* 🛒"], K, 0.15),
+ ("VR131_tusk_w_koszyku", "tusk_panie_prezesie", ["Ja do kolegi, co chce kupić kurtkę,", "którą mam *w koszyku* 🛒"], K, 0.1),
+ ("VR132_makowka_slodycze", "makowka_lista_slodyczy", ["Mama: co kupiłeś za kasę", "*na zimową kurtkę?* 🤨", "Ja:"], K, 0.45),
+ ("VR133_margareta_miasto", "margareta_tylko_margareta", ["Ja, jak pierwszy raz wyszedłem", "na miasto *w nowej kurtce* 😎"], K, 0.1),
+ ("VR134_szachta_ile", "szachta_sprecyzuj_pytanie", ["Ona: *ile* kosztowała ta kurtka? 🤨", "Ja:"], K, 0),
+ ("VR135_stolarski_lumpeks", "stolarski_chce_zolnierzy", ["Ja o 5 rano zbieram ekipę", "na *dostawę* w lumpeksie 🪖"], K, 0.1),
+ ("VR136_tusk_9_kurtek", "tusk_jestem_premierem_kaczki", ["Ja, jak tłumaczę,", "czemu mam *9 kurtek* 🧥"], K, 0.2),
+ ("VR137_tusk_babcia", "tusk_kieszenie_z_rak", ["Babcia, jak widzi mnie w kurtce", "*za dużej* o dwa rozmiary 🧥"], K, 0.1),
+ ("VR138_jablczynska_prawnik", "jablczynska_rozwodow_nie_prowadze", ["Ona: albo ja, albo *te twoje paczki* 📦", "Ja u prawnika:"], K, 0.12),
+ ("VR139_katar_geografia", "ebeebe_katar_afryka", ["Nauczycielka: zamiast oglądać kurtki,", "*ucz się* do matury 📚", "Ja na geografii:"], K, 0.15),
+ ("VR140_urwal_pol_ceny", "klasyk_ale_urwal", ["Ja, jak upoluję kurtkę", "*za pół ceny* z salonu 🔥"], K, 0),
+ ("VR141_makowka_papier", "makowka_swiateczne_kubeczki", ["Ja, jak paczka przyszła", "*bez świątecznego* papieru 🎄"], K, 0),
+ ("VR142_szachta_sieciowka", "szachta_natan_nie_ma_podjazdu", ["Ja o kurtkach *z sieciówki*", "przy mojej z vintageroom.pl 😤"], K, 0),
+ ("VR143_sterydy_vintage", "ebeebe_czym_sa_sterydy", ["Mama: wytłumacz mi,", "co to jest ten *vintage* 🤨", "Ja:"], K, 0),
+ ("VR144_hardkor_bluza", "hardkor_jestem_hardkorem", ["Ja w *-10°C* w samej bluzie,", "bo kurtka jeszcze w paczkomacie 🥶"], K, 0),
+ ("VR145_batman_skad", "batman_kolumb_polon_czy_rad", ["Kolega: skąd masz *taką kurtkę?* 🤔", "Ja, jak udaję, że nie wiem:"], K, 0.15),
+ ("VR146_zalecki_nowa_uzywana", "zalecki_rudy_czy_to_wazne", ["Kolega: a ta kurtka to", "*nowa czy używana?* 🤨", "Ja:"], K, 0),
+ ("VR147_zalecki_wyciag", "zalecki_boje_sie_ciebie", ["Mama: pokaż *wyciąg z konta* 😠", "Ja:"], K, 0),
+ ("VR148_waldus_sieciowki", "waldus_pelna_dominacja", ["Kolega: sieciówki są *lepsze* niż vintage", "Ja:"], K, 0),
+]
 sel = sys.argv[1] if len(sys.argv) > 1 else ""
 for job in JOBS:
     name, src, caps = job[:3]
     if sel not in name: continue
+    if os.environ.get('VR_ONLY') and name.split('_')[0] not in os.environ['VR_ONLY'].split(','): continue
     sp = os.path.join(ROOT, job[3], src + ".mp4") if len(job) > 3 else os.path.join(SRC, src + ".mp4")
     d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", sp], capture_output=True, text=True).stdout)
     pre = None
