@@ -628,3 +628,20 @@ Zmiany:
 - Sesja z klipami dostała prośbę o research konkurencji (rolki/vintageroom/RESEARCH_konkurencja.md).
 
 Ocena po 23.12: porównać mem / czat / karta produktu pod kątem: obejrzane do końca, udostępnienia, komentarze, wejścia na profil.
+
+## Vintage Room – świeże tematy i więcej rolek (20.12, 19:20)
+
+Polecenie użytkownika (20.12 wieczór): więcej rolek, stawiać na świeże wydarzenia dnia, w opisie krótko „Vintage Room”, zasięg ważniejszy niż reszta.
+
+Wyniki z dziś (stan 19:10): karta „Nowa dostawa” (16:00) 15 wyświetleń po 3 h; mem Czarzasty „dam 20 zł” (12:00, hashtag #czarzasty) 107 po 7 h, 15% do końca. Karty produktów nie działają (zgodne z researchem konkurencji).
+
+Panel 10 jurorów, 10 czatów pod bieżące tematy, próg 6/10: barszcz 10/10, kolejka w galerii 9/10, 12 potraw 9/10, Rossmann 7/10, Kevin 7/10, babcia 100 zł 7/10. Odpadły: „lata mi jajo” (1/10), prezent dla dziewczyny, karp, piżama.
+
+Zaplanowane (auto, isAigc=false, opis: krótko + „Vintage Room” + hashtagi tematu):
+- 20.12 20:30 VR149 kolejka w galerii (niedziela handlowa)
+- 20.12 21:45 VR150 „chodź do vintage room” jako ZDJĘCIE z automatyczną muzyką TikToka (test: czy dźwięk pomaga czatom)
+- 21.12 21:00 VR151 Kevin; 22.12 21:00 VR152 babcia 100 zł
+- 23.12 16:00 VR153 12 potraw (zamiast karty VP147); 24.12 16:00 VR154 barszcz (zamiast karty VP141)
+- Karty produktów zostały jeszcze 25–31.12 o 16:00; do wymiany, gdy będą nowe rolki.
+
+Zadania cykliczne w tej sesji: 13:43 świeże tematy dnia, 21:17 statystyki i poprawki.
