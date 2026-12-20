@@ -654,3 +654,12 @@ Panel 10 jurorów, 8 napisów do 6 świeżych klipów (Wiśniewski/Mandaryna, Na
 
 Zaplanowane (auto, isAigc=false): 21.12 18:00 VR157, 22.12 18:00 VR155, 25.12 16:00 VR156, 26.12 16:00 VR158.
 Karty produktów z 25.12 i 26.12 (16:00) przeniesione do roboczych (nieusunięte). Karty 27–31.12 16:00 nadal zaplanowane.
+
+## Vintage Room – paczka 7 czatów (20.12, 19:40)
+
+Użytkownik: więcej rolek, ale dobrych; nie dawać kilku memów z jednego wywiadu tej samej osoby (z trzech memów Wiśniewskiego został VR157, VR155 i VR156 w roboczych).
+
+Panel 10 jurorów, 14 czatów, próg 6/10. Przeszły: elegancki menel 10/10 (VR159), od serca/od portfela 7 (VR160), crush 7 (VR161), wujek i polityka 6 (VR162), dezodorant 6 (VR163, puenta „coś, czym nie da się psiknąć”), siłownia 6 (VR164, „3 stycznia się przyda”), sylwester/balkon 6 (VR165). Odpadły: ciocia, babcia-kasa, poprawka, CV, sylwester z rodzicami, ślub, pożyczka.
+
+Zaplanowane (auto): 22.12 18:00 VR159, 23.12 21:00 VR160, 25.12 16:00 VR162, 26.12 21:00 VR163, 27.12 16:00 VR161, 30.12 16:00 VR164, 31.12 16:00 VR165.
+Karty produktów z 27, 30 i 31.12 w roboczych. Zostały karty 28.12 i 29.12 o 16:00.
