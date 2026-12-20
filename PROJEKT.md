@@ -645,3 +645,12 @@ Zaplanowane (auto, isAigc=false, opis: krótko + „Vintage Room” + hashtagi t
 - Karty produktów zostały jeszcze 25–31.12 o 16:00; do wymiany, gdy będą nowe rolki.
 
 Zadania cykliczne w tej sesji: 13:43 świeże tematy dnia, 21:17 statystyki i poprawki.
+
+## Vintage Room – memy z klipów tury 3 (20.12, 19:30)
+
+Panel 10 jurorów, 8 napisów do 6 świeżych klipów (Wiśniewski/Mandaryna, Nadolny, obrączka), próg 6/10:
+- przeszły: „skąd masz taką kurtkę” 9/10 (VR155), „posprzątałeś pokój po zakupach” 9/10 (VR156), „w grudniu miało być mniej paczek” 9/10 (VR157), „wracam z lombardu” 6/10 (VR158; uwaga jurorów: skojarzenie sklepu z lombardem)
+- odpadły: Nadolny/geografia 2/10, sprzedawca tłumaczy cenę 1/10, „on dalej gada” 4/10, „po nowej dostawie” 3/10
+
+Zaplanowane (auto, isAigc=false): 21.12 18:00 VR157, 22.12 18:00 VR155, 25.12 16:00 VR156, 26.12 16:00 VR158.
+Karty produktów z 25.12 i 26.12 (16:00) przeniesione do roboczych (nieusunięte). Karty 27–31.12 16:00 nadal zaplanowane.
