@@ -294,6 +294,42 @@ SPECS = [
         (T, "a co powiem babci?"),
         (D, ""),
         (M, "że skarpety pasują do swetra")]),
+    dict(name="VR149_kolejka_galeria", reveal=True, hold=3.4, y=470, banner=("Wbijaj na:", "vintageroom.pl"), items=[
+        (T, "stoję godzinę w kolejce w galerii"),
+        (M, "u nas nie ma kolejek"),
+        (T, "bo nikt nie kupuje?"),
+        (D, ""),
+        (M, "bo każda rzecz jest jedna. właśnie ci ją ktoś wziął")]),
+    dict(name="VR150_chodz_do_vintage_room", reveal=True, hold=3.2, y=470, banner=("Wbijaj na:", "vintageroom.pl"), items=[
+        (T, "co to za piosenka co wszyscy nucą"),
+        (M, "chodź do vintage room"),
+        (T, "tam było chodź do rossmann"),
+        (D, ""),
+        (M, "w rossmannie nie ma ralph laurena")]),
+    dict(name="VR151_kevin", reveal=True, hold=3.2, y=470, banner=("Wbijaj na:", "vintageroom.pl"), items=[
+        (T, "rodzina poleciała na święta beze mnie"),
+        (M, "to kup sweter"),
+        (T, "po co"),
+        (D, ""),
+        (M, "kevin też był sam w swetrze. i wygrał")]),
+    dict(name="VR152_babcia_100", reveal=True, hold=3.0, y=470, banner=("Wbijaj na:", "vintageroom.pl"), items=[
+        (T, "dostałem od babci 100 zł na święta"),
+        (M, "mamy kurtki north face"),
+        (T, "za 100 zł?"),
+        (D, ""),
+        (M, "nie. ale babci powiedz że tak")]),
+    dict(name="VR153_12_potraw", reveal=True, hold=3.2, y=470, banner=("Wbijaj na:", "vintageroom.pl"), items=[
+        (T, "babcia mówi że jestem za chudy"),
+        (M, "to kup sweter XL"),
+        (T, "noszę M"),
+        (D, ""),
+        (M, "po 12 potrawach będzie w sam raz")]),
+    dict(name="VR154_barszcz", reveal=True, hold=3.0, y=470, banner=("Wbijaj na:", "vintageroom.pl"), items=[
+        (T, "wylałem barszcz na białą koszulę przy wigilii"),
+        (M, "mamy koszule ralph lauren"),
+        (T, "tę da się uratować?"),
+        (D, ""),
+        (M, "nie. ale mamy bordowe")]),
     dict(name="VR56_osiemnastka_krotka", reveal=True, hold=3.2, y=520, items=[
         (T, "nikt nie przyszedł na moją osiemnastkę"),
         (M, "to kup dwa swetry"),
