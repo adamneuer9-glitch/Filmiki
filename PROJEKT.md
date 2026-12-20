@@ -611,3 +611,20 @@ Wnioski jurorów: puenta musi odpowiadać wprost na napis; krótki napis; osoba 
 - Metricool 8412651 (TikTok @oszczedzajmadrze), zaplanowane 20.12: 22.12 16:00 Nowa dostawa; 23.12 16:00 VP147; 24.12 VR141 / VP141 / VR111; 25.12 VR115 / VP144 / VR122; 26.12 VR112 / VP145 / VR117; 27.12 VR114 / VP140 / VR119; 28.12 VR125 / VP154 / VR121; 29.12 VR118 / VP152 / VR129; 30.12 VR116 / VP151 / VR124; 31.12 VR113 / VP149 / VR138 (godziny 12:00 / 16:00 / 19:30). Posty drugiej sesji z 22–23.12 (13:00 i 19:00) bez zmian.
 - Niezaplanowane, gotowe: VR120, VR123, VR126–VR128, VR130–VR137, VR139, VR140, VR142–VR148 (ostatnie sześć mają wulgaryzmy albo słabą puentę) oraz karty VP139, VP142, VP143, VP146, VP148, VP150, VP153.
 - 20.12, partia 4: Balladyna, Zemsta, Kordian, Tango, Jądro ciemności (`_min` + `_kart`, media sha 58d3ec0a). Zaplanowane 2–6.01: TT+Shorts 10:00/18:00, IG/FB Reels 11:00/20:00. Lektury z serii min/kart zrobione: lalka, zbrodnia, wesele, tadeusz, antygona, dziady, dzuma, kamienie, ksiaze, romeo, przedwiosnie, chlopi, ferdydurke, quovadis, balladyna, zemsta, kordian, tango, jadro.
+
+## Vintage Room – przegląd statystyk i poprawki (20.12, 02:00)
+
+Cel od użytkownika (20.12): budować stałych klientów i realne wejścia na stronę; śledzić statystyki i poprawiać na bieżąco.
+
+Dane z Windsor (konto sklepu, 12–19.12, 10 filmów):
+- Najlepszy film: 12.12 11:57 „Wbijaj po itemki na vintageRoom #secondhandfashion #makowka” (wrzucony przez użytkownika): 1415 wyświetleń, 33% do końca. Reszta 166–328.
+- 19.12: mem Skolim 308 (30% do końca), mem Goździalska 248 (15%), czat wigilia 265 (12%), czat sesja 220 (6%). Memy trzymają widza lepiej niż czaty.
+- Wejścia na profil: 0 przy każdym filmie. Rolki na razie nie prowadzą do sklepu.
+
+Zmiany:
+- Test hashtagu: memy 20–23.12 mają w opisie nazwisko osoby z klipu (#czarzasty, #skolim, #oliwkabrazil, #klaudiasadownik, #szachta). Hipoteza: najlepszy film miał hashtag z głośnym nazwiskiem.
+- Karta „Nowa dostawa” przeniesiona na 20.12 16:00 (pierwszy test rolki z produktami i cenami); czat VR107 przesunięty na 22.12 16:00.
+- Codziennie ok. 21:17 przegląd statystyk (zadanie cykliczne w tej sesji).
+- Sesja z klipami dostała prośbę o research konkurencji (rolki/vintageroom/RESEARCH_konkurencja.md).
+
+Ocena po 23.12: porównać mem / czat / karta produktu pod kątem: obejrzane do końca, udostępnienia, komentarze, wejścia na profil.
