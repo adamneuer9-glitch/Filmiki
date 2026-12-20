@@ -99,3 +99,23 @@ Zebrane 15.12.2026 z TikToka. 37 klipów, wszystkie h264 mp4, bez skalowania (cz
 - **Choinka z Siemirowic** (rozczarowany tłum przy zapalaniu lampek) i **„płakał” / „kukiriniarz”** (Młodzieżowe Słowo Roku): nie znalazłem źródłowego nagrania.
 - **Tusk, Makówka**: w ostatnich tygodniach nic nowego z prostą puentą poza tym, co jest w turze 1.
 - Czystych nagrań 1080p bez cudzych napisów nie ma: aktualne momenty są na TikToku tylko w wersjach redakcji.
+
+## Tura 3 (20.12)
+
+6 najświeższych klipów (publikacje z 17–19.12), krótkie wypowiedzi bez wulgaryzmów. Wszystkie z kont redakcji, więc mają w kadrze logo; część jest przycięta z czarnych pasów i napisy redakcji mogły wypaść z kadru. Liczba wyświetleń źródła z 20.12.
+
+| Plik | Kto | Długość | Kadr | Tekst wypowiedzi | Data | Wyświetlenia źródła | Źródło | Uwagi |
+|---|---|---|---|---|---|---|---|---|
+| `nadolny_na_moja_obrone.mp4` | Eryk Nadolny | 6,4 s | 1080×1088 | „No i strzelamy, widzowie, strzelamy. Słuchajcie, na moją obronę: ja nigdy nie uczyłem się za dużo geografii.” | 18.12.2026 | 501 tys. | [link](https://www.tiktok.com/@pudelek.pl/video/7719541266215718166) (36,6–43 s) | Pudelek pytał go, ile jest województw w Polsce. Najchętniej oglądany film Pudelka z ostatnich dni. |
+| `wisniewski_narazasz_sie_na_odpowiedz.mp4` | Michał Wiśniewski | 6,1 s | 1080×1498 | „Pamiętaj, że jak zadasz pytanie, narażasz się na odpowiedź. I ona na pewno nie będzie krótka.” | 19.12.2026 | 95,8 tys. | [link](https://www.tiktok.com/@kozaczek_pl/video/7721043239654018326) (45,1–51,2 s) | Wywiad Kozaczka z Wiśniewskim i Mandaryną (znowu razem po 20 latach, temat tygodnia w portalach plotkarskich). Prawie bez zapasu po puencie. |
+| `mandaryna_on_dalej_gada.mp4` | prowadząca, Mandaryna i Michał Wiśniewski | 9,5 s | 1080×1920 | „Wspaniałe jest to, że Michał może mówić, a ty w tym czasie się umalujesz, wyszykujesz, już w zasadzie jesteś w samochodzie, a on dalej gada.” | 19.12.2026 | 95,8 tys. | ten sam film (21,2–30,7 s) | Mówi dziennikarka, para reaguje. Napisy Kozaczka w kadrze. Kończy się urwanym „więc wiesz…”. |
+| `wisniewski_mieszkamy_w_pudlach.mp4` | Michał Wiśniewski i Mandaryna | 6,0 s | 1080×1498 | „Dokładnie jedno i drugie. Zdążyliśmy się przeprowadzić, ale wciąż mieszkamy w pudłach.” | 19.12.2026 | 23,8 tys. | [link](https://www.tiktok.com/@kozaczek_pl/video/7721043237519117590) (8,6–14,6 s) | Pasuje do tematu paczek. |
+| `mandaryna_pudel_przybywa.mp4` | Michał Wiśniewski i Mandaryna | 6,6 s | 1080×1006 | „Ze względu na święta pudeł nie ubywa, bo…” – „Powiedziałabym więcej. Bardzo przybywa.” | 19.12.2026 | 23,8 tys. | ten sam film (17,6–24,2 s) | Pasuje do tematu paczek przed świętami. |
+| `strzala_obraczka_zaginela.mp4` | Patryk Strzała-Trzeciak | 9,4 s | 1080×816 | – „Gdzie masz obrączkę?” – „Moja obrączka zaginęła w ostatnim czasie w takich nieprzewidywalnych okolicznościach, jak to zazwyczaj bywa.” | 17.12.2026 | 87,3 tys. | [link](https://www.tiktok.com/@kozaczek_pl/video/7720309509968629014) (0–9,4 s) | Wymówka zrozumiała bez kontekstu. Postać mniej znana. |
+
+### Czego nie udało się znaleźć w turze 3
+
+- Trzy filmy nie pobrały się, bo TikTok podał je z hosta, którego środowisko nie przepuszcza: Rutkowski o kopercie dla księdza (19.12, 79,6 tys.), „wojna Książula z Chajzerami” (18.12, 136,5 tys.) i „Makówka straciła prawo jazdy” (17.12, 456,9 tys.).
+- Makówka: jej konto nie opublikowało nic w ostatnich 3 dniach, występu na żywo nie znalazłem.
+- Skolim, niedziela handlowa, sondy z galerii, mecze z weekendu: w ostatnich 3 dniach na sprawdzonych kontach (Kozaczek, Świat Gwiazd, Goniec, WP, Pudelek, Meczyki, TVP Sport, Polsat, Onet) są tylko omówienia z lektorem albo filmy bez wypowiedzi (np. nokaut Szpilki w 18 s, 369 tys.).
+- Z dzisiaj (20.12) żadne z tych kont nie ma jeszcze filmu z wyraźną, śmieszną wypowiedzią i dużym zasięgiem.
