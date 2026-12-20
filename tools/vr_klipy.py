@@ -153,6 +153,10 @@ JOBS += [
  ("VR146_zalecki_nowa_uzywana", "zalecki_rudy_czy_to_wazne", ["Kolega: a ta kurtka to", "*nowa czy używana?* 🤨", "Ja:"], K, 0),
  ("VR147_zalecki_wyciag", "zalecki_boje_sie_ciebie", ["Mama: pokaż *wyciąg z konta* 😠", "Ja:"], K, 0),
  ("VR148_waldus_sieciowki", "waldus_pelna_dominacja", ["Kolega: sieciówki są *lepsze* niż vintage", "Ja:"], K, 0),
+ ("VR155_wisniewski_skad_kurtka", "wisniewski_narazasz_sie_na_odpowiedz", ["Kolega: skąd masz *taką kurtkę?* 🧥", "Ja:"], K, 0),
+ ("VR156_wisniewski_pudla", "wisniewski_mieszkamy_w_pudlach", ["Mama: posprzątałeś pokój", "*po zakupach?* 📦", "Ja:"], K, 0),
+ ("VR157_mandaryna_paczki", "mandaryna_pudel_przybywa", ["Mama: w grudniu miało być", "*mniej paczek* 📦", "Ja i kurier:"], K, 0),
+ ("VR158_strzala_lombard", "strzala_obraczka_zaginela", ["Ja, jak wracam z lombardu", "w *nowej kurtce* 🧥"], K, 0),
 ]
 sel = sys.argv[1] if len(sys.argv) > 1 else ""
 for job in JOBS:
