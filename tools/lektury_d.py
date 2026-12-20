@@ -435,6 +435,8 @@ def scene_fn(sc):
             P(d, t, o[0], o[1], o[2], o[3] if len(o) > 3 else 1.0, o[4] if len(o) > 4 else "")
         if "mat" in sc:
             matura_card(d, t, t0, sc["mat"][0], sc["mat"][1], sc.get("ms", 76))
+        if "q" in sc:
+            quiz_card(d, t, t0, sc["q"][0], sc["q"][1], sc.get("a"))
         if "card" in sc:
             d.rounded_rectangle([70, 520, 850, 1200], radius=40, fill=(34, 30, 52), outline=YEL, width=6)
             d.text((CX, 600), sc["card"][0], font=font(44), fill=YEL, anchor="mm")
@@ -445,6 +447,51 @@ def scene_fn(sc):
                         f -= 4
                     d.text((CX, 760 + i * 120), l.upper(), font=font(f), fill=WHITE, anchor="mm")
     return fn
+
+
+def wrap(d, s, f, wmax):
+    lines, cur = [], ""
+    for wd in s.split(" "):
+        test = (cur + " " + wd).strip()
+        if d.textlength(test, font=f) <= wmax or not cur:
+            cur = test
+        else:
+            lines.append(cur)
+            cur = wd
+    return lines + [cur]
+
+
+GREEN = (120, 235, 140)
+
+
+def quiz_card(d, t, t0, nr, q, a):
+    """Kartkówka: pytanie na górze karty, odpowiedź w zielonej ramce pod spodem."""
+    d.rounded_rectangle([60, 420, 860, 1235], radius=40, fill=(34, 30, 52), outline=YEL, width=6)
+    d.text((CX, 490), f"PYTANIE {nr}/5", font=font(46), fill=YEL, anchor="mm")
+    sz = 66
+    while True:
+        ql = wrap(d, q, font(sz), 700)
+        if len(ql) <= 3 or sz <= 46:
+            break
+        sz -= 4
+    for i, l in enumerate(ql):
+        d.text((CX, 590 + i * sz * 1.15), l, font=font(sz), fill=WHITE, anchor="mm")
+    if a:
+        k = ease(min(1, (t - t0) / 0.25))
+        top = 860
+        d.rounded_rectangle([95, top, 825, 1200], radius=30, fill=(22, 52, 34), outline=GREEN, width=5)
+        d.text((CX, top + 50), "ODPOWIEDŹ", font=font(38), fill=GREEN, anchor="mm")
+        az = 56
+        while True:
+            al = wrap(d, a, font(az), 660)
+            if len(al) <= 4 or az <= 38:
+                break
+            az -= 4
+        for i, l in enumerate(al):
+            d.text((CX, top + 125 + i * az * 1.18), l, font=font(int(az * (0.8 + 0.2 * k))), fill=WHITE, anchor="mm")
+    else:
+        d.text((CX, 1040), "?", font=font(200), fill=(255, 100, 100), anchor="mm", stroke_width=6, stroke_fill=(10, 10, 16))
+        d.text((CX, 1180), "znasz odpowiedź?", font=font(40, True), fill=(200, 200, 220), anchor="mm")
 
 
 def build(name, ws):
@@ -464,6 +511,8 @@ def build(name, ws):
 
 
 from lektury_dane import REELS, PRIMARY  # noqa: E402
+from lektury_nowe import REELS as _NOWE  # noqa: E402  (19.12: serie „w 1 minutę” i „kartkówka”)
+REELS.update(_NOWE)
 
 if __name__ == "__main__":
     name = sys.argv[1]
@@ -472,6 +521,10 @@ if __name__ == "__main__":
     dur = ws[-1][2] + 0.3
     draw = build(name, ws)
     base = name.rstrip("23")
-    if base in PRIMARY:
+    if name.endswith("_kart"):
+        L.PROMISE = "5 PYTAŃ Z KARTKÓWKI + ODPOWIEDZI"
+    elif name.endswith("_min"):
+        L.PROMISE = "CAŁA LEKTURA: OD POCZĄTKU DO KOŃCA"
+    elif base in PRIMARY:
         L.PROMISE = "NA KOŃCU: CO ZAPAMIĘTAĆ NA SPRAWDZIAN"
     L.v2_render(name, ws, dur, draw)

@@ -205,6 +205,39 @@ SPECS = [
              "Podczas kartkówki mierzył koledze sweter „pacha–pacha”, twierdząc, że to geometria.",
              "Proszę o rozmowę z synem. Sweter kolegi rzeczywiście miał 56 cm.",
          ]),
+    dict(name="VR12_choinka", title="Mama", me="green", gaps=[1.5, 1.5, 2.0], hold=3.8, msgs=[
+        ("them", "Co chcesz pod choinkę"),
+        ("me", "sweter ralph lauren z vintage room"),
+        ("them", "Używany??"),
+        ("me", "vintage mamo"),
+        ("them", "To dostaniesz po dziadku. Vintage, oversize i jeszcze nim pachnie."),
+    ]),
+    dict(name="VR13_uwaga_jajo", kind="uwaga", start=1, gaps=[3.2, 3.2, 3.2], hold=4.2,
+         meta=[("Data", "15.12.2026"), ("Kategoria", "Niewłaściwe zachowanie"), ("Przedmiot", "Muzyka")],
+         paras=[
+             "Uczeń podczas próby jasełek zamiast kolędy zaśpiewał „i chodź do Rossmann”.",
+             "Na pytanie, co mu lata, odpowiedział zgodnie z prawdą.",
+             "Poproszony o powagę oświadczył, że napisze do premiera.",
+             "Proszę o pilny kontakt. Pan dyrektor też już to nuci.",
+         ]),
+    dict(name="VR15_ciocia", title="Ciocia Grażyna", me="green", size=38, gaps=[1.5, 1.4, 1.8, 1.4, 2.2], hold=4.0, msgs=[
+        ("them", "A dziewczynę już masz?"),
+        ("me", "nie ciociu"),
+        ("them", "A pracę?"),
+        ("me", "sprzedaje uzywane ubrania w internecie"),
+        ("them", "Czyli nie."),
+        ("me", "to jest sklep ciociu"),
+        ("them", "Syn Krysi też tak zaczynał. Teraz siedzi."),
+    ]),
+    dict(name="VR16_inwestycja", title="Asystent AI", sub="czat", me="grey", size=36, gaps=[2.4, 1.6, 1.8, 1.8, 2.4], hold=4.0, msgs=[
+        ("me", "jak wytlumaczyc mamie ze uzywana kurtka za 200 zl to inwestycja"),
+        ("ai", "Powiedz jej, że vintage z czasem zyskuje na wartości."),
+        ("me", "powiedzialem"),
+        ("ai", "I co odpowiedziała?"),
+        ("me", "ze ja z czasem trace"),
+        ("ai", "Twoja mama ma bardzo mocne argumenty."),
+        ("me", "i ze mam oddac klucze"),
+    ]),
 ]
 
 if __name__ == "__main__":

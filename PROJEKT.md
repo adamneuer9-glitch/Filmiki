@@ -549,3 +549,82 @@ Profilu nie dało się otworzyć (tiktok.com zablokowany w tej sesji), więc bez
 6. Dźwięk z trendu dodany w aplikacji.
 - Nowe: VR6_paczka (DM), VR7_szkola (DM, nawiązuje do uwagi z WF), VR8_ostatecznie (DM, targowanie), VR9_babcia_sklep (czat), VR10_uwaga_matma (druga uwaga = seria). Generator DM: `tools/vr_dm.py` (bez muzyki w pliku, dźwięk dodaje właściciel).
 - Profilowe: `rolki/vintageroom/profilowe/` (A monogram, B napis, C wieszak; generator `tools/vr_profil.py`).
+
+## Vintage Room (12.12 wieczór): rolki pod trendy, bez dźwięku w pliku
+
+Uwaga właściciela: poprzednie żarty „mało śmieszne”, muzyka z pliku ma zniknąć (dźwięk dodaje sam w TikToku). Od teraz wszystkie rolki Vintage Room renderować BEZ muzyki i efektów (cicha ścieżka).
+Trend grudnia 2026: przesłyszenie w piosence „Dom” Ewy Makówki („I chodź do Rossmann, to czuję, jak lata mi jajo”), „napiszę do premiera”; do tego święta (choinka, ciocia przy stole, prezenty). Żarty grają frazą z trendu, nie obrażają artystki.
+- VR11_jajo (DM), VR12_choinka (mama), VR13_uwaga_jajo (dziennik, muzyka/jasełka), VR14_wycieraczka (DM, prezent), VR15_ciocia (czat), VR16_inwestycja (czat z AI).
+
+### LekturyWminute: upomnienie TikToka i powrót do formatu v2 (12.12)
+- 12.12 TikTok **usunął** rolkę v3 „Makbet – zakończenie” (10:00) z powodem „nieoryginalne treści i prawa własności intelektualnej” (wykryte automatycznie) = **pierwsze upomnienie**, kolejne naruszenie = ostrzeżenie. Rolka v3 „Makbet – motywy” (11.12 18:00) dostała „nie kwalifikuje się do polecania” (7 wyśw.). Do 10.12 rolki robiły 700–900 wyśw.; opowieści (8.12) 715–735, czyli bez przewagi.
+- Przyczyna nieznana (TikTok jej nie podaje). Podejrzenia: `#shorts` w opisie TikToka + ten sam plik na YT w tej samej minucie; masowo powtarzalny szablon v3.
+- **Decyzja właściciela (12.12): wracamy do starego formatu „prezentacji” v2** (`rolki/lektury/v2/LEK_*.mp4`, `tools/lektury_d.py ... v2`), **nie** v3 (LekturaV3) i **nie** opowieści „jak Olek”. W opisach TikToka **bez `#shorts`**.
+- 12.12: Mały Książę v2 ×3 na TT+YT (16:36, 19:30, 22:00). Kolejka TT+YT 13–27.12 przestawiona na v2 (Kordian, Dżuma, Kamienie, Chłopi, Romeo i Julia, Ferdydurke, Balladyna, Tango, Quo vadis, Jądro ciemności), 2 dziennie 10:00/18:00; 28.12 oba sloty = wersje robocze (v3, do podmiany). Pliki v2 z sha `2b6667e`.
+- Właściciel ma złożyć odwołanie od upomnienia w aplikacji TikTok.
+
+## Vintage Room – odczyt 14.12 23:50 (Windsor, konto sklepu) i zmiana formatu
+
+Opublikowane ręcznie przez właściciela (dźwięk z TikToka), 5 postów:
+
+| Publikacja | Długość | Wyświetlenia | Zasięg | Śr. czas | Do końca | Polubienia |
+|---|---|---|---|---|---|---|
+| 12.12 11:57 (9,5 s, czat DM „paczka”) | 9,5 s | 1292 | 1175 | 8,1 s | 34% | 13 |
+| 12.12 15:17 (post ze zdjęć) | – | 292 | 277 | – | 12% | 7 |
+| 12.12 22:23 („Płakał”, 11,4 s) | 11,4 s | 217 | 111 | 5,5 s | 16% | 0 |
+| 12.12 22:51 (czat „matura”, 11 s) | 11,0 s | 321 | 24 (?) | 5,5 s | 8% | 31 |
+| 13.12 09:41 (czat, 12 s) | 12,0 s | 159 | brak | 7,7 s | 17% | 5 |
+
+Wniosek (hipoteza, próba 5 postów): w czatach 11–12 s widz czyta 4 krótkie linijki w ok. 5 s i wychodzi, więc „do końca” spada do 8–17%. Jedyny film z 34% miał 9,5 s i więcej tekstu (czas czytania ≈ długość). Dwa posty wyszły po 22:00 w odstępie 28 minut. Zasięg 24 przy 321 wyświetleniach i 31 polubieniach wygląda na błąd/opóźnienie danych.
+
+Zmiana od 15.12: czaty 6,5–7 s, wiadomości wskakują po kolei (puenta ok. 4. sekundy), tryb `reveal` w tools/vr_ig.py. Pliki: VR55–VR58. Publikacja 12:00, 16:00, 19:00; nie później niż 20:00, odstęp min. 3 h. Progi po 24 h: do końca ≥ 30%, wyświetlenia ≥ 500.
+
+## Vintage Room – panel 10 jurorów (15.12, memy z klipów)
+
+19 memów (VR82–VR91 = A1–A10, VR93–VR101 = B1–B9) oceniło niezależnie 10 agentów-widzów (licealista 16, studentka 21, mechanik 34, mama 45, admin konta z memami, uczennica 14, kurier 28 bez dźwięku, sprzedawczyni 52, marketingowiec, student 19). Próg: min. 6 głosów „nadaje się”.
+
+| Mem | Głosy | Średnia |
+|---|---|---|
+| VR93 Skolim „nie ma takiej” | 8/10 | 6,8 |
+| VR101 Goździalska „to jest moje życie” | 7/10 | 6,1 |
+| VR95 Czarzasty „rok ma 12 miesięcy” | 7/10 | 6,0 |
+| VR97 Oliwka Brazil „do Żabki na kasę” | 6/10 | 5,9 |
+| VR90 scenka Makówki „proszę wyprowadzić się” | 6/10 | 5,6 (marketingowiec: 1/10, ryzyko prawne) |
+| VR91 Szachta „nie będę się tłumaczył” | 6/10 | 5,5 |
+
+Odpadły: VR83 Tusk ping-pong (1/10), VR100 piłkarz (1/10), VR89 Walduś, VR98, VR99, VR94, VR82, VR85 (po 3/10), reszta 5/10.
+Wnioski jurorów: puenta musi odpowiadać wprost na napis; krótki napis; osoba znana albo reakcja zrozumiała bez niej; polityka, wulgaryzmy i kpina z klienta obniżają ocenę; bez napisów w klipie puenta ginie przy wyłączonym dźwięku.
+
+### LekturyWminute: serie „cała lektura w 1 minutę” i „kartkówka” (19.12)
+- Decyzja właściciela: robimy tylko całe streszczenia w 1 minutę oraz kartkówki (5 pytań nauczyciela + odpowiedzi). Części „motywy” i „zakończenie” odpadają. Dane: „X w minutę” z 1.12 miały 1000–1300 wyśw., części 13–18.12 tylko 200–850.
+- Silnik: `tools/lektury_nowe.py` (teksty i sceny; kartkówki generowane z listy pytań), `tools/lektury_tts.py` (lektor Azure Marek, pauzy przed „Pytanie”/„Odpowiedź”), `tools/align_words.py`, `tools/lektury_d.py <nazwa> v2` (nowa scena `q`/`a` = karta pytania i zielona odpowiedź).
+- Zrobione: Lalka, Zbrodnia i kara, Wesele, Pan Tadeusz (`_min` i `_kart`), pliki `rolki/lektury/v2/LEK_*_min.mp4` / `LEK_*_kart.mp4`.
+- Plan TT+Shorts: 19.12 18:00 Lalka min (opublikowane), 21:30 Lalka kart; 20.12 Zbrodnia; 21.12 Wesele; 22.12 Pan Tadeusz (10:00 min, 18:00 kart). IG/FB Reels: te same filmy 19.12 20:00, 20.12 11:00/15:30/20:00, 21–22.12 11:00 i 20:00.
+- Do zrobienia: od 23.12 w kolejce TT+Shorts są jeszcze stare części (Balladyna, Tango, Quo vadis, Jądro ciemności) – podmienić na nowe serie.
+- 19.12 wieczorem, partia 2: Antygona, Dziady III, Dżuma, Kamienie na szaniec, Mały Książę (`_min` i `_kart`). TT+Shorts 23–27.12 o 10:00 (min) i 18:00 (kart) – zaplanowane. IG/FB Reels 23–27.12 o 11:00 (min) i 20:00 (kart) – zaplanowane. 28.12 TT+Shorts: wersje robocze (stary Jądro ciemności).
+- 19.12 noc, partia 3: Romeo i Julia, Przedwiośnie, Chłopi, Ferdydurke, Quo vadis (`_min` + `_kart`, media sha e6fc7ca5). Zaplanowane 28.12–1.01: TT+Shorts 10:00/18:00 (28.12 = podmienione wersje robocze Jądra), IG/FB Reels 11:00/20:00.
+
+
+## Vintage Room – reszta klipów, karty produktów i plan 22–31.12 (20.12)
+- Memy z pozostałych 38 klipów: `VR111`–`VR148` (pliki z końcówką `c`, podpis „Nowa dostawa: vintageroom.pl”), wpisy w `tools/vr_klipy.py` (tura 3). Wybór numerów: `VR_ONLY="VR111,VR112" VR_BANNER="Nowa dostawa:" VR_SUFFIX=c python3 tools/vr_klipy.py VR1`. Nie zrobiony: `sadownik_milion_obserwujacych` (4,7 s, puenta nie pasuje do sklepu).
+- Karty produktów ze zdjęć sklepu (Shoper, 16 rzeczy): `rolki/vintageroom/produkty/VP<id>_*.mp4` (ok. 10 s: zdjęcie poglądowe, ten egzemplarz, detal, metka, plansza końcowa; cena, rozmiar, wymiary z opisu) oraz `VP_nowa_dostawa.mp4` (13 s, przegląd 12 rzeczy). Generator `tools/vr_produkty.py` (dane produktów wpisane w pliku, zdjęcia pobierane z `vintageroom.pl/environment/cache/images/productGfx_<gid>_0_0/<nazwa>.webp`, nie są w repo). Bez muzyki. Ceny i wymiary ze strony z 19.12 – przed ponownym użyciem sprawdzić, czy rzecz nie jest sprzedana.
+- Metricool 8412651 (TikTok @oszczedzajmadrze), zaplanowane 20.12: 22.12 16:00 Nowa dostawa; 23.12 16:00 VP147; 24.12 VR141 / VP141 / VR111; 25.12 VR115 / VP144 / VR122; 26.12 VR112 / VP145 / VR117; 27.12 VR114 / VP140 / VR119; 28.12 VR125 / VP154 / VR121; 29.12 VR118 / VP152 / VR129; 30.12 VR116 / VP151 / VR124; 31.12 VR113 / VP149 / VR138 (godziny 12:00 / 16:00 / 19:30). Posty drugiej sesji z 22–23.12 (13:00 i 19:00) bez zmian.
+- Niezaplanowane, gotowe: VR120, VR123, VR126–VR128, VR130–VR137, VR139, VR140, VR142–VR148 (ostatnie sześć mają wulgaryzmy albo słabą puentę) oraz karty VP139, VP142, VP143, VP146, VP148, VP150, VP153.
+- 20.12, partia 4: Balladyna, Zemsta, Kordian, Tango, Jądro ciemności (`_min` + `_kart`, media sha 58d3ec0a). Zaplanowane 2–6.01: TT+Shorts 10:00/18:00, IG/FB Reels 11:00/20:00. Lektury z serii min/kart zrobione: lalka, zbrodnia, wesele, tadeusz, antygona, dziady, dzuma, kamienie, ksiaze, romeo, przedwiosnie, chlopi, ferdydurke, quovadis, balladyna, zemsta, kordian, tango, jadro.
+
+## Vintage Room – przegląd statystyk i poprawki (20.12, 02:00)
+
+Cel od użytkownika (20.12): budować stałych klientów i realne wejścia na stronę; śledzić statystyki i poprawiać na bieżąco.
+
+Dane z Windsor (konto sklepu, 12–19.12, 10 filmów):
+- Najlepszy film: 12.12 11:57 „Wbijaj po itemki na vintageRoom #secondhandfashion #makowka” (wrzucony przez użytkownika): 1415 wyświetleń, 33% do końca. Reszta 166–328.
+- 19.12: mem Skolim 308 (30% do końca), mem Goździalska 248 (15%), czat wigilia 265 (12%), czat sesja 220 (6%). Memy trzymają widza lepiej niż czaty.
+- Wejścia na profil: 0 przy każdym filmie. Rolki na razie nie prowadzą do sklepu.
+
+Zmiany:
+- Test hashtagu: memy 20–23.12 mają w opisie nazwisko osoby z klipu (#czarzasty, #skolim, #oliwkabrazil, #klaudiasadownik, #szachta). Hipoteza: najlepszy film miał hashtag z głośnym nazwiskiem.
+- Karta „Nowa dostawa” przeniesiona na 20.12 16:00 (pierwszy test rolki z produktami i cenami); czat VR107 przesunięty na 22.12 16:00.
+- Codziennie ok. 21:17 przegląd statystyk (zadanie cykliczne w tej sesji).
+- Sesja z klipami dostała prośbę o research konkurencji (rolki/vintageroom/RESEARCH_konkurencja.md).
+
+Ocena po 23.12: porównać mem / czat / karta produktu pod kątem: obejrzane do końca, udostępnienia, komentarze, wejścia na profil.

@@ -112,6 +112,22 @@ SPECS = [
         ("them", "bo matka nie moze wiedziec ze znowu kupilem kurtke"),
         ("me", "PANI OD WF JUŻ NAS ZNA. BIERZ PACZKOMAT"),
     ]),
+    dict(name="VR11_jajo", dur=11.0, msgs=[
+        ("them", "siema macie cos na zime"),
+        ("me", "kurtki, polary, swetry"),
+        ("them", "a cos zeby nie latalo mi jajo"),
+        ("me", "co"),
+        ("them", "bo jak ide do rossmanna to czuje"),
+        ("me", "KURTKA JEST DO PASA. NA JAJO NIC NIE MAMY. I NIE PISZ DO PREMIERA"),
+    ]),
+    dict(name="VR14_wycieraczka", dur=12.0, msgs=[
+        ("them", "siema szukam prezentu dla dziewczyny"),
+        ("me", "jaki rozmiar nosi"),
+        ("them", "nie wiem"),
+        ("me", "to co o niej wiesz"),
+        ("them", "ze jak nic nie kupie to spie na wycieraczce"),
+        ("me", "MAMY POLAR. NA WYCIERACZKĘ W SAM RAZ"),
+    ]),
 ]
 
 if __name__ == "__main__":

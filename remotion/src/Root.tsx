@@ -1,4 +1,5 @@
 import {Composition} from 'remotion';
+import {Czat, CZAT_FPS} from './Czat';
 import {R1112Ban, R1112_FPS, R1112_FRAMES} from './R1112Ban';
 import {Explainer, explainerSchemaDefaults, calcDuration} from './Explainer';
 import {Reel, reelDefaults, reelDuration} from './Reel';
@@ -12,7 +13,7 @@ import {Noc2347, NOC_DURATION, NOC_FPS} from './pro/Noc2347';
 import {Dni49, DNI_DURATION, DNI_FPS} from './pro/Dni49';
 import {Dzien1, DZ_DURATION, DZ_FPS} from './pro/Dzien1';
 import {Doba24, DOBA_DURATION, Piata, PIATA_DURATION, SystemReel, SYSTEM_DURATION, TT_FPS} from './pro/TikTokSounds';
-import {DramaWatch, DramaKoc, DramaAi, DWATCH_FRAMES, DKOC_FRAMES, DAI_FRAMES, DR_FPS} from './r0912/Drama';
+import {DramaWatch, DramaKoc, DramaAi, DWATCH_FRAMES, DKOC_FRAMES, DAI_FRAMES, DR_FPS, NewsSpor, NewsAi, NewsPaczka, NewsUokik, N16_FRAMES, N17_FRAMES, N18_FRAMES, N19_FRAMES, VtPodrobka, VtWeryfikacja, VtMetka, V23_FRAMES, V24_FRAMES, V25_FRAMES, ReplyBan, R26_FRAMES} from './r0912/Drama';
 import {ReelKoc, ReelWatch, ReelAi, KOC_FRAMES, WATCH_FRAMES, AI_FRAMES, R0912_FPS} from './r0912/AiReels';
 import {R0712B4, R0712M6, R0712Karton, B4_FRAMES, M6_FRAMES, KARTON_FRAMES, R0712_FPS} from './r0712/Hooks';
 import {GymCzas, GymPiata, GymSystem, GYM_A_DURATION, GYM_B_DURATION, GYM_C_DURATION, GYM_FPS, GymNikt, GymJutro, GymDosc, GymZasady, SHORT_EDIT_DURATION, SHORT_AUTO_DURATION} from './pro/Gym';
@@ -58,9 +59,18 @@ export const Root = () => (
     <Composition id="DramaWatch" component={DramaWatch} width={1080} height={1920} fps={DR_FPS} durationInFrames={DWATCH_FRAMES} />
     <Composition id="DramaKoc" component={DramaKoc} width={1080} height={1920} fps={DR_FPS} durationInFrames={DKOC_FRAMES} />
     <Composition id="DramaAi" component={DramaAi} width={1080} height={1920} fps={DR_FPS} durationInFrames={DAI_FRAMES} />
+    <Composition id="NewsSpor" component={NewsSpor} width={1080} height={1920} fps={DR_FPS} durationInFrames={N16_FRAMES} />
+    <Composition id="NewsAi" component={NewsAi} width={1080} height={1920} fps={DR_FPS} durationInFrames={N17_FRAMES} />
+    <Composition id="NewsPaczka" component={NewsPaczka} width={1080} height={1920} fps={DR_FPS} durationInFrames={N18_FRAMES} />
+    <Composition id="NewsUokik" component={NewsUokik} width={1080} height={1920} fps={DR_FPS} durationInFrames={N19_FRAMES} />
+    <Composition id="VtPodrobka" component={VtPodrobka} width={1080} height={1920} fps={DR_FPS} durationInFrames={V23_FRAMES} />
+    <Composition id="VtWeryfikacja" component={VtWeryfikacja} width={1080} height={1920} fps={DR_FPS} durationInFrames={V24_FRAMES} />
+    <Composition id="VtMetka" component={VtMetka} width={1080} height={1920} fps={DR_FPS} durationInFrames={V25_FRAMES} />
+    <Composition id="ReplyBan" component={ReplyBan} width={1080} height={1920} fps={DR_FPS} durationInFrames={R26_FRAMES} />
     <Composition id="R0912Koc" component={ReelKoc} width={1080} height={1920} fps={R0912_FPS} durationInFrames={KOC_FRAMES} />
     <Composition id="R0912Watch" component={ReelWatch} width={1080} height={1920} fps={R0912_FPS} durationInFrames={WATCH_FRAMES} />
     <Composition id="R0912Ai" component={ReelAi} width={1080} height={1920} fps={R0912_FPS} durationInFrames={AI_FRAMES} />
+    <Composition id="Czat" component={Czat as any} width={1080} height={1920} fps={CZAT_FPS} durationInFrames={300} calculateMetadata={({props}: any) => ({durationInFrames: Math.round(props.seconds * CZAT_FPS)})} defaultProps={{name: "x", avatar: "🙂", msgs: [], lyric: [], music: "czat/m.mp3", seconds: 10} as any} />
     <Composition id="R1112Ban" component={R1112Ban} width={1080} height={1920} fps={R1112_FPS} durationInFrames={R1112_FRAMES} />
     <Composition id="R0712B4" component={R0712B4} width={1080} height={1920} fps={R0712_FPS} durationInFrames={B4_FRAMES} />
     <Composition id="R0712M6" component={R0712M6} width={1080} height={1920} fps={R0712_FPS} durationInFrames={M6_FRAMES} />
