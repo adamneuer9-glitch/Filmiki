@@ -663,3 +663,17 @@ Panel 10 jurorów, 14 czatów, próg 6/10. Przeszły: elegancki menel 10/10 (VR1
 
 Zaplanowane (auto): 22.12 18:00 VR159, 23.12 21:00 VR160, 25.12 16:00 VR162, 26.12 21:00 VR163, 27.12 16:00 VR161, 30.12 16:00 VR164, 31.12 16:00 VR165.
 Karty produktów z 27, 30 i 31.12 w roboczych. Zostały karty 28.12 i 29.12 o 16:00.
+
+## Vintage Room – przegląd 20.12 (21:17–23:30) i plan do 3.01
+
+**Statystyki (Windsor, 20.12 ~21:20):** rolki mają 100–300 wyświetleń; najlepsza wciąż własna rolka użytkownika z 12.12 (1427, 33% obejrzeń do końca). 19.12: mem Skolim 309, czat wigilia 271, mem Goździalska 250, czat sesja 220. 20.12: mem Czarzasty 107, karta „Nowa dostawa” 17, czat „kolejka w galerii” 160 po godzinie. Wejścia na profil: 0 przy każdej rolce. Hashtagi z nazwiskami nie podniosły zasięgu. Karty produktów to martwy format.
+
+**Zmiany:** w opisach „Vintage Room, link w bio” (test: czy ruszą wejścia na profil). Zdjęcie „Chodź do Vintage Room” z automatyczną muzyką opublikowane 20.12 21:45 – sprawdzić wynik.
+
+**Ocena 10 jurorów (próg 6/10):**
+- 38 gotowych memów VR111–VR148: przeszło 6 (VR111, VR112, VR128, VR129, VR132, VR145). VR132 (Makówka) wstrzymany.
+- 16 czatów: przeszło 6 → VR166–VR171.
+- 24 czaty: przeszło 10 → VR172–VR181 (D3 6, D4 8, D7 9, D11 7, D13 7, D16 7, D18 6, D22 8, D23 7, D24 6).
+
+**Kalendarz:** podmienione (treść nadpisana, pliki zostają w repo): 27.12 19:30 → VR128, 28.12 12:00 → VR145, 28.12 16:00 → VR171, 28.12 19:30 → VR167, 29.12 12:00 → VR169, 29.12 16:00 → VR170, 31.12 12:00 → VR168. Do roboczych: VR95c (21.12), VR141, VR115, VR122, VR114, VR116, VR124 (memy z Makówką i te z oceną ≤3/10). Nowe: 21.12 16:00 VR166; 24.12 12:00 VR177; 25.12 12:00 VR172, 19:30 VR176; 27.12 12:00 VR175; 30.12 12:00 VR173, 19:30 VR178; 1.01 16:00 VR180; 2.01 12:00 VR174, 19:30 VR181; 3.01 16:00 VR179.
+Zostały z oceną 5/10: VR117 (26.12 19:30). Nieocenione: mem 31.12 19:30 „Albo ja, albo te twoje paczki”.
