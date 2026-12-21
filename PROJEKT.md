@@ -611,3 +611,75 @@ Wnioski jurorów: puenta musi odpowiadać wprost na napis; krótki napis; osoba 
 - Metricool 8412651 (TikTok @oszczedzajmadrze), zaplanowane 20.12: 22.12 16:00 Nowa dostawa; 23.12 16:00 VP147; 24.12 VR141 / VP141 / VR111; 25.12 VR115 / VP144 / VR122; 26.12 VR112 / VP145 / VR117; 27.12 VR114 / VP140 / VR119; 28.12 VR125 / VP154 / VR121; 29.12 VR118 / VP152 / VR129; 30.12 VR116 / VP151 / VR124; 31.12 VR113 / VP149 / VR138 (godziny 12:00 / 16:00 / 19:30). Posty drugiej sesji z 22–23.12 (13:00 i 19:00) bez zmian.
 - Niezaplanowane, gotowe: VR120, VR123, VR126–VR128, VR130–VR137, VR139, VR140, VR142–VR148 (ostatnie sześć mają wulgaryzmy albo słabą puentę) oraz karty VP139, VP142, VP143, VP146, VP148, VP150, VP153.
 - 20.12, partia 4: Balladyna, Zemsta, Kordian, Tango, Jądro ciemności (`_min` + `_kart`, media sha 58d3ec0a). Zaplanowane 2–6.01: TT+Shorts 10:00/18:00, IG/FB Reels 11:00/20:00. Lektury z serii min/kart zrobione: lalka, zbrodnia, wesele, tadeusz, antygona, dziady, dzuma, kamienie, ksiaze, romeo, przedwiosnie, chlopi, ferdydurke, quovadis, balladyna, zemsta, kordian, tango, jadro.
+
+## Vintage Room – przegląd statystyk i poprawki (20.12, 02:00)
+
+Cel od użytkownika (20.12): budować stałych klientów i realne wejścia na stronę; śledzić statystyki i poprawiać na bieżąco.
+
+Dane z Windsor (konto sklepu, 12–19.12, 10 filmów):
+- Najlepszy film: 12.12 11:57 „Wbijaj po itemki na vintageRoom #secondhandfashion #makowka” (wrzucony przez użytkownika): 1415 wyświetleń, 33% do końca. Reszta 166–328.
+- 19.12: mem Skolim 308 (30% do końca), mem Goździalska 248 (15%), czat wigilia 265 (12%), czat sesja 220 (6%). Memy trzymają widza lepiej niż czaty.
+- Wejścia na profil: 0 przy każdym filmie. Rolki na razie nie prowadzą do sklepu.
+
+Zmiany:
+- Test hashtagu: memy 20–23.12 mają w opisie nazwisko osoby z klipu (#czarzasty, #skolim, #oliwkabrazil, #klaudiasadownik, #szachta). Hipoteza: najlepszy film miał hashtag z głośnym nazwiskiem.
+- Karta „Nowa dostawa” przeniesiona na 20.12 16:00 (pierwszy test rolki z produktami i cenami); czat VR107 przesunięty na 22.12 16:00.
+- Codziennie ok. 21:17 przegląd statystyk (zadanie cykliczne w tej sesji).
+- Sesja z klipami dostała prośbę o research konkurencji (rolki/vintageroom/RESEARCH_konkurencja.md).
+
+Ocena po 23.12: porównać mem / czat / karta produktu pod kątem: obejrzane do końca, udostępnienia, komentarze, wejścia na profil.
+
+## Vintage Room – świeże tematy i więcej rolek (20.12, 19:20)
+
+Polecenie użytkownika (20.12 wieczór): więcej rolek, stawiać na świeże wydarzenia dnia, w opisie krótko „Vintage Room”, zasięg ważniejszy niż reszta.
+
+Wyniki z dziś (stan 19:10): karta „Nowa dostawa” (16:00) 15 wyświetleń po 3 h; mem Czarzasty „dam 20 zł” (12:00, hashtag #czarzasty) 107 po 7 h, 15% do końca. Karty produktów nie działają (zgodne z researchem konkurencji).
+
+Panel 10 jurorów, 10 czatów pod bieżące tematy, próg 6/10: barszcz 10/10, kolejka w galerii 9/10, 12 potraw 9/10, Rossmann 7/10, Kevin 7/10, babcia 100 zł 7/10. Odpadły: „lata mi jajo” (1/10), prezent dla dziewczyny, karp, piżama.
+
+Zaplanowane (auto, isAigc=false, opis: krótko + „Vintage Room” + hashtagi tematu):
+- 20.12 20:30 VR149 kolejka w galerii (niedziela handlowa)
+- 20.12 21:45 VR150 „chodź do vintage room” jako ZDJĘCIE z automatyczną muzyką TikToka (test: czy dźwięk pomaga czatom)
+- 21.12 21:00 VR151 Kevin; 22.12 21:00 VR152 babcia 100 zł
+- 23.12 16:00 VR153 12 potraw (zamiast karty VP147); 24.12 16:00 VR154 barszcz (zamiast karty VP141)
+- Karty produktów zostały jeszcze 25–31.12 o 16:00; do wymiany, gdy będą nowe rolki.
+
+Zadania cykliczne w tej sesji: 13:43 świeże tematy dnia, 21:17 statystyki i poprawki.
+
+## Vintage Room – memy z klipów tury 3 (20.12, 19:30)
+
+Panel 10 jurorów, 8 napisów do 6 świeżych klipów (Wiśniewski/Mandaryna, Nadolny, obrączka), próg 6/10:
+- przeszły: „skąd masz taką kurtkę” 9/10 (VR155), „posprzątałeś pokój po zakupach” 9/10 (VR156), „w grudniu miało być mniej paczek” 9/10 (VR157), „wracam z lombardu” 6/10 (VR158; uwaga jurorów: skojarzenie sklepu z lombardem)
+- odpadły: Nadolny/geografia 2/10, sprzedawca tłumaczy cenę 1/10, „on dalej gada” 4/10, „po nowej dostawie” 3/10
+
+Zaplanowane (auto, isAigc=false): 21.12 18:00 VR157, 22.12 18:00 VR155, 25.12 16:00 VR156, 26.12 16:00 VR158.
+Karty produktów z 25.12 i 26.12 (16:00) przeniesione do roboczych (nieusunięte). Karty 27–31.12 16:00 nadal zaplanowane.
+
+## Vintage Room – paczka 7 czatów (20.12, 19:40)
+
+Użytkownik: więcej rolek, ale dobrych; nie dawać kilku memów z jednego wywiadu tej samej osoby (z trzech memów Wiśniewskiego został VR157, VR155 i VR156 w roboczych).
+
+Panel 10 jurorów, 14 czatów, próg 6/10. Przeszły: elegancki menel 10/10 (VR159), od serca/od portfela 7 (VR160), crush 7 (VR161), wujek i polityka 6 (VR162), dezodorant 6 (VR163, puenta „coś, czym nie da się psiknąć”), siłownia 6 (VR164, „3 stycznia się przyda”), sylwester/balkon 6 (VR165). Odpadły: ciocia, babcia-kasa, poprawka, CV, sylwester z rodzicami, ślub, pożyczka.
+
+Zaplanowane (auto): 22.12 18:00 VR159, 23.12 21:00 VR160, 25.12 16:00 VR162, 26.12 21:00 VR163, 27.12 16:00 VR161, 30.12 16:00 VR164, 31.12 16:00 VR165.
+Karty produktów z 27, 30 i 31.12 w roboczych. Zostały karty 28.12 i 29.12 o 16:00.
+
+## Vintage Room – przegląd 20.12 (21:17–23:30) i plan do 3.01
+
+**Statystyki (Windsor, 20.12 ~21:20):** rolki mają 100–300 wyświetleń; najlepsza wciąż własna rolka użytkownika z 12.12 (1427, 33% obejrzeń do końca). 19.12: mem Skolim 309, czat wigilia 271, mem Goździalska 250, czat sesja 220. 20.12: mem Czarzasty 107, karta „Nowa dostawa” 17, czat „kolejka w galerii” 160 po godzinie. Wejścia na profil: 0 przy każdej rolce. Hashtagi z nazwiskami nie podniosły zasięgu. Karty produktów to martwy format.
+
+**Zmiany:** w opisach „Vintage Room, link w bio” (test: czy ruszą wejścia na profil). Zdjęcie „Chodź do Vintage Room” z automatyczną muzyką opublikowane 20.12 21:45 – sprawdzić wynik.
+
+**Ocena 10 jurorów (próg 6/10):**
+- 38 gotowych memów VR111–VR148: przeszło 6 (VR111, VR112, VR128, VR129, VR132, VR145). VR132 (Makówka) wstrzymany.
+- 16 czatów: przeszło 6 → VR166–VR171.
+- 24 czaty: przeszło 10 → VR172–VR181 (D3 6, D4 8, D7 9, D11 7, D13 7, D16 7, D18 6, D22 8, D23 7, D24 6).
+
+**Kalendarz:** podmienione (treść nadpisana, pliki zostają w repo): 27.12 19:30 → VR128, 28.12 12:00 → VR145, 28.12 16:00 → VR171, 28.12 19:30 → VR167, 29.12 12:00 → VR169, 29.12 16:00 → VR170, 31.12 12:00 → VR168. Do roboczych: VR95c (21.12), VR141, VR115, VR122, VR114, VR116, VR124 (memy z Makówką i te z oceną ≤3/10). Nowe: 21.12 16:00 VR166; 24.12 12:00 VR177; 25.12 12:00 VR172, 19:30 VR176; 27.12 12:00 VR175; 30.12 12:00 VR173, 19:30 VR178; 1.01 16:00 VR180; 2.01 12:00 VR174, 19:30 VR181; 3.01 16:00 VR179.
+Zostały z oceną 5/10: VR117 (26.12 19:30). Nieocenione: mem 31.12 19:30 „Albo ja, albo te twoje paczki”.
+
+## Vintage Room – 21.12: muzyka i paczka VR182–VR190
+
+- Użytkownik 21.12: każda rolka ma mieć muzykę. Czaty idą odtąd jako karuzela 2 zdjęć (tools/vr_foto.py → rolki/vintageroom/foto/<nazwa>_1.jpg, _2.jpg) z autoAddMusic=true; utwór dobiera TikTok. Zdjęcie z muzyką z 20.12: 291 wyświetleń, 47% do końca (ciche czaty 11–17%).
+- Karuzela 21.12 16:00 (VR166) opublikowała się poprawnie. Przerobione na karuzele: 21.12 16:00, 19:30, 21:00 i 22.12 16:00, 18:00, 19:00, 21:00. Czaty-filmy od 23.12 do 3.01 jeszcze do przerobienia (przegląd 21:17).
+- Przegląd tematów 13:43: wyszukiwarka nie dała świeżego tematu dnia. 16 czatów → jurorzy → przeszło 9 (E9 10/10, E14 9, E16 9, E6 8, E1 7, E11 7, E3 6, E7 6, E8 6) → VR182–VR190, zaplanowane jako karuzele: 24.12 09:00 VR182; 25.12 21:00 VR187; 27.12 21:00 VR184; 28.12 21:00 VR190; 29.12 21:00 VR189; 30.12 21:00 VR185; 31.12 10:00 VR186; 1.01 12:00 VR183; 3.01 19:30 VR188.
