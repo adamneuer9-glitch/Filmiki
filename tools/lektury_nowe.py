@@ -530,3 +530,36 @@ REELS.update({
     ("maturę", 1, mat("zło ukryte", "w każdym", "człowieku")),
 ]),
 })
+
+# ================================================================ 21.12: nowy początek i koniec (analiza wyników)
+# Dane: tytułowa plansza „CAŁA X W 1 MINUTĘ” / „KARTKÓWKA:” -> IG skip 66–76% w 3 s, hook-tajemnica 38–50%.
+# Zmiana: _min zaczyna się od haka-tajemnicy z lektury, _kart od razu od pytania 1; na końcu „Obserwuj”.
+import re as _re
+HOOK = {  # nazwa: (zdanie lektora, linie na ekranie)
+"tadeusz": ("Ksiądz Robak nie jest tym, za kogo się podaje.", ["KSIĄDZ ROBAK", "NIE JEST TYM,", "ZA KOGO SIĘ PODAJE"]),
+"antygona": ("Antygona wiedziała, że zginie. I zrobiła to.", ["ANTYGONA WIEDZIAŁA,", "ŻE ZGINIE.", "I ZROBIŁA TO"]),
+"dziady": ("Więzień w celi wyzwał samego Boga.", ["WIĘZIEŃ W CELI", "WYZWAŁ", "SAMEGO BOGA"]),
+"dzuma": ("Miasto zamknięto. Nikt nie mógł wyjechać.", ["MIASTO ZAMKNIĘTO.", "NIKT NIE MÓGŁ", "WYJECHAĆ"]),
+"kamienie": ("Za kotwicę namalowaną na murze groziła śmierć.", ["ZA KOTWICĘ", "NA MURZE", "GROZIŁA ŚMIERĆ"]),
+"ksiaze": ("Chłopiec z innej planety pozwolił, żeby ukąsił go wąż.", ["CHŁOPIEC Z INNEJ PLANETY", "POZWOLIŁ, ŻEBY", "UKĄSIŁ GO WĄŻ"]),
+}
+NEXT = {"tadeusz": "Antygona", "antygona": "Dziady", "dziady": "Dżuma", "dzuma": "Kamienie na szaniec",
+        "kamienie": "Mały Książę", "ksiaze": "Romeo i Julia"}
+for _n, (_zd, _linie) in HOOK.items():
+    _t = TEXTS[_n + "_min"]
+    _t = _re.sub(r"^Ca\w+ .*? w minutę\. ", _zd + " ", _t, count=1)
+    _t = _re.sub(r"(Zapisz przed \w+\.)$", r"Obserwuj, wieczorem kartkówka z tej lektury. \1", _t)
+    TEXTS[_n + "_min"] = _t
+    _hdr, _keys = REELS[_n + "_min"]
+    _k0 = dict(_keys[0][2]); _k0["h"] = _linie
+    import unicodedata as _u
+    _nm = lambda s: "".join(c for c in _u.normalize("NFKD", s.lower().replace("ł", "l")) if c.isalnum())
+    _hw = [_nm(w) for w in _zd.split()]
+    _keys = [(w, k + sum(1 for x in _hw if w and x.startswith(_nm(w))), sc) for w, k, sc in _keys]
+    REELS[_n + "_min"] = (_hdr, [("", 1, _k0)] + _keys[1:])
+    _t = TEXTS[_n + "_kart"]
+    _t = _re.sub(r"^Kartkówka z (.+?)\. Pięć pytań, które dają nauczyciele\. Pytanie pierwsze:", r"Pytanie pierwsze z kartkówki z \1:", _t)
+    _t = _t.replace("Zapisz przed kartkówką.", f"Ile miałeś dobrze? Napisz w komentarzu. Obserwuj, jutro {NEXT[_n]}. Zapisz przed kartkówką.")
+    TEXTS[_n + "_kart"] = _t
+    _hdr, _keys = REELS[_n + "_kart"]
+    REELS[_n + "_kart"] = (_hdr, [("", 1, _keys[1][2])] + _keys[1:])
