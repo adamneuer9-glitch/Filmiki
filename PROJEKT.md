@@ -683,3 +683,21 @@ Zostały z oceną 5/10: VR117 (26.12 19:30). Nieocenione: mem 31.12 19:30 „Alb
 - Użytkownik 21.12: każda rolka ma mieć muzykę. Czaty idą odtąd jako karuzela 2 zdjęć (tools/vr_foto.py → rolki/vintageroom/foto/<nazwa>_1.jpg, _2.jpg) z autoAddMusic=true; utwór dobiera TikTok. Zdjęcie z muzyką z 20.12: 291 wyświetleń, 47% do końca (ciche czaty 11–17%).
 - Karuzela 21.12 16:00 (VR166) opublikowała się poprawnie. Przerobione na karuzele: 21.12 16:00, 19:30, 21:00 i 22.12 16:00, 18:00, 19:00, 21:00. Czaty-filmy od 23.12 do 3.01 jeszcze do przerobienia (przegląd 21:17).
 - Przegląd tematów 13:43: wyszukiwarka nie dała świeżego tematu dnia. 16 czatów → jurorzy → przeszło 9 (E9 10/10, E14 9, E16 9, E6 8, E1 7, E11 7, E3 6, E7 6, E8 6) → VR182–VR190, zaplanowane jako karuzele: 24.12 09:00 VR182; 25.12 21:00 VR187; 27.12 21:00 VR184; 28.12 21:00 VR190; 29.12 21:00 VR189; 30.12 21:00 VR185; 31.12 10:00 VR186; 1.01 12:00 VR183; 3.01 19:30 VR188.
+
+## Vintage Room – przegląd 21.12 (wieczór): karuzele z muzyką działają
+
+Dane Windsor (cache, odczyt ok. 21:20):
+- Karuzela 2 zdjęć z muzyką TikToka „Na dworze -12” (16:00): 344 wyśw., 58% do końca, śr. 10,9 s – najlepsza retencja na koncie.
+- Zdjęcie z muzyką z 20.12 („Chodź do Vintage Room”): 319 wyśw., 46%.
+- Cichy czat-film „Szef nie dał premii” (12:00): 239 wyśw., 23%. Ciche czaty z 19–20.12: 6–17% (wyjątek 29%).
+- Memy z klipów: 109–278 wyśw., 11–15%. Mem Wiśniewski (18:00): 20 wyśw. w chwili odczytu.
+- Karuzele 19:30 i 21:00 opublikowane poprawnie, liczby jeszcze za świeże (10 i 4).
+- Wejścia na profil: 0 przy każdym poście, także z dopiskiem „link w bio”.
+
+Zmiany:
+- Wszystkie 23 zaplanowane ciche czaty (23.12–3.01) zamienione na karuzele `rolki/vintageroom/foto/<nazwa>_1.jpg/_2.jpg` z autoAddMusic=true; data, opis i tytuł zachowane.
+- Do 8 starszych opisów dopisane „link w bio”.
+- VR153 (23.12 16:00): tytuł poprawiony na „Sweter XL na 12 potraw”.
+- VR177 „Babcia mówi, że jestem za chudy” przeniesiony z 24.12 12:00 na 2.01 16:00 (ten sam początek co VR153 dzień wcześniej).
+
+Wniosek: zdjęcia z muzyką trzymają widza 2–4 razy lepiej niż ciche filmy i memy. Następny test: czy karuzele 22–23.12 powtórzą wynik i czy którakolwiek ruszy wejścia na profil.
