@@ -677,3 +677,9 @@ Karty produktów z 27, 30 i 31.12 w roboczych. Zostały karty 28.12 i 29.12 o 16
 
 **Kalendarz:** podmienione (treść nadpisana, pliki zostają w repo): 27.12 19:30 → VR128, 28.12 12:00 → VR145, 28.12 16:00 → VR171, 28.12 19:30 → VR167, 29.12 12:00 → VR169, 29.12 16:00 → VR170, 31.12 12:00 → VR168. Do roboczych: VR95c (21.12), VR141, VR115, VR122, VR114, VR116, VR124 (memy z Makówką i te z oceną ≤3/10). Nowe: 21.12 16:00 VR166; 24.12 12:00 VR177; 25.12 12:00 VR172, 19:30 VR176; 27.12 12:00 VR175; 30.12 12:00 VR173, 19:30 VR178; 1.01 16:00 VR180; 2.01 12:00 VR174, 19:30 VR181; 3.01 16:00 VR179.
 Zostały z oceną 5/10: VR117 (26.12 19:30). Nieocenione: mem 31.12 19:30 „Albo ja, albo te twoje paczki”.
+
+## Vintage Room – 21.12: muzyka i paczka VR182–VR190
+
+- Użytkownik 21.12: każda rolka ma mieć muzykę. Czaty idą odtąd jako karuzela 2 zdjęć (tools/vr_foto.py → rolki/vintageroom/foto/<nazwa>_1.jpg, _2.jpg) z autoAddMusic=true; utwór dobiera TikTok. Zdjęcie z muzyką z 20.12: 291 wyświetleń, 47% do końca (ciche czaty 11–17%).
+- Karuzela 21.12 16:00 (VR166) opublikowała się poprawnie. Przerobione na karuzele: 21.12 16:00, 19:30, 21:00 i 22.12 16:00, 18:00, 19:00, 21:00. Czaty-filmy od 23.12 do 3.01 jeszcze do przerobienia (przegląd 21:17).
+- Przegląd tematów 13:43: wyszukiwarka nie dała świeżego tematu dnia. 16 czatów → jurorzy → przeszło 9 (E9 10/10, E14 9, E16 9, E6 8, E1 7, E11 7, E3 6, E7 6, E8 6) → VR182–VR190, zaplanowane jako karuzele: 24.12 09:00 VR182; 25.12 21:00 VR187; 27.12 21:00 VR184; 28.12 21:00 VR190; 29.12 21:00 VR189; 30.12 21:00 VR185; 31.12 10:00 VR186; 1.01 12:00 VR183; 3.01 19:30 VR188.
