@@ -689,3 +689,20 @@ Zostały z oceną 5/10: VR117 (26.12 19:30). Nieocenione: mem 31.12 19:30 „Alb
 - Seria _min/_kart z planszą tytułową: TT ~700–880 wyśw., IG skip 3 s 66–78%, avg 5–8 s; YT Shorts 367–571 (wcześniej ~1000).
 - Zmiana od 22.12 (22–27.12): pierwsze zdanie = tajemnica (hook), kartkówka zaczyna od pytania 1, na końcu „Obserwuj, wieczorem kartkówka / jutro X”; opisy zaczynają się od hooka. Media sha 48fd72ca.
 - Ocena 25.12: 22–24.12 vs 19–21.12 (wyśw., IG skip, avg watch, obserwujący/dzień). Jeśli lepiej – przerobić 28.12–6.01 (partie 3 i 4) na ten sam schemat.
+## Vintage Room – przegląd 21.12 (wieczór): karuzele z muzyką działają
+
+Dane Windsor (cache, odczyt ok. 21:20):
+- Karuzela 2 zdjęć z muzyką TikToka „Na dworze -12” (16:00): 344 wyśw., 58% do końca, śr. 10,9 s – najlepsza retencja na koncie.
+- Zdjęcie z muzyką z 20.12 („Chodź do Vintage Room”): 319 wyśw., 46%.
+- Cichy czat-film „Szef nie dał premii” (12:00): 239 wyśw., 23%. Ciche czaty z 19–20.12: 6–17% (wyjątek 29%).
+- Memy z klipów: 109–278 wyśw., 11–15%. Mem Wiśniewski (18:00): 20 wyśw. w chwili odczytu.
+- Karuzele 19:30 i 21:00 opublikowane poprawnie, liczby jeszcze za świeże (10 i 4).
+- Wejścia na profil: 0 przy każdym poście, także z dopiskiem „link w bio”.
+
+Zmiany:
+- Wszystkie 23 zaplanowane ciche czaty (23.12–3.01) zamienione na karuzele `rolki/vintageroom/foto/<nazwa>_1.jpg/_2.jpg` z autoAddMusic=true; data, opis i tytuł zachowane.
+- Do 8 starszych opisów dopisane „link w bio”.
+- VR153 (23.12 16:00): tytuł poprawiony na „Sweter XL na 12 potraw”.
+- VR177 „Babcia mówi, że jestem za chudy” przeniesiony z 24.12 12:00 na 2.01 16:00 (ten sam początek co VR153 dzień wcześniej).
+
+Wniosek: zdjęcia z muzyką trzymają widza 2–4 razy lepiej niż ciche filmy i memy. Następny test: czy karuzele 22–23.12 powtórzą wynik i czy którakolwiek ruszy wejścia na profil.
