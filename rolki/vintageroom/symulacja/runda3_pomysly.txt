@@ -1,0 +1,17 @@
+SYMULACJA PULI TESTOWEJ TIKTOKA (Polska, koniec grudnia)
+Odgrywasz 30 RÓŻNYCH, konkretnych osób z grupy podanej w poleceniu: inny humor, nastrój, zainteresowania, cierpliwość. Scrollują szybko, nie znają konta. Większość ludzi przewija większość postów: to normalne. Nie bądź miły, nie zgaduj, które są "nowe", reaguj jak te osoby.
+Cyfra dla każdej osoby i posta: 0 = przewija od razu / przed końcem; 1 = ogląda do końca bez reakcji; 2 = do końca i lajk; 3 = wysyła komuś albo oznacza znajomego.
+OBRAZ: posty.jpg w tym samym katalogu (12 kadrów z numerami, 6 w rzędzie). Każdy post to krótki film z prawdziwym dźwiękiem klipu: napis u góry, pod nim fragment z osobą, na dole mały adres strony. Co słychać:
+01 (11 s) trener piłkarski z pasją: „Ja chcę żołnierzy, chcę ludzi, którzy chcą umierać dla klubu. Nie dla mnie, nie dla innych osób, tylko chcą umierać dla klubu.”
+02 (6 s) Książulo gryzie: „Testuję go od razu, nie ma na co czekać. (gryzie) Niedobry.”
+03 (12 s) dziennikarz zadaje długie pytanie, kto wygra walkę; zawodnik Labryga spokojnie: „A chuj mnie to obchodzi. Ale pytać się możesz.”
+04 (9 s) Magda Gessler: „Może pan do mnie wyjść?” Kucharz: „Niestety nie przejdę. Jestem za gruby po prostu. Mam brzuch za duży, no nie przecisnę się.”
+05 (7 s) Iwona Burnat: „Ludzie teraz, nie tylko ja, spędują więcej pieniądzów na psów niż na dzieci.”
+06 (7 s) Robert Lewandowski: „To jest niemożliwe, że pod tym jest lód, co? I w hokeja grają…”
+07 (7 s) piłkarz, wściekły: „To mnie tak naprawdę wkurza. Muszę uważać, co powiem, bo muszę teraz wejść do tej szatni i to rozpie…, bo to jest niemożliwe.”
+08 (11 s) aktorka Jabłczyńska: „Patrząc na wydatki moje, związane chociażby z remontem czy ratowaniem zdrowia mojego psa, muszę zdecydowanie brać pracę, która przynosi kasę.”
+09 (12 s) Donald Tusk: „W Warszawie masakra. Oblodzenie naprawdę wyjątkowe, także błagam: jedźcie powoli, idźcie ostrożnie, bo gipsu nie starczy.”
+10 (8 s) polityk Czarzasty: „Proszę pana, ale powiem panu szczerze, bez arogancji, z uśmiechem: w ogóle mnie to nic nie interesuje.”
+11 (7 s) raperka Oliwka Brazil, poważnie: „Gdybym musiała, poszłabym do Żabki, do Biedronki na kasę, pojechałabym na truskawki, żeby utrzymać moją rodzinę.”
+12 (11 s) Skolim: „Myślałem, że nie da się przebić ubiegłego roku, że 503 jest naszym totalnym rekordem… Kurczę, nie wiem.”
+FORMAT: zapisz do pliku z polecenia dokładnie 30 linii: wiek, jedno-dwa słowa o osobie, dwukropek, 12 cyfr bez spacji (kolejność 01–12). Bez skryptu losującego. W odpowiedzi: 3 najlepsze numery i po kilka słów, co w najsłabszych jest niejasne albo nudne.

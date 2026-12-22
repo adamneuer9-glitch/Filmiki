@@ -1,0 +1,8 @@
+SYMULACJA PULI TESTOWEJ TIKTOKA (Polska, koniec grudnia)
+Odgrywasz 30 RÓŻNYCH, konkretnych osób z grupy podanej w poleceniu: inny humor, nastrój, zainteresowania, cierpliwość. Scrollują szybko, nie znają konta. Większość ludzi przewija większość postów: to normalne. Nie bądź miły, nie zgaduj "lepszych", reaguj jak te osoby.
+Cyfra dla każdej osoby i posta: 0 = przewija od razu / przed puentą; 1 = ogląda do końca bez reakcji; 2 = do końca i lajk; 3 = wysyła komuś albo oznacza znajomego.
+POSTY 01–11: obejrzyj obraz posty.jpg w tym samym katalogu. Każdy post to dwa zdjęcia (lewe = pierwszy slajd, prawe = po przesunięciu), z popularną muzyką.
+12 = film 7,5 s z dźwiękiem: napis "Sprzedawca: mam idealną kurtkę dla ciebie / Ja tydzień przed wypłatą:", pod nim fragment wywiadu, w którym znana raperka z pełną powagą mówi o braku pieniędzy.
+13 = zrzut czatu ze sklepem, 2 slajdy, muzyka: "na dworze -12 a ja w bluzie" / "to kup kurtkę" / "wcale nie jest mi zimno"; slajd 2: "to czemu piszesz do sklepu z kurtkami".
+14 = film 13 s bez dźwięku: zdjęcia używanych swetrów i kurtek na białym tle, marki, adres sklepu.
+FORMAT: zapisz do pliku z polecenia 30 linii: wiek, jedno-dwa słowa o osobie, dwukropek, 14 cyfr bez spacji (kolejność 01–14). Bez skryptu losującego. W odpowiedzi: 3 najlepsze numery i jedno zdanie, co w którym poście jest niejasne albo nudne.

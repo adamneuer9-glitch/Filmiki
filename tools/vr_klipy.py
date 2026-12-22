@@ -158,6 +158,19 @@ JOBS += [
  ("VR157_mandaryna_paczki", "mandaryna_pudel_przybywa", ["Mama: w grudniu miało być", "*mniej paczek* 📦", "Ja i kurier:"], K, 0),
  ("VR158_strzala_lombard", "strzala_obraczka_zaginela", ["Ja, jak wracam z lombardu", "w *nowej kurtce* 🧥"], K, 0),
 ]
+# runda 3 symulacji (22.12): sytuacje, ktore zna kazdy, na prawdziwych klipach
+JOBS += [
+ ("VR211_stolarski_wigilia", "stolarski_chce_zolnierzy", ["Mama *24 grudnia*", "o 6 rano w kuchni 🎄"], K, 0.1),
+ ("VR212_ksiazulo_karp", "ksiazulo_niedobry", ["Mama: *spróbuj chociaż* tego karpia 🐟", "Ja:"], K, 0.3),
+ ("VR213_labryga_ciocia", "labryga_krotki", ["Ciocia: a *kiedy ślub?* 💍", "Ja:"], K, 0),
+ ("VR214_gessler_po_swietach", "gessler_jestem_za_gruby", ["Kolega: wychodzisz na miasto?", "Ja *27 grudnia:* 🥟"], K, 0.3),
+ ("VR215_burnat_pies", "burnat_wiecej_na_psy_niz_dzieci", ["Ja, jak *pies* dostał pod choinkę", "więcej prezentów niż ja 🐶"], K, 0.3),
+ ("VR216_lewandowski_lod", "lewandowski_pod_tym_jest_lod", ["Mama: uważaj, bo *ślisko*", "Ja 5 sekund później na tyłku 🧊"], K, 0.3),
+ ("VR217_lubik_kaloryfer", "lubik_musze_uwazac_co_powiem", ["Tata, jak zobaczył kaloryfer", "*na piątce* i otwarte okno 🔥"], K, 0.25),
+ ("VR218_jablczynska_konto", "jablczynska_praca_ktora_przynosi_kase", ["Ja *po świętach,*", "jak sprawdzam stan konta 💸"], K, 0.12),
+ ("VR219_tusk_zabka", "tusk_gipsu_nie_starczy", ["Mama, jak wychodzę zimą", "*do Żabki* 200 metrów dalej ❄️"], K, 0.15),
+ ("VR220_czarzasty_sernik", "czarzasty_nic_mnie_to_nie_interesuje", ["Ona: wiesz, ile *kalorii*", "ma ten sernik? 🍰", "Ja, trzeci kawałek:"], K, 0.12),
+]
 sel = sys.argv[1] if len(sys.argv) > 1 else ""
 for job in JOBS:
     name, src, caps = job[:3]

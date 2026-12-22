@@ -730,3 +730,9 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Najwyżej: 17 jamnik w swetrze z pralki (53% do końca, 31% reakcji, 10% wysyła), 02 ojciec i 19 stopni (52/22/6), 13 czarny sweter i biały kot (43/21/8), 05 ojciec i wiertarki (39/19/6), 14 kurtka za 1400 zł w galerii (39/18/6).
 - KALIBRACJA SŁABA: kontrola 19 (prawdziwy rekord konta, 8781 wyśw., 55% do końca) dostała w symulacji tylko 29% i 15. miejsce na 22. Kontrola 21 (karty produktów) słusznie ostatnia. Symulacja odsiewa nudne pomysły, nie przewiduje virala.
 - Generowanie: ElevenLabs plan free = brak wideo w ogóle; zdjęcia ~190 kredytów (gpt-image-2.5-sunburst), ale 22.12 o 23:5x limit dzienny wyczerpany (429). Żadna rolka nie powstała.
+
+### Rundy 2 i 3 symulacji (23.12)
+- Próg ustalony z góry: ≥45% do końca, ≥20% lajk lub wysłanie, ≥5% wysyła dalej.
+- Runda 2 (zdjęcia z filmów stockowych, VR200–VR210; 270 widzów, brakło grupy 46–65): nic nowego nie przeszło.
+- Runda 3 (memy na prawdziwych klipach, VR211–VR220; 300 widzów): przeszedł tylko VR213 „Ciocia: a kiedy ślub?” (52/24/6,7). Po teście skrócony z 12 do 6 s i powiększony kadr (uwagi widzów); tej wersji nie testowano ponownie. Najbliżej: VR214 „Ja 27 grudnia” (62/20/3,0), odpadł na wysyłaniu.
+- Kontrola: prawdziwy rekord VR97 (8781 wyśw.) dostał 38/15/3,7, czyli nie przeszedłby progu. Symulacja odsiewa słabe pomysły, nie przewiduje zasięgu.
