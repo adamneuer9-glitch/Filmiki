@@ -736,3 +736,9 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Runda 2 (zdjęcia z filmów stockowych, VR200–VR210; 270 widzów, brakło grupy 46–65): nic nowego nie przeszło.
 - Runda 3 (memy na prawdziwych klipach, VR211–VR220; 300 widzów): przeszedł tylko VR213 „Ciocia: a kiedy ślub?” (52/24/6,7). Po teście skrócony z 12 do 6 s i powiększony kadr (uwagi widzów); tej wersji nie testowano ponownie. Najbliżej: VR214 „Ja 27 grudnia” (62/20/3,0), odpadł na wysyłaniu.
 - Kontrola: prawdziwy rekord VR97 (8781 wyśw.) dostał 38/15/3,7, czyli nie przeszedłby progu. Symulacja odsiewa słabe pomysły, nie przewiduje zasięgu.
+
+### Runda 4 symulacji (23.12, 00:30, 300 widzów, ten sam próg 45/20/5)
+- Klipy wzięte z memów drugiego konta (rolki/2312_v4, 1912_memy5, 2012_memy6), wycięte bez starych napisów.
+- Przeszły: VR213 „Ciocia: a kiedy ślub?” w wersji 11 s (64/42/17,0) i VR227 „Babciu, już jadłem” (68/30/9,0). Odpadło 9 pozostałych (VR221–226, 228–230).
+- Najbliżej: VR225 „Ona obrażona” (42/18/5,7). Najgorzej: VR228 „Tata w wojsku” (13/3/1), 14 s bez puenty.
+- Wzór, który wygrywa: rodzinna sytuacja ze świąt + pytanie/wymówka + bezczelna riposta znanej z freak fightów twarzy, 10–11 s.

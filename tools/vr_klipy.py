@@ -171,6 +171,20 @@ JOBS += [
  ("VR219_tusk_zabka", "tusk_gipsu_nie_starczy", ["Mama, jak wychodzę zimą", "*do Żabki* 200 metrów dalej ❄️"], K, 0.15),
  ("VR220_czarzasty_sernik", "czarzasty_nic_mnie_to_nie_interesuje", ["Ona: wiesz, ile *kalorii*", "ma ten sernik? 🍰", "Ja, trzeci kawałek:"], K, 0.12),
 ]
+# runda 4 (23.12): klipy z memow innego konta; ostatnie pole = (gora, wysokosc) samego klipu, bez starego napisu
+V4, M5, M6 = "rolki/2312_v4", "rolki/1912_memy5", "rolki/2012_memy6"
+JOBS += [
+ ("VR221_muranski_prawko", "31_muranski_przewalkowany", ["Kumpel: i co, znowu", "*oblałeś prawko?* 🚗", "Ja:"], V4, 0, (570, 1070)),
+ ("VR222_muranski_200zl", "34_muranski_swojego_nie_dam", ["Kolega: kiedy *oddasz mi*", "te 200 zł? 💸", "Ja:"], V4, 0, (545, 1068)),
+ ("VR223_muranski_siostra", "32_muranski_uczciwy_sedzia", ["Siostra dała mi *50 zł,*", "żebym nie powiedział mamie 🤫", "Ja:"], V4, 0, (476, 1068)),
+ ("VR224_muranski_mechanik", "33_muranski_barterowo", ["Mechanik: to będzie", "*1800 zł* 🔧", "Ja:"], V4, 0, (532, 1068)),
+ ("VR225_najman_obrazona", "35_najman_niefart", ["Ona *obrażona,*", "a ja nic nie zrobiłem 😶", "Ja:"], V4, 0, (555, 1068)),
+ ("VR226_pudzian_pierogi", "R_111_pudzian_prawnicy_pracuja", ["Ktoś zjadł *moje pierogi*", "z lodówki 🥟", "Ja:"], M6, 0, (686, 800)),
+ ("VR227_babcia_juz_jadlem", "R_104_muranski_nie_ze_mna_numery", ["Ja: babciu, *już jadłem*", "Babcia: 👵"], M5, 0, (606, 756)),
+ ("VR228_tata_wojsko", "R_107_najlepszy_czas_zycia", ["Tata opowiada,", "jak było *w wojsku* 🪖"], M5, 0, (498, 800)),
+ ("VR229_szoste_danie", "R_118_muranski_szesciu_nie_na_moj_wiek", ["Ja przy *szóstym* daniu,", "a babcia niesie następne 🥟"], M6, 0, (560, 800)),
+ ("VR230_adidasy_lod", "R_110_pingwin_paczkomat", ["Ja w *adidasach* na lodzie,", "bo „nie jest tak zimno” 🧊"], M6, 0, (545, 1068)),
+]
 sel = sys.argv[1] if len(sys.argv) > 1 else ""
 for job in JOBS:
     name, src, caps = job[:3]
@@ -185,6 +199,8 @@ for job in JOBS:
             w = h = 900; x = y = 0; pre = f"crop={W0}:{W0}:0:{int((H0 - W0) * job[4])},scale=900:900"
         else:
             w = 900 if H0 > W0 * 0.8 else 1080; h = int(H0 * w / W0 / 2) * 2; x = y = 0; pre = f"scale={w}:{h}"
+    elif len(job) > 5:
+        cy, chh = job[5]; w = 900 if chh > 1000 else 1080; h = int(chh * w / 1080 / 2) * 2; x = y = 0; pre = f"crop=1080:{chh}:0:{cy},scale={w}:{h}"
     elif len(job) > 3: x, y, w, h = 0, job[4] + 4, 1080, 800
     else: x, y, w, h = clip_box(sp, d)
     cp = tempfile.mktemp(suffix=".png"); ch = cap_png(caps, cp); top = CAP_Y + ch + 28
