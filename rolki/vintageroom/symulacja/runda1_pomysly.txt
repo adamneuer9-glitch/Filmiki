@@ -1,0 +1,34 @@
+SYMULACJA PULI TESTOWEJ TIKTOKA (Polska, 22–28 grudnia)
+Odgrywasz 30 RÓŻNYCH, konkretnych osób z grupy podanej w poleceniu. Każda ma inny humor, nastrój, zainteresowania i cierpliwość. Scrollują szybko, nie znają konta, nic mu nie są winni. Większość osób przewija większość postów: to normalne i realistyczne. Nie bądź miły. Nie zgaduj, które posty są "lepsze"; reaguj jak te osoby.
+
+Dla każdej osoby i każdego posta wpisz jedną cyfrę:
+0 = przewija od razu / przed puentą
+1 = ogląda do końca, bez reakcji
+2 = ogląda do końca i daje lajka
+3 = wysyła komuś albo komentuje/oznacza znajomego
+
+POSTY (P = zdjęcia wyglądające jak zrobione telefonem, z muzyką; "1:" pierwszy slajd, "2:" drugi slajd po przesunięciu; napis jest na zdjęciu):
+01 P. 1: chłopak przy wigilijnym stole, napis "mama: tylko nie mów, że kupiłeś kolejną kurtkę". 2: ten sam chłopak siedzi przy barszczu w czterech puchówkach naraz, kamienna twarz, napis "ja: jaką kurtkę".
+02 P. 1: ojciec w podkoszulku przy termostacie, napis "stary: 19 stopni w domu w zupełności wystarczy". 2: rodzina je obiad w puchówkach, czapkach i rękawiczkach, para leci z ust, ojciec dalej w podkoszulku, zadowolony.
+03 P. 1: karp w wannie, napis "karp: skoro to moja ostatnia wigilia". 2: karp w wannie w kremowym swetrze w warkocze, napis "to chociaż z klasą".
+04 P. 1: ojciec w korytarzu w za młodzieżowej kurtce, napis "tata: daj przymierzyć, tylko na chwilę". 2: ojciec w tej kurtce na rybach, dumny, napis "ta kurtka od 3 miesięcy".
+05 P. 1: ojciec z założonymi rękami, napis "tata: po co ci tyle kurtek, masz jedno ciało". 2: ojciec w garażu przy ścianie z 14 wiertarkami, napis "tata:".
+06 P. 1: ksiądz z ministrantem w drzwiach mieszkania, napis "ksiądz po kolędzie: a jak tam z pieniążkami, ciężko?". 2: ksiądz patrzy w milczeniu na otwartą szafę pękającą od kurtek.
+07 P. 1: elegancki chłopak w swetrze i koszuli, napis "ubrany jakbym miał konia i dom w Konstancinie". 2: ten sam chłopak je zupkę chińską na podłodze w pustym pokoju, napis "stan konta: 4,20 zł".
+08 P. 1: chłopak przy drzwiach, napis "ja: zamówiłem tylko jedną rzecz". 2: kurier przed blokiem z wózkiem paletowym zawalonym paczkami, napis "kurier: to pierwsza tura".
+09 P. 1: chłopak wychodzi w samej bluzie, napis "babcia zobaczyła, że wychodzisz bez szalika". 2: ten sam chłopak owinięty w 6 szalików, koc i kołdrę, widać tylko oczy, babcia zadowolona.
+10 P. 1: chłopak stoi na przystanku w śniegu w lekkim swetrze, napis "nie założę kurtki, bo nie będzie widać outfitu". 2: ten sam chłopak cały w szronie, z soplami na brwiach, dalej pozuje.
+11 P. 1: wujek po sześćdziesiątce przy stole z kieliszkiem, napis "wujek: dawaj tę kurtkę, kiedyś byłem model". 2: wujek z brzuchem w za małej kurtce pozuje w salonie jak na wybiegu, ciocia zakrywa twarz.
+12 P. 1: szafa, napis "dziewczyna: masz jeszcze miejsce w szafie?". 2: otwarta szafa, lawina ubrań, wystaje tylko ręka z kciukiem w górę.
+13 P. 1: czarny sweter rozłożony na łóżku, napis "nowy czarny sweter. leżał 4 minuty". 2: sweter cały w białej sierści, na nim biały kot patrzy w obiektyw.
+14 P. 1: chłopak w przymierzalni patrzy na metkę, napis "galeria: 1400 zł". 2: ten sam chłopak odkłada kurtkę dwiema rękami jak niemowlę, tyłem wychodzi ze sklepu, ochroniarz patrzy.
+15 P. 1: babcia ogląda sweter wnuka, napis "babcia: ładny. nowy? ja: używany". 2: babcia ze łzami w oczach wciska mu do ręki stówę i słoik bigosu.
+16 P. 1: kolega na imprezie bez kurtki, napis "kolega: ja nie marznę". 2: ten sam kolega na przystanku owinięty banerem reklamowym, nie nawiązuje kontaktu wzrokowego.
+17 P. 1: chłopak kładzie sweter do pralki, napis "wrzuciłem sweter na 90 stopni, co się może stać". 2: jamnik w tym samym swetrze, idealnie dopasowanym, bardzo zadowolony.
+18 P. 1: matka w progu, napis "mama: goście za 5 minut, sprzątnij ten fotel". 2: fotel z górą ubrań do sufitu, przy nim siedzi gość z herbatą i udaje, że jest normalnie.
+19 F (film 7,5 s z dźwiękiem): napis "Sprzedawca: mam idealną kurtkę dla ciebie / Ja tydzień przed wypłatą:", pod nim fragment wywiadu, w którym znana raperka z pełną powagą mówi, że nie ma pieniędzy.
+20 F (film 11 s z dźwiękiem): napis o tym, że co roku kupujesz to samo na święta, pod nim fragment wywiadu z wokalistą disco polo z długą odpowiedzią.
+21 F (13 s, bez dźwięku): przegląd ubrań ze sklepu z używaną odzieżą: zdjęcia swetrów i kurtek na białym tle, marki, na końcu adres strony.
+22 P. zrzut czatu ze sklepem. 1: "na dworze -12 a ja w bluzie" / "to kup kurtkę" / "wcale nie jest mi zimno". 2: "to czemu piszesz do sklepu z kurtkami".
+
+FORMAT ODPOWIEDZI (dokładnie): zapisz do pliku podanego w poleceniu 30 linii, każda: wiek, jedno-dwa słowa o osobie, dwukropek, 22 cyfry bez spacji (kolejność 01–22). Przykład: "19 kelnerka: 0102030100200010010021". W odpowiedzi napisz tylko: 3 numery najbardziej "do wysłania znajomemu" i jednym zdaniem, co najbardziej nudziło.

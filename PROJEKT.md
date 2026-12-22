@@ -723,3 +723,10 @@ Dane Windsor (cache, odczyt ok. 21:20):
 Zmiany 22.12 (na prośbę użytkownika): odstępy min. 3 godziny (25–30.12: 2,5 godziny między 19:30 a 22:00), najwyżej 4 posty dziennie, ostatni post dnia 22:00. Zaktualizowane oba zadania cykliczne.
 
 Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów powyżej 270 wyśw.). Rekord dał znany twórca + ból portfela w napisie + 7,5 s. Następny test: czy memy z klipów 23.12 (Sadownik, Szachta) powtórzą wynik powyżej 1000.
+
+## Vintage Room (22.12, noc): realistyczne rolki, symulacja 300 widzów
+
+- 18 pomysłów na realistyczne scenki + 4 posty kontrolne; 10 grup po 30 widzów odegranych przez modele (`rolki/vintageroom/symulacja/`).
+- Najwyżej: 17 jamnik w swetrze z pralki (53% do końca, 31% reakcji, 10% wysyła), 02 ojciec i 19 stopni (52/22/6), 13 czarny sweter i biały kot (43/21/8), 05 ojciec i wiertarki (39/19/6), 14 kurtka za 1400 zł w galerii (39/18/6).
+- KALIBRACJA SŁABA: kontrola 19 (prawdziwy rekord konta, 8781 wyśw., 55% do końca) dostała w symulacji tylko 29% i 15. miejsce na 22. Kontrola 21 (karty produktów) słusznie ostatnia. Symulacja odsiewa nudne pomysły, nie przewiduje virala.
+- Generowanie: ElevenLabs plan free = brak wideo w ogóle; zdjęcia ~190 kredytów (gpt-image-2.5-sunburst), ale 22.12 o 23:5x limit dzienny wyczerpany (429). Żadna rolka nie powstała.
