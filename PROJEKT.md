@@ -712,3 +712,14 @@ Wniosek: zdjęcia z muzyką trzymają widza 2–4 razy lepiej niż ciche filmy i
 - 5 filmów 21–33 s (`tools/lektury_hity.py`, `<nazwa>_hit`): toksyczni 23.12, quiz 24.12, bledy 25.12, trzy 26.12, wstep 27.12. Slot 14:00, wszystkie platformy, dodatkowy (10:00/18:00 i 11:00/20:00 bez zmian, bo poranne filmy zapowiadają kartkówkę wieczorem).
 - Sukces: >1500 wyśw. i >1% udostępnień. Dwa z rzędu <500 na TikToku = stop testu. W ferie świąteczne wyniki mogą być zaniżone, ocena po 28.12 i ponownie po powrocie do szkoły.
 - Błąd kardynalny = 0 pkt za wypracowanie (zasady CKE, formuła 2023); w opisie zaznaczać, że nie każda pomyłka jest kardynalna.
+## Vintage Room – przegląd 22.12: rekord konta i większe odstępy
+
+Dane Windsor (cache, odczyt ok. 21:20):
+- Mem z klipem Oliwki Brazil „Idealna kurtka tydzień przed wypłatą” (13:00): 8781 wyśw., 94 polubienia, 5 udostępnień, 55% do końca. Rekord konta (poprzedni: 1428).
+- Karuzele z muzyką: „Stary kazał mi się wyprowadzić” (16:00) 352 wyśw., 47%; „Mama mówi, że wyglądam jak menel” (19:00) 272 wyśw., 47%.
+- 21.12 dla porównania: trzy posty wrzucone co 1,5 godziny (18:00, 19:30, 21:00) mają 31, 14 i 30 wyśw. – nie weszły do puli testowej; „Na dworze -12” (16:00) 392 wyśw., 58%.
+- Wejścia na profil: nadal 0 przy każdym poście.
+
+Zmiany 22.12 (na prośbę użytkownika): odstępy min. 3 godziny (25–30.12: 2,5 godziny między 19:30 a 22:00), najwyżej 4 posty dziennie, ostatni post dnia 22:00. Zaktualizowane oba zadania cykliczne.
+
+Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów powyżej 270 wyśw.). Rekord dał znany twórca + ból portfela w napisie + 7,5 s. Następny test: czy memy z klipów 23.12 (Sadownik, Szachta) powtórzą wynik powyżej 1000.
