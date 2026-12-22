@@ -1895,6 +1895,9 @@ PROMISE = "NA KOŃCU: CO ZAPAMIĘTAĆ NA MATURĘ"
 FILM = os.environ.get("V2_FILM") == "1"  # wersja do filmu YT: bez plakietek i paska (film ma własne)
 
 
+BOOKMARK = "ZAPISZ PRZED SPRAWDZIANEM"
+
+
 def v2_render(name, ws, dur, draw):
     import numpy as np
     start, hook = 0.0, None
@@ -1937,7 +1940,7 @@ def v2_render(name, ws, dur, draw):
             y = 1292
             d.rounded_rectangle([CX - 335, y - 38, CX + 335, y + 38], radius=38, fill=YEL)
             d.polygon([(CX - 300, y - 22), (CX - 272, y - 22), (CX - 272, y + 24), (CX - 286, y + 10), (CX - 300, y + 24)], fill=(16, 14, 24))
-            d.text((CX + 30, y), "ZAPISZ PRZED SPRAWDZIANEM", font=font(32), fill=(16, 14, 24), anchor="mm")
+            d.text((CX + 30, y), BOOKMARK, font=font(32), fill=(16, 14, 24), anchor="mm")
         if not FILM:  # pasek postępu
             d.rounded_rectangle([60, 284, 860, 296], radius=6, fill=(52, 48, 74))
             d.rounded_rectangle([60, 284, 60 + max(12, 800 * rel / span), 296], radius=6, fill=YEL)

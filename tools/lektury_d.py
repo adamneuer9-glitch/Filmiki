@@ -437,6 +437,10 @@ def scene_fn(sc):
             matura_card(d, t, t0, sc["mat"][0], sc["mat"][1], sc.get("ms", 76))
         if "q" in sc:
             quiz_card(d, t, t0, sc["q"][0], sc["q"][1], sc.get("a"))
+        if "v" in sc:
+            verdict_card(d, t, t0, **sc["v"])
+        if "tab" in sc:
+            table_card(d, t, t0, *sc["tab"])
         if "card" in sc:
             d.rounded_rectangle([70, 520, 850, 1200], radius=40, fill=(34, 30, 52), outline=YEL, width=6)
             d.text((CX, 600), sc["card"][0], font=font(44), fill=YEL, anchor="mm")
@@ -494,10 +498,52 @@ def quiz_card(d, t, t0, nr, q, a):
         d.text((CX, 1180), "znasz odpowiedź?", font=font(40, True), fill=(200, 200, 220), anchor="mm")
 
 
+def fit(d, s, sz, wmax, rows, low=36):
+    while True:
+        ls = wrap(d, s, font(sz), wmax)
+        if (len(ls) <= rows and all(d.textlength(l, font=font(sz)) <= wmax for l in ls)) or sz <= low:
+            return ls, sz
+        sz -= 4
+
+
+def verdict_card(d, t, t0, top, q, lab, why, ok):
+    """Karta prawda/fałsz: zdanie, potem werdykt z wyjaśnieniem."""
+    col = GREEN if ok else RED
+    d.rounded_rectangle([60, 420, 860, 1235], radius=40, fill=(34, 30, 52), outline=col if lab else YEL, width=8 if lab else 6)
+    d.text((CX, 490), top, font=font(46), fill=YEL, anchor="mm")
+    ls, sz = fit(d, "„" + q + "”", 76, 720, 3)
+    for i, l in enumerate(ls):
+        d.text((CX, 610 + i * sz * 1.15), l, font=font(sz), fill=WHITE, anchor="mm")
+    if lab:
+        k = ease(min(1, (t - t0) / 0.18))
+        d.rounded_rectangle([110, 880, 810, 1050], radius=30, fill=col)
+        d.text((CX, 965), lab, font=font(int(120 * (1.35 - 0.35 * k))), fill=(16, 14, 24), anchor="mm")
+        ls, sz = fit(d, why, 56, 700, 2)
+        for i, l in enumerate(ls):
+            d.text((CX, (1140 if len(ls) == 1 else 1110) + i * sz * 1.15), l, font=font(sz), fill=WHITE, anchor="mm")
+    else:
+        d.text((CX, 1040), "?", font=font(int(200 + 16 * math.sin(t * 8))), fill=YEL, anchor="mm", stroke_width=6, stroke_fill=(10, 10, 16))
+
+
+def table_card(d, t, t0, head, rows, shown):
+    """Tabelka do zrzutu ekranu; shown = ile wierszy widać, ostatni jest podświetlony (9 = wszystkie)."""
+    d.rounded_rectangle([60, 420, 860, 1235], radius=40, fill=(34, 30, 52), outline=YEL, width=6)
+    _, hs = fit(d, head, 46, 740, 1, 30)
+    d.text((CX, 480), head, font=font(hs), fill=YEL, anchor="mm")
+    for i, (a, b) in enumerate(rows[:shown]):
+        y = 535 + i * 230
+        on = shown > len(rows) or i == shown - 1
+        d.rounded_rectangle([90, y, 830, y + 212], radius=26, fill=(58, 50, 88) if on else (44, 39, 66), outline=YEL if on and shown <= len(rows) else None, width=5)
+        d.text((CX, y + 48), a, font=font(50), fill=YEL, anchor="mm")
+        ls, sz = fit(d, b, 48, 690, 2, 34)
+        for j, l in enumerate(ls):
+            d.text((CX, y + (135 if len(ls) == 1 else 108) + j * sz * 1.2), l, font=font(sz), fill=WHITE, anchor="mm")
+
+
 def build(name, ws):
     hdr, keys = REELS[name]
     bg = grad()
-    pick = L.scenes(ws, [(w, n, scene_fn(sc)) for w, n, sc in keys] + [("Zapisz", 1, cta_end)])
+    pick = L.scenes(ws, [(w, n, scene_fn(sc)) for w, n, sc in keys] + ([] if name.endswith("_hit") else [("Zapisz", 1, cta_end)]))
 
     def draw(t, r):
         img = bg.copy()
@@ -523,6 +569,9 @@ if __name__ == "__main__":
     base = name.rstrip("23")
     if name.endswith("_kart"):
         L.PROMISE = "5 PYTAŃ Z KARTKÓWKI + ODPOWIEDZI"
+    elif name.endswith("_hit"):
+        import lektury_hity as H
+        L.PROMISE, L.BOOKMARK = H.PROMISE[name], H.BOOK[name]
     elif name.endswith("_min"):
         L.PROMISE = "CAŁA LEKTURA: OD POCZĄTKU DO KOŃCA"
     elif base in PRIMARY:

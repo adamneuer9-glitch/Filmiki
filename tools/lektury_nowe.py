@@ -563,3 +563,7 @@ for _n, (_zd, _linie) in HOOK.items():
     TEXTS[_n + "_kart"] = _t
     _hdr, _keys = REELS[_n + "_kart"]
     REELS[_n + "_kart"] = (_hdr, [("", 1, _keys[1][2])] + _keys[1:])
+
+from lektury_hity import TEXTS as _HT, REELS as _HR  # noqa: E402  (23.12: seria „hity”)
+TEXTS.update(_HT)
+REELS.update(_HR)

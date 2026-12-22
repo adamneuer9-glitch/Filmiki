@@ -706,3 +706,9 @@ Zmiany:
 - VR177 „Babcia mówi, że jestem za chudy” przeniesiony z 24.12 12:00 na 2.01 16:00 (ten sam początek co VR153 dzień wcześniej).
 
 Wniosek: zdjęcia z muzyką trzymają widza 2–4 razy lepiej niż ciche filmy i memy. Następny test: czy karuzele 22–23.12 powtórzą wynik i czy którakolwiek ruszy wejścia na profil.
+
+## 23.12.2026 – LekturyWminute: seria „hity” (test przebicia 1000 na TikToku)
+- Diagnoza (59 filmów od 28.11): próg ok. 700–900 wyśw. niezależnie od tematu; filmy powyżej miały 1,4–2,9% udostępnień, nowa seria 0,1–0,3%. Hooki „Robak”, „Antygona”, „kotwica” były już użyte (1025 / 1007 / 740), więc sam hook nie wystarcza.
+- 5 filmów 21–33 s (`tools/lektury_hity.py`, `<nazwa>_hit`): toksyczni 23.12, quiz 24.12, bledy 25.12, trzy 26.12, wstep 27.12. Slot 14:00, wszystkie platformy, dodatkowy (10:00/18:00 i 11:00/20:00 bez zmian, bo poranne filmy zapowiadają kartkówkę wieczorem).
+- Sukces: >1500 wyśw. i >1% udostępnień. Dwa z rzędu <500 na TikToku = stop testu. W ferie świąteczne wyniki mogą być zaniżone, ocena po 28.12 i ponownie po powrocie do szkoły.
+- Błąd kardynalny = 0 pkt za wypracowanie (zasady CKE, formuła 2023); w opisie zaznaczać, że nie każda pomyłka jest kardynalna.
