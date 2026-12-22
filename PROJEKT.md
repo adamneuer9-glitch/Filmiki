@@ -742,3 +742,8 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Przeszły: VR213 „Ciocia: a kiedy ślub?” w wersji 11 s (64/42/17,0) i VR227 „Babciu, już jadłem” (68/30/9,0). Odpadło 9 pozostałych (VR221–226, 228–230).
 - Najbliżej: VR225 „Ona obrażona” (42/18/5,7). Najgorzej: VR228 „Tata w wojsku” (13/3/1), 14 s bez puenty.
 - Wzór, który wygrywa: rodzinna sytuacja ze świąt + pytanie/wymówka + bezczelna riposta znanej z freak fightów twarzy, 10–11 s.
+
+### Runda 5 symulacji (23.12, 00:50, 300 widzów, próg 45/20/5, klipy z tury 4)
+- Przeszła jedna z 11: VR234 „Kumpel singiel: nie jestem wybredny” (Załęcki, 60,7/26,0/5,0).
+- Tuż pod progiem: VR233 „Kupiłem zieloną kurtkę” (Szachta, 46,0/19,7/5,7) i VR238 „Wypłata 5 minut temu” (48/14/1,7). Do poprawy napisu i ponownego testu.
+- UWAGA na wiarygodność: ta sama rolka VR227 „Babciu, już jadłem” dostała w rundzie 4 67,7/29,7/9,0, a w rundzie 5 40,0/11,3/1,3 (razem 53,8/20,5/5,2). Jeden przebieg to za mało, zwycięzców trzeba testować dwa razy.

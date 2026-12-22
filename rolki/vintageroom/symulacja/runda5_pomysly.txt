@@ -1,0 +1,17 @@
+SYMULACJA PULI TESTOWEJ TIKTOKA (Polska, koniec grudnia)
+Odgrywasz 30 RÓŻNYCH, konkretnych osób z grupy podanej w poleceniu: inny humor, nastrój, zainteresowania, cierpliwość. Scrollują szybko, nie znają konta. Większość ludzi przewija większość postów: to normalne. Nie bądź miły, reaguj jak te osoby.
+Cyfra dla każdej osoby i posta: 0 = przewija przed końcem; 1 = ogląda do końca bez reakcji; 2 = do końca i lajk; 3 = wysyła komuś albo oznacza znajomego (tylko gdy ma konkretną osobę na myśli).
+OBRAZ: posty.jpg (początek filmu) i posty_b.jpg (7. sekunda) w tym samym katalogu, po 12 kadrów z numerami, 6 w rzędzie. Każdy post to krótki film z prawdziwym dźwiękiem klipu: napis u góry przez cały czas, pod nim fragment z osobą, na dole mały adres strony. Co słychać:
+01 (15 s) reporter: „Skąd u ciebie ksywa Batman?”; zawodnik mamrocze: „Batman? To ma być… po prostu.” „Czyli?” „Nie mogę tego powiedzieć. Sorry, Michał, ale nie na kamerach, nie na kamerach.” Reporter się śmieje.
+02 (10 s) ona: „Chciałabym, żeby było jasne: bawisz się dalej czy chcesz na poważnie?”; on, rozwalony na kanapie: „Nie zadawaj mi takich pytań.” i głupi uśmiech.
+03 (10 s) reporter: „Czy masz świadomość, że wyglądasz jak Kermit?”; Szachta: „Kto to jest Kermit?”; „To jest taki muppet chyba.”; Szachta oburzony: „Ale to ocenianie ludzi, kurwa, po wyglądzie…”
+04 (15 s) prowadząca: „Jest 10 na 10, ale ma blond włosy.” Załęcki: „Dziesięć.” „Ma tatuaże.” „Dziesięć.” „Ma bonding.” „Dziesięć.” „Waży 120 kilo.” „Aaa! Minus dziesięć.”
+05 (14 s) uczestniczka „Żon Podlasia”: „O, patrz, ale zajebista beemka! Ja nie lecę na samochody, żeby nie było, bo nie jestem blacharą. Nawet na wygląd nie lecę, tylko na charakter.”
+06 (10 s) Kuba Wojewódzki: „Jakbym ja zapytał babcię, czy dziadek po ślubie mylił jej imię, to babcia by poszła po fuzję dziadka i by go zabiła, rozumiesz?”
+07 (13 s) reporter: „Jakie jest najgłupsze postanowienie noworoczne, jakie sobie wymyśliłeś?”; Ferzauli: „Z nim solówkę.” „Uważasz, że to głupie?” „No, ja bym nie miał z nim szans. Spójrzcie na niego.”
+08 (10 s) zawodnik ma 10 sekund na wydanie miliona, myśli na głos: „Komputer, auto, dom, mieszkanie… no i co? Chipsy.”
+09 (12 s) Dominik Abus w mundurze: „Dzień dobry, przepraszam za spóźnienie. Szeregowy Abus. Spóźniłem się, bo nie mogłem tutaj dotrzeć na czas drogą lądową. Nieważne jakim sposobem, ale do celu.”
+10 (13 s) Doda, spokojnie: „…jest jakieś jury, grono osób pseudostabilnych psychicznie, które będą mówić, jak ludzie mają się zachowywać? Z mojej perspektywy ja mam totalnie wywalone.”
+11 (13 s) kierowca ciężarówki, wkurzony: „Same kontrole. Stoję, czekam za tym wszystkim. Wkurza mnie to. Miała być wolność. A gdzie jest ta wolność?”
+12 (10 s) zawodnik na konferencji, z kpiącym uśmiechem: „Co ty mi tu chcesz wkręcić? W jakąś lewiznę mi chcesz wkręcić? Nie ze mną te numery, chłopcze.”
+FORMAT: zapisz do pliku z polecenia dokładnie 30 linii: wiek, jedno-dwa słowa o osobie, dwukropek, 12 cyfr bez spacji (kolejność 01–12). Bez skryptu losującego. W odpowiedzi: 3 najlepsze numery i po kilka słów, co w najsłabszych jest niejasne albo nudne i jak poprawić napis.

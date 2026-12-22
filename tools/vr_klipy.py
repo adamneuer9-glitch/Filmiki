@@ -185,6 +185,20 @@ JOBS += [
  ("VR229_szoste_danie", "R_118_muranski_szesciu_nie_na_moj_wiek", ["Ja przy *szóstym* daniu,", "a babcia niesie następne 🥟"], M6, 0, (560, 800)),
  ("VR230_adidasy_lod", "R_110_pingwin_paczkomat", ["Ja w *adidasach* na lodzie,", "bo „nie jest tak zimno” 🧊"], M6, 0, (545, 1068)),
 ]
+# runda 5 (23.12): klipy z tury 4
+JOBS += [
+ ("VR231_batman_sylwester", "batman_skad_ksywka", ["Mama: co robiłeś", "*w sylwestra?* 🎆", "Ja:"], K, 0),
+ ("VR232_fame_powaznie", "fame_nie_zadawaj_takich_pytan", ["Dziewczyna: traktujesz mnie", "*poważnie?* 💔", "Ja:"], K, 0.25),
+ ("VR233_szachta_zielona", "szachta_kermit", ["Kupiłem *zieloną kurtkę* 🐸", "Kolega:"], K, 0),
+ ("VR234_zalecki_wybredny", "fame_zalecki_10_na_10", ["Kumpel singiel:", "*nie jestem wybredny* 😇"], K, 0.1),
+ ("VR235_podlasia_bmw", "zony_podlasia_nie_jestem_blachara", ["Koleżanka poznała chłopaka", "*z BMW* 🚗"], K, 0.15),
+ ("VR236_wojewodzki_imie", "wojewodzki_babcia_fuzja", ["Dziadek *pomylił imię* babci 👵"], K, 0.12),
+ ("VR237_ferzauli_czekolada", "ferzauli_solowka_z_mareczkiem", ["Ja kontra *czekolada*", "od 1 stycznia 🍫"], K, 0.0),
+ ("VR238_milion_wyplata", "prime_milion_chipsy", ["Wypłata wpadła", "*5 minut temu* 💸", "Ja:"], K, 0.35),
+ ("VR239_abus_szef", "abus_spoznienie", ["Szef: czemu", "*znowu spóźniony?* 😅", "Ja:"], K, 0.2),
+ ("VR240_doda_ubieram", "doda_totalnie_wywalone", ["Rodzina komentuje,", "*jak się ubieram* 🧥", "Ja:"], K + "/", 0, (900, 1020)),
+ ("VR241_kierowca_mama", "kierowca_gdzie_ta_wolnosc", ["Mam 25 lat i dalej", "*mieszkam z mamą* 🏠", "Ja:"], K, 0.35),
+]
 sel = sys.argv[1] if len(sys.argv) > 1 else ""
 for job in JOBS:
     name, src, caps = job[:3]
