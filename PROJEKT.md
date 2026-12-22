@@ -683,3 +683,9 @@ Zostały z oceną 5/10: VR117 (26.12 19:30). Nieocenione: mem 31.12 19:30 „Alb
 - Użytkownik 21.12: każda rolka ma mieć muzykę. Czaty idą odtąd jako karuzela 2 zdjęć (tools/vr_foto.py → rolki/vintageroom/foto/<nazwa>_1.jpg, _2.jpg) z autoAddMusic=true; utwór dobiera TikTok. Zdjęcie z muzyką z 20.12: 291 wyświetleń, 47% do końca (ciche czaty 11–17%).
 - Karuzela 21.12 16:00 (VR166) opublikowała się poprawnie. Przerobione na karuzele: 21.12 16:00, 19:30, 21:00 i 22.12 16:00, 18:00, 19:00, 21:00. Czaty-filmy od 23.12 do 3.01 jeszcze do przerobienia (przegląd 21:17).
 - Przegląd tematów 13:43: wyszukiwarka nie dała świeżego tematu dnia. 16 czatów → jurorzy → przeszło 9 (E9 10/10, E14 9, E16 9, E6 8, E1 7, E11 7, E3 6, E7 6, E8 6) → VR182–VR190, zaplanowane jako karuzele: 24.12 09:00 VR182; 25.12 21:00 VR187; 27.12 21:00 VR184; 28.12 21:00 VR190; 29.12 21:00 VR189; 30.12 21:00 VR185; 31.12 10:00 VR186; 1.01 12:00 VR183; 3.01 19:30 VR188.
+
+## 22.12.2026 – analiza wzrostu i test „hook + obserwuj”
+- Obserwujący 12→21.12: TikTok 195→219 (+2–3/dzień), IG 39→43, YT 29→42 (+1–2/dzień), FB 2→3.
+- Seria _min/_kart z planszą tytułową: TT ~700–880 wyśw., IG skip 3 s 66–78%, avg 5–8 s; YT Shorts 367–571 (wcześniej ~1000).
+- Zmiana od 22.12 (22–27.12): pierwsze zdanie = tajemnica (hook), kartkówka zaczyna od pytania 1, na końcu „Obserwuj, wieczorem kartkówka / jutro X”; opisy zaczynają się od hooka. Media sha 48fd72ca.
+- Ocena 25.12: 22–24.12 vs 19–21.12 (wyśw., IG skip, avg watch, obserwujący/dzień). Jeśli lepiej – przerobić 28.12–6.01 (partie 3 i 4) na ten sam schemat.
