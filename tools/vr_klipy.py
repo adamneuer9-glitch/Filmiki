@@ -162,7 +162,7 @@ JOBS += [
 JOBS += [
  ("VR211_stolarski_wigilia", "stolarski_chce_zolnierzy", ["Mama *24 grudnia*", "o 6 rano w kuchni 🎄"], K, 0.1),
  ("VR212_ksiazulo_karp", "ksiazulo_niedobry", ["Mama: *spróbuj chociaż* tego karpia 🐟", "Ja:"], K, 0.3),
- ("VR213_labryga_ciocia", "labryga_krotki", ["Ciocia: a *kiedy ślub?* 💍", "Ja:"], K, 0),
+ ("VR213_labryga_ciocia_dluga", "labryga_dlugi", ["Ciocia: a *kiedy ślub?* 💍", "Ja:"], K, 0),
  ("VR214_gessler_po_swietach", "gessler_jestem_za_gruby", ["Kolega: wychodzisz na miasto?", "Ja *27 grudnia:* 🥟"], K, 0.3),
  ("VR215_burnat_pies", "burnat_wiecej_na_psy_niz_dzieci", ["Ja, jak *pies* dostał pod choinkę", "więcej prezentów niż ja 🐶"], K, 0.3),
  ("VR216_lewandowski_lod", "lewandowski_pod_tym_jest_lod", ["Mama: uważaj, bo *ślisko*", "Ja 5 sekund później na tyłku 🧊"], K, 0.3),
