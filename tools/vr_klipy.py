@@ -331,6 +331,19 @@ JOBS += [
 ("VR324_szefowa_mina", "kr_zmien_twarz", ["Szefowa, gdy w pracy", "*zrobisz minę* 🙄"], K, 0.0),
 ("VR325_mamo_umylem", "kr_nie_uzywasz_plynu_w_zyciu", ["Ja: mamo,", "*umyłem naczynia* 🍽️"], K, 0.0),
 ]
+# runda 25 (tura 5, partia 2)
+JOBS += [
+("VR326_nie_dopinam", "pns_to_nie_nadwaga", ["Ja po świętach, gdy", "*nie dopinam kurtki* 🥟"], K, 0.0),
+("VR327_mily_dla_zony", "player_zona_dobrze_wyglada_i_madra", ["Kiedy chciałeś być", "*miły dla żony* 😬"], K, 0.0),
+("VR328_rozmowa_z_kotem", "gogglebox_kot_opowie_na_dzielnicy", ["Każdy, kto *rozmawia*", "*ze swoim kotem* 🐈"], K, 0.1),
+("VR329_moge_cos_powiedziec", "pns_nikogo_nie_interesuje_twoje_zdanie", ["On: *mogę coś powiedzieć?*", "Ona:"], K, 0.0),
+("VR330_ogrzewanie", "kr_za_zimno_tylek_marznie", ["Goście, odkąd *sam płacę*", "*za ogrzewanie* 🥶"], K, 0.0),
+]
+# runda 26: poprawki po rundzie 25
+JOBS += [
+("VR331_zimno_u_mnie", "kr_za_zimno_tylek_marznie", ["Mama u mnie, odkąd *sam*", "*płacę za ogrzewanie* 🥶"], K, 0.0),
+("VR332_kot_oglada", "gogglebox_kot_opowie_na_dzielnicy", ["Gdy przy kocie leci", "*coś dla dorosłych* 🙈"], K, 0.1),
+]
 sel = sys.argv[1] if len(sys.argv) > 1 else ""
 for job in JOBS:
     name, src, caps = job[:3]

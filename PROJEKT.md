@@ -790,3 +790,9 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Przeszły (średnia z 2 testów po 300 widzów): VR317 „Mój cały 2026 rok w 10 sekund” 67,0/27,0/5,0; VR321 „Od stycznia biegamy” 47,0/21,7/6,8.
 - Odpadły: głupi pomysł, dieta/ryba, zmień twarz, umyte naczynia (po dwa warianty napisu dla trzech ostatnich).
 - Klipy z kłótni pracowników (kubek) i o „wiedźmie” pominięte: prywatne osoby w niekorzystnej sytuacji.
+
+### Rundy 25–26 (23.12, 16:00), klipy z tury 5, partia 2
+
+- Przeszła: VR327 „Kiedy chciałeś być miły dla żony” 58,7/24,3/6,8 (2 testy). VR331 „Mama u mnie, odkąd sam płacę za ogrzewanie” 54,0/24,0/6,0 (1 test, czeka na drugi).
+- Odpadły: nie dopinam kurtki, kot (2 napisy), „mogę coś powiedzieć”, „goście” (słabszy napis do klipu VR331).
+- Prośba użytkownika z 23.12: najlepiej przetestowane rolki idą NAJPIERW, żeby sprawdzić, czy symulacja ma sens. Kolejność: VR294 23.12 23:00, VR317 24.12 11:30, VR327 24.12 16:00. Do sprawdzenia: prawdziwe wyświetlenia tych trzech wobec zwykłych 200–450.
