@@ -758,3 +758,11 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Nic nowego nie przeszło: opony 46,3/15,0/5,0; państwa-miasta 36,0/14,0/3,0; tata zmienia zdanie 16,0/1,3/0; „było ich pięciu” 40,0/18,7/5,3; „patrzę tylko na charakter”/BMW 44,7/19,7/7,3 (średnio z 3 testów 43,9/21,0/6,4).
 - VR252 „Tata: ja bym wygrał Milionerów”: w powtórce 50,0/18,7/5,0, średnio z 2 testów 54,8/21,8/5,7, zostaje 25.12 19:30.
 - Wniosek: osoba z napisu musi pasować do osoby w kadrze (widzom przeszkadzało „ja”, gdy mówi dziewczyna, i „mama”, której nie widać).
+
+## Vintage Room (23.12): rundy 9–11 (symulacja 300 widzów)
+
+- Przeszła: VR271 „Mama: mój syn jest zdolny, tylko leniwy” – średnia z 2 testów 63,0 / 28,5 / 8,0 (do końca / reaguje / wysyła). Klip Kolumb = to samo nagranie co „Skąd masz taką kurtkę?”, więc tylko jeden z nich w planie.
+- Prawie: VR269 „Mama 10 sekund przed gośćmi” 45,5 / 20,3 / 2,8 (za mało wysyłania).
+- Odpadły pozostałe (VR260–VR268, VR270, VR272–VR276).
+- Powtórka zaplanowanych: „Ciocia: a kiedy ślub?” 58,7/27,0/4,3; „Nie jestem wybredny” 39,7/16,7/3,3; „Tata Milionerów” 42,3/12,0/3,3 – w tej rundzie wszystkie trzy pod progiem.
+- Ważne: prawdziwy rekord konta (Oliwka, 12 681 wyświetleń) dostał w symulacji tylko 19,3/7,3/0,3. Symulacja odsiewa słabe żarty, ale nie przewiduje zasięgu.

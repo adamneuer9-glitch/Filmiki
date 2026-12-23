@@ -226,6 +226,32 @@ JOBS += [
  ("VR258_kumpel_pieciu", "fame_pieciu_na_jednego", ["Kumpel po trzech piwach:", "*było ich pięciu* 🍺"], K, 0),
  ("VR259_nie_jestem_blachara", "zony_podlasia_nie_jestem_blachara", ["Ona: *patrzę tylko na charakter* 🙄", "Też ona na widok BMW:"], K, 0.15),
 ]
+# runda 9 (23.12): wolne klipy, przepis jak w rekordzie (ja, gdy… + kasa/święta)
+JOBS += [
+ ("VR260_mama_goscie", "gessler_nie_ma_grzanek", ['Mama *5 minut przed*', 'przyjściem gości 🎄', 'Reszta domu:'], K, 0.25),
+ ("VR261_konto_po_swietach", "tusk_ile_niemozliwe", ['Ja *27 grudnia,*', 'jak sprawdzam konto 💸'], K, 0.1),
+ ("VR262_aplikacja_banku", "zalecki_boje_sie_ciebie", ['Ja, jak otwieram', '*aplikację banku* po świętach 😭'], K, 0),
+ ("VR263_mama_piles", "marcon_czy_cos_brales", ['Mama: *piłeś coś?* 🤨', 'Ja, 4 rano:'], K, 0),
+ ("VR264_uczylem_sie", "batman_kolumb_polon_czy_rad", ['Kumpel: *uczyłem się całą noc* 📚', 'Też on przy odpowiedzi:'], K, 0.15),
+ ("VR265_geografia", "ebeebe_katar_afryka", ['Kolega: z geografii', '*miałem piątkę* 🌍', 'Też on:'], K, 0.15),
+ ("VR266_tata_lekcje", "waldus_z_iloma_krajami", ['Tata *pomaga mi*', 'w lekcjach 📖'], K, 0),
+ ("VR267_moge_juz_zjesc", "czarzasty_pan_jeszcze_nie_zaczal", ['Ja w Wigilię: *mogę już zjeść?* 🥟', 'Mama:'], K, 0.3),
+ ("VR268_bez_majonezu", "gessler_pogrzeb_kultury_jedzenia", ['Ciocia przyniosła sałatkę', '*bez majonezu* 🥗', 'Babcia:'], K, 0.25),
+]
+# runda 10 (23.12): poprawione napisy z rundy 9
+JOBS += [
+ ("VR269_mama_goscie2", "gessler_nie_ma_grzanek", ["Mama *10 sekund przed*", "przyjściem gości 🎄"], K, 0.25),
+ ("VR270_z_lodowki", "marcon_czy_cos_brales", ["Mama: brałeś coś *z lodówki?* 🥟", "Ja w Wigilię rano:"], K, 0),
+ ("VR271_zdolny_leniwy", "batman_kolumb_polon_czy_rad", ["Mama: mój syn jest", "*zdolny, tylko leniwy* 🥰", "Syn:"], K, 0.15),
+ ("VR272_wakacje", "ebeebe_katar_afryka", ["Kumpel: spokojnie,", "*ja zaplanuję wakacje* ✈️", "Też on:"], K, 0.15),
+ ("VR273_przed_gwiazdka", "czarzasty_pan_jeszcze_nie_zaczal", ["Ja sięgam po pieroga", "*przed pierwszą gwiazdką* ⭐", "Mama:"], K, 0.3),
+ ("VR274_salatka2", "gessler_pogrzeb_kultury_jedzenia", ["Babcia, jak widzi sałatkę", "*bez majonezu* 🥗"], K, 0.25),
+ ("VR275_saldo", "zalecki_boje_sie_ciebie", ["Ja do *salda na koncie*", "po świętach 😭"], K, 0),
+]
+# runda 11 (23.12)
+JOBS += [
+ ("VR276_kupne_pierogi", "gessler_pogrzeb_kultury_jedzenia", ["Babcia, jak widzi", "*kupne pierogi* na stole 🥟"], K, 0.25),
+]
 sel = sys.argv[1] if len(sys.argv) > 1 else ""
 for job in JOBS:
     name, src, caps = job[:3]

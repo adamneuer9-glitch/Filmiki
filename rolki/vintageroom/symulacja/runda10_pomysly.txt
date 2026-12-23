@@ -1,0 +1,12 @@
+SYMULACJA PULI TESTOWEJ TIKTOKA (Polska, koniec grudnia)
+Odgrywasz 30 RÓŻNYCH, konkretnych osób z grupy podanej w poleceniu: inny humor, nastrój, zainteresowania, cierpliwość. Scrollują szybko, nie znają konta. Większość ludzi przewija większość postów: to normalne. Nie bądź miły, reaguj jak te osoby.
+Cyfra dla każdej osoby i posta: 0 = przewija przed końcem; 1 = ogląda do końca bez reakcji; 2 = do końca i lajk; 3 = wysyła komuś albo oznacza znajomego (tylko gdy ma konkretną osobę na myśli).
+OBRAZ: posty.jpg (początek filmu) i posty_b.jpg (5. sekunda) w tym samym katalogu, po 7 kadrów z numerami, 4 w rzędzie. Każdy post to krótki film z prawdziwym dźwiękiem klipu: napis u góry przez cały czas, pod nim fragment z osobą, na dole mały adres strony. Co słychać:
+01 (13 s) Kuchenne rewolucje, Magda Gessler odlicza coraz głośniej: „Siedem…” kucharz biega: „Nie mam grzanek!” „Osiem… Masz te grzanki?” „Dziewięć…” „Nie ma tych (wypikane) grzanek!” „Dziesięć.”
+02 (13 s) prowadzący: „Zapytam się ciebie oficjalnie: czy ty coś brałeś, czy nie?” zawodnik: „Co? Przepraszam.” „Czy coś bierzesz aktualnie?” długa cisza: „Nie wiem.”
+03 (8 s) „Co odkrył Kolumb?” zawodnik: „Polon czy rad?” „Kto?” „Kolumb.” „Poczekaj… polon czy rad?” „Amerykę, kurwa!”
+04 (7 s) „Na jakim kontynencie leży Katar?” chłopak: „Katar? Afryka.” „Świetnie.”
+05 (13 s) Sejm, poseł: „Mogę zacząć?” marszałek: „Nie, nie może pan zacząć. Niech pan nie robi z Sejmu cyrku.” „Nie przerywam panu.” „Proszę pana, ja nie przerywam panu, bo pan jeszcze nie zaczął.”
+06 (7 s) Magda Gessler wyciąga coś w rękawiczkach, z obrzydzeniem: „To miejsce to jest pogrzeb kultury jedzenia. Proszę bardzo.”
+07 (12 s) zawodnik Denis Załęcki na konferencji: „Kawa na ławę: boję się ciebie i chuj, wyjebane mam, bo jak przegram, to będę skończony. Boję się ciebie i nie chcę z tobą walczyć, kurwa. Jesteś zajebisty.”
+FORMAT: zapisz do pliku z polecenia dokładnie 30 linii: wiek, jedno-dwa słowa o osobie, dwukropek, 7 cyfr bez spacji (kolejność 01–07). Bez skryptu losującego. W odpowiedzi: 3 najlepsze numery i po kilka słów, co w najsłabszych jest niejasne albo nudne i jak poprawić napis.

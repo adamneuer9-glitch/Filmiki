@@ -1,0 +1,8 @@
+Runda 11: symulacja AI, 300 widzów. Do końca % / reaguje % / wysyła %. Próg 45/20/5
+VR234_singiel 39.7 / 16.7 / 3.3
+VR269_goscie2 42.0 / 19.0 / 1.7
+VR271_zdolny_leniwy 60.7 / 27.0 / 7.3
+VR276_pierogi 26.3 / 8.0 / 1.3
+VR213_ciocia 58.7 / 27.0 / 4.3
+VR272_wakacje 30.0 / 9.7 / 4.3
+VR252_tata 42.3 / 12.0 / 3.3

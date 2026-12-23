@@ -1,0 +1,10 @@
+Runda 9: symulacja AI, 300 widzów. Do końca % / reaguje % / wysyła %. Próg 45/20/5
+VR97_Oliwka(rekord) 19.3 / 7.3 / 0.3
+VR260_goscie 41.3 / 20.3 / 5.7
+VR261_konto 31.7 / 5.7 / 0.0
+VR262_bank 29.0 / 9.0 / 1.0
+VR263_piles 33.7 / 17.7 / 7.0
+VR264_kolumb 45.7 / 16.7 / 3.3
+VR265_geografia 43.3 / 15.7 / 4.3
+VR267_zjesc 40.3 / 13.7 / 0.3
+VR268_salatka 37.3 / 15.7 / 2.0

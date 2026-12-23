@@ -1,0 +1,8 @@
+Runda 10: symulacja AI, 300 widzów. Do końca % / reaguje % / wysyła %. Próg 45/20/5
+VR269_goscie2 49.0 / 21.7 / 4.0
+VR270_lodowka 30.0 / 9.7 / 1.7
+VR271_zdolny_leniwy 65.3 / 30.0 / 8.7
+VR272_wakacje 45.3 / 19.3 / 7.7
+VR273_gwiazdka 43.0 / 15.0 / 1.7
+VR274_salatka2 36.3 / 14.0 / 2.3
+VR275_saldo 41.7 / 20.3 / 3.7
