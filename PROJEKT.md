@@ -753,3 +753,8 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Wycofany: VR227 „Babciu, już jadłem” (3 testy, średnio 40,4/14,4/3,7), do roboczych na 6.01.
 - Tuż pod progiem: „Nie lecę na kasę / BMW” (2 testy, 43,5/21,7/6,0), „Wujek: jak pokonałem pięciu” (43,3/18,7/4,3), „Pożycz stówę” (43,7/13,3/2,3).
 - Wniosek: napis musi dokładnie pasować do tego, co mówi osoba w klipie. Sama zmiana napisu przy klipie z metrem w Łodzi podniosła wynik z 31% do 60% do końca.
+
+### Runda 8 symulacji (23.12, 02:25, 300 widzów, próg 45/20/5): tura 4 partia 3
+- Nic nowego nie przeszło: opony 46,3/15,0/5,0; państwa-miasta 36,0/14,0/3,0; tata zmienia zdanie 16,0/1,3/0; „było ich pięciu” 40,0/18,7/5,3; „patrzę tylko na charakter”/BMW 44,7/19,7/7,3 (średnio z 3 testów 43,9/21,0/6,4).
+- VR252 „Tata: ja bym wygrał Milionerów”: w powtórce 50,0/18,7/5,0, średnio z 2 testów 54,8/21,8/5,7, zostaje 25.12 19:30.
+- Wniosek: osoba z napisu musi pasować do osoby w kadrze (widzom przeszkadzało „ja”, gdy mówi dziewczyna, i „mama”, której nie widać).

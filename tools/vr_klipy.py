@@ -218,6 +218,14 @@ JOBS += [
  ("VR253_ex_znowu", "polsat_po_co_do_mnie_dzwonisz", ["Ex *znowu dzwoni* 📞", "Ja:"], K, 0.15),
  ("VR254_jak_kermit", "szachta_kermit", ["Kolega: wyglądasz", "*jak Kermit* 🐸", "Ja:"], K, 0),
 ]
+# runda 8 (23.12): tura 4 partia 3 + dwie poprawki
+JOBS += [
+ ("VR255_znam_sie_na_autach", "mtb_powietrze_zimowe_letnie", ["Ja: *znam się na autach* 🚗", "Też ja u mechanika:"], K, 0.2),
+ ("VR256_panstwa_miasta", "fame_panstwa_miasta_na_f", ["Kuzyn: w państwa-miasta", "*nikt mnie nie ogra* 🎲", "Też kuzyn:"], K, 0.1),
+ ("VR257_tata_zdanie", "ebeebe_byli_na_ksiezycu", ["Tata *zmienia zdanie,*", "gdy mama spojrzy 👀"], K, 0),
+ ("VR258_kumpel_pieciu", "fame_pieciu_na_jednego", ["Kumpel po trzech piwach:", "*było ich pięciu* 🍺"], K, 0),
+ ("VR259_nie_jestem_blachara", "zony_podlasia_nie_jestem_blachara", ["Ona: *patrzę tylko na charakter* 🙄", "Też ona na widok BMW:"], K, 0.15),
+]
 sel = sys.argv[1] if len(sys.argv) > 1 else ""
 for job in JOBS:
     name, src, caps = job[:3]
