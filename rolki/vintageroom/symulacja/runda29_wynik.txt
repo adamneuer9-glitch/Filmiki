@@ -1,0 +1,4 @@
+Runda 29: symulacja AI, 300 widzów. Do końca % / reaguje % / wysyła %. Próg 45/20/5
+VR338_wydatki_kapie_leje 43.3 / 13.7 / 2.0
+VR337_piec_sekund_po 61.0 / 30.7 / 10.0
+VR333_pomoge_przed_swietami 55.0 / 27.3 / 9.0

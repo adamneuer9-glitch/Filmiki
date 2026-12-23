@@ -344,6 +344,17 @@ JOBS += [
 ("VR331_zimno_u_mnie", "kr_za_zimno_tylek_marznie", ["Mama u mnie, odkąd *sam*", "*płacę za ogrzewanie* 🥶"], K, 0.0),
 ("VR332_kot_oglada", "gogglebox_kot_opowie_na_dzielnicy", ["Gdy przy kocie leci", "*coś dla dorosłych* 🙈"], K, 0.1),
 ]
+# runda 28: klipy z tury 5, partia 3 (wyciete kadry bez napisow stacji)
+JOBS += [
+("VR334_tata_zima", "tusk_gipsu_kadr", ["Tata, gdy *wychodzisz*", "*z domu zimą* 🥶"], K, 0),
+("VR335_kasa_grudzien", "wellman_leje_kadr", ["Kasa *z mojego konta*", "*w grudniu* 💸"], K, 0),
+("VR336_nakrzyczal_na_psa", "ddtvn_edward_kadr", ["Tata, jak *nakrzyczy*", "*na psa* 🐶"], K, 0),
+]
+# runda 29: poprawione napisy po rundzie 28
+JOBS += [
+("VR337_piec_sekund_po", "ddtvn_edward_kadr", ["Tata *5 sekund* po tym,", "jak *nakrzyczał na psa* 🐶"], K, 0),
+("VR338_wydatki_kapie_leje", "wellman_leje_kadr", ["Moje wydatki w grudniu:", "*kapie, kapie…* 💸"], K, 0),
+]
 sel = sys.argv[1] if len(sys.argv) > 1 else ""
 for job in JOBS:
     name, src, caps = job[:3]

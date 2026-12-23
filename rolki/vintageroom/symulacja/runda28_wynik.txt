@@ -1,0 +1,5 @@
+Runda 28: symulacja AI, 300 widzów. Do końca % / reaguje % / wysyła %. Próg 45/20/5
+VR336_nakrzyczal_na_psa 50.0 / 18.0 / 6.0
+VR333_pomoge_przed_swietami 65.7 / 27.7 / 10.0
+VR335_kasa_grudzien 36.3 / 14.3 / 1.7
+VR334_tata_zima 39.0 / 13.0 / 2.7
