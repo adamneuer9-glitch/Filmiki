@@ -843,3 +843,10 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Memy z klipów też bywają słabe (33, 110, 262, 280, 310), ale tylko one dały przebicie: 12 852.
 - 26, 27 i 29.12 rano: czaty zamienione na klipy (ogrzewanie, kumpel singiel, „Mieliśmy oszczędzać”); 28.12 17:30 „Angielski w CV”. Zdjęte czaty czekają w roboczych 12–13.01.
 - Czaty od 28.12 do 5.01 zostają tylko jako zapchajdziury: podmieniać na klipy, które przejdą 2 testy. Nowych czatów nie robić.
+
+### Rundy 36 i 37 (23.12, 18:57)
+
+- VR358 „Sylwester: obciach czy klasa?”: drugi test 52,0 / 25,3 / 5,7, średnia 52,5 / 27,0 / 6,7. Zaplanowane 30.12 17:30 zamiast czatu „Kolega kupił kurtkę za 2000”.
+- VR360 „Moja dieta od stycznia” (Gessler, kr_jedzenie_po_20_konieczne): 61,7 / 29,3 / 8,3 i 53,0 / 26,7 / 7,0, średnia 57,3 / 28,0 / 7,7. Zaplanowane 28.12 12:00 zamiast czatu o bluzie. Widzowie sugerowali wycięcie fragmentu o herbacie.
+- Oba czaty czekają w roboczych 13.01.
+- Skill „Social Posts Skills – Automations.app”: 15 instrukcji pisania i planowania postów, bez łączenia z kontami, filmów i publikacji. Nie daje nic ponad to, co już działa.
