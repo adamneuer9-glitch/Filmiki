@@ -391,6 +391,10 @@ JOBS += [
 ("VR358_obciach_klasa", "viki_sylwester_kadr", ["Sylwester:", "*obciach czy klasa?* 🎆"], K, 0.0, (0, 700, 760)),
 ("VR359_tesciowa_u_ciebie", "kr_vegeta_wiecej_niz_grzech", ["Teściowa *pierwszy raz*", "*w twojej kuchni* 😬"], K, 0.12, (100, 740, 760)),
 ]
+# runda 36
+JOBS += [
+("VR360_dieta_od_stycznia", "kr_jedzenie_po_20_konieczne", ["Moja *dieta*", "*od stycznia* 🥗"], K, 0.12, (100, 740, 760)),
+]
 sel = sys.argv[1] if len(sys.argv) > 1 else ""
 for job in JOBS:
     name, src, caps = job[:3]
