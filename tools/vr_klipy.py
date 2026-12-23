@@ -252,6 +252,37 @@ JOBS += [
 JOBS += [
  ("VR276_kupne_pierogi", "gessler_pogrzeb_kultury_jedzenia", ["Babcia, jak widzi", "*kupne pierogi* na stole 🥟"], K, 0.25),
 ]
+# runda 12 (23.12): tura 4, partia 4
+JOBS += [
+ ("VR277_po_klotni", "margareta_no_bla_bla", ["My *10 minut* po kłótni ❤️"], K, 0.52),
+ ("VR278_mama_racja", "wojewodzki_ale_ja_mam_racje", ["Mama, gdy *nie ma racji* 😇"], K, 0.2),
+ ("VR279_jaki_dzien", "paradise_jaki_dzien_byl_wczoraj", ["Ja 28 grudnia:", "*jaki dziś dzień?* 🎄"], K, 0.3),
+ ("VR280_szef_po_imieniu", "wojewodzki_dobromir_mistrzu", ["Szef: możemy mówić", "*sobie po imieniu* 🤝", "Też szef:"], K, 0.08),
+ ("VR281_mam_wiecej_kasy", "gogglebox_ja_mam_pieniadze", ["Kumpel: *zarabiam więcej* 😎", "Ja:"], K, 0.3),
+ ("VR282_angielski", "mtb_watch_table", ["W CV: *angielski komunikatywny* 📄", "Na rozmowie o pracę:"], K, 0),
+ ("VR283_umiem_oszczedzac", "mtb_100_zl_w_groszach", ["Mąż: spokojnie,", "*ja liczę wydatki* 💸", "Też on:"], K, 0),
+]
+# runda 13 (23.12): poprawione napisy z rundy 12
+JOBS += [
+ ("VR284_miedzy_swietami", "paradise_jaki_dzien_byl_wczoraj", ["Każdy *między świętami*", "*a sylwestrem* 🎄"], K, 0.3),
+ ("VR285_kolezanka_cv", "mtb_watch_table", ["Koleżanka w CV: *angielski biegły* 📄", "Też ona:"], K, 0),
+ ("VR286_umiem_oszczedzac", "mtb_100_zl_w_groszach", ["Kumpel: *ja się znam*", "*na pieniądzach* 💸", "Też on:"], K, 0),
+]
+# runda 14 (23.12): poprawki + tura 4, partia 5
+JOBS += [
+ ("VR287_angielski_na_zywo", "mtb_watch_table", ["Angielski *w CV:* biegły 📄", "Angielski *na żywo:*"], K, 0),
+ ("VR288_bez_gps", "nadolny_katowice_nad_morzem", ["Kumpel: *ja prowadzę,*", "*nie trzeba GPS-a* 🚗", "Też on:"], K, 0.3),
+ ("VR289_sam_gotuje", "kr_kebab_nic_nie_robie_sam", ["Kumpel: w domu", "*gotuję sam* 👨‍🍳", "Też on:"], K, 0),
+ ("VR290_szybko_doroslam", "chajzer_ogladalam_minimini", ["Koleżanka: *szybko dorosłam* 💅", "Też ona:"], K, 0.15),
+ ("VR291_przed_kawa", "rybka_tylko_zle_odpowiedzi", ["Rozmowa ze mną", "*przed pierwszą kawą* ☕"], K, 0.1),
+ ("VR292_mama_nie_kloce", "wojewodzki_ale_ja_mam_racje", ["Mama: ja się *nie kłócę* 😇", "Też mama:"], K, 0.2),
+]
+# runda 15 (23.12): poprawione napisy
+JOBS += [
+ ("VR293_szosta_rano", "rybka_tylko_zle_odpowiedzi", ["Ja o *6 rano,*", "gdy ktoś *o coś pyta* ☕"], K, 0.1),
+ ("VR294_wszystko_sam", "kr_kebab_nic_nie_robie_sam", ["Kumpel: ja *wszystko*", "*robię sam* 💪", "Też on:"], K, 0),
+ ("VR295_jaki_dzien_dzis", "paradise_jaki_dzien_byl_wczoraj", ["Między świętami a sylwestrem:", "*jaki dziś dzień?* 🎄"], K, 0.3),
+]
 sel = sys.argv[1] if len(sys.argv) > 1 else ""
 for job in JOBS:
     name, src, caps = job[:3]

@@ -1,0 +1,10 @@
+Runda 13: symulacja AI, 300 widzów. Do końca % / reaguje % / wysyła %. Próg 45/20/5
+VR284_miedzy_swietami 50.3 / 20.3 / 5.0
+VR285_kolezanka_cv 43.3 / 16.7 / 7.3
+VR286_kumpel_kasa 51.0 / 16.7 / 6.0
+VR112_tylko_jedna 33.3 / 7.0 / 1.0
+VR158_lombard 7.0 / 0.0 / 0.0
+VR128_tusk_ile 27.7 / 7.0 / 0.0
+VR129_singielka 24.7 / 8.3 / 0.7
+VR138_paczki 18.0 / 4.0 / 0.7
+VR111_portfel 38.0 / 9.0 / 1.0

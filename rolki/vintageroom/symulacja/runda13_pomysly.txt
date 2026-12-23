@@ -1,0 +1,14 @@
+SYMULACJA PULI TESTOWEJ TIKTOKA (Polska, koniec grudnia)
+Odgrywasz 30 RÓŻNYCH, konkretnych osób z grupy podanej w poleceniu: inny humor, nastrój, zainteresowania, cierpliwość. Scrollują szybko, nie znają konta. Większość ludzi przewija większość postów: to normalne. Nie bądź miły, reaguj jak te osoby.
+Cyfra dla każdej osoby i posta: 0 = przewija przed końcem; 1 = ogląda do końca bez reakcji; 2 = do końca i lajk; 3 = wysyła komuś albo oznacza znajomego (tylko gdy ma konkretną osobę na myśli).
+OBRAZ: posty.jpg (początek filmu) i posty_b.jpg (5. sekunda) w tym samym katalogu, po 9 kadrów z numerami, 5 w rzędzie. Każdy post to krótki film z prawdziwym dźwiękiem klipu: napis u góry przez cały czas, pod nim fragment z osobą, na dole mały adres strony. Co słychać:
+01 (10 s) Hotel Paradise, prowadząca: „Jeśli jutro jest sobota, to jaki dzień był wczoraj?” uczestnicy, zagubieni: „Czwartek.” „Czwartek.” „Wczoraj? To piątek.”
+02 (15 s) sonda: „Przetłumacz na angielski: nie lubię warzyw, ale lubię owoce.” „I don’t like… watch… watchtable? Coś takiego.” „No jak są warzywa? Głośno!” „I don’t like watchtable.”
+03 (14 s) sonda: „Ile to 100 złotych w przeliczeniu na grosze?” „Tysiąc groszy? Albo 30?” „Więcej, mniej? No to oblicz. Ile jest groszy w złotówce?” „O matko. Sto tysięcy groszy?”
+04 (13 s) Kuchenne rewolucje, Magda Gessler odlicza coraz głośniej: „Siedem…” kucharz biega: „Nie mam grzanek!” „Osiem… Masz te grzanki?” „Dziewięć…” „Nie ma tych (wypikane) grzanek!” „Dziesięć.”
+05 (9 s) dziennikarz: „Gdzie masz obrączkę?” Patryk Strzała-Trzeciak: „Moja obrączka zaginęła w ostatnim czasie w takich nieprzewidywalnych okolicznościach, jak to zazwyczaj bywa.”
+06 (6 s) Donald Tusk: „Sami zobaczcie. Ile?! Tyle? To niemożliwe chyba, naprawdę. To jest chyba rekord.”
+07 (5 s) dziennikarz: „Ale nie brakuje ci czasami, wiesz, tego przytulasa?” Klaudia Sadownik: „Nie. Nah.”
+08 (6 s) „Rozwodów pewnie masz trochę za sobą, co?” Joanna Jabłczyńska: „Rozwodów w ogóle nie prowadzę, nie prowadzę żadnych spraw rodzinnych.”
+09 (13 s) Sejm, poseł: „Mogę zacząć?” marszałek: „Nie, nie może pan zacząć. Niech pan nie robi z Sejmu cyrku.” „Nie przerywam panu.” „Proszę pana, ja nie przerywam panu, bo pan jeszcze nie zaczął.”
+FORMAT: zapisz do pliku z polecenia dokładnie 30 linii: wiek, jedno-dwa słowa o osobie, dwukropek, 9 cyfr bez spacji (kolejność 01–09). Bez skryptu losującego. W odpowiedzi: 3 najlepsze numery i po kilka słów, co w najsłabszych jest niejasne albo nudne i jak poprawić napis.

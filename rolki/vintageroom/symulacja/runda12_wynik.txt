@@ -1,0 +1,9 @@
+Runda 12: symulacja AI, 300 widzów. Do końca % / reaguje % / wysyła %. Próg 45/20/5
+VR277_po_klotni 29.3 / 14.3 / 4.0
+VR278_mama_racja 38.3 / 17.3 / 3.0
+VR279_jaki_dzien 48.0 / 18.7 / 4.3
+VR280_szef 25.3 / 9.7 / 3.0
+VR281_kasa 38.0 / 12.3 / 1.3
+VR282_angielski 61.3 / 21.0 / 4.3
+VR283_wydatki 30.7 / 9.7 / 2.3
+VR271_zdolny_leniwy 51.3 / 25.3 / 7.0
