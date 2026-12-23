@@ -1,0 +1,4 @@
+Runda 27: symulacja AI, 300 widzów. Do końca % / reaguje % / wysyła %. Próg 45/20/5
+VR331_zimno_u_mnie 40.3 / 16.0 / 4.7
+VR311_krupnik 40.0 / 18.7 / 3.3
+VR308_geografia 64.0 / 30.7 / 11.3

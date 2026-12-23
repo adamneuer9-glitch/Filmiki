@@ -796,3 +796,10 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Przeszła: VR327 „Kiedy chciałeś być miły dla żony” 58,7/24,3/6,8 (2 testy). VR331 „Mama u mnie, odkąd sam płacę za ogrzewanie” 54,0/24,0/6,0 (1 test, czeka na drugi).
 - Odpadły: nie dopinam kurtki, kot (2 napisy), „mogę coś powiedzieć”, „goście” (słabszy napis do klipu VR331).
 - Prośba użytkownika z 23.12: najlepiej przetestowane rolki idą NAJPIERW, żeby sprawdzić, czy symulacja ma sens. Kolejność: VR294 23.12 23:00, VR317 24.12 11:30, VR327 24.12 16:00. Do sprawdzenia: prawdziwe wyświetlenia tych trzech wobec zwykłych 200–450.
+
+### Runda 27 i kolejność „najlepsze najpierw” (23.12, 17:00)
+
+- VR308 „z geografii miałem same piątki”: 64,0/30,7/11,3, średnia z 4 testów 57,9/20,9/6,8, przechodzi próg.
+- VR331 „zimno u mnie”: 40,3/16,0/4,7, średnia z 2 testów 47,2/20,0/5,4, na styk. VR311 „krupnik” 40,0/18,7/3,3, odpada.
+- Terminy sprawdzonych rolek: VR294 23.12 23:00, VR317 24.12 11:30, VR327 24.12 16:00, VR213 24.12 21:00, VR308 25.12 7:00, VR314 25.12 22:30, VR321 27.12 12:00, VR331 3.01 16:00.
+- Do porównania: prawdziwe wyświetlenia tych rolek (po ok. 24 h) z wynikiem testu i ze zwykłym poziomem 200–450.
