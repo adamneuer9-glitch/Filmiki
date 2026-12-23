@@ -1,0 +1,4 @@
+Runda 35: symulacja AI, 300 widzów. Do końca % / reaguje % / wysyła %. Próg 45/20/5
+VR359_tesciowa_u_ciebie 39.0 / 19.0 / 3.7
+VR356_kolega_w_pracy 62.7 / 33.3 / 12.7
+VR358_obciach_klasa 53.0 / 28.7 / 7.7

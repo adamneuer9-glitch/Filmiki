@@ -380,6 +380,17 @@ JOBS += [
 JOBS += [
 ("VR352_tata_flirt", "ddtvn_jak_tam_tygrysico_elegantko", ["Tata myśli, że", "*nadal umie flirtować* 😎"], K, 0.3),
 ]
+# runda 34: klipy z tury 7; szosty element = (y, wysokosc wycinka, szerokosc na ekranie)
+JOBS += [
+("VR353_sylwester_30", "viki_sylwester_kadr", ["Sylwester", "*po trzydziestce* 🎆"], K, 0.0, (0, 700, 760)),
+("VR354_listonosz", "wisniewski_na_pana_trzeba_zasluzyc", ["Mówisz listonoszowi", "*„dzień dobry panu”* 📬"], K, 0.0, (80, 780, 720)),
+("VR355_babcia_kuchnia", "kr_vegeta_wiecej_niz_grzech", ["Babcia ocenia", "*twoją kuchnię* 👵"], K, 0.12, (100, 740, 760)),
+]
+# runda 35: poprawione napisy
+JOBS += [
+("VR358_obciach_klasa", "viki_sylwester_kadr", ["Sylwester:", "*obciach czy klasa?* 🎆"], K, 0.0, (0, 700, 760)),
+("VR359_tesciowa_u_ciebie", "kr_vegeta_wiecej_niz_grzech", ["Teściowa *pierwszy raz*", "*w twojej kuchni* 😬"], K, 0.12, (100, 740, 760)),
+]
 sel = sys.argv[1] if len(sys.argv) > 1 else ""
 for job in JOBS:
     name, src, caps = job[:3]
@@ -390,7 +401,9 @@ for job in JOBS:
     pre = None
     if len(job) > 3 and job[3] == K:
         W0, H0 = map(int, subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", sp], capture_output=True, text=True).stdout.strip().split(",")[:2])
-        if H0 > W0 * 1.1:
+        if len(job) > 5:
+            y0, hh, w = job[5]; h = int(hh * w / W0 / 2) * 2; x = y = 0; pre = f"crop={W0}:{hh}:0:{y0},scale={w}:{h}"
+        elif H0 > W0 * 1.1:
             w = h = 900; x = y = 0; pre = f"crop={W0}:{W0}:0:{int((H0 - W0) * job[4])},scale=900:900"
         else:
             w = 900 if H0 > W0 * 0.8 else 1080; h = int(H0 * w / W0 / 2) * 2; x = y = 0; pre = f"scale={w}:{h}"

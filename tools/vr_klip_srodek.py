@@ -8,6 +8,8 @@ from PIL import Image, ImageDraw, ImageFont
 ZAD = {
     "VR333_pomoge_przed_swietami": ("ddtvn_kto_to_bedzie_sprzatal", ["Mąż: *pomogę ci*", "*przed świętami* 🎄"], 720, (48, 356, 482, 100), 406, 12.2),
     "VR347_praca_po_swietach": ("ddtvn_masaz_kadr", ["Praca *po świętach*"], 740, (112, 280, 356, 70), 314, 12.0),
+    "VR356_kolega_w_pracy": ("kr_pan_madry_kadr", ["Ty do kolegi, który", "*nic nie robi* 🙃"], 740, (20, 548, 536, 100), 598, 9.6),
+    "VR357_zart_mamie": ("kr_leczo_kadr", ["Opowiadasz mamie", "*żart z TikToka* 😐"], 740, (84, 578, 408, 136), 647, 13.1),
 }
 klip, napis, H, (lx, ly, lw, lh), sr, d = ZAD[NAZWA]
 src = os.path.join(V.ROOT, V.K, klip + ".mp4"); out = os.path.join(V.OUT, NAZWA + ".mp4")

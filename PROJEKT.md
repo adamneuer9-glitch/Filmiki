@@ -829,3 +829,10 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Odpadły: podryw „tygrysico” (2 napisy), „nic nie przytyłem”, „jeden komplement”.
 - Wzór na zwycięzcę: ktoś robi coś niedorzecznego z kamienną twarzą, a napis przenosi to na codzienną sytuację.
 - Do porównania test kontra rzeczywistość dochodzą VR347 i VR351.
+
+### Rundy 34–35 (23.12, 18:45), klipy z tury 7
+
+- VR356 „Ty do kolegi, który nic nie robi” 68,0/38,0/15,3 i 62,7/33,3/12,7, średnia 65,4/35,7/14,0: REKORD wysyłania. Termin 23.12 23:00 (pierwsza próba test kontra rzeczywistość), VR294 przesunięta na 26.12 22:30.
+- VR358 „Sylwester: obciach czy klasa?” 53,0/28,7/7,7 (1 test, potrzebny drugi). Ten sam klip z napisem „Sylwester po trzydziestce”: 42,0/19,7/3,3, więc napis robi dużą różnicę.
+- Odpadły: listonosz, babcia i teściowa w kuchni, żart mamy.
+- W VR356 nie pokazujemy twarzy krytykowanego pracownika (klip zaczyna się od Gessler).

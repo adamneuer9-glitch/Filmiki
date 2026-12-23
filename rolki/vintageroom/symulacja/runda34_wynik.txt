@@ -1,0 +1,6 @@
+Runda 34: symulacja AI, 300 widzów. Do końca % / reaguje % / wysyła %. Próg 45/20/5
+VR353_sylwester_30 42.0 / 19.7 / 3.3
+VR354_listonosz 38.3 / 8.3 / 1.0
+VR355_babcia_kuchnia 41.3 / 16.7 / 3.3
+VR356_kolega_w_pracy 68.0 / 38.0 / 15.3
+VR357_zart_mamie 26.0 / 6.7 / 0.3
