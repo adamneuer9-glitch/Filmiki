@@ -307,6 +307,15 @@ JOBS += [
  ("VR309_jak_poszlo", "zalecki_byl_lepszy_i_tyle", ["Mama: i *jak poszedł*", "*egzamin?* 📚", "Ja:"], K, 0.2),
  ("VR310_tydzien_silowni", "nasi_w_mundurach_wegle_w_miesie", ["Kumpel po *tygodniu na siłowni*", "uczy mnie *o diecie* 💪"], K, 0.2),
 ]
+# runda 21 (23.12): klipy z partii 8 i poprawiony egzamin
+JOBS += [
+ ("VR311_tata_obiad", "kr_krupnik_nie_pamietam_kiedy_jadlem", ["Mama: dziś *tata*", "*robi obiad* 🍲", "Tata:"], K, 0.0),
+ ("VR312_nocna_zmiana", "kr_swoje_zrobilem_tylko_tyle", ["Ja do szefowej po", "*jednej nocnej zmianie* 😮‍💨"], K, 0.0),
+ ("VR313_pod_kebabem", "kr_restauracja_jest_nieczynna", ["Ja o 3 w nocy", "*pod kebabem* 🥙"], K, 0.0),
+ ("VR314_mama_na_5_minut", "kr_tam_gdzie_brudno_jest_brudno", ["Mama wpada *na 5 minut*", "*do mojego mieszkania* 🧹"], K, 0.0),
+ ("VR315_po_randce", "kr_najmilsza_czesc_wieczoru", ["Ona po", "*pierwszej randce* 😬"], K, 0.0),
+ ("VR316_egzamin_oblany", "zalecki_byl_lepszy_i_tyle", ["Mama: i *jak egzamin?* 📚", "Ja, który *właśnie oblałem*:"], K, 0.2),
+]
 sel = sys.argv[1] if len(sys.argv) > 1 else ""
 for job in JOBS:
     name, src, caps = job[:3]

@@ -1,0 +1,5 @@
+Runda 22: symulacja AI, 300 widzów. Do końca % / reaguje % / wysyła %. Próg 45/20/5
+VR316_egzamin_oblany 34.7 / 15.3 / 4.0
+VR308_geografia 56.3 / 19.3 / 6.0
+VR314_mama_brudno 42.7 / 22.0 / 5.7
+VR311_tata_obiad 49.3 / 19.3 / 5.0

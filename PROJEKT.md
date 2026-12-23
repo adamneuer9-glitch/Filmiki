@@ -776,3 +776,11 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Memy o kurtkach i „nowej dostawie” wypadają najgorzej (np. lombard 7/0/0, Tusk 27,7/7/0): wyglądają jak reklama. Zostają żarty z życia i mały adres sklepu.
 - Podmiany: 26.12 12:00 VR294, 26.12 16:00 VR287, 27.12 19:30 VR284, 29.12 19:30 VR296, 31.12 19:30 VR308, 1.01 19:30 VR299. Stare memy w roboczych 7–8.01, nic nie usunięte.
 - Symulacja nie przewiduje zasięgu: prawdziwy rekord (12 681 wyświetleń) dostał w niej tylko ok. 20% do końca. Typowa rolka konta ma 200–450 wyświetleń.
+
+### Rundy 21–22 (23.12, 15:25), klipy z partii 8
+
+- Przeszła: VR314 „Mama wpada na 5 minut” (Kuchenne rewolucje), średnia z 2 testów 48,4/24,5/5,5.
+- Tuż pod progiem: VR308 „same piątki z geografii” 55,9/17,7/5,3 (3 testy), VR316 „ja, który właśnie oblałem” 42,5/22,3/7,5 (2), VR311 „dziś tata robi obiad” 46,2/16,8/3,5 (2).
+- Odpadły: VR312 nocna zmiana, VR313 kebab, VR315 randka.
+- Rozkład dnia (prośba użytkownika): posty równo na całą dobę, 7:00 / 12:00 / 17:30 / 22:30, zamiast co 3 h i długiej dziury w nocy.
+- Prawdziwe wyniki: „Idealna kurtka tydzień przed wypłatą” 12 820 wyświetleń; pozostałe z 21–23.12 od 16 do 437.

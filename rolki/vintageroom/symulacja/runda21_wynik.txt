@@ -1,0 +1,7 @@
+Runda 21: symulacja AI, 300 widzów. Do końca % / reaguje % / wysyła %. Próg 45/20/5
+VR311_tata_obiad 43.0 / 14.3 / 2.0
+VR312_nocna_zmiana 26.3 / 8.3 / 0.7
+VR313_kebab 35.7 / 11.3 / 2.7
+VR314_mama_brudno 54.0 / 27.0 / 5.3
+VR315_randka 39.3 / 14.3 / 6.0
+VR316_egzamin_oblany 50.3 / 29.3 / 11.0
