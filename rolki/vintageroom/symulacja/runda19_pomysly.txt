@@ -1,0 +1,11 @@
+SYMULACJA PULI TESTOWEJ TIKTOKA (Polska, koniec grudnia)
+Odgrywasz 30 RÓŻNYCH, konkretnych osób z grupy podanej w poleceniu: inny humor, nastrój, zainteresowania, cierpliwość. Scrollują szybko, nie znają konta. Większość ludzi przewija większość postów: to normalne. Nie bądź miły, reaguj jak te osoby.
+Cyfra dla każdej osoby i posta: 0 = przewija przed końcem; 1 = ogląda do końca bez reakcji; 2 = do końca i lajk; 3 = wysyła komuś albo oznacza znajomego (tylko gdy ma konkretną osobę na myśli).
+OBRAZ: posty.jpg (początek filmu) i posty_b.jpg (dalsza część, ok. 8. sekunda) w tym samym katalogu, po 6 kadrów z numerami, 6 w rzędzie. Każdy post to krótki film z prawdziwym dźwiękiem klipu: napis u góry przez cały czas, pod nim fragment z osobą, na dole mały adres strony. Co słychać:
+01 (15 s) sonda uliczna: „Czy w sylwestra strzelać?” „No, jak nie ma psa w pobliżu, to jasne.” „A ptaki? A zwierzęta dzikie?” „Muszą sobie jakoś poradzić. Evolution.”
+02 (13 s) reality show, zagraniczny uczestnik z polskim lektorem: „Pracowałem w turystyce, ale gdy poznałem Margaretę, odszedłem z tej pracy. Bała się, że poznam inne kobiety. Dlatego poprosiła mnie, żebym zrezygnował. A przecież pracowałem tylko w turystyce.”
+03 (14 s) sonda: „Jak po angielsku zapytasz: czy możesz mi pomóc?” „Can I help you?” „Nie, czy ty możesz mi pomóc, a nie ja tobie.” „No, do you help me?” „No.” „Can I help me?”
+04 (11 s) sonda: „Nepal czy Neapol?” „Nepal to miasto.” „A Neapol?” „A Neapol to jest państwo.” „Gdzie państwo Neapol się znajduje?” „A, nie ma państwa Neapol.”
+05 (11 s) Denis Załęcki tuż po przegranej walce, zły, do dziennikarzy: „No, był lepszy i tyle, nie ma co komentować. Nic, wyjebane, nie będę się tłumaczył, przegrałem i chuj. Nie ma, kurwa, tłumaczenia się.”
+06 (13 s) reality show o wojsku, brodacz: „Ale węgle co? No, chyba też są. Teraz to wyszedłem na głupka, nie? No, w mięsie też są węglowodany. Tak mi się wydaje. Muszę się doedukować.”
+FORMAT: zapisz do pliku z polecenia dokładnie 30 linii: wiek, jedno-dwa słowa o osobie, dwukropek, 6 cyfr bez spacji (kolejność 01–06). Bez skryptu losującego. W odpowiedzi: 3 najlepsze numery i po kilka słów, co w najsłabszych jest niejasne albo nudne i jak poprawić napis.

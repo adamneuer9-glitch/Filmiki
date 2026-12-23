@@ -766,3 +766,13 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Odpadły pozostałe (VR260–VR268, VR270, VR272–VR276).
 - Powtórka zaplanowanych: „Ciocia: a kiedy ślub?” 58,7/27,0/4,3; „Nie jestem wybredny” 39,7/16,7/3,3; „Tata Milionerów” 42,3/12,0/3,3 – w tej rundzie wszystkie trzy pod progiem.
 - Ważne: prawdziwy rekord konta (Oliwka, 12 681 wyświetleń) dostał w symulacji tylko 19,3/7,3/0,3. Symulacja odsiewa słabe żarty, ale nie przewiduje zasięgu.
+
+## Vintage Room (23.12, 12:45): rundy 12–20 symulacji i podmiany w planie
+
+- Próg bez zmian: 45% do końca / 20% reaguje / 5% wysyła, liczy się średnia z powtórzeń.
+- Najlepsza ze wszystkich: VR294 „Kumpel: ja wszystko robię sam” (Kuchenne rewolucje), 3 testy, średnio 67,9/27,9/7,6. Typ na viral, 26.12 12:00.
+- Też nad progiem (średnio): VR271 „zdolny, tylko leniwy” 53,2/24,8/7,1 (5 testów), VR234 „nie jestem wybredny” 52,2/25,8/7,3, VR213 „kiedy ślub” 50,0/24,5/6,1.
+- Tuż pod progiem: VR308 „same piątki z geografii” 55,7/16,9/5,0; VR287 angielski w CV 51,6/17,0/5,1; VR296 doświadczenie 50,7/19,2/6,0; VR299 tydzień w Anglii 45,5/19,7/7,0; VR284 między świętami 46,8/17,3/3,9; VR309 „jak poszedł egzamin” 42,9/23,7/7,4.
+- Memy o kurtkach i „nowej dostawie” wypadają najgorzej (np. lombard 7/0/0, Tusk 27,7/7/0): wyglądają jak reklama. Zostają żarty z życia i mały adres sklepu.
+- Podmiany: 26.12 12:00 VR294, 26.12 16:00 VR287, 27.12 19:30 VR284, 29.12 19:30 VR296, 31.12 19:30 VR308, 1.01 19:30 VR299. Stare memy w roboczych 7–8.01, nic nie usunięte.
+- Symulacja nie przewiduje zasięgu: prawdziwy rekord (12 681 wyświetleń) dostał w niej tylko ok. 20% do końca. Typowa rolka konta ma 200–450 wyświetleń.

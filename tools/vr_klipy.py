@@ -299,6 +299,14 @@ JOBS += [
  ("VR304_zapomnial_polskiego", "mtb_piwnica_under", ["Kumpel po tygodniu w Anglii:", "*zapomniałem polskiego* 😎"], K, 0.55),
  ("VR305_cv_prawda", "kr_kucharz_ale_fryzjer", ["Gdy w CV *trochę*", "*podkoloryzowałeś* 💼"], K, 0),
 ]
+# runda 19 (23.12): klipy z partii 7
+JOBS += [
+ ("VR306_nie_zazdrosna", "mohamed_pracowalem_tylko_w_turystyce", ["Kumpel: moja *w ogóle*", "*nie jest zazdrosna* 😇", "Też on:"], K, 0.3),
+ ("VR307_12_lat_angielskiego", "mtb_can_i_help_me", ["Angielski po *12 latach*", "*nauki w szkole* 🎓"], K, 0.35),
+ ("VR308_dobry_z_geografii", "mtb_nepal_miasto_neapol_panstwo", ["Kumpel: z geografii", "miałem *same piątki* 🌍", "Też on:"], K, 0.4),
+ ("VR309_jak_poszlo", "zalecki_byl_lepszy_i_tyle", ["Mama: i *jak poszedł*", "*egzamin?* 📚", "Ja:"], K, 0.2),
+ ("VR310_tydzien_silowni", "nasi_w_mundurach_wegle_w_miesie", ["Kumpel po *tygodniu na siłowni*", "uczy mnie *o diecie* 💪"], K, 0.2),
+]
 sel = sys.argv[1] if len(sys.argv) > 1 else ""
 for job in JOBS:
     name, src, caps = job[:3]

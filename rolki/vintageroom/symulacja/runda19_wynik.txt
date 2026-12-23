@@ -1,0 +1,7 @@
+Runda 19: symulacja AI, 300 widzów. Do końca % / reaguje % / wysyła %. Próg 45/20/5
+VR302_sasiad 32.3 / 10.7 / 4.3
+VR306_nie_zazdrosna 28.3 / 13.7 / 4.0
+VR307_angielski_12_lat 40.7 / 13.0 / 5.0
+VR308_geografia 65.0 / 17.7 / 5.3
+VR309_egzamin 46.0 / 24.0 / 7.7
+VR310_silownia 30.0 / 10.3 / 6.0

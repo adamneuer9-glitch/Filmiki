@@ -1,0 +1,5 @@
+Runda 20: symulacja AI, 300 widzów. Do końca % / reaguje % / wysyła %. Próg 45/20/5
+VR308_geografia 46.3 / 16.0 / 4.7
+VR294_wszystko_sam 72.3 / 31.3 / 7.7
+VR309_egzamin 39.7 / 23.3 / 7.0
+VR271_zdolny_leniwy 44.7 / 18.3 / 4.7
