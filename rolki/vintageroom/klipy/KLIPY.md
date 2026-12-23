@@ -312,7 +312,7 @@ Pominięte mimo ponad 1% udostępnień: wiadomości Gońca i Polsatu o wypadkach
 
 ### Tura 6, partia 1 (Gogglebox, Hotel Paradise, Pytanie na śniadanie, sonda uliczna, Player)
 
-Wybierane najpierw według udostępnień u źródła (ranking ok. 1460 krótkich filmów z 18 kont), potem według wzoru. Wszyscy w kadrze to dorośli. Rozdzielczość 576p. Po jednym klipie z nagrania.
+Wybierane najpierw według udostępnień u źródła (ranking ok. 1340 krótkich filmów z 18 kont), potem według wzoru. Wszyscy w kadrze to dorośli. Rozdzielczość 576p. Po jednym klipie z nagrania.
 
 | Plik | Kto | Długość | Kadr | Tekst wypowiedzi | Puenta | Data | Wyświetlenia | Udostępnienia | Źródło | Uwagi |
 |---|---|---|---|---|---|---|---|---|---|---|
