@@ -395,6 +395,22 @@ JOBS += [
 JOBS += [
 ("VR360_dieta_od_stycznia", "kr_jedzenie_po_20_konieczne", ["Moja *dieta*", "*od stycznia* 🥗"], K, 0.12, (100, 740, 760)),
 ]
+# runda 38 (tura 8 klipow)
+JOBS += [
+("VR361_nie_zmuszaj_mnie", "pulkownik_kto_cie_zmusil_do_wloska", ["Mama, gdy mówię:", "*nie zmuszaj mnie* 😤"], K, 0.12, (20, 740, 760)),
+("VR362_obiad_z_tiktoka", "kr_toskania_kadr", ["Mama próbuje", "*mój obiad z TikToka* 🍝"], K, 0.12, (60, 740, 760)),
+("VR363_ja_1_stycznia", "kr_golonka_kadr", ["Ja *1 stycznia* 🥴"], K, 0.12, (0, 590, 860)),
+("VR364_dorobic_sie_2027", "tvn_pierwszy_milion_po_ciotce", ["Jak *dorobić się*", "w 2027 roku 💸"], K, 0.12, (50, 740, 760)),
+("VR365_tata_prawko", "milionerzy_zdawalem_w_czasach_heraklesa", ["Tata, gdy *oblałem*", "egzamin na prawko 🚗"], K, 0.12, (0, 545, 860)),
+("VR366_juz_wychodze", "eska_malzenstwo_zawsze_5_minutek", ["Dziewczyna:", "*już wychodzę!* 🙄"], K, 0.12, (60, 740, 760)),
+]
+# runda 39: poprawione napisy
+JOBS += [
+("VR367_ona_juz_wychodze", "eska_malzenstwo_zawsze_5_minutek", ["Ona: *już wychodzę!*", "Też ona: 🙄"], K, 0.12, (60, 740, 760)),
+("VR368_motywacja", "kr_golonka_kadr", ["Moja *motywacja*", "*w styczniu* 🥴"], K, 0.12, (0, 590, 860)),
+("VR369_plan_na_milion", "tvn_pierwszy_milion_po_ciotce", ["Mój plan na", "*pierwszy milion* 💸"], K, 0.12, (50, 740, 760)),
+("VR370_tata_zdawal", "milionerzy_zdawalem_w_czasach_heraklesa", ["Tata opowiada, jak", "*on zdawał prawko* 🚗"], K, 0.12, (0, 545, 860)),
+]
 sel = sys.argv[1] if len(sys.argv) > 1 else ""
 for job in JOBS:
     name, src, caps = job[:3]

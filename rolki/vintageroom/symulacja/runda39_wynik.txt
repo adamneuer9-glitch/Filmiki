@@ -1,0 +1,6 @@
+Runda 39: symulacja AI, 300 widzów. Do końca % / reaguje % / wysyła %. Próg 45/20/5
+VR362_obiad 44.7 / 16.3 / 4.3
+VR367_ona_wychodze 42.0 / 17.3 / 6.7
+VR368_motywacja 21.7 / 4.7 / 0.0
+VR369_plan_milion 49.3 / 18.7 / 1.7
+VR370_tata_zdawal 48.0 / 18.7 / 5.7

@@ -850,3 +850,10 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - VR360 „Moja dieta od stycznia” (Gessler, kr_jedzenie_po_20_konieczne): 61,7 / 29,3 / 8,3 i 53,0 / 26,7 / 7,0, średnia 57,3 / 28,0 / 7,7. Zaplanowane 28.12 12:00 zamiast czatu o bluzie. Widzowie sugerowali wycięcie fragmentu o herbacie.
 - Oba czaty czekają w roboczych 13.01.
 - Skill „Social Posts Skills – Automations.app”: 15 instrukcji pisania i planowania postów, bez łączenia z kontami, filmów i publikacji. Nie daje nic ponad to, co już działa.
+
+### Rundy 38 i 39 (23.12, 19:15): klipy z tury 8, nic nie przeszło
+
+- 6 klipów, 10 wersji napisu, żadna nie przeszła progu 45/20/5 w dwóch testach. Do kalendarza nic nie weszło.
+- VR362 „Mama próbuje mój obiad z TikToka”: 46,3 / 21,3 / 5,7 i 44,7 / 16,3 / 4,3, średnia 45,5 / 18,8 / 5,0 (za mało reakcji).
+- Blisko: VR366/VR367 „Już wychodzę!” 44,0 / 20,0 / 7,3 i 42,0 / 17,3 / 6,7; VR370 „Tata opowiada, jak on zdawał prawko” 48,0 / 18,7 / 5,7 (za długi wstęp, puenta późno).
+- Napis musi pasować do puenty wprost: „motywacja” do golonki 21,7%, „nie zmuszaj mnie” do żartu o włosku 23,3%.

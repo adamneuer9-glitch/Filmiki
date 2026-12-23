@@ -1,0 +1,7 @@
+Runda 38: symulacja AI, 300 widzów. Do końca % / reaguje % / wysyła %. Próg 45/20/5
+VR361_nie_zmuszaj 23.3 / 8.3 / 0.3
+VR362_obiad 46.3 / 21.3 / 5.7
+VR363_1stycznia 42.7 / 18.0 / 5.3
+VR364_dorobic 43.7 / 10.3 / 0.7
+VR365_prawko 24.7 / 9.3 / 3.3
+VR366_wychodze 44.0 / 20.0 / 7.3
