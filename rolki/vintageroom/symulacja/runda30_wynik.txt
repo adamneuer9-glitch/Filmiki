@@ -1,0 +1,7 @@
+Runda 30: symulacja AI, 300 widzów. Do końca % / reaguje % / wysyła %. Próg 45/20/5
+VR343_babcia_co_u_mnie 25.7 / 8.7 / 1.7
+VR340_wujek_talent 42.7 / 21.7 / 4.7
+VR341_uczylem_sie 51.3 / 23.0 / 10.0
+VR339_mama_cena 42.7 / 16.3 / 3.3
+VR344_mozg_laduje 22.0 / 7.0 / 1.3
+VR342_tak_samo 56.7 / 27.0 / 10.3

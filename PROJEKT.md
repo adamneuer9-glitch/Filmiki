@@ -812,3 +812,12 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Nieużyte: „za gruby” (to samo nagranie co VR294), „bambu” (śmiech z akcentu).
 - Wniosek: klipy z dużą liczbą udostępnień u źródła, z ruchem na ekranie, wypadają w teście najlepiej.
 - Do porównania test kontra rzeczywistość dochodzą VR333 i VR337.
+
+### Rundy 30–31 (23.12, 17:25), klipy z tury 6, partia 1
+
+- VR342 „Mama: kocham was wszystkich tak samo” 56,7/27,0/10,3 i 54,3/24,0/7,3, średnia 55,5/25,5/8,8. Termin 25.12 12:00.
+- VR341 „Kumpel: uczyłem się całą noc” 51,3/23,0/10,0 i 53,0/23,0/7,3, średnia 52,2/23,0/8,7. Termin 27.12 7:00.
+- Tuż pod progiem: „Wujek: kiedyś trenowałem karate” 44,3/19,7/5,3 (nie wchodzi).
+- Odpadły: cena torebki (2 napisy), „Babcia: nic nowego”, „mózg się zawiesi”.
+- Nieużyte: „słabe geny” (przytyk do wyglądu), Bieszczady (temat jak VR341).
+- Do porównania test kontra rzeczywistość dochodzą VR341 i VR342.

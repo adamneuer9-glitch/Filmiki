@@ -1,0 +1,5 @@
+Runda 31: symulacja AI, 300 widzów. Do końca % / reaguje % / wysyła %. Próg 45/20/5
+VR345_wujek_karate 44.3 / 19.7 / 5.3
+VR342_tak_samo 54.3 / 24.0 / 7.3
+VR346_cena_w_galerii 29.7 / 14.3 / 2.3
+VR341_uczylem_sie 53.0 / 23.0 / 7.3

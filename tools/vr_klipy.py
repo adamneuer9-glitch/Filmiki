@@ -355,6 +355,20 @@ JOBS += [
 ("VR337_piec_sekund_po", "ddtvn_edward_kadr", ["Tata *5 sekund* po tym,", "jak *nakrzyczał na psa* 🐶"], K, 0),
 ("VR338_wydatki_kapie_leje", "wellman_leje_kadr", ["Moje wydatki w grudniu:", "*kapie, kapie…* 💸"], K, 0),
 ]
+# runda 30: tura 6, partia 1
+JOBS += [
+("VR339_mama_cena", "goralka_torebka_za_7_i_pol_tysiaca", ["Mama, jak zobaczy,", "*ile to kosztuje* 💸"], K, 0.15),
+("VR340_wujek_talent", "pns_talent_kadr", ["Wujek *po trzecim*", "*kieliszku* 🕺"], K, 0),
+("VR341_uczylem_sie", "mtb_kontynenty_zadnych", ["Kumpel: *uczyłem się*", "*całą noc* 📚"], K, 0.1),
+("VR342_tak_samo", "gogglebox_dziecko_polknie_5_zlotych", ["Mama: *kocham was*", "*wszystkich tak samo* 🥰"], K, 0.48),
+("VR343_babcia_co_u_mnie", "po_70_znalazlam_chlopaka", ["Babcia: co u mnie?", "*nic nowego* 👵"], K, 0.32),
+("VR344_mozg_laduje", "paradise_barberka_prawniczka_odmiana", ["Kiedy *mózg się zawiesi*", "w połowie zdania 🧠"], K, 0.32),
+]
+# runda 31: poprawione napisy
+JOBS += [
+("VR345_wujek_karate", "pns_talent_kadr", ["Wujek: kiedyś", "*trenowałem karate* 🥋"], K, 0),
+("VR346_cena_w_galerii", "goralka_torebka_za_7_i_pol_tysiaca", ["Ja, jak zobaczę *cenę*", "*w galerii* 💸"], K, 0.15),
+]
 sel = sys.argv[1] if len(sys.argv) > 1 else ""
 for job in JOBS:
     name, src, caps = job[:3]
