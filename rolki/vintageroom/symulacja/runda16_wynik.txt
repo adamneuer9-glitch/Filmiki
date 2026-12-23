@@ -1,0 +1,9 @@
+Runda 16: symulacja AI, 300 widzów. Do końca % / reaguje % / wysyła %. Próg 45/20/5
+VR252_tata 47.7 / 16.7 / 2.0
+VR294_wszystko_sam 59.0 / 23.0 / 7.0
+VR213_ciocia 37.0 / 15.0 / 1.7
+VR286_kumpel_kasa 41.0 / 10.7 / 2.3
+VR234_singiel 49.3 / 28.3 / 12.0
+VR287_angielski 47.3 / 12.7 / 3.3
+VR271_zdolny_leniwy 44.0 / 23.3 / 7.7
+VR97_rekord_12681 20.7 / 5.7 / 0.3

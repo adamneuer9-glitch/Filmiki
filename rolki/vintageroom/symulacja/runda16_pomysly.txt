@@ -1,0 +1,13 @@
+SYMULACJA PULI TESTOWEJ TIKTOKA (Polska, koniec grudnia)
+Odgrywasz 30 RÓŻNYCH, konkretnych osób z grupy podanej w poleceniu: inny humor, nastrój, zainteresowania, cierpliwość. Scrollują szybko, nie znają konta. Większość ludzi przewija większość postów: to normalne. Nie bądź miły, reaguj jak te osoby.
+Cyfra dla każdej osoby i posta: 0 = przewija przed końcem; 1 = ogląda do końca bez reakcji; 2 = do końca i lajk; 3 = wysyła komuś albo oznacza znajomego (tylko gdy ma konkretną osobę na myśli).
+OBRAZ: posty.jpg (początek filmu) i posty_b.jpg (dalsza część, ok. 6. sekunda) w tym samym katalogu, po 8 kadrów z numerami, 4 w rzędzie. Każdy post to krótki film z prawdziwym dźwiękiem klipu: napis u góry przez cały czas, pod nim fragment z osobą, na dole mały adres strony. Co słychać:
+01 (13 s) prowadząca pyta, chłopak odpowiada pewnie: „Kto ma więcej kości, niemowlę czy dorosły?” „Niemowlę.” „Ile wynosi suma liczb na kole ruletki?” „Ja nie gram w kasynie, nie wiem.” „Ile kosztuje bilet na metro w Łodzi?” „Nie ma metra, kurwa.”
+02 (14 s) Kuchenne rewolucje, Magda Gessler: „Ma pan jakiegoś kebaba baraniego?” „Wołowo-baranie mam.” „Czy hamburgery pan robi sam?” właściciel, spokojnie: „Nie. Nic nie robię sam. Burger jest mrożony.”
+03 (11 s) dziennikarz do zawodnika Labrygi: „Bardzo ważny pojedynek dzisiejszej karty, na pewno jeden z nich się ucieszy, że o to pytam: Natan Marcoń kontra Cameraboy. Kto wygra?” Labryga, spokojnie: „A chuj mnie to obchodzi. Ale pytać się możesz.”
+04 (14 s) sonda: „Ile to 100 złotych w przeliczeniu na grosze?” „Tysiąc groszy? Albo 30?” „Więcej, mniej? No to oblicz. Ile jest groszy w złotówce?” „O matko. Sto tysięcy groszy?”
+05 (15 s) prowadząca: „Jest 10 na 10, ale ma blond włosy.” Załęcki: „Dziesięć.” „Ma tatuaże.” „Dziesięć.” „Ma bonding.” „Dziesięć.” „Waży 120 kilo.” „Aaa! Minus dziesięć.”
+06 (15 s) sonda: „Przetłumacz na angielski: nie lubię warzyw, ale lubię owoce.” „I don’t like… watch… watchtable? Coś takiego.” „No jak są warzywa? Głośno!” „I don’t like watchtable.”
+07 (8 s) „Co odkrył Kolumb?” zawodnik: „Polon czy rad?” „Kto?” „Kolumb.” „Poczekaj… polon czy rad?” „Amerykę, kurwa!”
+08 (7 s) raperka Oliwka Brazil, poważnie: „Gdybym musiała, poszłabym do Żabki, do Biedronki na kasę, pojechałabym na truskawki, żeby utrzymać moją rodzinę.”
+FORMAT: zapisz do pliku z polecenia dokładnie 30 linii: wiek, jedno-dwa słowa o osobie, dwukropek, 8 cyfr bez spacji (kolejność 01–08). Bez skryptu losującego. W odpowiedzi: 3 najlepsze numery i po kilka słów, co w najsłabszych jest niejasne albo nudne i jak poprawić napis.
