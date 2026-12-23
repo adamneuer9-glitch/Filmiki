@@ -395,3 +395,11 @@ Trzy klipy, w których akcja jest od pierwszej sekundy i temat pracy lub pienię
 | `ddtvn_praca_na_wysokosci_dzwiekowiec.mp4` | dźwiękowiec i prowadzący Dzień Dobry TVN | 9,0 s | 576×1024 | Niski dźwiękowiec przypina mikrofon bardzo wysokiemu prowadzącemu: wchodzi na krzesło, na koniec obejmuje go od tyłu. | 14.04.2026 | 140 tys. | 513 | [link](https://www.tiktok.com/@ddtvn/video/7628490798614547745) (0–9,0 s) | Stosunek 0,37%. Temat pracy. Twarze od pierwszej sekundy. Napis nadawcy „Praca na wysokości” w pierwszych sekundach, na środku. |
 
 Czego nie udało się znaleźć w turze 7: klipów z Familiady, Sanatorium miłości, Ninja Warrior, MasterChefa, Jaka to melodia, RMF FM i Radia ZET (brak kont); w Halo tu Polsat i Antyradiu nie było nagrań z wypowiedzią pasujących do wzoru; z Radia Eska poza dwoma klipami z partii 1 zostały tylko „szybkie strzały” z gwiazdami (riposty po 3–5 s, za krótkie na osobny klip, np. Agnieszka Chylińska: „Czego nie mówi się na obiedzie u teściowej? – Przede wszystkim nie dopuszcza się do obiadu z teściową”).
+
+## Tura 8 (23.12) – suche riposty prowadzących (Gessler i inni): praca, lenistwo, wymówki, pieniądze, dieta
+
+### Tura 8, klip zamówiony osobno: Gessler o diecie
+
+| Plik | Kto | Długość | Kadr | Tekst wypowiedzi | Puenta | Data | Wyświetlenia | Udostępnienia | Źródło | Uwagi |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `kr_jedzenie_po_20_konieczne.mp4` | Magda Gessler | 13,4 s | 576×1024 | „Jedzenie po 20? Konieczne. W niektórych momentach. Zostawianie torebki herbaty do końca? Winszuję ciśnienia. Jedzenie lodów łyżką prosto z kubełka? Obłęd.” | 1–3 s i 11–13 s | 27.08.2025 | 562 tys. | 2 189 | [link](https://www.tiktok.com/@kuchennerewolucje.tvn/video/7542414654337846550) (15,0–28,3 s) | Pod „dieta od stycznia”. W kadrze przez cały czas tylko twarz Gessler w zbliżeniu (sprawdzone na 8 klatkach), cięcie na początku i końcu między zdaniami. To samo nagranie co `kr_vegeta_wiecej_niz_grzech` – używać jednego z dwóch. Niepewne: godzina w pierwszym pytaniu („po 20” albo „po 22” – transkrypcje się różnią). Pytania zadaje głos spoza kadru. |
