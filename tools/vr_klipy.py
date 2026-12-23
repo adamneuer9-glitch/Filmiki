@@ -199,6 +199,25 @@ JOBS += [
  ("VR240_doda_ubieram", "doda_totalnie_wywalone", ["Rodzina komentuje,", "*jak się ubieram* 🧥", "Ja:"], K + "/", 0, (900, 1020)),
  ("VR241_kierowca_mama", "kierowca_gdzie_ta_wolnosc", ["Mam 25 lat i dalej", "*mieszkam z mamą* 🏠", "Ja:"], K, 0.35),
 ]
+# runda 6 (23.12): tura 4 partia 2 + poprawione napisy z rundy 5
+JOBS += [
+ ("VR242_wujek_kieliszek", "fame_pieciu_na_jednego", ["Wujek po *trzecim kieliszku* 🥃"], K, 0),
+ ("VR243_tata_milionerzy", "fame_nie_ma_metra", ["Tata ogląda *Milionerów* 📺"], K, 0.45),
+ ("VR244_mama_telefon", "ali_9_miliardow", ["Mama: *pokaż telefon* 📱", "Ja:"], K, 0.12),
+ ("VR245_ex_sylwester", "polsat_po_co_do_mnie_dzwonisz", ["Ex dzwoni", "*w sylwestra o 00:01* 🎆"], K, 0.15),
+ ("VR246_ksiadz_koleda", "rozenek_ksiadz_po_koledzie", ["Ksiądz *puka po kolędzie* 🚪", "Ja:"], K, 0),
+ ("VR247_domowka_kolega", "veneloo_on_by_sie_wprosil", ["Robię domówkę na sylwestra 🎉", "*Ten jeden kolega:*"], K, 0.1),
+ ("VR248_babcia_100zl", "prime_milion_chipsy", ["Babcia dała mi *100 zł* 💸", "Ja 10 sekund później:"], K, 0.35),
+ ("VR249_nie_lece_na_kase", "zony_podlasia_nie_jestem_blachara", ["Koleżanka: *nie lecę na kasę* 🙄", "Też ona na widok BMW:"], K, 0.15),
+]
+# runda 7 (23.12): poprawione napisy wg uwag widzow
+JOBS += [
+ ("VR250_pozycz_stowe", "R_104_muranski_nie_ze_mna_numery", ["Kumpel: pożycz stówę,", "*jutro oddam* 💸", "Ja:"], M5, 0, (606, 756)),
+ ("VR251_wujek_pieciu", "fame_pieciu_na_jednego", ["Wujek przy stole:", "*jak pokonałem pięciu* 🥃"], K, 0),
+ ("VR252_tata_wygralby", "fame_nie_ma_metra", ["Tata: ja bym *wygrał Milionerów* 📺", "Też tata:"], K, 0.45),
+ ("VR253_ex_znowu", "polsat_po_co_do_mnie_dzwonisz", ["Ex *znowu dzwoni* 📞", "Ja:"], K, 0.15),
+ ("VR254_jak_kermit", "szachta_kermit", ["Kolega: wyglądasz", "*jak Kermit* 🐸", "Ja:"], K, 0),
+]
 sel = sys.argv[1] if len(sys.argv) > 1 else ""
 for job in JOBS:
     name, src, caps = job[:3]

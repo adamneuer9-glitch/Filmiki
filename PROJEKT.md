@@ -747,3 +747,9 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Przeszła jedna z 11: VR234 „Kumpel singiel: nie jestem wybredny” (Załęcki, 60,7/26,0/5,0).
 - Tuż pod progiem: VR233 „Kupiłem zieloną kurtkę” (Szachta, 46,0/19,7/5,7) i VR238 „Wypłata 5 minut temu” (48/14/1,7). Do poprawy napisu i ponownego testu.
 - UWAGA na wiarygodność: ta sama rolka VR227 „Babciu, już jadłem” dostała w rundzie 4 67,7/29,7/9,0, a w rundzie 5 40,0/11,3/1,3 (razem 53,8/20,5/5,2). Jeden przebieg to za mało, zwycięzców trzeba testować dwa razy.
+
+### Rundy 6 i 7 symulacji (23.12, 02:10, po 300 widzów, próg 45/20/5, liczy się średnia z powtórzeń)
+- Przeszły: VR252 „Tata: ja bym wygrał Milionerów” (59,7/25,0/6,3, jeden test), VR234 „Nie jestem wybredny” (3 testy, średnio 57,4/28,0/7,0), VR213 „Ciocia: a kiedy ślub?” (2 testy, średnio 52,2/28,0/9,2; w drugim tylko 40/13,7/1,3).
+- Wycofany: VR227 „Babciu, już jadłem” (3 testy, średnio 40,4/14,4/3,7), do roboczych na 6.01.
+- Tuż pod progiem: „Nie lecę na kasę / BMW” (2 testy, 43,5/21,7/6,0), „Wujek: jak pokonałem pięciu” (43,3/18,7/4,3), „Pożycz stówę” (43,7/13,3/2,3).
+- Wniosek: napis musi dokładnie pasować do tego, co mówi osoba w klipie. Sama zmiana napisu przy klipie z metrem w Łodzi podniosła wynik z 31% do 60% do końca.

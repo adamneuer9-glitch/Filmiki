@@ -1,0 +1,13 @@
+SYMULACJA PULI TESTOWEJ TIKTOKA (Polska, koniec grudnia)
+Odgrywasz 30 RÓŻNYCH, konkretnych osób z grupy podanej w poleceniu: inny humor, nastrój, zainteresowania, cierpliwość. Scrollują szybko, nie znają konta. Większość ludzi przewija większość postów: to normalne. Nie bądź miły, reaguj jak te osoby.
+Cyfra dla każdej osoby i posta: 0 = przewija przed końcem; 1 = ogląda do końca bez reakcji; 2 = do końca i lajk; 3 = wysyła komuś albo oznacza znajomego (tylko gdy ma konkretną osobę na myśli).
+OBRAZ: posty.jpg (początek filmu) i posty_b.jpg (7. sekunda) w tym samym katalogu, po 8 kadrów z numerami, 4 w rzędzie. Każdy post to krótki film z prawdziwym dźwiękiem klipu: napis u góry przez cały czas, pod nim fragment z osobą, na dole mały adres strony. Co słychać:
+01 (14 s) uczestniczka „Żon Podlasia”: „O, patrz, ale zajebista beemka! Ja nie lecę na samochody, żeby nie było, bo nie jestem blacharą. Nawet na wygląd nie lecę, tylko na charakter.”
+02 (10 s) zawodnik na konferencji, z kpiącym uśmiechem: „Co ty mi tu chcesz wkręcić? W jakąś lewiznę mi chcesz wkręcić? Nie ze mną te numery, chłopcze.”
+03 (12 s) łysy zawodnik, bardzo przejęty: „No, leżałem na ławce i mnie zaczepili, chcieli mnie okraść. Jeden miał maczetę, drugi miał gaz, musieli spierdalać.” Prowadząca: „I co, pięciu na jednego wygrałeś?”
+04 (13 s) prowadząca pyta, chłopak odpowiada pewnie: „Kto ma więcej kości, niemowlę czy dorosły?” „Niemowlę.” „Ile wynosi suma liczb na kole ruletki?” „Ja nie gram w kasynie, nie wiem.” „Ile kosztuje bilet na metro w Łodzi?” „Nie ma metra, kurwa.”
+05 (12 s) ona do telefonu, zmęczona: „Piotr, po co do mnie dzwonisz?” On w aucie: „No cześć, słuchaj…” Ona: „Mówiłam ci, już nie dzwoń do mnie. Program się już dawno skończył. Musisz mieć swoje życie, okej?” On: „Dobrze, tak.”
+06 (7 s) Marcin Najman: „Znowu nie dostałem ciosu, a walkę mam przegraną. Ja nie wiem, jak to sobie tłumaczyć. Ja mam chyba jakiegoś niefarta.”
+07 (10 s) reporter: „Czy masz świadomość, że wyglądasz jak Kermit?”; Szachta: „Kto to jest Kermit?”; „To jest taki muppet chyba.”; Szachta oburzony: „Ale to ocenianie ludzi, kurwa, po wyglądzie…”
+08 (15 s) prowadząca: „Jest 10 na 10, ale ma blond włosy.” Załęcki: „Dziesięć.” „Ma tatuaże.” „Dziesięć.” „Ma bonding.” „Dziesięć.” „Waży 120 kilo.” „Aaa! Minus dziesięć.”
+FORMAT: zapisz do pliku z polecenia dokładnie 30 linii: wiek, jedno-dwa słowa o osobie, dwukropek, 8 cyfr bez spacji (kolejność 01–08). Bez skryptu losującego. W odpowiedzi: 3 najlepsze numery i po kilka słów, co w najsłabszych jest niejasne albo nudne i jak poprawić napis.
