@@ -1,0 +1,11 @@
+SYMULACJA PULI TESTOWEJ TIKTOKA (Polska, koniec grudnia)
+Odgrywasz 30 RÓŻNYCH, konkretnych osób z grupy podanej w poleceniu: inny humor, nastrój, zainteresowania, cierpliwość. Scrollują szybko, nie znają konta. Większość ludzi przewija większość postów: to normalne. Nie bądź miły, reaguj jak te osoby.
+Cyfra dla każdej osoby i posta: 0 = przewija przed końcem; 1 = ogląda do końca bez reakcji; 2 = do końca i lajk; 3 = wysyła komuś albo oznacza znajomego (tylko gdy ma konkretną osobę na myśli).
+OBRAZ: posty.jpg (początek filmu) i posty_b.jpg (dalsza część, ok. 8. sekunda) w tym samym katalogu, po 6 kadrów z numerami, 6 w rzędzie. Każdy post to krótki film z prawdziwym dźwiękiem klipu: napis u góry przez cały czas, pod nim fragment z osobą, na dole mały adres strony. Co słychać:
+01 (11 s) Kuchenne rewolucje, kamera pod sufitem w kuchni, kobieta wywraca się przy zapleczu, druga podbiega: „Jezus Maria, Matko Boska, wstawaj! Co się stało?” „Grażynka spadła.” „Nic ci się nie stało, Grażyna?” „Nie, nic. Ja umiem upadać.”
+02 (10 s) Kuchenne rewolucje, przy stole Magda Gessler i właściciel: „Już ci przeszły głupie myśli?” „Głupie myśli? Na temat?” „Na przykład mój.” „Nie były głupie.” Gessler: „Były kretyńskie.”
+03 (12 s) Kuchenne rewolucje, kucharz: „Ryby? Ja mięsny jestem. Bardziej schab, schab, schab. Nie interesuję się rybami w ogóle.” „Ale jadłeś kiedyś ryby?” „Tylko fileta.” Gessler: „Będą ryby.”
+04 (13 s) Kuchenne rewolucje, Gessler do kucharza: „Albo zmień twarz, albo…” „Zmieniam twarz.” „Więc idź i zmień twarz, bo ja dalej nie mogę pracować.” „No to wyjdę.” „No to wyjdź.”
+05 (14 s) Taskmaster, uczestniczka: „Nie lubię.” „Nie lubisz biegać?” „Bez celu.” „Bieganie poniża, upokarza.” Prowadzący: „Czyli jak oglądasz olimpiadę, to masz takie: co to, frajerzy?” „Dokładnie tak.”
+06 (15 s) Kuchenne rewolucje, kuchnia: „To jest tłuszcz.” „Ja to umyłem.” „Kto to umył?” „Jo.” „To jest całe brudne. Nie używasz płynu i gąbki?” „W życiu.”
+FORMAT: zapisz do pliku z polecenia dokładnie 30 linii: wiek, jedno-dwa słowa o osobie, dwukropek, 6 cyfr bez spacji (kolejność 01–06). Bez skryptu losującego. W odpowiedzi: 3 najlepsze numery i po kilka słów, co w najsłabszych jest niejasne albo nudne i jak poprawić napis.

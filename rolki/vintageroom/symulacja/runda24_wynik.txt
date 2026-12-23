@@ -1,0 +1,6 @@
+Runda 24: symulacja AI, 300 widzów. Do końca % / reaguje % / wysyła %. Próg 45/20/5
+VR321_biegamy 47.3 / 22.0 / 7.3
+VR323_dzis_ryba 40.3 / 10.0 / 2.0
+VR317_caly_rok 74.3 / 31.3 / 6.0
+VR325_mamo_umylem 34.7 / 16.0 / 6.7
+VR324_szefowa_mina 32.0 / 12.7 / 3.0

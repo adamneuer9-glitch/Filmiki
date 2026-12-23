@@ -784,3 +784,9 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Odpadły: VR312 nocna zmiana, VR313 kebab, VR315 randka.
 - Rozkład dnia (prośba użytkownika): posty równo na całą dobę, 7:00 / 12:00 / 17:30 / 22:30, zamiast co 3 h i długiej dziury w nocy.
 - Prawdziwe wyniki: „Idealna kurtka tydzień przed wypłatą” 12 820 wyświetleń; pozostałe z 21–23.12 od 16 do 437.
+
+### Rundy 23–24 (23.12, 15:45), klipy z tury 5, partia 1
+
+- Przeszły (średnia z 2 testów po 300 widzów): VR317 „Mój cały 2026 rok w 10 sekund” 67,0/27,0/5,0; VR321 „Od stycznia biegamy” 47,0/21,7/6,8.
+- Odpadły: głupi pomysł, dieta/ryba, zmień twarz, umyte naczynia (po dwa warianty napisu dla trzech ostatnich).
+- Klipy z kłótni pracowników (kubek) i o „wiedźmie” pominięte: prywatne osoby w niekorzystnej sytuacji.

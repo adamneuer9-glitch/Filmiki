@@ -1,0 +1,7 @@
+Runda 23: symulacja AI, 300 widzów. Do końca % / reaguje % / wysyła %. Próg 45/20/5
+VR317_caly_rok 59.7 / 22.7 / 4.0
+VR318_glupi_pomysl 22.3 / 6.7 / 0.0
+VR319_dieta 37.0 / 12.7 / 5.0
+VR320_mina 45.3 / 17.0 / 4.0
+VR321_biegamy 46.7 / 21.3 / 6.3
+VR322_naczynia 40.3 / 16.0 / 4.3

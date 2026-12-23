@@ -316,6 +316,21 @@ JOBS += [
  ("VR315_po_randce", "kr_najmilsza_czesc_wieczoru", ["Ona po", "*pierwszej randce* 😬"], K, 0.0),
  ("VR316_egzamin_oblany", "zalecki_byl_lepszy_i_tyle", ["Mama: i *jak egzamin?* 📚", "Ja, który *właśnie oblałem*:"], K, 0.2),
 ]
+# runda 23 (tura 5, partia 1)
+JOBS += [
+("VR317_caly_rok", "kr_grazynka_umiem_upadac", ["Mój *cały 2026 rok*", "w 10 sekund 🫠"], K, 0.0),
+("VR318_glupi_pomysl", "kr_nie_byly_glupie_byly_kretynskie", ["Mąż: miałem *głupi pomysł* 🤦", "Żona:"], K, 0.15),
+("VR319_od_stycznia_zdrowo", "kr_schab_schab_schab_beda_ryby", ["Ja: *od stycznia dieta* 🥗", "Też ja:"], K, 0.0),
+("VR320_zrobisz_mine", "kr_zmien_twarz", ["Mama, gdy przy stole", "*zrobisz minę* 🙄"], K, 0.0),
+("VR321_od_stycznia_biegamy", "taskmaster_bieganie_bez_celu", ["Kumpela: *od stycznia*", "*biegamy!* 🏃 Ja:"], K, 0.0),
+("VR322_umylem_naczynia", "kr_nie_uzywasz_plynu_w_zyciu", ["Mąż: kochanie,", "*umyłem naczynia* 🍽️"], K, 0.0),
+]
+# runda 24: te same klipy, prostsze napisy
+JOBS += [
+("VR323_dzis_ryba", "kr_schab_schab_schab_beda_ryby", ["Mama: dziś na obiad", "*ryba* 🐟 Ja:"], K, 0.0),
+("VR324_szefowa_mina", "kr_zmien_twarz", ["Szefowa, gdy w pracy", "*zrobisz minę* 🙄"], K, 0.0),
+("VR325_mamo_umylem", "kr_nie_uzywasz_plynu_w_zyciu", ["Ja: mamo,", "*umyłem naczynia* 🍽️"], K, 0.0),
+]
 sel = sys.argv[1] if len(sys.argv) > 1 else ""
 for job in JOBS:
     name, src, caps = job[:3]
