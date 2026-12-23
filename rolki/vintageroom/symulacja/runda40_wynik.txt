@@ -1,0 +1,6 @@
+Runda 40: symulacja AI, 300 widzów. Do końca % / reaguje % / wysyła %. Próg 45/20/5
+VR371_maslo 52.7 / 25.7 / 8.7
+VR372_oszczedzam 41.0 / 11.3 / 1.7
+VR373_nowa_praca 30.3 / 9.0 / 1.7
+VR374_spacer 36.7 / 13.0 / 2.3
+VR375_tesciowa 46.3 / 16.7 / 3.0

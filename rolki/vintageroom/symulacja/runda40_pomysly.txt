@@ -1,0 +1,10 @@
+SYMULACJA PULI TESTOWEJ TIKTOKA (Polska, koniec grudnia)
+Odgrywasz 30 RÓŻNYCH, konkretnych osób z grupy podanej w poleceniu: inny humor, nastrój, zainteresowania, cierpliwość. Scrollują szybko, nie znają konta. Większość ludzi przewija większość postów: to normalne. Nie bądź miły, reaguj jak te osoby.
+Cyfra dla każdej osoby i posta: 0 = przewija przed końcem; 1 = ogląda do końca bez reakcji; 2 = do końca i lajk; 3 = wysyła komuś albo oznacza znajomego (tylko gdy ma konkretną osobę na myśli).
+OBRAZ: posty.jpg (początek filmu) i posty_b.jpg (dalsza część, ok. 5.–8. sekunda) w tym samym katalogu, po 5 kadrów z numerami, 3 w rzędzie. Każdy post to krótki film z prawdziwym dźwiękiem klipu: nasz biało-żółty napis przez cały czas, pod nim fragment z osobą, na dole mały adres strony. Co słychać:
+01 (11 s) prowadząca telewizji śniadaniowej, z przejęciem i gestami: „Mówisz facetowi, że dana rzecz jest na drugiej półce po lewej stronie. Facet otwiera półkę i jej nie widzi. A idzie kobieta i nagle, patrz: eureka, znalazło się.”
+02 (6 s) małżeństwo w radiu: „Kto częściej wydaje pieniądze na głupoty?” Oboje pokazują kartkę z jej imieniem. Ona: „Co tu dużo mówić… Tak, lubię zakupy.”
+03 (6 s) facet w garniturze z kamienną twarzą, białe tło: „Jeśli nie wiesz, co robić, udawaj, że to część planu.” Głos spoza kadru: „Ja i tak wiem, że oszukujesz.”
+04 (11 s) elegancka kobieta z walizką na wsi, w szpilkach na żwirze: „Nie, ja nie mam butów na takie miejsca. Ja w takich butach to mogę chodzić do restauracji, na spotkanie, ale no nie tutaj.”
+05 (9 s) dwóch facetów z mikrofonem w klubie: „Co powiecie teściowej podczas obiadu?” „To kupne? Czy mrożone?” śmiech „No nie wiem… Moja mama robi lepsze.”
+FORMAT: zapisz do pliku z polecenia dokładnie 30 linii: wiek, jedno-dwa słowa o osobie, dwukropek, 5 cyfr bez spacji (kolejność 01–05). Bez skryptu losującego. W odpowiedzi: najlepszy numer i po kilka słów, co w najsłabszych jest niejasne albo nudne i jak poprawić napis.

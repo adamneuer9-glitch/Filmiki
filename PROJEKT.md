@@ -857,3 +857,9 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - VR362 „Mama próbuje mój obiad z TikToka”: 46,3 / 21,3 / 5,7 i 44,7 / 16,3 / 4,3, średnia 45,5 / 18,8 / 5,0 (za mało reakcji).
 - Blisko: VR366/VR367 „Już wychodzę!” 44,0 / 20,0 / 7,3 i 42,0 / 17,3 / 6,7; VR370 „Tata opowiada, jak on zdawał prawko” 48,0 / 18,7 / 5,7 (za długi wstęp, puenta późno).
 - Napis musi pasować do puenty wprost: „motywacja” do golonki 21,7%, „nie zmuszaj mnie” do żartu o włosku 23,3%.
+
+### Rundy 40 i 41 (23.12, 19:25): klipy z tury 9
+
+- Przeszła tylko VR371 „Mąż szuka masła w lodówce”: 52,7 / 25,7 / 8,7 i 38,0 / 17,7 / 5,7, średnia 45,3 / 21,7 / 7,2. Ledwo nad progiem (drugi test osobno poniżej). Plan: 28.12 22:30 zamiast czatu „nie mam stylu” (czat do szkiców).
+- Odpadły: VR375/VR376 teściowa (46,3 / 16,7 / 3,0 i 45,0 / 14,0 / 2,7), VR373/VR378 część planu, VR372/VR379 lubię zakupy, VR374/VR377 szpilki na wsi.
+- Klip z rozmazanym lub nic niemówiącym pierwszym kadrem przegrywa (szpilki na wsi).

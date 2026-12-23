@@ -411,6 +411,21 @@ JOBS += [
 ("VR369_plan_na_milion", "tvn_pierwszy_milion_po_ciotce", ["Mój plan na", "*pierwszy milion* 💸"], K, 0.12, (50, 740, 760)),
 ("VR370_tata_zdawal", "milionerzy_zdawalem_w_czasach_heraklesa", ["Tata opowiada, jak", "*on zdawał prawko* 🚗"], K, 0.12, (0, 545, 860)),
 ]
+# runda 40 (tura 9 klipow)
+JOBS += [
+("VR371_maz_szuka_masla", "ddtvn_polka_kadr", ["Mąż szuka *masła*", "*w lodówce* 🧈"], K, 0.12, (0, 498, 860)),
+("VR372_od_stycznia_oszczedzam", "eska_kto_wydaje_na_glupoty_lubie_zakupy", ["Ona: od stycznia", "*oszczędzam!* 🤡"], K, 0.12, (60, 740, 760)),
+("VR373_pierwszy_dzien_w_pracy", "tvn_udawaj_ze_to_czesc_planu", ["Ja, *pierwszy dzień*", "w nowej pracy 🫡"], K, 0.12, (100, 740, 760)),
+("VR374_idziemy_na_spacer", "dama_nie_mam_butow_na_takie_miejsca", ["Ona, gdy mówisz:", "*chodź na spacer* 🥾"], K, 0.12, (60, 740, 760)),
+("VR375_obiad_u_tesciowej", "eska_tesciowa_to_kupne_czy_mrozone", ["Pierwszy obiad", "*u teściowej* 😬"], K, 0.12, (20, 740, 760)),
+]
+# runda 41: poprawione napisy
+JOBS += [
+("VR376_smakuje", "eska_tesciowa_to_kupne_czy_mrozone", ["Teściowa: *smakuje?*", "Zięć: 😬"], K, 0.12, (20, 740, 760)),
+("VR377_na_wies", "dama_nie_mam_butow_na_takie_miejsca", ["*Zabierz ją na wieś*,", "mówili 👠"], K, 0.12, (60, 740, 760)),
+("VR378_szef_pyta", "tvn_udawaj_ze_to_czesc_planu", ["Szef pyta, czy *ogarniam*.", "Ja: 🫡"], K, 0.12, (100, 740, 760)),
+("VR379_kto_wydaje", "eska_kto_wydaje_na_glupoty_lubie_zakupy", ["Gdzie *znika*", "*nasza wypłata* 💸"], K, 0.12, (60, 740, 760)),
+]
 sel = sys.argv[1] if len(sys.argv) > 1 else ""
 for job in JOBS:
     name, src, caps = job[:3]
