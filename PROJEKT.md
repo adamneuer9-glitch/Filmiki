@@ -836,3 +836,10 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - VR358 „Sylwester: obciach czy klasa?” 53,0/28,7/7,7 (1 test, potrzebny drugi). Ten sam klip z napisem „Sylwester po trzydziestce”: 42,0/19,7/3,3, więc napis robi dużą różnicę.
 - Odpadły: listonosz, babcia i teściowa w kuchni, żart mamy.
 - W VR356 nie pokazujemy twarzy krytykowanego pracownika (klip zaczyna się od Gessler).
+
+### Czaty bez efektów, plan przechodzi na klipy (23.12, 18:55)
+
+- Użytkownik: „tych czatów to nie widać efektów”. Dane z Windsor (21–23.12): 7 czatów-zdjęć miało 16, 33, 243, 254, 394, 404, 437 wyświetleń (średnio 254), 1 udostępnienie, 0 wejść na profil.
+- Memy z klipów też bywają słabe (33, 110, 262, 280, 310), ale tylko one dały przebicie: 12 852.
+- 26, 27 i 29.12 rano: czaty zamienione na klipy (ogrzewanie, kumpel singiel, „Mieliśmy oszczędzać”); 28.12 17:30 „Angielski w CV”. Zdjęte czaty czekają w roboczych 12–13.01.
+- Czaty od 28.12 do 5.01 zostają tylko jako zapchajdziury: podmieniać na klipy, które przejdą 2 testy. Nowych czatów nie robić.
