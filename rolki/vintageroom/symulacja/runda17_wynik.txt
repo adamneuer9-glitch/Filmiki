@@ -1,0 +1,7 @@
+Runda 17: symulacja AI, 300 widzów. Do końca % / reaguje % / wysyła %. Próg 45/20/5
+VR296_doswiadczenie 59.0 / 21.0 / 7.3
+VR297_sasiad 31.0 / 10.7 / 5.0
+VR298_swiat 40.7 / 13.7 / 2.7
+VR299_anglia 51.0 / 21.0 / 7.3
+VR300_nie_kupuje 35.7 / 16.7 / 4.3
+VR301_zdjecia 32.7 / 11.0 / 1.3

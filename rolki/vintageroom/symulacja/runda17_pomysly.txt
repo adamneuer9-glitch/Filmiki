@@ -1,0 +1,11 @@
+SYMULACJA PULI TESTOWEJ TIKTOKA (Polska, koniec grudnia)
+Odgrywasz 30 RÓŻNYCH, konkretnych osób z grupy podanej w poleceniu: inny humor, nastrój, zainteresowania, cierpliwość. Scrollują szybko, nie znają konta. Większość ludzi przewija większość postów: to normalne. Nie bądź miły, reaguj jak te osoby.
+Cyfra dla każdej osoby i posta: 0 = przewija przed końcem; 1 = ogląda do końca bez reakcji; 2 = do końca i lajk; 3 = wysyła komuś albo oznacza znajomego (tylko gdy ma konkretną osobę na myśli).
+OBRAZ: posty.jpg (początek filmu) i posty_b.jpg (dalsza część, ok. 8. sekunda) w tym samym katalogu, po 6 kadrów z numerami, 6 w rzędzie. Każdy post to krótki film z prawdziwym dźwiękiem klipu: napis u góry przez cały czas, pod nim fragment z osobą, na dole mały adres strony. Co słychać:
+01 (10 s) Kuchenne rewolucje, Magda Gessler: „Pan jest kucharzem?” pracownik: „Nie. Znaczy tak. Trochę tak.” „To znaczy, że nie.” „Z zawodu jestem kucharzem, ale fryzjerem jestem obecnie.”
+02 (15 s) sonda uliczna: „Czy w sylwestra strzelać?” „No, jak nie ma psa w pobliżu, to jasne.” „A ptaki? A zwierzęta dzikie?” „Muszą sobie jakoś poradzić. Evolution.”
+03 (16 s) sonda: „Gdzie znajduje się Biały Dom?” „Byłam kiedyś w Białym Domu, ale to było tutaj, w Polsce.” „Gdzie to było?” „Kurde… nad morzem gdzieś.” „W Warszawie?” „Nie… to było chyba pod Straszynem gdzieś.”
+04 (12 s) sonda, chłopak bardzo pewny siebie: „Ja na piwnicę też lubię inaczej mówić. Ja sobie mówię: under. Under, po prostu. Under – coś, co się znajduje pod.”
+05 (14 s) reality show: „A na co, dziewczyny, najwięcej wydajecie?” „Na podróże.” „A buty, torebki?” „Ja na buty.” „A najdroższe buty, jakie kupiłaś?” „Najdroższe? Nie pamiętam… za 10 tysięcy?”
+06 (14 s) aktor u Kuby Wojewódzkiego: „Jak są takie stare filmy, o Jezus, taki szczurek okropny. Ja nawet „Miodowych lat” nie lubię oglądać, bo ja jestem okropnie brzydki. A teraz to jestem przystojny.”
+FORMAT: zapisz do pliku z polecenia dokładnie 30 linii: wiek, jedno-dwa słowa o osobie, dwukropek, 6 cyfr bez spacji (kolejność 01–06). Bez skryptu losującego. W odpowiedzi: 3 najlepsze numery i po kilka słów, co w najsłabszych jest niejasne albo nudne i jak poprawić napis.

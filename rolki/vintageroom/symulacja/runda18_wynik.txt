@@ -1,0 +1,6 @@
+Runda 18: symulacja AI, 300 widzów. Do końca % / reaguje % / wysyła %. Próg 45/20/5
+VR299_anglia 40.0 / 18.3 / 6.7
+VR296_doswiadczenie 42.3 / 17.3 / 4.7
+VR303_zdjecia_mama 35.3 / 15.0 / 1.7
+VR302_kocha_zwierzeta 44.0 / 17.3 / 6.3
+VR305_cv 39.0 / 17.0 / 3.3

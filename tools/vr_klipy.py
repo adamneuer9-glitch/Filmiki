@@ -283,6 +283,22 @@ JOBS += [
  ("VR294_wszystko_sam", "kr_kebab_nic_nie_robie_sam", ["Kumpel: ja *wszystko*", "*robię sam* 💪", "Też on:"], K, 0),
  ("VR295_jaki_dzien_dzis", "paradise_jaki_dzien_byl_wczoraj", ["Między świętami a sylwestrem:", "*jaki dziś dzień?* 🎄"], K, 0.3),
 ]
+# runda 17 (23.12): klipy z partii 6
+JOBS += [
+ ("VR296_doswiadczenie", "kr_kucharz_ale_fryzjer", ["Rozmowa o pracę:", "*ma pan doświadczenie?* 💼", "Ja:"], K, 0),
+ ("VR297_sasiad_sylwester", "goniec_fajerwerki_ewolucja", ["Mój *sąsiad*", "co roku w *sylwestra* 🎆"], K, 0.25),
+ ("VR298_zwiedzila_swiat", "mtb_bialy_dom_pod_straszynem", ["Koleżanka: zwiedziłam", "*cały świat* 🌍", "Też ona:"], K, 0.25),
+ ("VR299_tydzien_w_anglii", "mtb_piwnica_under", ["Kumpel po *tygodniu*", "*pracy w Anglii* 😎"], K, 0.55),
+ ("VR300_nic_nie_kupuje", "krolowa_buty_za_10_tysiecy", ["Dziewczyna: ja *prawie nic*", "*sobie nie kupuję* 😇", "Też ona:"], K, 0.25),
+ ("VR301_stare_zdjecia", "wojewodzki_bylem_brzydki_teraz_przystojny", ["Ja, gdy Facebook pokazuje", "*zdjęcia sprzed 10 lat* 📸"], K, 0.25),
+]
+# runda 18 (23.12): poprawione napisy po uwagach widzow
+JOBS += [
+ ("VR302_kocha_zwierzeta", "goniec_fajerwerki_ewolucja", ["Sąsiad: ja *kocham zwierzęta* 🐶", "Też on w *sylwestra:*"], K, 0.25),
+ ("VR303_zdjecia_mama", "wojewodzki_bylem_brzydki_teraz_przystojny", ["Ja, gdy *mama* pokazuje", "moje *stare zdjęcia* 📸"], K, 0.25),
+ ("VR304_zapomnial_polskiego", "mtb_piwnica_under", ["Kumpel po tygodniu w Anglii:", "*zapomniałem polskiego* 😎"], K, 0.55),
+ ("VR305_cv_prawda", "kr_kucharz_ale_fryzjer", ["Gdy w CV *trochę*", "*podkoloryzowałeś* 💼"], K, 0),
+]
 sel = sys.argv[1] if len(sys.argv) > 1 else ""
 for job in JOBS:
     name, src, caps = job[:3]
