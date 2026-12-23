@@ -803,3 +803,12 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - VR331 „zimno u mnie”: 40,3/16,0/4,7, średnia z 2 testów 47,2/20,0/5,4, na styk. VR311 „krupnik” 40,0/18,7/3,3, odpada.
 - Terminy sprawdzonych rolek: VR294 23.12 23:00, VR317 24.12 11:30, VR327 24.12 16:00, VR213 24.12 21:00, VR308 25.12 7:00, VR314 25.12 22:30, VR321 27.12 12:00, VR331 3.01 16:00.
 - Do porównania: prawdziwe wyświetlenia tych rolek (po ok. 24 h) z wynikiem testu i ze zwykłym poziomem 200–450.
+
+### Rundy 28–29 (23.12, 17:10), klipy z tury 5, partia 3 (źródła z ponad 1% udostępnień)
+
+- VR333 „Mąż: pomogę ci przed świętami” 65,7/27,7/10,0 i 55,0/27,3/9,0, średnia 60,4/27,5/9,5. Termin 24.12 7:00.
+- VR337 „Tata 5 sekund po tym, jak nakrzyczał na psa” 61,0/30,7/10,0 (ten sam klip ze słabszym napisem, VR336: 50,0/18,0/6,0). Termin 25.12 17:30.
+- Odpadły: „kasa z konta w grudniu” (2 napisy), „Tata, gdy wychodzisz zimą” (Tusk: polityk odpycha widzów).
+- Nieużyte: „za gruby” (to samo nagranie co VR294), „bambu” (śmiech z akcentu).
+- Wniosek: klipy z dużą liczbą udostępnień u źródła, z ruchem na ekranie, wypadają w teście najlepiej.
+- Do porównania test kontra rzeczywistość dochodzą VR333 i VR337.
