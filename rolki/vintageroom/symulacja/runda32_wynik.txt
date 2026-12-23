@@ -1,0 +1,6 @@
+Runda 32: symulacja AI, 300 widzów. Do końca % / reaguje % / wysyła %. Próg 45/20/5
+VR350_umiem_zagadac 40.7 / 17.3 / 1.3
+VR347_praca_po_swietach 63.3 / 31.3 / 9.7
+VR351_drugi_dzien_swiat 50.3 / 27.0 / 8.7
+VR348_nie_przytylem 32.3 / 8.3 / 1.0
+VR349_komplement 35.0 / 9.3 / 1.3

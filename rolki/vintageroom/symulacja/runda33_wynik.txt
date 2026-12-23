@@ -1,0 +1,4 @@
+Runda 33: symulacja AI, 300 widzów. Do końca % / reaguje % / wysyła %. Próg 45/20/5
+VR351_drugi_dzien_swiat 48.0 / 24.0 / 6.0
+VR352_tata_flirt 39.0 / 11.7 / 1.7
+VR347_praca_po_swietach 68.0 / 33.3 / 11.7

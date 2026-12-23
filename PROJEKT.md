@@ -821,3 +821,11 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Odpadły: cena torebki (2 napisy), „Babcia: nic nowego”, „mózg się zawiesi”.
 - Nieużyte: „słabe geny” (przytyk do wyglądu), Bieszczady (temat jak VR341).
 - Do porównania test kontra rzeczywistość dochodzą VR341 i VR342.
+
+### Rundy 32–33 (23.12, 18:00), klipy z tury 6, partie 2 i 3
+
+- VR347 „Praca po świętach” 63,3/31,3/9,7 i 68,0/33,3/11,7, średnia 65,7/32,3/10,7: NAJLEPSZY wynik do tej pory. Termin 27.12 17:30 (niedziela przed powrotem do pracy).
+- VR351 „Małżeństwo w drugi dzień świąt” 50,3/27,0/8,7 i 48,0/24,0/6,0, średnia 49,2/25,5/7,4. Termin 26.12 12:00.
+- Odpadły: podryw „tygrysico” (2 napisy), „nic nie przytyłem”, „jeden komplement”.
+- Wzór na zwycięzcę: ktoś robi coś niedorzecznego z kamienną twarzą, a napis przenosi to na codzienną sytuację.
+- Do porównania test kontra rzeczywistość dochodzą VR347 i VR351.

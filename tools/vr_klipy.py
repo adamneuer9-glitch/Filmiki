@@ -369,6 +369,17 @@ JOBS += [
 ("VR345_wujek_karate", "pns_talent_kadr", ["Wujek: kiedyś", "*trenowałem karate* 🥋"], K, 0),
 ("VR346_cena_w_galerii", "goralka_torebka_za_7_i_pol_tysiaca", ["Ja, jak zobaczę *cenę*", "*w galerii* 💸"], K, 0.15),
 ]
+# runda 32: tura 6, partie 2 i 3
+JOBS += [
+("VR348_nie_przytylem", "ddtvn_stroj_pasuje_do_ksztaltu_glowy", ["Ja po świętach:", "*nic nie przytyłem* 😌"], K, 0.35),
+("VR349_komplement", "ddtvn_delikatne_dlonie_odsniezam_w_rekawiczkach", ["Facet, jak dostanie", "*jeden komplement* 😳"], K, 0.5),
+("VR350_umiem_zagadac", "ddtvn_jak_tam_tygrysico_elegantko", ["Kumpel: *ja umiem*", "*zagadać do kobiet* 😎"], K, 0.3),
+("VR351_drugi_dzien_swiat", "pns_ile_sie_nazarlas_pizzy", ["Małżeństwo", "*w drugi dzień świąt* 🎄"], K, 0.42),
+]
+# runda 33: poprawiony napis
+JOBS += [
+("VR352_tata_flirt", "ddtvn_jak_tam_tygrysico_elegantko", ["Tata myśli, że", "*nadal umie flirtować* 😎"], K, 0.3),
+]
 sel = sys.argv[1] if len(sys.argv) > 1 else ""
 for job in JOBS:
     name, src, caps = job[:3]
