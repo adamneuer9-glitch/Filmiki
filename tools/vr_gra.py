@@ -36,7 +36,7 @@ def save(name, ims):
     print(name, len(ims))
 # 1. wybierz jedno
 A = [("153_rlm-01", "sweter, 179 zł", "XL"), ("145_car-01", "kurtka, 189 zł", "S"), ("151_rln-01", "bluza, 159 zł", "M"), ("144_rlk-01", "sweter, 199 zł", "XL")]
-g = grid([a[0] for a in A], 2, 2); label(g, ["Masz 200 zł.", "Bierzesz tylko jedno."], 610, 60)
+g = grid([a[0] for a in A], 2, 2); label(g, ["Masz 200 zł.", "Bierzesz tylko jedno."], 545, 60)
 B = ["Polo Ralph Lauren", "Carhartt WIP", "Polo Ralph Lauren", "Polo Ralph Lauren"]
 save("G1_masz_200", [g] + [one(a[0], [B[i], a[1], "rozmiar " + a[2]], 1060, i+1, 54) for i, a in enumerate(A)])
 # 2. wyrzuc jeden
@@ -48,5 +48,5 @@ save("G3_zgadnij_cene", [one("162_ppi-01", ["Zgadnij, ile kosztuje", "ta kurtka"
      one("162_ppi-05", ["Używana,", "stan bardzo dobry"], 1040), one("162_ppi-04", ["Masz już swoją", "liczbę?"], 1040), one("162_ppi-01", ["279 zł", "Było blisko?"], 90)])
 # 4. ktora za 399
 D = ["159_hag-01", "157_ppl-00", "161_ppp-01", "149_ppr-01"]; P = ["249 zł", "399 zł", "349 zł", "229 zł"]
-g = grid(D, 2, 2); label(g, ["Jedna kosztuje 399 zł.", "Która?"], 610, 60)
+g = grid(D, 2, 2); label(g, ["Jedna kosztuje 399 zł.", "Która?"], 545, 60)
 save("G4_ktora_399", [g] + [one(n, [t], 1090, i+1) for i, (n, t) in enumerate(zip(D, ["Haglöfs", "Peak Performance", "Peak Performance", "Peak Performance"]))] + [grid(D, 2, 2, P)])
