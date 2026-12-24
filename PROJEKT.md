@@ -887,3 +887,14 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Przesunięte na później: „Mama: kocham was tak samo” z 25.12 12:00 na 28.12 22:30; „Mama u mnie, ogrzewanie” z 26.12 17:30 na 29.12 12:00.
 - Powód: rolki z 23–24.12 stoją na 250–280 wyświetleń, a jedyny hit był o kurtce i wypłacie. Chcemy szybciej sprawdzić ten temat na prawdziwych liczbach.
 - Oba codzienne zadania (13:43 i 21:17) działają teraz bez symulacji jako sita. Dodatkowe sprawdzenie 25.12 o 9:17.
+
+### Test trzech taktyk (od 25.12) i diagnoza (24.12, 21:25)
+
+- Diagnoza z Windsor: 31 postów od 12.12, prawie wszystkie 220–440 wyświetleń, 95–99% z „Dla Ciebie”, widzowie z Polski. Konto nie wygląda na zablokowane; pierwsza partia widzów nie zostaje do końca (12–33%, hit 53%). Komentarzy praktycznie 0. Hit (13,5 tys.) dał tego dnia 31 wejść na profil, kliknięć w link 0 (na koncie osobistym ta liczba może nie być zbierana).
+- „Ciocia: a kiedy ślub?” (24.12 21:00): 216 wyświetleń po kilkunastu minutach, 15% do końca.
+- Taktyka A: krótkie memy ciuchy + pieniądze (terminy wyżej).
+- Taktyka B, nowa: gry ze zdjęciami prawdziwych rzeczy ze sklepu, pytanie o komentarz, muzyka dodawana przez TikToka. `tools/vr_gra.py`, pliki `rolki/vintageroom/gra/`. G4 „Jedna kosztuje 399 zł. Która?” 25.12 17:30; G1 „Masz 200 zł” 26.12 22:30; G2 „6 swetrów” 27.12 12:00; G3 „Zgadnij cenę” 28.12 17:30. Ceny i dostępność ze strony 24.12 ok. 20:30, przed publikacją sprawdzić ponownie.
+- Taktyka C: filmy z telefonu użytkownika (czekamy na nagrania).
+- Do szkiców (16–17.01.2027) przeniesione: „Tata… pies”, „ja wszystko robię sam”, „od stycznia biegamy”, „Angielski w CV”.
+- Zasada: po 4 postach z taktyki decyzja. Żaden ponad 450 i brak komentarzy = odpada.
+- Zdjęć *-00, *-glowne, *-model, *-kostka nie używać (poglądowe, wyglądają sztucznie).
