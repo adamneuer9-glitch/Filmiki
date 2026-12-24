@@ -879,3 +879,11 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Zmiana: krótkie memy (ok. 7 s) o ciuchach i pieniądzach, bez symulacji jako sita. Pierwsze: VR380 „cała wypłata na kurtkę”, VR381 „5 minut po wypłacie”. Jeszcze niezaplanowane.
 - VR371 (28.12 22:30) nadal nie wstawiony: Metricool czekał na zgodę w aplikacji.
 - Tura 10 klipów (24.12): VR382 „Mama: ile dałeś za tę kurtkę?”, VR383 „Ona: nic mi nie kupuj”, VR384 „Na koncie: 0 zł”. Po 6–8 s, bez symulacji. Razem z VR371, VR380, VR381 czekają na wstawienie za czaty 28.12 22:30, 29.12 12:00 i 22:30, 30.12 7:00, 12:00 i 22:30.
+
+### Wstawione i przesunięte (24.12, 16:15)
+
+- Sześć czatów z 28–30.12 przeniesionych do szkiców (14–15.01.2027), nic nie usunięte.
+- Nowe terminy: VR382 „Mama: ile dałeś za tę kurtkę?” 25.12 12:00; VR380 „Cała wypłata poszła na kurtkę” 26.12 17:30; VR383 „Ona: nic mi nie kupuj” 29.12 22:30; VR371 „Mąż szuka masła” 30.12 7:00; VR381 „Ona 5 minut po wypłacie” 30.12 12:00; VR384 „Na koncie: 0 zł” 30.12 22:30.
+- Przesunięte na później: „Mama: kocham was tak samo” z 25.12 12:00 na 28.12 22:30; „Mama u mnie, ogrzewanie” z 26.12 17:30 na 29.12 12:00.
+- Powód: rolki z 23–24.12 stoją na 250–280 wyświetleń, a jedyny hit był o kurtce i wypłacie. Chcemy szybciej sprawdzić ten temat na prawdziwych liczbach.
+- Oba codzienne zadania (13:43 i 21:17) działają teraz bez symulacji jako sita. Dodatkowe sprawdzenie 25.12 o 9:17.
