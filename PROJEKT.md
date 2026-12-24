@@ -863,3 +863,18 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Przeszła tylko VR371 „Mąż szuka masła w lodówce”: 52,7 / 25,7 / 8,7 i 38,0 / 17,7 / 5,7, średnia 45,3 / 21,7 / 7,2. Ledwo nad progiem (drugi test osobno poniżej). Plan: 28.12 22:30 zamiast czatu „nie mam stylu” (czat do szkiców).
 - Odpadły: VR375/VR376 teściowa (46,3 / 16,7 / 3,0 i 45,0 / 14,0 / 2,7), VR373/VR378 część planu, VR372/VR379 lubię zakupy, VR374/VR377 szpilki na wsi.
 - Klip z rozmazanym lub nic niemówiącym pierwszym kadrem przegrywa (szpilki na wsi).
+
+### Test kontra rzeczywistość (24.12, 13:45, Windsor)
+
+| Rolka | Test: do końca / wysyła | Naprawdę: wyświetlenia / do końca / udostępnienia |
+|---|---|---|
+| „Kolega, który nic nie robi” (rekord testu, po ok. 15 h) | 65% / 14% | 252 / 12% / 2 |
+| „Mój cały 2026 rok” (po ok. 2 h) | 67% / 5% | 255 / 23% / 2 |
+| „Mąż: pomogę ci” (po ok. 7 h) | 60% / 9,5% | 277 / 34% / 1 |
+| „Zdolny, tylko leniwy” (po ok. 19 h) | 53% / 7% | 267 / 26% / 0 |
+
+- Symulacja mocno zawyża i nie przewiduje, co pójdzie: rekord testu ma najgorsze „do końca”. Nie traktować jej jako prognozy wyświetleń.
+- Czaty-karuzele 22–23.12: 252–437 wyświetleń, czyli nie gorzej niż testowane klipy (252–277).
+- Jedyny hit: „Idealna kurtka tydzień przed wypłatą”, 13 467 wyświetleń, 7,5 s, 53% do końca. Temat: ciuchy + wypłata.
+- Zmiana: krótkie memy (ok. 7 s) o ciuchach i pieniądzach, bez symulacji jako sita. Pierwsze: VR380 „cała wypłata na kurtkę”, VR381 „5 minut po wypłacie”. Jeszcze niezaplanowane.
+- VR371 (28.12 22:30) nadal nie wstawiony: Metricool czekał na zgodę w aplikacji.

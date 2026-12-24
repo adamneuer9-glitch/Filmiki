@@ -426,6 +426,11 @@ JOBS += [
 ("VR378_szef_pyta", "tvn_udawaj_ze_to_czesc_planu", ["Szef pyta, czy *ogarniam*.", "Ja: 🫡"], K, 0.12, (100, 740, 760)),
 ("VR379_kto_wydaje", "eska_kto_wydaje_na_glupoty_lubie_zakupy", ["Gdzie *znika*", "*nasza wypłata* 💸"], K, 0.12, (60, 740, 760)),
 ]
+# 24.12: wzor z prawdziwego hitu (krotko, ciuchy + wyplata), bez symulacji
+JOBS += [
+("VR380_cala_wyplata_na_kurtke", "tvn_udawaj_ze_to_czesc_planu", ["Ja, gdy *cała wypłata*", "poszła na *kurtkę* 🧥"], K, 0.12, (100, 740, 760)),
+("VR381_piec_minut_po_wyplacie", "eska_kto_wydaje_na_glupoty_lubie_zakupy", ["Ona *5 minut*", "*po wypłacie* 💸"], K, 0.12, (60, 740, 760)),
+]
 sel = sys.argv[1] if len(sys.argv) > 1 else ""
 for job in JOBS:
     name, src, caps = job[:3]
