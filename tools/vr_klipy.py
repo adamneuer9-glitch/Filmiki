@@ -431,6 +431,12 @@ JOBS += [
 ("VR380_cala_wyplata_na_kurtke", "tvn_udawaj_ze_to_czesc_planu", ["Ja, gdy *cała wypłata*", "poszła na *kurtkę* 🧥"], K, 0.12, (100, 740, 760)),
 ("VR381_piec_minut_po_wyplacie", "eska_kto_wydaje_na_glupoty_lubie_zakupy", ["Ona *5 minut*", "*po wypłacie* 💸"], K, 0.12, (60, 740, 760)),
 ]
+# 24.12: tura 10 klipow, ciuchy i pieniadze
+JOBS += [
+("VR382_ile_za_kurtke", "glen_ile_wydales_pytanie_do_banku", ["Mama: *ile dałeś*", "*za tę kurtkę?* 🧥"], K, 0.12, (60, 700, 800)),
+("VR383_nic_mi_nie_kupuj", "wieniawa_bizuteria_ubrania_torebki", ["Ona: *nic mi*", "*nie kupuj* 🙄"], K, 0.12, (60, 740, 760)),
+("VR384_konto_zero", "burnat_lubie_shopping_all_the_time", ["Na koncie: *0 zł*", "Ja: 🛍"], K, 0.12, (0, 466, 860)),
+]
 sel = sys.argv[1] if len(sys.argv) > 1 else ""
 for job in JOBS:
     name, src, caps = job[:3]

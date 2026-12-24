@@ -878,3 +878,4 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Jedyny hit: „Idealna kurtka tydzień przed wypłatą”, 13 467 wyświetleń, 7,5 s, 53% do końca. Temat: ciuchy + wypłata.
 - Zmiana: krótkie memy (ok. 7 s) o ciuchach i pieniądzach, bez symulacji jako sita. Pierwsze: VR380 „cała wypłata na kurtkę”, VR381 „5 minut po wypłacie”. Jeszcze niezaplanowane.
 - VR371 (28.12 22:30) nadal nie wstawiony: Metricool czekał na zgodę w aplikacji.
+- Tura 10 klipów (24.12): VR382 „Mama: ile dałeś za tę kurtkę?”, VR383 „Ona: nic mi nie kupuj”, VR384 „Na koncie: 0 zł”. Po 6–8 s, bez symulacji. Razem z VR371, VR380, VR381 czekają na wstawienie za czaty 28.12 22:30, 29.12 12:00 i 22:30, 30.12 7:00, 12:00 i 22:30.
