@@ -958,3 +958,9 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Głosów i piosenek z ElevenLabs nie używamy: konto jest na planie darmowym, bez prawa do użytku w sklepie.
 - VR399 (4 sceny), pierwszy odczyt po ok. godzinie: 88 wyświetleń, 8% do końca, 0 polubień. Format 4 scen schodzi na dalszy plan.
 - Próg: po 4 postach z formatu, jeśli żaden nie przebije 450 wyświetleń i nie ma reakcji, format wylatuje.
+
+### Vintage Room: odczyt 26.12, 0:16 (Windsor)
+
+- VR410 „Ja w dniu wypłaty” (wersja z USA, 25.12 22:30): 165 wyświetleń po ok. 1 h 45 min, 8% do końca, średnio 3,8 s, 0 reakcji. Ludzie wychodzą tuż po niemym ujęciu na początku (2,8 s), więc kolejne wersje zaczynać od razu od głosu i miny.
+- VR399 „Lumpeks po świętach” (4 sceny, 25.12 17:30): 247, 10% do końca, 0 reakcji. „Mama: ile dałeś za tę kurtkę?”: 262, 52% do końca, 0 reakcji.
+- Kalendarz 26.12: 7:00 VR420 (haem), 12:00 VR412 (USA), 17:30 VR421 (haem), 22:30 VR411 (USA).
