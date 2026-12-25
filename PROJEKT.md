@@ -949,3 +949,12 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Użytkownik: nie rozkładać testów na długi okres, TikTok co 5–6 h, 4 filmy dziennie. Sloty TikTok + Shorts od 26.12: 8:00, 13:00, 18:00, 23:00.
 - Nowe montaże: 26.12 13:00 ładowanie, 23:00 słowa; 27.12 13:00 tunel (`BEAT_tunel_128.mp4`, 128 dni, tylko na 27.12), 23:00 ołówki. IG/FB bez zmian (tunel 127 dni zostaje na 28.12).
 - Zapas lektur przyspieszony, 2 lektury dziennie od 29.12. Kolejka TikTok/Shorts kończy się 2.01 o 18:00.
+
+## Vintage Room: dwa nowe formaty na zmianę (25.12, wieczór)
+
+- Prośba użytkownika: rolki „w stylu tym co haem” na zmianę z polskimi wersjami hitów z USA, jak najszybciej do testu.
+- Co widać w filmach @haemhype: piosenka jest żartem, ogromne słowa 3D dokładnie w rytm, cięcia mniej więcej co sekundę, mocne kolory, przybliżenia na uderzeniach. Rozgrywki CS nie kopiujemy (cudze nagrania).
+- Nasza wersja: `tools/vr_remix.py`. Prawdziwe wypowiedzi z klipów dostrojone do melodii, bit [„Sparta” z Mixkit](https://mixkit.co/free-stock-music/trap/) („Mixkit Stock Music Free License”), 16 s, zapętla się. VR420 (lista zakupów), VR421 (pięć worków).
+- Głosów i piosenek z ElevenLabs nie używamy: konto jest na planie darmowym, bez prawa do użytku w sklepie.
+- VR399 (4 sceny), pierwszy odczyt po ok. godzinie: 88 wyświetleń, 8% do końca, 0 polubień. Format 4 scen schodzi na dalszy plan.
+- Próg: po 4 postach z formatu, jeśli żaden nie przebije 450 wyświetleń i nie ma reakcji, format wylatuje.
