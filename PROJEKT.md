@@ -898,3 +898,10 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Do szkiców (16–17.01.2027) przeniesione: „Tata… pies”, „ja wszystko robię sam”, „od stycznia biegamy”, „Angielski w CV”.
 - Zasada: po 4 postach z taktyki decyzja. Żaden ponad 450 i brak komentarzy = odpada.
 - Zdjęć *-00, *-glowne, *-model, *-kostka nie używać (poglądowe, wyglądają sztucznie).
+
+### Zgadywanki odrzucone, nowy kierunek (25.12, 02:00)
+
+- Użytkownik: „nikt nie obejrzy zgadywanek”, zdjęcia z podłogi wyglądają źle. Cztery gry w szkicach (18–19.01.2027), nie wracać do formatu.
+- W ich miejsce wróciły klipy: 25.12 17:30 „Tata… pies”, 26.12 22:30 „ja wszystko robię sam”, 27.12 12:00 „od stycznia biegamy”, 28.12 17:30 „Angielski w CV”.
+- Badanie największych i najszybciej rosnących sklepów: `rolki/vintageroom/RESEARCH_konkurencja.md` (sekcja z 25.12).
+- Do skopiowania: 1) historia właściciela jako karuzela, 2) pakowanie paczki, 3) ubrania na człowieku. Wszystkie wymagają nagrań lub zdjęć i faktów od użytkownika. Nie zmyślać historii ani liczby zamówień.

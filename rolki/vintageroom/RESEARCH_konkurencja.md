@@ -74,3 +74,36 @@ Wzorzec: zawsze ta sama osoba w sklepie, mówi do kamery, pokazuje konkretną do
 5. **Polubienia rosną przy parodii aktualnego trendu.** Film z 19.12 (parodia sprawy Makówki) ma 133,9 tys. polubień i 386 komentarzy przy 944 tys. wyświetleń, czyli najwyższe zaangażowanie w zestawieniu. Autor oznacza takie filmy słowem „PARODIA” i „screen zmodyfikowany”.
 
 Czego nie da się stąd stwierdzić: które formaty faktycznie sprzedają. Do tego potrzebna byłaby treść komentarzy albo dane sprzedażowe; liczba komentarzy pod filmami produktowymi Bazy (8–40) jest podobna do liczby pod memami Vintage Szafy (50–390) w przeliczeniu na wyświetlenia dużo wyższa, co sugeruje, że widzowie filmów produktowych częściej o coś pytają, ale to tylko poszlaka.
+
+# Kto urósł najszybciej i jak (25.12, odczyt z publicznych profili TikToka)
+
+„Średnio na miesiąc” = obserwujący dzielone przez wiek konta. To średnia od założenia konta, nie prawdziwy przebieg wzrostu.
+
+| Konto | Obserwujący | Konto od | Średnio/mies. |
+|---|---|---|---|
+| vintagestockreserve (USA, przeróbki ubrań) | 1 899 594 | 10.2019 | ok. 22 000 |
+| emma.rogue (Nowy Jork, właścicielka) | 712 066 | 04.2019 | ok. 7 700 |
+| roguegarms (jej sklep) | 526 323 | 06.2020 | ok. 6 700 |
+| vintageszafa.pl (Polska) | 137 614 | 09.2024 | ok. 5 100 |
+| dinvintageshop (Dania) | 171 190 | 04.2020 | ok. 2 100 |
+| dodici.shopvintage (Włochy) | 84 713 | 11.2022 | ok. 1 700 |
+| retro.marche (Polska) | 104 556 | 10.2020 | ok. 1 400 |
+| officialvintageclothing (Australia) | 114 169 | 03.2020 | ok. 1 400 |
+| linear______ (UK, outdoor/techwear) | 58 596 | 02.2019 | ok. 620 |
+| bazavintage (Polska) | 24 473 | 03.2022 | ok. 430 |
+
+## Posty, które wybiły
+
+- emma.rogue: pakowanie zamówienia z Depop (05.2020). Wg Hypebae 7 mln wyświetleń i 300 zamówień w tydzień; wg Elite Daily 40 tys. obserwujących w jedną noc (z wyników wyszukiwania, artykułów nie dało się otworzyć). Potem „otwieram własny sklep” 1,6 mln (05.05.21), Post Malone w sklepie 11,5 mln.
+- roguegarms: „co myślicie o ich ubiorze?”, 23 mln, 10,4 mln, 3,1 mln.
+- retro.marche: „Kiedy miałaś już wychodzić z pracy, a ktoś złożył zamówienie na 18 rzeczy…” (pakowanie, 37 s) 1,8 mln; o podróbkach 1,2 mln i 608 tys. Ostatnie posty 600–1 600, raz 37 tys.
+- vintageszafa.pl: karuzela z historią właściciela („większość osób kupuje ubrania, żeby wyglądać jak wszyscy…”, 13 zdjęć) 1,1 mln i 2 423 komentarze; karuzela 32 zdjęcia „KOD: BABCIAWRACA” 1,6 mln i 33 900 udostępnień; parodie aktualnych tematów 210–708 tys. (20–22.12.26).
+- linear______: karuzele 10 zdjęć ze stylizacjami 1,1 mln, 1 mln, 435 tys. (lato 2025). Dziś zwykle 700–15 000.
+- restatedvintage: „How we started” (35 zdjęć) 216 700, ich najlepszy post. personavintage: karuzela „insane haul pt 2” 546 100. jess.vintage.revivals: rozliczenie zarobków 143 600.
+
+## Wnioski
+
+1. Powtarzają się: historia właściciela, pakowanie dużego zamówienia, zdjęcia ubrań na człowieku. Wszystkie z prawdziwym człowiekiem lub paczką.
+2. Jeden wybity post nie trzyma zasięgu: linear, retro.marche i restated mają dziś po kilkaset–kilka tysięcy.
+3. Zrzuty z czatem działają u Vintage Szafy, u nas dały 252–437. Sam format nie wystarcza.
+4. Okładek i zdjęć z postów nie dało się obejrzeć (zablokowany serwer obrazków), Instagram zwracał 429. Opis formatów pochodzi z tekstów, liczby zdjęć i statystyk.
