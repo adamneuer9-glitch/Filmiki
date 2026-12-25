@@ -913,3 +913,12 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Hity z tekstem na ekranie: „me when I sold 3 items on vinted in one week” 492,5 mln, 5 s (xillasm); „10 for $10” w lumpeksie 35,6 mln (thriftedbyeli); „What people think Ralph Lauren is / what it really is” 29,9 mln (studnioo); „when you're packing a depop order and realize you have free will” 16 mln, 5 s (depop_sky); „Open 100kg of vintage clothing with me” 12,6 mln (domno.store); „did you thrift those jeans? …yes, how could you tell” 11,8 mln (jon.klipp); „when your bestie finds something cute at the thrift before you” 10,6 mln, 6 s (melnazari).
 - Pierwsze wersje: `tools/vr_pelny.py` (cały ekran, białe pole z czarnym tekstem, 3–5 s, twarz w pierwszej klatce). VR385 „3 rzeczy na Vinted” 25.12 17:30, VR387 „pierwszy sweter Ralph Lauren” 26.12 22:30, VR386 „w lumpie przed kumplem” 28.12 17:30.
 - Do nagrania przez użytkownika: pakowanie paczki z żartem, otwieranie worka z dostawą, „co ludzie myślą / czym jest Ralph Lauren”.
+
+## 25.12.2026 – LekturyWminute: rolki „w rytm” (montaże jak @cctemplatessz)
+
+- Prośba użytkownika: przeanalizować @cctemplatessz i zrobić rolki z takim montażem, różne montaże, z muzyką, treść dowolna, cel: wybić kanał.
+- Analiza: 4,4 mln obserwujących, ok. 30 postów dziennie, mediana ostatnich 60 filmów ok. 5,5 tys., 14 z 60 ponad 20 tys., najlepszy 237,5 tys. To puste szablony CapCut (kolorowe karty „CLIP 1, 2, 3”), wyświetlenia robią ludzie używający szablonu. Przenosimy tylko mechanikę: scenka → błysk → cięcia w bit, napisy końcowe, tunel z liter, jedno słowo w bit, mem.
+- Kod: `remotion/src/beat/Beat.tsx` (Olowki, Tunel, Slowa, Mozg, Ladowanie), muzyka własna: `tools/beat_muzyka.py` → `remotion/public/beat/*.mp3`. Bit = całkowita liczba klatek przy 30 fps. Pliki: `rolki/beat/BEAT_*.mp4`.
+- Nie używać fontu Anton do polskich tekstów: źle rysuje Ś, Ź, Ć. Barlow Condensed 900 jest dobry.
+- Plan (wszystkie 4 platformy): 25.12 21:00 mózg, 26.12 21:00 słowa, 28.12 14:00 tunel (127 dni do 4.05.2027, licznik liczony na 28.12, nie przesuwać), 29.12 14:00 ołówki, 30.12 14:00 ładowanie.
+- Ocena po 31.12: sukces to ponad 1500 wyświetleń albo ponad 1% udostępnień na TikToku; najlepszy montaż powtórzyć, reszta odpada.
