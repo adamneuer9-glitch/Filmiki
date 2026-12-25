@@ -913,3 +913,9 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Hity z tekstem na ekranie: „me when I sold 3 items on vinted in one week” 492,5 mln, 5 s (xillasm); „10 for $10” w lumpeksie 35,6 mln (thriftedbyeli); „What people think Ralph Lauren is / what it really is” 29,9 mln (studnioo); „when you're packing a depop order and realize you have free will” 16 mln, 5 s (depop_sky); „Open 100kg of vintage clothing with me” 12,6 mln (domno.store); „did you thrift those jeans? …yes, how could you tell” 11,8 mln (jon.klipp); „when your bestie finds something cute at the thrift before you” 10,6 mln, 6 s (melnazari).
 - Pierwsze wersje: `tools/vr_pelny.py` (cały ekran, białe pole z czarnym tekstem, 3–5 s, twarz w pierwszej klatce). VR385 „3 rzeczy na Vinted” 25.12 17:30, VR387 „pierwszy sweter Ralph Lauren” 26.12 22:30, VR386 „w lumpie przed kumplem” 28.12 17:30.
 - Do nagrania przez użytkownika: pakowanie paczki z żartem, otwieranie worka z dostawą, „co ludzie myślą / czym jest Ralph Lauren”.
+
+### Rozbiór amerykańskich hitów i 11 polskich wersji (25.12, noc)
+
+- Research i tabela oryginał → wersja polska: `rolki/vintageroom/RESEARCH_usa.md`. Generator: `tools/vr_usa.py`.
+- Kalendarz: VR388 27.12 12:00, VR389 28.12 12:00, VR391 31.12 7:00, VR395 31.12 12:00, VR392 31.12 22:30, VR393 2.01 7:00, VR396 2.01 22:00, VR398 3.01 10:00, VR394 3.01 22:00, VR397 4.01 16:00, VR390 4.01 22:00.
+- „Od stycznia biegamy” przeniesione na 1.01 14:30, „Moja dieta od stycznia” na 2.01 14:30. Zastąpione czaty: szkice od 21.01.2027.
