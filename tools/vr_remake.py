@@ -10,7 +10,8 @@ A1, A2 = ["ja przez cały miesiąc", "w tej robocie:"], ["ja w dniu wypłaty:"]
 B1, B2 = ["ja, gdy sprzedam", "3 rzeczy na Vinted:"], ["zarobek: jedna pizza 🍕"]
 C1 = ["gdy jej paczka już przyszła,", "a moja dalej „w drodze”:"]
 J = {
- "VR410_dzien_wyplaty": [("s25575", 6.6, 9.4, 520, A1, 1130), ("gogglebox_ja_mam_pieniadze", 0, 4.6, None, A2, 800), ("gogglebox_ja_mam_pieniadze", 6.5, 12.05, None, A2, 800)],
+ "VR410_dzien_wyplaty": [("s25575", 6.6, 9.4, 520, A1, 1130)] + [("gogglebox_ja_mam_pieniadze", a, b, x, A2 + q, 1130) for a, b, x, q in  # kadr 647x1150: bez dyn na stole
+    [(0.12, 1.3, 306, ["– No i co to zmienia?"]), (1.3, 4.6, 306, ["– Ja mam pieniądze, ty nie."]), (5.9, 7.52, 0, ["😂"]), (9.1, 10.16, 330, ["– Ale ja żyję oszczędnie,"]), (10.16, 12.05, 330, ["bez komorników!"])]],
  "VR411_trzy_rzeczy_vinted": [("s42137", 0.6, 2.8, None, B1, 420), ("zona_hollywood_lepiej_miec_wiecej_pieniedzy", 0, 5.4, "tlo", B1, 1180), ("s42137", 10.2, 12.6, None, B2, 420)],
  "VR412_jej_paczka_pierwsza": [("s42130", 5.4, 7.6, 260, C1, 1130), ("s42125", 9.4, 11.2, 60, C1, 1130), ("psycholog_10_na_10_mareczek", 5.55, 8.42, None, C1, 1130)],
 }
@@ -34,7 +35,7 @@ for n, sc in J.items():
             c, o = f"{T}/{i}.png", f"{T}/{i}.mkv"; P.append(o); cap(lines, y, c); stock = src[0] == "s" and src[1:].isdigit(); f = f"{ST}/{src}.mp4" if stock else K + src + ".mp4"
             v = f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS,setsar=1,fps=30,"
             if x == "tlo": v += "split[p][q];[p]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,scale=108:192,boxblur=6:2,scale=1080:1920,eq=brightness=-0.15[bg];[q]scale=1080:-2:flags=lanczos[fg];[bg][fg]overlay=0:150[v];"
-            else: v += (f"crop=608:1080:{x}:0," if x is not None else "") + "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920[v];"
+            else: v += (("crop=608:1080" if stock else "crop=647:1150") + f":{x}:0," if x is not None else "") + "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920[v];"
             v += "[v][1:v]overlay=0:0[o];" + (f"[2:a]atrim=0:{b-a:.2f}[a]" if stock else f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,loudnorm=I=-15:TP=-1.5,aresample=44100,aformat=channel_layouts=stereo,afade=t=in:d=0.02,apad[a]")
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f, "-loop", "1", "-i", c, "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-filter_complex", v, "-map", "[o]", "-map", "[a]", "-t", f"{b-a:.2f}",
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "pcm_s16le", o], check=True, stdin=subprocess.DEVNULL)
