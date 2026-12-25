@@ -929,3 +929,17 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Plan (wszystkie 4 platformy): 25.12 21:00 mózg, 26.12 21:00 słowa, 28.12 14:00 tunel (127 dni do 4.05.2027, licznik liczony na 28.12, nie przesuwać), 29.12 14:00 ołówki, 30.12 14:00 ładowanie.
 - Ocena po 31.12: sukces to ponad 1500 wyświetleń albo ponad 1% udostępnień na TikToku; najlepszy montaż powtórzyć, reszta odpada.
 - Wszystkie 10 postów utworzone w Metricool 25.12.
+
+
+### Rozbiór amerykańskich hitów i 11 polskich wersji (25.12, noc)
+
+- Research i tabela oryginał → wersja polska: `rolki/vintageroom/RESEARCH_usa.md`. Generator: `tools/vr_usa.py`.
+- Kalendarz: VR388 27.12 12:00, VR389 28.12 12:00, VR391 31.12 7:00, VR395 31.12 12:00, VR392 31.12 22:30, VR393 2.01 7:00, VR396 2.01 22:00, VR398 3.01 10:00, VR394 3.01 22:00, VR397 4.01 16:00, VR390 4.01 22:00.
+- „Od stycznia biegamy” przeniesione na 1.01 14:30, „Moja dieta od stycznia” na 2.01 14:30. Zastąpione czaty: szkice od 21.01.2027.
+
+### Rolki dłuższe, w 4 etapach (25.12, 12:40)
+
+- Użytkownik: nowe rolki od razu zamiast tych, które wychodzą dziś, i „mega krótkie są”. Pojedyncze żarty 3–5 s połączone w historie 14–20 s: `tools/vr_etapy.py`, VR399 „Lumpeks po świętach”, VR400 „Nowa kurtka na zimę”, VR401 „Paczki po świętach”.
+- Sceny z tych rolek nie powinny iść równolegle jako osobne krótkie posty (powtórka).
+- Doszły VR402 „Po świętach nic nie kupuję”, VR403 „Ona idzie na zakupy”, VR404 „Kupuję nową kurtkę” (10–17 s). Kalendarz: 25.12 17:30 VR399, 22:30 VR400; 26.12 7:00 VR404, 12:00 VR401, 22:30 VR403; 27.12 12:00 VR402. Krótkie VR385–388 idą do szkiców (te same klipy). VR390, 392–394, 396–398 nieplanowane: czekamy na wynik dłuższych.
+- Odczyt 25.12 ok. 16:55: „Mama: ile dałeś za tę kurtkę?” 261 wyśw., 53% do końca (tyle co hit), ale 0 polubień, komentarzy i udostępnień; „geografia” 280, 40% do końca. Wniosek roboczy: samo dooglądanie nie wystarcza, brakuje reakcji. Dłuższe rolki (VR399+) jeszcze bez wyników, pierwsza 25.12 17:30; kalendarz bez zmian.
