@@ -20,11 +20,26 @@ C = {
  "mama": ("ddtvn_kto_to_bedzie_sprzatal", [(3.3, 7.45)], "delogo=x=55:y=362:w=475:h=94,", 400, 1082),
  "babcia": ("ddtvn_jak_tam_tygrysico_elegantko", [(4.7, 8.28)], "", None, 1130),
  "wyplata": ("strzala_obraczka_zaginela", [(2.8, 9.25)], "crop=653:816:110:0,", 430, 1290),
+ "nie": ("sadownik_przytulas_nie", [(2.6, 5.1)], "", None, 1130),
+ "shopping": ("burnat_lubie_shopping_all_the_time", [(0.75, 2.95), (4.65, 5.95)], "", 400, 1200),
+ "pytanie": ("szachta_ciezkie_pytanie", [(0, 3.15)], "crop=520:300:100:0,", 440, 1090),
+ "praca": ("jablczynska_praca_ktora_przynosi_kase", [(5.95, 9.95)], "", None, 1130),
+ "torebki": ("wieniawa_bizuteria_ubrania_torebki", [(3.4, 4.3), (5.1, 7.35)], "", None, 1130),
+ "24tys": ("doda_rachunek_24_tysiace", [(5.75, 8.3)], "", None, 1190),
+ "pudla": ("wisniewski_mieszkamy_w_pudlach", [(3.95, 5.95)], "", 300, 1250),
+ "okurde": ("przybysz_ile_kosztowal_dom_o_kurde", [(4.65, 6.0)], "", None, 1130),
+ "kwota": ("skolim_taka_ktorej_nie_posiadam", [(0, 4.2)], "", 400, 1200),
+ "odpowiedz": ("wisniewski_narazasz_sie_na_odpowiedz", [(0.45, 6.1)], "", 300, 1250),
+ "uwazac": ("lubik_musze_uwazac_co_powiem", [(1.35, 4.2)], "", None, 960),
+ "przystojny": ("wojewodzki_bylem_brzydki_teraz_przystojny", [(9.85, 13.35)], "", None, 1130),
 }
 J = [
  ("VR399_lumpeks_po_swietach", "Lumpeks po świętach:", [("lump", ["1. Szukam czegoś dla siebie"]), ("kumpel", ["2. Kumpel: idziemy już?"]), ("talent", ["3. Znajduję coś przed nim 😎"]), ("konto", ["4. Sprawdzam konto 💸"])]),
  ("VR400_nowa_kurtka", "Nowa kurtka na zimę:", [("gwiazda", ["1. Pierwszy raz na mieście"]), ("zdjecie", ["2. Kumpel robi mi zdjęcie 📸"]), ("chipsy", ["3. Dziewczyna: na co ci", "poszła cała wypłata?"]), ("raty", ["4. Minęło „zapłać za 30 dni” 💳"])]),
  ("VR401_paczki_rodzina", "Paczki po świętach:", [("tata", ["1. Tata widzi trzecią", "w tym tygodniu 📦"]), ("mama", ["2. Mama widzi mój pokój", "po przymierzaniu 👕"]), ("babcia", ["3. Babcia w mojej kurtce 🐯"]), ("wyplata", ["4. – Gdzie twoja wypłata? 💸"])]),
+ ("VR402_nic_nie_kupuje", "Po świętach nic nie kupuję:", [("nie", ["Dzień 1: kusi cię coś?"]), ("shopping", ["Dzień 2: widzę promocję 👀"]), ("pytanie", ["Dzień 3: mama pyta,", "co to za paczka 📦"]), ("praca", ["Dzień 4: sprawdzam konto 💸"])]),
+ ("VR403_ona_na_zakupach", "Ona idzie na zakupy:", [("torebki", ["Ja: co chcesz kupić?"]), ("24tys", ["Ja: ile wydałaś? 💸"]), ("pudla", ["Ja: i gdzie to schowasz?"]), ("okurde", ["Ona: a teraz idziemy", "po buty 👠"])]),
+ ("VR404_droga_kurtka", "Kupuję nową kurtkę:", [("kwota", ["1. Ustalam budżet 💰"]), ("odpowiedz", ["2. Mama: po co ci trzecia?"]), ("uwazac", ["3. Dziewczyna: ładniejsza", "ode mnie?"]), ("przystojny", ["4. Ja w lustrze 😎"])]),
 ]
 def box(d, im, lines, y, top, fg, bg):
     lh = 86; parts = lambda t: (t[:-1].rstrip(), t[-1]) if ord(t[-1]) > 0x2600 else (t, "")
