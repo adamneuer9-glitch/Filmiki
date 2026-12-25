@@ -943,3 +943,9 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Sceny z tych rolek nie powinny iść równolegle jako osobne krótkie posty (powtórka).
 - Doszły VR402 „Po świętach nic nie kupuję”, VR403 „Ona idzie na zakupy”, VR404 „Kupuję nową kurtkę” (10–17 s). Kalendarz: 25.12 17:30 VR399, 22:30 VR400; 26.12 7:00 VR404, 12:00 VR401, 22:30 VR403; 27.12 12:00 VR402. Krótkie VR385–388 idą do szkiców (te same klipy). VR390, 392–394, 396–398 nieplanowane: czekamy na wynik dłuższych.
 - Odczyt 25.12 ok. 16:55: „Mama: ile dałeś za tę kurtkę?” 261 wyśw., 53% do końca (tyle co hit), ale 0 polubień, komentarzy i udostępnień; „geografia” 280, 40% do końca. Wniosek roboczy: samo dooglądanie nie wystarcza, brakuje reakcji. Dłuższe rolki (VR399+) jeszcze bez wyników, pierwsza 25.12 17:30; kalendarz bez zmian.
+
+### LekturyWminute: TikTok 4 razy dziennie (25.12, wieczorem)
+
+- Użytkownik: nie rozkładać testów na długi okres, TikTok co 5–6 h, 4 filmy dziennie. Sloty TikTok + Shorts od 26.12: 8:00, 13:00, 18:00, 23:00.
+- Nowe montaże: 26.12 13:00 ładowanie, 23:00 słowa; 27.12 13:00 tunel (`BEAT_tunel_128.mp4`, 128 dni, tylko na 27.12), 23:00 ołówki. IG/FB bez zmian (tunel 127 dni zostaje na 28.12).
+- Zapas lektur przyspieszony, 2 lektury dziennie od 29.12. Kolejka TikTok/Shorts kończy się 2.01 o 18:00.
