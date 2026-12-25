@@ -928,3 +928,8 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Research i tabela oryginał → wersja polska: `rolki/vintageroom/RESEARCH_usa.md`. Generator: `tools/vr_usa.py`.
 - Kalendarz: VR388 27.12 12:00, VR389 28.12 12:00, VR391 31.12 7:00, VR395 31.12 12:00, VR392 31.12 22:30, VR393 2.01 7:00, VR396 2.01 22:00, VR398 3.01 10:00, VR394 3.01 22:00, VR397 4.01 16:00, VR390 4.01 22:00.
 - „Od stycznia biegamy” przeniesione na 1.01 14:30, „Moja dieta od stycznia” na 2.01 14:30. Zastąpione czaty: szkice od 21.01.2027.
+
+### Rolki dłuższe, w 4 etapach (25.12, 12:40)
+
+- Użytkownik: nowe rolki od razu zamiast tych, które wychodzą dziś, i „mega krótkie są”. Pojedyncze żarty 3–5 s połączone w historie 14–20 s: `tools/vr_etapy.py`, VR399 „Lumpeks po świętach”, VR400 „Nowa kurtka na zimę”, VR401 „Paczki po świętach”.
+- Sceny z tych rolek nie powinny iść równolegle jako osobne krótkie posty (powtórka).
