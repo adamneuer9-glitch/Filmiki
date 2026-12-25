@@ -905,3 +905,11 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - W ich miejsce wróciły klipy: 25.12 17:30 „Tata… pies”, 26.12 22:30 „ja wszystko robię sam”, 27.12 12:00 „od stycznia biegamy”, 28.12 17:30 „Angielski w CV”.
 - Badanie największych i najszybciej rosnących sklepów: `rolki/vintageroom/RESEARCH_konkurencja.md` (sekcja z 25.12).
 - Do skopiowania: 1) historia właściciela jako karuzela, 2) pakowanie paczki, 3) ubrania na człowieku. Wszystkie wymagają nagrań lub zdjęć i faktów od użytkownika. Nie zmyślać historii ani liczby zamówień.
+
+### Kopiowanie układów z USA (25.12, 02:10)
+
+- Użytkownik: brać amerykańskie virale i robić „praktycznie takie same u nas”. Kopiujemy pomysł i układ, nie pliki wideo.
+- Źródło: strony hashtagów TikToka (thrifted, reseller, depop, ralphlauren itd.), 181 postów, ok. 110 otwartych.
+- Hity z tekstem na ekranie: „me when I sold 3 items on vinted in one week” 492,5 mln, 5 s (xillasm); „10 for $10” w lumpeksie 35,6 mln (thriftedbyeli); „What people think Ralph Lauren is / what it really is” 29,9 mln (studnioo); „when you're packing a depop order and realize you have free will” 16 mln, 5 s (depop_sky); „Open 100kg of vintage clothing with me” 12,6 mln (domno.store); „did you thrift those jeans? …yes, how could you tell” 11,8 mln (jon.klipp); „when your bestie finds something cute at the thrift before you” 10,6 mln, 6 s (melnazari).
+- Pierwsze wersje: `tools/vr_pelny.py` (cały ekran, białe pole z czarnym tekstem, 3–5 s, twarz w pierwszej klatce). VR385 „3 rzeczy na Vinted” 25.12 17:30, VR387 „pierwszy sweter Ralph Lauren” 26.12 22:30, VR386 „w lumpie przed kumplem” 28.12 17:30.
+- Do nagrania przez użytkownika: pakowanie paczki z żartem, otwieranie worka z dostawą, „co ludzie myślą / czym jest Ralph Lauren”.
