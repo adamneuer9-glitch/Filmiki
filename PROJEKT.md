@@ -999,3 +999,13 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Bez zmian (stary montaż): „Ładowanie 2027”, IG/FB 30.12 14:00.
 - Uwaga: klatki renderują się nie po kolei, więc każda funkcja `frame(f)` musi sama ustawiać widoczność wszystkich obiektów. Przez to stary ołówek znikał na 150 klatkach.
 - Render: ok. 15–20 s na klatkę, cała scena 1–1,5 h; skrypty wznawiają od brakujących klatek.
+
+### Vintage Room: przegląd 26.12, 21:17 (Windsor)
+
+- VR422 „stos” (19:00, po ok. 2 h): 156 wyśw., 6% do końca, średnio 2,6 s, 0 polubień. Ten sam odpływ co VR412 (249, 9%, 2,65 s). Sam stos rzeczy bez człowieka i bez żartu nie zatrzymuje.
+- VR420 (haem): 253, 5%, 2 polubienia. VR410: 277, 6%. VR399 (4 sceny): 254, 10%.
+- Najlepiej trzyma krótki mem z mówioną puentą: „Mama: ile dałeś” 263, 52% do końca (ale 0 reakcji).
+- Najwięcej polubień: „zdolny, tylko leniwy” 15, „Ciocia: a kiedy ślub?” 9.
+- Wejścia na profil z filmów: Windsor pokazuje 0 przy każdym z 15 filmów.
+- Zmiany: 28.12 12:00 „Na koncie: 0 zł” zamiast VR401; 29.12 22:30 „Ona: nic mi nie kupuj” zamiast VR403 (szkice 29.01.2027). 30.12 zostają 7:00 i 17:30.
+- VR423 (27.12 12:00) zostaje jako drugi i ostatni test stosu: wolniejsze tempo i konkretna marka w napisie.
