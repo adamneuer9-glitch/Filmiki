@@ -467,3 +467,7 @@ Nowe źródła: konta plotkarskie i lifestylowe `swiatgwiazd.pl`, `partypl`, `ja
 Odrzucone w turze 10: Skolim „ja nawet portfela nie mam” (puenta mówiona przez kogoś zza kadru, bełkotliwy początek), Zenek Martyniuk o torebkach żony (46 s, bez puenty), Martirenti i Adrianna Hyzopska o cenach operacji plastycznych, Golec uOrkiestra o stawkach za wesele (60 s), sonda Halo tu Polsat „co byś zrobił z milionem” (osoby prywatne, spokojne odpowiedzi), filmy o zarabiających dzieciach influencerów (dzieci), materiały reklamowe (skarpetki, torebki, prezenty). Teksty z transkrypcji, a z każdego klipu obejrzałem 5 klatek, nie całość.
 
 Hosty zablokowane w turze 10: `v16m.tiktokcdn-us.com` i `v19.tiktokcdn-us.com` – przez nie nie pobrały się trzy filmy Świata Gwiazd: Kacper Błoński o kosztach życia w Miami (222 tys.), „Friz nie zamierza oszczędzać” (317 tys., 12 s) i Wojtek Gola „czy pieniądze mają znaczenie w miłości” (190 tys., 13 s).
+
+### Wyjaśnienie blokad (26.12)
+
+Użytkownik dopuścił w środowisku cztery hosty TikToka: `sf16`, `sf19`, `v16m`, `v19` (`*.tiktokcdn-us.com`). Po ponownej próbie okazało się, że pięć „zablokowanych” pozycji to nie filmy, tylko pokazy zdjęć z podkładem dźwiękowym (TikTok podaje dla nich wyłącznie ścieżkę audio): Milionerzy z Polsatu z 15.12 (975 tys.), Polsat z 18.11 (244 tys.) oraz trzy pozycje Świata Gwiazd (Friz, Wojtek Gola, Kacper Błoński). Nie da się z nich wyciąć klipu z wypowiedzią, więc nic nie straciliśmy. Dwóch pozostałych (Pudelek 08.09, Polsat 25.11) nie sprawdzałem ponownie.
