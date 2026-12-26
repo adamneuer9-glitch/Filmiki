@@ -985,3 +985,15 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Zrobione: `tools/vr_stos.py` (rzeczy wycięte ze zdjęć sklepu, ściągane ze stosu w rytm darmowego bitu Mixkit 370). VR422 = 14 rzeczy obecnych na stronie 26.12, VR423 = 6 rzeczy Ralph Lauren.
 - W wersji 1:1 brakuje dłoni i otwierania worka: to musi nagrać użytkownik.
 - Cudzych plików z TikToka nie wstawiamy.
+
+### LekturyWminute: rolki „w rytm” zrobione od nowa w 3D (26.12)
+
+- Użytkownik: poprzednie montaże „wogole nie sa podobne, sa bardzo nie profesjonalne”. Nowe: sceny 3D z Blendera (`tools/b3d/`), montaż w Remotion (`remotion/src/beat/Beat3D.tsx`: Klasa3D, Stos3D, Slowa3), muzyka `tools/beat_muzyka.py` (olowki3d, tunel3d).
+- Klipy pośrednie leżą w `remotion/public/b3d/` (poza repo): zegnaj 240 kl., wspomnienia 320 (render co 2. klatka), ekipa 60 (ostatnie ujęcie tam i z powrotem), stos 366 (360 + 6 powtórzonych na końcu), tunel 240.
+- Podmienione w Metricool:
+  - `BEAT_slowa_v2`: IG/FB 26.12 21:00, TT/YT 26.12 23:00
+  - `BEAT_matura_v2_128`: TT/YT 27.12 13:00; `BEAT_matura_v2_127`: IG/FB 28.12 14:00
+  - `BEAT_olowki_v2`: TT/YT 27.12 23:00, IG/FB 29.12 14:00
+- Bez zmian (stary montaż): „Ładowanie 2027”, IG/FB 30.12 14:00.
+- Uwaga: klatki renderują się nie po kolei, więc każda funkcja `frame(f)` musi sama ustawiać widoczność wszystkich obiektów. Przez to stary ołówek znikał na 150 klatkach.
+- Render: ok. 15–20 s na klatkę, cała scena 1–1,5 h; skrypty wznawiają od brakujących klatek.
