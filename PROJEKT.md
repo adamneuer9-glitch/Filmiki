@@ -1009,3 +1009,10 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Wejścia na profil z filmów: Windsor pokazuje 0 przy każdym z 15 filmów.
 - Zmiany: 28.12 12:00 „Na koncie: 0 zł” zamiast VR401; 29.12 22:30 „Ona: nic mi nie kupuj” zamiast VR403 (szkice 29.01.2027). 30.12 zostają 7:00 i 17:30.
 - VR423 (27.12 12:00) zostaje jako drugi i ostatni test stosu: wolniejsze tempo i konkretna marka w napisie.
+
+### Vintage Room: czyszczenie planu (27.12, 0:45)
+
+- Użytkownik: „ostatnich tik toków się nie da oglądać”. Po przejrzeniu klatek: okienko na czarnym tle, wszystkie takie same, w wielu żart nie pasuje do obrazu.
+- Nowa zasada: klip na cały ekran, twarz w pierwszej klatce, napis zgodny z tym, co pada. Bez okienek na czarnym tle. Najwyżej 2 posty dziennie (12:00 i 19:00).
+- Nowe: VR430–VR434 (`tools/vr_pelny.py`), ta sama treść co VR380, VR381, VR383, VR252, VR91, ale cały ekran i prostsze napisy.
+- Do szkiców: VR423, VR347, VR284, VR384, VR342, VR331, VR296, VR371, VR358, VR391, VR395.
