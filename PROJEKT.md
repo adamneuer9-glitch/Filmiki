@@ -964,3 +964,17 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - VR410 „Ja w dniu wypłaty” (wersja z USA, 25.12 22:30): 165 wyświetleń po ok. 1 h 45 min, 8% do końca, średnio 3,8 s, 0 reakcji. Ludzie wychodzą tuż po niemym ujęciu na początku (2,8 s), więc kolejne wersje zaczynać od razu od głosu i miny.
 - VR399 „Lumpeks po świętach” (4 sceny, 25.12 17:30): 247, 10% do końca, 0 reakcji. „Mama: ile dałeś za tę kurtkę?”: 262, 52% do końca, 0 reakcji.
 - Kalendarz 26.12: 7:00 VR420 (haem), 12:00 VR412 (USA), 17:30 VR421 (haem), 22:30 VR411 (USA).
+
+### Vintage Room: przegląd 26.12, 13:45 (Windsor)
+
+| Rolka | Format | Wyśw. | Do końca |
+|---|---|---|---|
+| 25.12 12:00 „Mama: ile dałeś” | krótki mem, 7 s | 262 | 52% |
+| 25.12 17:30 VR399 | 4 sceny, 14 s | 252 | 10% |
+| 25.12 22:30 VR410 | USA + stock | 275 | 6% |
+| 26.12 7:00 VR420 | haem, 16 s | 248 | 5% |
+| 26.12 12:00 VR412 (po ok. 1 h 40 min) | USA + stock | 215 | 9% |
+
+- Wniosek: nieme ujęcie stockowe na początku i filmy ponad 12 s tracą ludzi najszybciej. Wzór USA działa z prawdziwym człowiekiem i telefonem, nie ze stockiem.
+- Zmiana: 27.12 7:00 „Cała wypłata poszła na kurtkę” i 22:30 „Ona 5 minut po wypłacie” zamiast VR400 i VR404 (szkice 27.01.2027). VR402 zostaje 27.12 12:00 jako drugi test 4 scen.
+- 26.12 17:30 puste: VR421 nie wstawiona, okienko ze zgodą nie pokazuje się użytkownikowi.
