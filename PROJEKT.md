@@ -1016,3 +1016,5 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Nowa zasada: klip na cały ekran, twarz w pierwszej klatce, napis zgodny z tym, co pada. Bez okienek na czarnym tle. Najwyżej 2 posty dziennie (12:00 i 19:00).
 - Nowe: VR430–VR434 (`tools/vr_pelny.py`), ta sama treść co VR380, VR381, VR383, VR252, VR91, ale cały ekran i prostsze napisy.
 - Do szkiców: VR423, VR347, VR284, VR384, VR342, VR331, VR296, VR371, VR358, VR391, VR395.
+- Do szkiców także 9 czatów z 31.12–5.01. Szkice zajęte do 8.02.2027 20:00.
+- Zostały w starym wyglądzie: 1.01 14:30, 1.01 22:00, 2.01 14:30 (przerobić na cały ekran albo zdjąć).
