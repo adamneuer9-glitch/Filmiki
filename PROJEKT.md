@@ -978,3 +978,10 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Wniosek: nieme ujęcie stockowe na początku i filmy ponad 12 s tracą ludzi najszybciej. Wzór USA działa z prawdziwym człowiekiem i telefonem, nie ze stockiem.
 - Zmiana: 27.12 7:00 „Cała wypłata poszła na kurtkę” i 22:30 „Ona 5 minut po wypłacie” zamiast VR400 i VR404 (szkice 27.01.2027). VR402 zostaje 27.12 12:00 jako drugi test 4 scen.
 - 26.12 17:30 puste: VR421 nie wstawiona, okienko ze zgodą nie pokazuje się użytkownikowi.
+
+### Vintage Room (26.12, 14:15): stos ciuchów, kopia układu @domno.store
+
+- Użytkownik: rolki ze stocku są słabe, chce kopie hitów 1:1. Bez Pexels i bez stocku.
+- Zrobione: `tools/vr_stos.py` (rzeczy wycięte ze zdjęć sklepu, ściągane ze stosu w rytm darmowego bitu Mixkit 370). VR422 = 14 rzeczy obecnych na stronie 26.12, VR423 = 6 rzeczy Ralph Lauren.
+- W wersji 1:1 brakuje dłoni i otwierania worka: to musi nagrać użytkownik.
+- Cudzych plików z TikToka nie wstawiamy.
