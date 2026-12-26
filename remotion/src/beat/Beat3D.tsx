@@ -41,9 +41,9 @@ export const Klasa3D: React.FC = () => {
         <>
           <Sequence from={D} durationInFrames={E - D}><AbsoluteFill style={{transform: `scale(${punch})`}}><Clip n="wspomnienia" /></AbsoluteFill></Sequence>
           {f < E && <>
-            <AbsoluteFill style={{background: 'linear-gradient(90deg, transparent 46%, rgba(0,0,0,.72) 74%, rgba(0,0,0,.92) 100%)'}} />
+            <AbsoluteFill style={{background: 'linear-gradient(90deg, transparent 46%, rgba(0,0,0,.72) 74%, rgba(0,0,0,.92) 100%)', opacity: k === 2 ? 0.15 : 1}} />
             <div style={{position: 'absolute', left: 112, top: 236, width: 560, whiteSpace: 'pre-line', fontFamily: BAR, fontWeight: 900, fontSize: 78, lineHeight: 1.04, color: '#fff', textShadow: '0 3px 0 rgba(0,0,0,.35), 0 6px 30px rgba(0,0,0,.7)', opacity: ip(l, [0, 3], [0, 1]), transform: `translateY(${ip(l, [0, 9], [26, 0], out)}px)`}}>{JOKES[k]}</div>
-            <div style={{position: 'absolute', left: 560, width: 360, top: 0, height: 1920, perspective: 900, overflow: 'hidden'}}>
+            <div style={{position: 'absolute', left: 560, width: 360, top: 0, height: 1920, perspective: 900, overflow: 'hidden', opacity: k === 2 ? 0 : 1}}>
               <div style={{position: 'absolute', width: '100%', top: 1180 - (f - D) * 5.1, textAlign: 'center', transform: `rotateY(-24deg) rotateZ(${-5 + (f - D) * 0.022}deg)`, color: '#fff', fontFamily: INT, whiteSpace: 'pre-line'}}>
                 {CREDITS.map(([a, b], i) => <div key={i} style={{marginBottom: 58}}>{a && <div style={{fontSize: 24, fontWeight: 600, opacity: 0.72, marginBottom: 6}}>{a}</div>}<div style={{fontSize: i ? 32 : 46, fontWeight: 800, lineHeight: 1.22, color: i ? '#fff' : '#ffd24d'}}>{b}</div></div>)}
               </div>
