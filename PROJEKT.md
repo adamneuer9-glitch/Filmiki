@@ -985,6 +985,8 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Zrobione: `tools/vr_stos.py` (rzeczy wycięte ze zdjęć sklepu, ściągane ze stosu w rytm darmowego bitu Mixkit 370). VR422 = 14 rzeczy obecnych na stronie 26.12, VR423 = 6 rzeczy Ralph Lauren.
 - W wersji 1:1 brakuje dłoni i otwierania worka: to musi nagrać użytkownik.
 - Cudzych plików z TikToka nie wstawiamy.
+- Kalendarz: VR422 26.12 19:00, VR423 27.12 12:00. Do szkiców: VR411 (28.01.2027 10:00) i VR402 (28.01.2027 20:00). 26.12 22:30 celowo puste.
+- Test: „stos” zostaje, jeśli któraś z dwóch rolek przebije 450 wyświetleń albo ma wyraźnie więcej komentarzy; inaczej wylatuje.
 
 ### LekturyWminute: rolki „w rytm” zrobione od nowa w 3D (26.12)
 
