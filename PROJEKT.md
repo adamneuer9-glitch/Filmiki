@@ -949,3 +949,39 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Użytkownik: nie rozkładać testów na długi okres, TikTok co 5–6 h, 4 filmy dziennie. Sloty TikTok + Shorts od 26.12: 8:00, 13:00, 18:00, 23:00.
 - Nowe montaże: 26.12 13:00 ładowanie, 23:00 słowa; 27.12 13:00 tunel (`BEAT_tunel_128.mp4`, 128 dni, tylko na 27.12), 23:00 ołówki. IG/FB bez zmian (tunel 127 dni zostaje na 28.12).
 - Zapas lektur przyspieszony, 2 lektury dziennie od 29.12. Kolejka TikTok/Shorts kończy się 2.01 o 18:00.
+
+## Vintage Room: dwa nowe formaty na zmianę (25.12, wieczór)
+
+- Prośba użytkownika: rolki „w stylu tym co haem” na zmianę z polskimi wersjami hitów z USA, jak najszybciej do testu.
+- Co widać w filmach @haemhype: piosenka jest żartem, ogromne słowa 3D dokładnie w rytm, cięcia mniej więcej co sekundę, mocne kolory, przybliżenia na uderzeniach. Rozgrywki CS nie kopiujemy (cudze nagrania).
+- Nasza wersja: `tools/vr_remix.py`. Prawdziwe wypowiedzi z klipów dostrojone do melodii, bit [„Sparta” z Mixkit](https://mixkit.co/free-stock-music/trap/) („Mixkit Stock Music Free License”), 16 s, zapętla się. VR420 (lista zakupów), VR421 (pięć worków).
+- Głosów i piosenek z ElevenLabs nie używamy: konto jest na planie darmowym, bez prawa do użytku w sklepie.
+- VR399 (4 sceny), pierwszy odczyt po ok. godzinie: 88 wyświetleń, 8% do końca, 0 polubień. Format 4 scen schodzi na dalszy plan.
+- Próg: po 4 postach z formatu, jeśli żaden nie przebije 450 wyświetleń i nie ma reakcji, format wylatuje.
+
+### Vintage Room: odczyt 26.12, 0:16 (Windsor)
+
+- VR410 „Ja w dniu wypłaty” (wersja z USA, 25.12 22:30): 165 wyświetleń po ok. 1 h 45 min, 8% do końca, średnio 3,8 s, 0 reakcji. Ludzie wychodzą tuż po niemym ujęciu na początku (2,8 s), więc kolejne wersje zaczynać od razu od głosu i miny.
+- VR399 „Lumpeks po świętach” (4 sceny, 25.12 17:30): 247, 10% do końca, 0 reakcji. „Mama: ile dałeś za tę kurtkę?”: 262, 52% do końca, 0 reakcji.
+- Kalendarz 26.12: 7:00 VR420 (haem), 12:00 VR412 (USA), 17:30 VR421 (haem), 22:30 VR411 (USA).
+
+### Vintage Room: przegląd 26.12, 13:45 (Windsor)
+
+| Rolka | Format | Wyśw. | Do końca |
+|---|---|---|---|
+| 25.12 12:00 „Mama: ile dałeś” | krótki mem, 7 s | 262 | 52% |
+| 25.12 17:30 VR399 | 4 sceny, 14 s | 252 | 10% |
+| 25.12 22:30 VR410 | USA + stock | 275 | 6% |
+| 26.12 7:00 VR420 | haem, 16 s | 248 | 5% |
+| 26.12 12:00 VR412 (po ok. 1 h 40 min) | USA + stock | 215 | 9% |
+
+- Wniosek: nieme ujęcie stockowe na początku i filmy ponad 12 s tracą ludzi najszybciej. Wzór USA działa z prawdziwym człowiekiem i telefonem, nie ze stockiem.
+- Zmiana: 27.12 7:00 „Cała wypłata poszła na kurtkę” i 22:30 „Ona 5 minut po wypłacie” zamiast VR400 i VR404 (szkice 27.01.2027). VR402 zostaje 27.12 12:00 jako drugi test 4 scen.
+- 26.12 17:30 puste: VR421 nie wstawiona, okienko ze zgodą nie pokazuje się użytkownikowi.
+
+### Vintage Room (26.12, 14:15): stos ciuchów, kopia układu @domno.store
+
+- Użytkownik: rolki ze stocku są słabe, chce kopie hitów 1:1. Bez Pexels i bez stocku.
+- Zrobione: `tools/vr_stos.py` (rzeczy wycięte ze zdjęć sklepu, ściągane ze stosu w rytm darmowego bitu Mixkit 370). VR422 = 14 rzeczy obecnych na stronie 26.12, VR423 = 6 rzeczy Ralph Lauren.
+- W wersji 1:1 brakuje dłoni i otwierania worka: to musi nagrać użytkownik.
+- Cudzych plików z TikToka nie wstawiamy.
