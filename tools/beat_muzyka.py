@@ -99,10 +99,10 @@ AM = [[57, 60, 64], [53, 57, 60], [48, 55, 64], [55, 59, 62]]
 ROOT = [33, 29, 36, 31]
 
 
-def olowki():  # 90 BPM: 12 bitów spokojnego pianina, potem bit
-    beat, N = 20 / 30, 39; T = N * beat
+def olowki(N=39, name="olowki"):  # 90 BPM: 12 bitów spokojnego pianina, potem bit
+    beat = 20 / 30; T = N * beat
     arp = [(4 * b + i * .5, 1.4, AM[b % 4][k] + 12, 58 + 10 * (i % 4 == 0)) for b in range(10) for i, k in enumerate([0, 1, 2, 1, 2, 1, 2, 1]) if 4 * b + i * .5 < N - 1]
-    top = [(12 + 4 * b + o, d, n, 84) for b in range(6) for o, d, n in [[(0, 1.5, 76), (1.5, .5, 74), (2, 2, 72)], [(0, 1.5, 72), (1.5, .5, 74), (2, 2, 69)], [(0, 1.5, 79), (1.5, .5, 76), (2, 2, 76)], [(0, 1, 74), (1, 1, 76), (2, 2, 71)]][(b + 3) % 4]]
+    top = [(12 + 4 * b + o, d, n, 84) for b in range(6) for o, d, n in [[(0, 1.5, 76), (1.5, .5, 74), (2, 2, 72)], [(0, 1.5, 72), (1.5, .5, 74), (2, 2, 69)], [(0, 1.5, 79), (1.5, .5, 76), (2, 2, 76)], [(0, 1, 74), (1, 1, 76), (2, 2, 71)]][(b + 3) % 4] if 12 + 4 * b + o < N - 2]
     mel = midi_stem(arp + top, 0, beat, T, .8) + .55 * midi_stem(chords(AM, 9, 0, 60), 48, beat, T, .7)
     mel = reverb(mel, .35, 2.2); dr = np.zeros_like(mel)
     put(dr, riser(4 * beat), 8 * beat)
@@ -112,10 +112,15 @@ def olowki():  # 90 BPM: 12 bitów spokojnego pianina, potem bit
         if b % 2: put(dr, clap(), b * beat, .75)
         for h in (0, .5): put(dr, hat(), (b + h) * beat, .5 if h else .3)
         if b % 4 == 0: put(dr, b808(ROOT[(b // 4) % 4], 2.4 * beat), b * beat, .5)
-    finish("olowki", mel, dr, T, beat, 12, N - 3)
+    finish(name, mel, dr, T, beat, 12, N - 3)
 
 
-def tunel():  # 120 BPM: mroczny bit z dzwonkiem
+def thud():
+    n = int(.3 * SR); t = np.arange(n) / SR; x = np.sin(2 * np.pi * (70 * t + 3.2 * (1 - np.exp(-t * 30)))) * np.exp(-t * 13) + .35 * filt(np.random.default_rng(5).normal(size=(n, 2)), 900, "low")[:, 0] * np.exp(-t * 38)
+    return np.stack([x, x], 1)
+
+
+def tunel(name="tunel", ksiazki=False):  # 120 BPM: mroczny bit z dzwonkiem
     beat, N = .5, 40; T = N * beat
     riff = [69, None, 72, 69, None, 76, 74, 72]; mel = np.zeros((int(T * SR), 2)); dr = np.zeros_like(mel)
     for b in range(0, N - 2):
@@ -129,7 +134,9 @@ def tunel():  # 120 BPM: mroczny bit z dzwonkiem
         if b % 2: put(dr, clap(), b * beat, .7)
         for q in (.25, .5, .75): put(dr, hat(.02), (b + q) * beat, .35 + .15 * (q == .5))
         put(dr, b808(33 if (b // 4) % 2 == 0 else 31, .9 * beat), (b + (.5 if b % 4 == 3 else 0)) * beat, .55)
-    finish("tunel", mel, dr, T, beat, 8, N - 2)
+    if ksiazki:
+        for b in range(16, 36, 2): put(dr, thud(), b * beat, 1.1)
+    finish(name, mel, dr, T, beat, 8, N - 2)
 
 
 def slowa():  # 100 BPM: ciepłe klawisze, spokojny bit
@@ -174,6 +181,6 @@ def ladowanie():  # 120 BPM: tykanie i napięcie, potem wejście bitu
     finish("ladowanie", mel, dr, T, beat, 20, N - 1)
 
 
-ALL = dict(olowki=olowki, tunel=tunel, slowa=slowa, mozg=mozg, ladowanie=ladowanie)
+ALL = dict(olowki3d=lambda: olowki(31, "olowki3d"), tunel3d=lambda: tunel("tunel3d", True), olowki=olowki, tunel=tunel, slowa=slowa, mozg=mozg, ladowanie=ladowanie)
 if __name__ == "__main__":
     for n in sys.argv[1:] or ALL: ALL[n]()
