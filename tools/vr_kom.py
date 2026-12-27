@@ -16,7 +16,7 @@ FN, FT, FM, FMB = font(38, 640), font(46, 440), font(33, 420), font(33, 640)
 VR = "Vintage Room"
 # (kto, tlo awatara, emoji, tekst, zdjecia, czas, polubienia)
 J = {
- "G1_lewandowski": [("Ola", "#d65a8c", "💅", "kupiłam 5 kurtek w 9 minut", ["116", "179", "196", "225"], "8 godz. temu", 61), (VR, "", "", "@Robert_Lewandowski pobiła cię?", [], "7 godz. temu", 140), ("Robert Lewandowski", "#b3202c", "⚽", "remis", [], "10 min temu", 95)],
+ "G1_lewandowski": [("Ola", "#d65a8c", "💅", "kupiłam 5 kurtek w 9 minut", ["116", "179", "196", "225", "215"], "8 godz. temu", 61), (VR, "", "", "@Robert_Lewandowski pobiła cię?", [], "7 godz. temu", 140), ("Robert Lewandowski", "#b3202c", "⚽", "remis", [], "10 min temu", 95)],
  "G2_ibisz": [("Michał", "#6a55c2", "🧐", "kurtka z 1998 a wygląda jak nowa", [], "8 godz. temu", 52), (VR, "", "", "@Krzysztof_Ibisz jak wy to robicie?", ["kot_cc0"], "7 godz. temu", 98), ("Krzysztof Ibisz", "#2f6fb5", "📺", "chłodne, suche miejsce", [], "10 min temu", 79)],
  "G3_malysz": [("Bartek", "#c8792c", "🥶", "wieje mi pod kurtkę", ["215"], "8 godz. temu", 44), (VR, "", "", "@Adam_Małysz to dobrze czy źle?", [], "7 godz. temu", 126), ("Adam Małysz", "#c23b3b", "🎿", "pod narty dobrze. pod kurtkę źle", [], "10 min temu", 103)],
  "G4_elsa": [("Kacper", "#2f9c83", "🕺", "idę na sylwestra w samej bluzie, nie będzie zimno", [], "8 godz. temu", 35), (VR, "", "", "@Elsa słyszysz go?", [], "7 godz. temu", 117), ("Elsa", "#7fb9e6", "❄", "nawet ja biorę kurtkę", ["179"], "10 min temu", 92)],
@@ -46,9 +46,9 @@ def zdjecie(ids, w):
     elif ids == ["kot_cc0"]:
         c = Image.open(I + "kot_cc0.png").convert("RGB"); h = c.height; im = c.crop((40, 0, 40 + h, h)).resize((w, w), Image.LANCZOS)
     else:
-        n = 1 if len(ids) == 1 else 2; c = w // n
+        n = 1 if len(ids) == 1 else 2 if len(ids) < 5 else 3; c = w // n; g0 = (w - c*((len(ids)+n-1)//n)) // 2
         for i, x in enumerate(ids):
-            t = Image.open(I + x + ".png").convert("RGBA"); t.thumbnail((int(c*.88),)*2, Image.LANCZOS); im.paste(t, ((i % n)*c + (c-t.width)//2, (i//n)*c + (c-t.height)//2), t)
+            t = Image.open(I + x + ".png").convert("RGBA"); t.thumbnail((int(c*.88),)*2, Image.LANCZOS); im.paste(t, ((i % n)*c + (c-t.width)//2 + (c//2 if len(ids) == 5 and i > 2 else 0), g0 + (i//n)*c + (c-t.height)//2), t)
     m = Image.new("L", (w*4, w*4), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, w*4-1, w*4-1), 64, fill=255); im.putalpha(m.resize((w, w), Image.LANCZOS)); return im
 def grad(w, h):
     a, b = (36, 24, 66), (72, 20, 34); g = Image.new("RGB", (1, h)); [g.putpixel((0, y), tuple(int(a[k] + (b[k]-a[k])*y/h) for k in range(3))) for y in range(h)]; return g.resize((w, h))
