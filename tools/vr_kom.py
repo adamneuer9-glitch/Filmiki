@@ -16,12 +16,16 @@ FN, FT, FM, FMB = font(38, 640), font(46, 440), font(33, 420), font(33, 640)
 VR = "Vintage Room"
 # (kto, tlo awatara, emoji, tekst, zdjecia, czas, polubienia)
 J = {
- "G1_lewandowski": [("Ola", "#d65a8c", "💅", "kupiłam 5 kurtek w 9 minut", ["116", "179", "196", "225"], "8 godz. temu", 61), (VR, "", "", "@Robert Lewandowski pobiła cię?", [], "7 godz. temu", 140), ("Robert Lewandowski", "#b3202c", "⚽", "remis", [], "10 min temu", 95)],
- "G2_ibisz": [("Michał", "#6a55c2", "🧐", "kurtka z 1998 a wygląda jak nowa", [], "8 godz. temu", 52), (VR, "", "", "@Krzysztof Ibisz jak wy to robicie?", ["kot_cc0"], "7 godz. temu", 98), ("Krzysztof Ibisz", "#2f6fb5", "📺", "chłodne, suche miejsce", [], "10 min temu", 79)],
- "G3_malysz": [("Bartek", "#c8792c", "🥶", "wieje mi pod kurtkę", ["215"], "8 godz. temu", 44), (VR, "", "", "@Adam Małysz to dobrze czy źle?", [], "7 godz. temu", 126), ("Adam Małysz", "#c23b3b", "🎿", "pod narty dobrze. pod kurtkę źle", [], "10 min temu", 103)],
+ "G1_lewandowski": [("Ola", "#d65a8c", "💅", "kupiłam 5 kurtek w 9 minut", ["116", "179", "196", "225"], "8 godz. temu", 61), (VR, "", "", "@Robert_Lewandowski pobiła cię?", [], "7 godz. temu", 140), ("Robert Lewandowski", "#b3202c", "⚽", "remis", [], "10 min temu", 95)],
+ "G2_ibisz": [("Michał", "#6a55c2", "🧐", "kurtka z 1998 a wygląda jak nowa", [], "8 godz. temu", 52), (VR, "", "", "@Krzysztof_Ibisz jak wy to robicie?", ["kot_cc0"], "7 godz. temu", 98), ("Krzysztof Ibisz", "#2f6fb5", "📺", "chłodne, suche miejsce", [], "10 min temu", 79)],
+ "G3_malysz": [("Bartek", "#c8792c", "🥶", "wieje mi pod kurtkę", ["215"], "8 godz. temu", 44), (VR, "", "", "@Adam_Małysz to dobrze czy źle?", [], "7 godz. temu", 126), ("Adam Małysz", "#c23b3b", "🎿", "pod narty dobrze. pod kurtkę źle", [], "10 min temu", 103)],
  "G4_elsa": [("Kacper", "#2f9c83", "🕺", "idę na sylwestra w samej bluzie, nie będzie zimno", [], "8 godz. temu", 35), (VR, "", "", "@Elsa słyszysz go?", [], "7 godz. temu", 117), ("Elsa", "#7fb9e6", "❄", "nawet ja biorę kurtkę", ["179"], "10 min temu", 92)],
- "G5_rodowicz": [("Kuba", "#3f7ad6", "📺", "kto w tym roku śpiewa na sylwestrze", [], "8 godz. temu", 38), (VR, "", "", "@Maryla Rodowicz powiedz mu", [], "7 godz. temu", 112), ("Maryla Rodowicz", "#8a4fc0", "🎤", "nigdy nie zgadnie", [], "10 min temu", 87)],
- "G6_gessler": [("Natalia", "#b5533c", "🥗", "sałatka stoi w lodówce od wigilii", [], "8 godz. temu", 47), (VR, "", "", "@Magda Gessler można jeszcze?", ["kot_cc0"], "7 godz. temu", 131), ("Magda Gessler", "#c79a3a", "🍽", "wyrzuć. razem z lodówką", [], "10 min temu", 88)],
+ "G5_rodowicz": [("Kuba", "#3f7ad6", "📺", "kto w tym roku śpiewa na sylwestrze", [], "8 godz. temu", 38), (VR, "", "", "@Maryla_Rodowicz powiedz mu", [], "7 godz. temu", 112), ("Maryla Rodowicz", "#8a4fc0", "🎤", "nigdy nie zgadnie", [], "10 min temu", 87)],
+ "H1_klotnia": [("Ania", "#c2556a", "🍽", "mąż i teść znowu kłócą się o politykę", [], "8 godz. temu", 61), (VR, "", "", "@Donald_Tusk @Mateusz_Morawiecki pogódźcie ich", [], "7 godz. temu", 140), ("Mateusz Morawiecki", "#3b5fa8", "👔", "on zaczął", [], "20 min temu", 95), ("Donald Tusk", "#b3202c", "👔", "nieprawda. on", [], "10 min temu", 97)],
+ "H2_malysz_jajo": [("Bartek", "#c8792c", "🥚", "to jajo dalej lata mi po głowie", [], "8 godz. temu", 44), (VR, "", "", "@Adam_Małysz jak oceniasz lot?", ["kot_cc0"], "7 godz. temu", 126), ("Adam Małysz", "#c23b3b", "🎿", "daleko, ale przy lądowaniu pękło", [], "10 min temu", 103)],
+ "H3_morawiecki": [("Paweł", "#46546b", "🤞", "obiecałem żonie, że to ostatnia kurtka", ["116"], "8 godz. temu", 52), (VR, "", "", "@Mateusz_Morawiecki dotrzyma?", [], "7 godz. temu", 131), ("Mateusz Morawiecki", "#3b5fa8", "👔", "ja obiecałem milion aut", [], "10 min temu", 98)],
+ "H4_tusk": [("Kuba", "#3f7ad6", "📝", "ile zrobić postanowień na nowy rok", [], "8 godz. temu", 38), (VR, "", "", "@Donald_Tusk doradź", ["kot_cc0"], "7 godz. temu", 112), ("Donald Tusk", "#b3202c", "👔", "100. potem najwyżej się przełoży", [], "10 min temu", 97)],
+ "G6_gessler": [("Natalia", "#b5533c", "🥗", "sałatka stoi w lodówce od wigilii", [], "8 godz. temu", 47), (VR, "", "", "@Magda_Gessler można jeszcze?", ["kot_cc0"], "7 godz. temu", 131), ("Magda Gessler", "#c79a3a", "🍽", "wyrzuć. razem z lodówką", [], "10 min temu", 88)],
 }
 def emoji(e, s):
     g = Image.new("RGBA", (150, 140), (0, 0, 0, 0)); ImageDraw.Draw(g).text((0, 0), e, font=EMO, embedded_color=True); g = g.crop(g.getbbox()); g.thumbnail((s, s), Image.LANCZOS); return g
@@ -60,9 +64,8 @@ def panel(watek):
         if kto == VR: d.text((tx + w + 12, y), "· Twórca", font=FN, fill=CYAN)
         elif i:
             d.text((tx + w + 12, y), "· parodia", font=FM_P, fill=GREY)
-        y += 52; toks = [(t, WHITE) for t in txt.split()]
-        if txt[0] == "@":
-            n = len(watek[2][0].split()); toks = [(t, CYAN if k < n else WHITE) for k, (t, _) in enumerate(toks)]
+        y += 52;
+        toks = [(w, CYAN if t[0] == "@" else WHITE) for t in txt.split() for w in t.split("_")]  # @Imie_Nazwisko = oznaczenie
         for ln in linie(d, toks, 860 - tx):
             for x, (t, c) in ln: d.text((tx + x, y), t, font=FT, fill=c)
             y += 58
