@@ -19,10 +19,12 @@ import {R0712B4, R0712M6, R0712Karton, B4_FRAMES, M6_FRAMES, KARTON_FRAMES, R071
 import {GymCzas, GymPiata, GymSystem, GYM_A_DURATION, GYM_B_DURATION, GYM_C_DURATION, GYM_FPS, GymNikt, GymJutro, GymDosc, GymZasady, SHORT_EDIT_DURATION, SHORT_AUTO_DURATION} from './pro/Gym';
 import {YtLong, YTL_BAN, YTL_KASA, YTL_ZASADY, ytlDuration} from './ytlong/YtLong';
 import {Cs, CS_LEN} from './beat/Cs';
+import {CsPro} from './beat/CsPro';
 import {Klasa3D, Stos3D, B3_KLASA, B3_STOS, Slowa3, B3_SLOWA} from './beat/Beat3D';
 import {Olowki, Tunel, Slowa, Mozg, Ladowanie, BEAT_FPS, B_OLOWKI, B_TUNEL, B_SLOWA, B_MOZG, B_LADOWANIE} from './beat/Beat';
 export const Root = () => (
   <>
+      <Composition id="CsPro" component={CsPro} fps={60} width={1080} height={1920} durationInFrames={1000} calculateMetadata={({props}) => ({durationInFrames: props.len})} defaultProps={{id: 'donk', nick: 'DONK', top: 'SPIRIT', sub: '2 ASY', len: 1000, drop: 129, beat: 25.7, cuts: [0], hits: [129]}} />
       <Composition id="Cs" component={Cs} durationInFrames={CS_LEN} fps={60} width={1920} height={1080} />
       <Composition id="Slowa3" component={Slowa3} durationInFrames={B3_SLOWA} fps={30} width={1080} height={1920} />
       <Composition id="Klasa3D" component={Klasa3D} durationInFrames={B3_KLASA} fps={30} width={1080} height={1920} />

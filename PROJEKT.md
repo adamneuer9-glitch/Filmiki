@@ -1041,3 +1041,9 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - 27.12, ok. 2:00, życzenie użytkownika: bez słowa „parodia” przy nickach (zostaje „(PARODIA)” w opisie), zdjęcia profilowe z TikToka, muzyka jak u @vintageszafa.pl. Wątki to teraz filmy 12 s z bitem. Jego dźwięki to głównie „oryginalny dźwięk”, czyli cudze fragmenty; Metricool ich nie podepnie, a do pliku ich nie wgrywamy. Zmierzone w 5 przysłanych filmach: 85–104 BPM (jeden 170), dużo basu. Dobrane darmowe bity w tym tempie, każdy post inny. W Metricoolu autoAddMusic=false.
 
 - **CS2, decyzja użytkownika 27.12:** publikować na koncie LekturyWminute (bez nowego konta na razie). Użytkownik potwierdził, że ma zgodę na klipy użyte w `rolki/cs2/CS2_01_jeszcze_jeden.mp4` (wersja 2). Surowe klipy dalej poza repo. Następny wzór: @brunokenn, akcje pro graczy z nickiem na starcie.
+
+### CS2: rolki z pro graczami (27.12)
+
+- Styl @brunokenn: pion 1080x1920, czarne tło, pełny kadr gry na szerokość, metaliczny nick na wejściu, frag na bicie. `tools/cs_pro.py` (montaż + dźwięk; `AUDIO=<katalog>` = tylko dźwięk) i kompozycja Remotion `CsPro`.
+- Gotowe: donk (17 fragów, 2 asy), m0NESY (16), ZywOo (16). Gracze potwierdzeni statystykami z HLTV i innych serwisów: donk 20-7 (100 Thieves, BLAST Bounty S2) i as w 11. rundzie z B8 (EWC), m0NESY 26-6 (magic, PGL Astana), ZywOo 30-11 (FUT, BLAST Rivals).
+- Źródło klipów: zbiór CounterStrike-25K (Anirudhh Ramesh, CC BY-NC 4.0, udostępniony do niekomercyjnych badań). Trzeba podać autora i nie zarabiać na filmach. Filmów NIE ma w repo ani w planie: czekają na decyzję użytkownika.
