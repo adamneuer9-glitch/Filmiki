@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Zmyslone watki komentarzy (uklad jak u @vintageszafa.pl): ktos pisze, sklep oznacza postac, postac gasi jednym zdaniem.
-Postacie sa wymyslone (Tata, Zima, Portfel), nigdy prawdziwe osoby. Wynik: jedno zdjecie 1080x1920, muzyke dobiera TikTok.
+Znane osoby i postacie zawsze z dopiskiem "parodia", bez odznaki i bez ich zdjec; nie chwala sklepu. Wynik: jedno zdjecie 1080x1920, muzyke dobiera TikTok.
 Zdjecia: rzeczy ze sklepu oraz kot (scikit-image "chelsea", CC0). Czcionka TikTok Sans (OFL).
 Uzycie: python3 tools/vr_kom.py [K1]"""
 import os, sys
@@ -11,16 +11,17 @@ WHITE, GREY, CYAN = (245, 243, 248), (172, 160, 180), (110, 214, 236)
 def font(size, w):
     f = ImageFont.truetype(R + "/tools/fonts/TikTokSans.ttf", size)
     f.set_variation_by_axes([{b"Optical Size": min(36, size), b"Weight": w, b"Width": 100, b"Slant": 0}.get(a["name"], a["default"]) for a in f.get_variation_axes()]); return f
+FM_P = font(34, 440)
 FN, FT, FM, FMB = font(38, 640), font(46, 440), font(33, 420), font(33, 640)
 VR = "Vintage Room"
 # (kto, tlo awatara, emoji, tekst, zdjecia, czas, polubienia)
 J = {
- "K1_tata_kaloryfer": [("Kuba", "#3f7ad6", "🥶", "zimno mi w pokoju", [], "8 godz. temu", 38), (VR, "", "", "@Tata podkręć mu kaloryfer", [], "7 godz. temu", 112), ("Tata", "#5b6b3a", "👨", "to niech się ubierze", ["096"], "10 min temu", 87)],
- "K2_maz_jedna_kurtka": [("Ola", "#d65a8c", "💅", "mąż nie zauważył mojej nowej kurtki", [], "8 godz. temu", 61), (VR, "", "", "@Mąż ile ona ma kurtek?", [], "7 godz. temu", 140), ("Mąż", "#46546b", "👨", "jedną. czarną", ["116", "179", "196", "225"], "10 min temu", 95)],
- "K3_zima_sylwester": [("Bartek", "#c8792c", "🕺", "idę na sylwestra w samej bluzie, nie będzie zimno", [], "8 godz. temu", 44), (VR, "", "", "@Zima słyszysz go?", ["kot_cc0"], "7 godz. temu", 126), ("Zima", "#7fb9e6", "❄", "dla niego zrobię -15", [], "10 min temu", 103)],
- "K4_mama_sweter": [("Michał", "#6a55c2", "🧐", "gdzie jest mój ulubiony sweter", [], "8 godz. temu", 52), (VR, "", "", "@Mama mów prawdę", [], "7 godz. temu", 98), ("Mama", "#c2556a", "👩", "już nim umyłam podłogę", ["158"], "10 min temu", 79)],
- "K5_dziewczyna_bluza": [("Kacper", "#2f9c83", "😤", "ktoś mi zabrał nową bluzę", [], "8 godz. temu", 35), (VR, "", "", "@Twoja dziewczyna oddaj mu", [], "7 godz. temu", 117), ("Twoja dziewczyna", "#e08bb0", "👩", "to jest nasza bluza", ["134"], "10 min temu", 92)],
- "K6_portfel": [("Natalia", "#b5533c", "🙅", "w tym miesiącu już nic nie kupuję", [], "8 godz. temu", 47), (VR, "", "", "@Portfel wierzysz jej?", [], "7 godz. temu", 131), ("Portfel", "#6b4a35", "👛", "w poniedziałek też tak mówiła", ["116"], "10 min temu", 88)],
+ "G1_lewandowski": [("Ola", "#d65a8c", "💅", "kupiłam 5 kurtek w 9 minut", ["116", "179", "196", "225"], "8 godz. temu", 61), (VR, "", "", "@Robert Lewandowski pobiła cię?", [], "7 godz. temu", 140), ("Robert Lewandowski", "#b3202c", "⚽", "remis", [], "10 min temu", 95)],
+ "G2_ibisz": [("Michał", "#6a55c2", "🧐", "kurtka z 1998 a wygląda jak nowa", [], "8 godz. temu", 52), (VR, "", "", "@Krzysztof Ibisz jak wy to robicie?", ["kot_cc0"], "7 godz. temu", 98), ("Krzysztof Ibisz", "#2f6fb5", "📺", "chłodne, suche miejsce", [], "10 min temu", 79)],
+ "G3_malysz": [("Bartek", "#c8792c", "🥶", "wieje mi pod kurtkę", ["215"], "8 godz. temu", 44), (VR, "", "", "@Adam Małysz to dobrze czy źle?", [], "7 godz. temu", 126), ("Adam Małysz", "#c23b3b", "🎿", "pod narty dobrze. pod kurtkę źle", [], "10 min temu", 103)],
+ "G4_elsa": [("Kacper", "#2f9c83", "🕺", "idę na sylwestra w samej bluzie, nie będzie zimno", [], "8 godz. temu", 35), (VR, "", "", "@Elsa słyszysz go?", [], "7 godz. temu", 117), ("Elsa", "#7fb9e6", "❄", "nawet ja biorę kurtkę", ["179"], "10 min temu", 92)],
+ "G5_rodowicz": [("Kuba", "#3f7ad6", "📺", "kto w tym roku śpiewa na sylwestrze", [], "8 godz. temu", 38), (VR, "", "", "@Maryla Rodowicz powiedz mu", [], "7 godz. temu", 112), ("Maryla Rodowicz", "#8a4fc0", "🎤", "nigdy nie zgadnie", [], "10 min temu", 87)],
+ "G6_gessler": [("Natalia", "#b5533c", "🥗", "sałatka stoi w lodówce od wigilii", [], "8 godz. temu", 47), (VR, "", "", "@Magda Gessler można jeszcze?", ["kot_cc0"], "7 godz. temu", 131), ("Magda Gessler", "#c79a3a", "🍽", "wyrzuć. razem z lodówką", [], "10 min temu", 88)],
 }
 def emoji(e, s):
     g = Image.new("RGBA", (150, 140), (0, 0, 0, 0)); ImageDraw.Draw(g).text((0, 0), e, font=EMO, embedded_color=True); g = g.crop(g.getbbox()); g.thumbnail((s, s), Image.LANCZOS); return g
@@ -58,7 +59,7 @@ def panel(watek):
         im.alpha_composite(avatar(kto, bg, e, s), (ax, y)); d.text((tx, y), kto, font=FN, fill=(206, 198, 212)); w = d.textlength(kto, font=FN)
         if kto == VR: d.text((tx + w + 12, y), "· Twórca", font=FN, fill=CYAN)
         elif i:
-            cx, cy = tx + w + 30, y + 24; d.ellipse((cx-16, cy-16, cx+16, cy+16), fill=(32, 200, 226)); d.line([(cx-7, cy+1), (cx-2, cy+6), (cx+7, cy-5)], fill="white", width=4, joint="curve")
+            d.text((tx + w + 12, y), "· parodia", font=FM_P, fill=GREY)
         y += 52; toks = [(t, WHITE) for t in txt.split()]
         if txt[0] == "@":
             n = len(watek[2][0].split()); toks = [(t, CYAN if k < n else WHITE) for k, (t, _) in enumerate(toks)]

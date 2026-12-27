@@ -1025,3 +1025,4 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Różnica: zamiast prawdziwych osób z odznaką (Rodowicz, Lewandowski, politycy, makowkamusic) wymyślone postacie: Tata, Mąż, Zima, Mama, Dziewczyna, Portfel.
 - `tools/vr_kom.py`, pliki w `rolki/vintageroom/kom/`. Publikacja jako jedno zdjęcie z autoAddMusic=true.
 - Plan: 19:00 od 27.12 komentarze, 12:00 memy na cały ekran. Porównać po 24 h.
+- Zmiana 27.12, 1:15: użytkownik odrzucił postacie Tata, Mąż, Mama („mają być popularne”). Nowe G1–G6: Lewandowski, Ibisz, Małysz, Elsa, Rodowicz, Gessler, zawsze z dopiskiem „parodia”, bez odznaki, bez ich zdjęć; nie chwalą sklepu, rzeczy ze sklepu są przy komentarzu klienta. Bez polityków i Makówki.
