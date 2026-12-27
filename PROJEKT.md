@@ -997,3 +997,10 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Bez zmian (stary montaż): „Ładowanie 2027”, IG/FB 30.12 14:00.
 - Uwaga: klatki renderują się nie po kolei, więc każda funkcja `frame(f)` musi sama ustawiać widoczność wszystkich obiektów. Przez to stary ołówek znikał na 150 klatkach.
 - Render: ok. 15–20 s na klatkę, cała scena 1–1,5 h; skrypty wznawiają od brakujących klatek.
+
+### Nowy pomysł: kanał CS2 w stylu @haemhype (27.12)
+
+- Użytkownik odrzucił dalsze lektury, nostalgię i chce spróbować kanału z montażami CS2; przysłał 6 filmów @haemhype jako wzór („takie dokładnie z muzom”).
+- Wzór: poziomo 16:9, 25–28 s; 10–14 s biegania z nożem i wielkie słowa piosenki w rytm, drop, potem fragi cięte co 0,3–0,8 s, mocne kolory, błyski, obrysy neonowe.
+- Próbka: `remotion/src/beat/Cs.tsx` (kompozycja Cs, 60 kl./s, 150 BPM), muzyka własna z ElevenLabs (plan darmowy, sprawdzić warunki przed publikacją zarobkową).
+- Klipy do próbki pochodzą ze zbioru Hugging Face `nyuuzyou/cs2-highlights`: CC0 dotyczy tylko metadanych, nie nagrań. Próbki NIE publikować i NIE wrzucać do repo (`remotion/public/cs/` jest w .gitignore). Do publikacji potrzebne własne nagrania/dema albo zgoda graczy.
