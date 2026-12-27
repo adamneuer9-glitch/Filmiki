@@ -1018,3 +1018,10 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Do szkiców: VR423, VR347, VR284, VR384, VR342, VR331, VR296, VR371, VR358, VR391, VR395.
 - Do szkiców także 9 czatów z 31.12–5.01. Szkice zajęte do 8.02.2027 20:00.
 - Zostały w starym wyglądzie: 1.01 14:30, 1.01 22:00, 2.01 14:30 (przerobić na cały ekran albo zdjąć).
+
+### Vintage Room: wątki komentarzy (27.12, 1:00)
+
+- Użytkownik przysłał 5 filmów @vintageszafa.pl i napisał „dokładnie takie mi zrób”. Układ: zmyślone komentarze, sklep oznacza kogoś, ten ktoś gasi jednym zdaniem, statyczny obraz ok. 10 s z popularną muzyką.
+- Różnica: zamiast prawdziwych osób z odznaką (Rodowicz, Lewandowski, politycy, makowkamusic) wymyślone postacie: Tata, Mąż, Zima, Mama, Dziewczyna, Portfel.
+- `tools/vr_kom.py`, pliki w `rolki/vintageroom/kom/`. Publikacja jako jedno zdjęcie z autoAddMusic=true.
+- Plan: 19:00 od 27.12 komentarze, 12:00 memy na cały ekran. Porównać po 24 h.
