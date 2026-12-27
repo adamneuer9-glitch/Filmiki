@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Zmyslone watki komentarzy (uklad jak u @vintageszafa.pl): ktos pisze, sklep oznacza postac, postac gasi jednym zdaniem.
-Znane osoby i postacie zawsze z dopiskiem "parodia", bez odznaki i bez ich zdjec; nie chwala sklepu. Wynik: jedno zdjecie 1080x1920, muzyke dobiera TikTok.
+Znane osoby i postacie zawsze z dopiskiem "parodia", bez odznaki; nie chwala sklepu. Awatary: zdjecia na wolnej licencji (img/av/ZRODLA.md). Wynik: jedno zdjecie 1080x1920, muzyke dobiera TikTok.
 Zdjecia: rzeczy ze sklepu oraz kot (scikit-image "chelsea", CC0). Czcionka TikTok Sans (OFL).
 Uzycie: python3 tools/vr_kom.py [K1]"""
 import os, sys
@@ -21,23 +21,29 @@ J = {
  "G3_malysz": [("Bartek", "#c8792c", "🥶", "wieje mi pod kurtkę", ["215"], "8 godz. temu", 44), (VR, "", "", "@Adam_Małysz to dobrze czy źle?", [], "7 godz. temu", 126), ("Adam Małysz", "#c23b3b", "🎿", "pod narty dobrze. pod kurtkę źle", [], "10 min temu", 103)],
  "G4_elsa": [("Kacper", "#2f9c83", "🕺", "idę na sylwestra w samej bluzie, nie będzie zimno", [], "8 godz. temu", 35), (VR, "", "", "@Elsa słyszysz go?", [], "7 godz. temu", 117), ("Elsa", "#7fb9e6", "❄", "nawet ja biorę kurtkę", ["179"], "10 min temu", 92)],
  "G5_rodowicz": [("Kuba", "#3f7ad6", "📺", "kto w tym roku śpiewa na sylwestrze", [], "8 godz. temu", 38), (VR, "", "", "@Maryla_Rodowicz powiedz mu", [], "7 godz. temu", 112), ("Maryla Rodowicz", "#8a4fc0", "🎤", "nigdy nie zgadnie", [], "10 min temu", 87)],
- "H1_klotnia": [("Ania", "#c2556a", "🍽", "mąż i teść znowu kłócą się o politykę", [], "8 godz. temu", 61), (VR, "", "", "@Donald_Tusk @Mateusz_Morawiecki pogódźcie ich", [], "7 godz. temu", 140), ("Mateusz Morawiecki", "#3b5fa8", "👔", "on zaczął", [], "20 min temu", 95), ("Donald Tusk", "#b3202c", "👔", "nieprawda. on", [], "10 min temu", 97)],
- "H2_malysz_jajo": [("Bartek", "#c8792c", "🥚", "to jajo dalej lata mi po głowie", [], "8 godz. temu", 44), (VR, "", "", "@Adam_Małysz jak oceniasz lot?", ["kot_cc0"], "7 godz. temu", 126), ("Adam Małysz", "#c23b3b", "🎿", "daleko, ale przy lądowaniu pękło", [], "10 min temu", 103)],
+ "H1_klotnia": [("Ania", "#c2556a", "🍽", "mąż i teść znowu kłócą się o politykę", [], "8 godz. temu", 61), (VR, "", "", "@Donald_Tusk @Mateusz_Morawiecki pogódźcie ich", ["pies2"], "7 godz. temu", 140), ("Mateusz Morawiecki", "#3b5fa8", "👔", "on zaczął", [], "20 min temu", 95), ("Donald Tusk", "#b3202c", "👔", "nieprawda. on", [], "10 min temu", 97)],
+ "H2_malysz_jajo": [("Bartek", "#c8792c", "🥚", "to jajo dalej lata mi po głowie", [], "8 godz. temu", 44), (VR, "", "", "@Adam_Małysz jak oceniasz lot?", [], "7 godz. temu", 126), ("Adam Małysz", "#c23b3b", "🎿", "daleko, ale przy lądowaniu pękło", ["jajko"], "10 min temu", 103)],
  "H3_morawiecki": [("Paweł", "#46546b", "🤞", "obiecałem żonie, że to ostatnia kurtka", ["116"], "8 godz. temu", 52), (VR, "", "", "@Mateusz_Morawiecki dotrzyma?", [], "7 godz. temu", 131), ("Mateusz Morawiecki", "#3b5fa8", "👔", "ja obiecałem milion aut", [], "10 min temu", 98)],
- "H4_tusk": [("Kuba", "#3f7ad6", "📝", "ile zrobić postanowień na nowy rok", [], "8 godz. temu", 38), (VR, "", "", "@Donald_Tusk doradź", ["kot_cc0"], "7 godz. temu", 112), ("Donald Tusk", "#b3202c", "👔", "100. potem najwyżej się przełoży", [], "10 min temu", 97)],
+ "H4_tusk": [("Kuba", "#3f7ad6", "📝", "ile zrobić postanowień na nowy rok", [], "8 godz. temu", 38), (VR, "", "", "@Donald_Tusk doradź", ["pies"], "7 godz. temu", 112), ("Donald Tusk", "#b3202c", "👔", "100. potem najwyżej się przełoży", [], "10 min temu", 97)],
  "G6_gessler": [("Natalia", "#b5533c", "🥗", "sałatka stoi w lodówce od wigilii", [], "8 godz. temu", 47), (VR, "", "", "@Magda_Gessler można jeszcze?", ["kot_cc0"], "7 godz. temu", 131), ("Magda Gessler", "#c79a3a", "🍽", "wyrzuć. razem z lodówką", [], "10 min temu", 88)],
 }
+FOTO = {"Donald Tusk": "tusk.jpg", "Mateusz Morawiecki": "morawiecki.jpg", "Robert Lewandowski": "lewandowski.jpg", "Adam Małysz": "malysz.jpg", "Magda Gessler": "gessler.jpg", "Maryla Rodowicz": "rodowicz.jpg", "Krzysztof Ibisz": "ibisz.jpg", "Ania": "palma.jpg", "Bartek": "auto.jpg", "Paweł": "mops.jpg", "Kuba": "pudel.jpg", "Ola": "kot_okulary.jpg", "Natalia": "koza.jpg"}
+FOTO = {k: v for k, v in FOTO.items() if os.path.exists(I + "av/" + v)}
+def kciuk(d, x, y):  # lapka w dol jak na TikToku
+    d.line([(x+9, y+4), (x+24, y+4), (x+29, y+17), (x+27, y+20), (x+19, y+20), (x+20, y+29), (x+16, y+31), (x+9, y+19), (x+9, y+4)], fill=WHITE, width=3, joint="curve"); d.line([(x+9, y+19), (x+2, y+19), (x+2, y+4), (x+9, y+4)], fill=WHITE, width=3, joint="curve")
 def emoji(e, s):
     g = Image.new("RGBA", (150, 140), (0, 0, 0, 0)); ImageDraw.Draw(g).text((0, 0), e, font=EMO, embedded_color=True); g = g.crop(g.getbbox()); g.thumbnail((s, s), Image.LANCZOS); return g
 def avatar(kto, bg, e, s):
     k = s * 4
     if kto == VR: a = Image.open(R + "/rolki/vintageroom/profilowe/profil_A_monogram.jpg").convert("RGB").resize((k, k), Image.LANCZOS)
+    elif kto in FOTO: a = Image.open(I + "av/" + FOTO[kto]).convert("RGB").resize((k, k), Image.LANCZOS)
     else:
         a = Image.new("RGB", (k, k), bg); g = emoji(e, 136).resize((int(k*.66),)*2, Image.LANCZOS); a.paste(g, ((k-g.width)//2, (k-g.height)//2), g)
     m = Image.new("L", (k, k), 0); ImageDraw.Draw(m).ellipse((0, 0, k-1, k-1), fill=255); a.putalpha(m); return a.resize((s, s), Image.LANCZOS)
 def zdjecie(ids, w):
     im = Image.new("RGB", (w, w), "#d9d4cc")
-    if ids == ["kot_cc0"]:
+    if os.path.exists(I + ids[0] + ".jpg"): im = Image.open(I + ids[0] + ".jpg").convert("RGB").resize((w, w), Image.LANCZOS)
+    elif ids == ["kot_cc0"]:
         c = Image.open(I + "kot_cc0.png").convert("RGB"); h = c.height; im = c.crop((40, 0, 40 + h, h)).resize((w, w), Image.LANCZOS)
     else:
         n = 1 if len(ids) == 1 else 2; c = w // n
@@ -57,9 +63,9 @@ def linie(d, toks, wmax):
         out[-1].append((x, t)); x += w + sp
     return out
 def panel(watek):
-    IW = 270 if sum(bool(x[4]) for x in watek) > 1 else 380; im = grad(1080, 1700).convert("RGBA"); d = ImageDraw.Draw(im); y = 44
+    IW = 250 if len(watek) > 3 else 270 if sum(bool(x[4]) for x in watek) > 1 else 380; im = grad(1080, 1700).convert("RGBA"); d = ImageDraw.Draw(im); y = 44
     for i, (kto, bg, e, txt, img, czas, lub) in enumerate(watek):
-        s = 100 if i == 0 else 84; ax = 62 if i == 0 else 150; tx = ax + s + 26
+        s = 104 if i == 0 else 92; ax = 62 if i == 0 else 150; tx = ax + s + 26
         im.alpha_composite(avatar(kto, bg, e, s), (ax, y)); d.text((tx, y), kto, font=FN, fill=(206, 198, 212)); w = d.textlength(kto, font=FN)
         if kto == VR: d.text((tx + w + 12, y), "· Twórca", font=FN, fill=CYAN)
         elif i:
@@ -72,7 +78,7 @@ def panel(watek):
         if img:
             z = zdjecie(img, IW); im.alpha_composite(z, (tx, y + 12)); y += IW + 22
         y += 12; d.text((tx, y), czas, font=FM, fill=GREY); d.text((tx + d.textlength(czas, font=FM) + 34, y), "Odpowiedz", font=FMB, fill=(214, 206, 220))
-        serce(d, 764, y + 4); d.text((806, y), str(lub), font=FM, fill=GREY); y += 40 + 38
+        serce(d, 700, y + 4); d.text((742, y), str(lub), font=FM, fill=GREY); kciuk(d, 818, y + 4); y += 40 + 38
     return im.crop((0, 0, 1080, y + 4)).convert("RGB")
 if __name__ == "__main__":
     for n, wt in J.items():

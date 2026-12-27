@@ -1,0 +1,14 @@
+# Zdjęcia na awatarach (tools/vr_kom.py)
+
+Przycięte do kwadratu, bez innych zmian. Autora i licencję podajemy w opisie posta.
+
+| Plik | Autor | Licencja | Źródło |
+|---|---|---|---|
+| morawiecki.jpg | Kancelaria Premiera | Public domain | https://commons.wikimedia.org/wiki/File:Mateusz_Morawiecki_official_portrait_(2023).jpg |
+| tusk.jpg | Gov.pl | CC BY 3.0 pl | https://commons.wikimedia.org/wiki/File:Donald_Tusk_2025.jpg |
+| gessler.jpg | eSerwis | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Gessler_Magda.JPG |
+| rodowicz.jpg | Wojciech Pędzich | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Maryla_Rodowicz,_Polsat_Superhit_Festival_2023_10_(cropped).jpg |
+| malysz.jpg | Grzegorz Gołębiowski | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Adam_Ma%C5%82ysz_Wis%C5%82a_2014.jpeg |
+| lewandowski.jpg | KPRM | CC BY 3.0 pl | https://commons.wikimedia.org/wiki/File:Robert_Lewandowski_(2024).jpg |
+
+Pozostałe (palma, auto, mops, pudel, kot_okulary, koza oraz jajko, pies, pies2): kadry z Mixkit, Mixkit Stock Video Free License (nr 1191, 74, 45843, 1210, 49058, 14502, 14530, 1552, 1548).
