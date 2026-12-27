@@ -1,10 +1,11 @@
 import React from 'react';
 import '@fontsource/barlow-condensed/latin-ext-900.css';
 import '@fontsource/barlow-condensed/latin-900.css';
-import {AbsoluteFill, Audio, Easing, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
-// Próbka stylu CS2: wstęp z wielkimi słowami piosenki, drop, 18 fragów w bit. 60 kl./s, 150 BPM (bit = 24 kl.)
+import {AbsoluteFill, Audio, Easing, interpolate, OffthreadVideo, staticFile, useCurrentFrame} from 'remotion';
+// Styl CS2: wstęp ze słowami piosenki, drop, 27 fragów; każde cięcie = klatka strzału na bicie, pełny kadr bez zbliżeń. 60 kl./s, 150 BPM (bit = 24 kl.)
 export const CS_LEN = 1510;
-const FPS = 60, D = 646, SHOT = 48;
+const FPS = 60, D = 646;
+const ST0 = [0, 2, 3, 4, 6, 7, 8, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20, 21, 23, 24, 25, 27, 29, 30, 31, 33, 34, 36].map((b) => Math.round((10.77 + b * 0.4) * 60));
 const W: [string, number, number?][] = [['MIAŁEM', 0], ['IŚĆ', .3], ['SPAĆ', .56], ['ALE', 1.1], ['WPADŁ MI', 1.4], ['MECZ', 1.88], ['JESZCZE', 2.34], ['JEDEN', 3.06], ['MÓWIĘ', 3.6], ['JESZCZE', 4.0], ['JEDEN', 4.62], ['WIESZ', 5.14], ['CZTERECH', 5.7], ['NA MNIE', 6.34], ['A JA', 6.8], ['MAM', 7.06], ['TEN', 7.26], ['FLOW', 7.46], ['CISZA', 8.03], ['NA', 8.48], ['SAJCIE', 8.68], ['NO I', 9.12], ['TERAZ', 9.48], ['GO!', 9.9, 10.37]];
 const SHOUT: [string, number][] = [['RAZ!', 12.37], ['DWA!', 15.57], ['TRZY!', 18.77], ['CZTERY!', 21.97], ['JESZCZE', 24.1], ['JEDEN', 24.66]];
 const CUTS = [2.3, 3.6, 5.45, 6.9, 8.0];
@@ -15,7 +16,7 @@ const ST = [
 ];
 const c1 = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const Word: React.FC<{t: string; l: number; dur: number; s: number; big?: boolean}> = ({t, l, dur, s, big}) => {
-  const size = Math.min(big ? 620 : 470, 3100 / Math.max(3.2, t.length)), S = ST[s % 3], out = dur - 7;
+  const size = Math.min(big ? 430 : 350, 2350 / Math.max(3.2, t.length)), S = ST[s % 3], out = dur - 7;
   return (
     <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', perspective: 1100}}>
       <div style={{display: 'flex', fontFamily: '"Barlow Condensed"', fontWeight: 900, fontSize: size, lineHeight: 1, transform: `scale(${interpolate(l, [0, 6, dur], [1.55, 1, 1.09], {...c1, easing: Easing.out(Easing.cubic)})}) rotateY(${(s % 2 ? 1 : -1) * interpolate(l, [0, dur], [13, 4], c1)}deg)`, filter: `drop-shadow(0 0 10px ${S.glow}) drop-shadow(0 0 46px ${S.glow}) drop-shadow(0 12px 6px rgba(0,0,0,.55))`}}>
@@ -28,25 +29,25 @@ const Word: React.FC<{t: string; l: number; dur: number; s: number; big?: boolea
   );
 };
 export const Cs: React.FC = () => {
-  const f = useCurrentFrame(), t = f / FPS, drop = f >= D, k = drop ? Math.floor((f - D) / SHOT) : -1, l = drop ? (f - D) % SHOT : 0, h = l - 24;
-  const cut = drop ? D + k * SHOT : Math.max(0, ...CUTS.filter((x) => t >= x).map((x) => Math.round(x * FPS))), lc = f - cut;
-  const hit = drop && h >= 0 ? Math.exp(-h / 5) : 0, sw = Math.exp(-lc / 4), beat = Math.exp(-((f - 22.2) % 24) / 6);
-  const scale = 1.05 + (drop ? 0.2 * sw + 0.13 * hit : 0.1 * sw + 0.02 * beat), sh = 34 * hit;
+  const f = useCurrentFrame(), t = f / FPS, drop = f >= D, k = drop ? Math.max(0, ST0.filter((x) => f >= x).length - 1) : -1;
+  const cut = drop ? ST0[Math.min(k, 26)] : Math.max(0, ...CUTS.filter((x) => t >= x).map((x) => Math.round(x * FPS))), lc = f - cut;
+  const next = drop ? ST0[Math.min(k + 1, 27)] : 9999, pre = drop && k < 26 ? Math.max(0, 1 - (next - f) / 5) : 0;
+  const hit = drop ? Math.exp(-lc / 4) : 0, sw = Math.exp(-lc / 3);
+  // obraz praktycznie bez zbliżeń: najwyżej 4,5% w klatce strzału
+  const scale = 1.02 + 0.025 * hit + 0.015 * pre, sh = 9 * hit;
   const wi = W.filter((x) => t >= x[1]).length - 1, we = wi >= 0 ? (W[wi][2] ?? W[wi + 1]?.[1] ?? 10.37) : 0;
   const dark = f >= 622 && f < D;
   return (
     <AbsoluteFill style={{background: '#000'}}>
       <Audio src={staticFile('cs/mix.mp3')} />
-      <AbsoluteFill style={{transform: `translate(${Math.sin(f * 2.7) * sh}px,${Math.cos(f * 3.3) * sh}px) rotate(${(k % 2 ? 1 : -1) * (hit * 1.6 + (drop ? sw * 3 : 0))}deg) scale(${scale})`, filter: sw > 0.35 && lc < 5 ? `blur(${sw * 9}px)` : undefined}}>
+      <AbsoluteFill style={{transform: `translate(${Math.sin(f * 2.7) * sh}px,${Math.cos(f * 3.3) * sh}px) scale(${scale})`, filter: `brightness(${1 + 0.85 * hit}) saturate(${1 + 0.35 * hit}) blur(${pre * 9 + (drop ? 0 : sw * 5)}px)`}}>
         <OffthreadVideo src={staticFile('cs/base.mp4')} muted />
-        {drop && k % 3 === 1 && h >= 0 && h < 12 && <Sequence from={D}><AbsoluteFill style={{mixBlendMode: 'screen', opacity: 1 - h / 12}}><OffthreadVideo src={staticFile('cs/neon.mp4')} muted /></AbsoluteFill></Sequence>}
       </AbsoluteFill>
-      <AbsoluteFill style={{background: 'radial-gradient(circle, transparent 50%, rgba(0,0,0,.62) 100%)'}} />
-      {drop && h >= 0 && h < 13 && [45, 135, 225, 315].map((a) => <div key={a} style={{position: 'absolute', left: 960, top: 540, width: 46, height: 8, background: '#fff', boxShadow: '0 0 16px #ff2a55', transformOrigin: '0 50%', transform: `rotate(${a}deg) translate(${24 + h * 2}px,-4px)`, opacity: 1 - h / 13}} />)}
+      <AbsoluteFill style={{background: 'radial-gradient(circle, transparent 58%, rgba(0,0,0,.45) 100%)'}} />
       {!drop && wi >= 0 && t < we && <Word key={wi} t={W[wi][0]} l={f - W[wi][1] * FPS} dur={(we - W[wi][1]) * FPS} s={wi} big={W[wi][0].length < 5} />}
       {dark && <AbsoluteFill style={{background: '#000'}} />}
       {drop && SHOUT.map(([w, a], i) => { const x = f - a * FPS, du = i < 4 ? 38 : i === 4 ? 33 : 26; return x >= 0 && x < du ? <Word key={i} t={w} l={x} dur={du} s={i + 2} big /> : null; })}
-      <AbsoluteFill style={{background: k % 4 === 2 ? '#ff3df0' : '#fff', mixBlendMode: 'screen', opacity: f >= D && f < D + 20 ? Math.exp(-(f - D) / 6) : cut > 0 ? 0.55 * Math.exp(-lc / 2.5) : 0}} />
+      <AbsoluteFill style={{background: '#fff6e0', mixBlendMode: 'screen', opacity: f >= D && f < D + 16 ? 0.9 * Math.exp(-(f - D) / 4) : drop ? 0.38 * Math.exp(-lc / 2) : cut > 0 ? 0.5 * Math.exp(-lc / 2.5) : 0}} />
       <AbsoluteFill style={{background: '#000', opacity: interpolate(f, [CS_LEN - 14, CS_LEN - 2], [0, 1], c1)}} />
     </AbsoluteFill>
   );
