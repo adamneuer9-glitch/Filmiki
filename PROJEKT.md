@@ -985,6 +985,8 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Zrobione: `tools/vr_stos.py` (rzeczy wycięte ze zdjęć sklepu, ściągane ze stosu w rytm darmowego bitu Mixkit 370). VR422 = 14 rzeczy obecnych na stronie 26.12, VR423 = 6 rzeczy Ralph Lauren.
 - W wersji 1:1 brakuje dłoni i otwierania worka: to musi nagrać użytkownik.
 - Cudzych plików z TikToka nie wstawiamy.
+- Kalendarz: VR422 26.12 19:00, VR423 27.12 12:00. Do szkiców: VR411 (28.01.2027 10:00) i VR402 (28.01.2027 20:00). 26.12 22:30 celowo puste.
+- Test: „stos” zostaje, jeśli któraś z dwóch rolek przebije 450 wyświetleń albo ma wyraźnie więcej komentarzy; inaczej wylatuje.
 
 ### LekturyWminute: rolki „w rytm” zrobione od nowa w 3D (26.12)
 
@@ -1004,3 +1006,34 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Wzór: poziomo 16:9, 25–28 s; 10–14 s biegania z nożem i wielkie słowa piosenki w rytm, drop, potem fragi cięte co 0,3–0,8 s, mocne kolory, błyski, obrysy neonowe.
 - Próbka: `remotion/src/beat/Cs.tsx` (kompozycja Cs, 60 kl./s, 150 BPM), muzyka własna z ElevenLabs (plan darmowy, sprawdzić warunki przed publikacją zarobkową).
 - Klipy do próbki pochodzą ze zbioru Hugging Face `nyuuzyou/cs2-highlights`: CC0 dotyczy tylko metadanych, nie nagrań. Próbki NIE publikować i NIE wrzucać do repo (`remotion/public/cs/` jest w .gitignore). Do publikacji potrzebne własne nagrania/dema albo zgoda graczy.
+
+### Vintage Room: przegląd 26.12, 21:17 (Windsor)
+
+- VR422 „stos” (19:00, po ok. 2 h): 156 wyśw., 6% do końca, średnio 2,6 s, 0 polubień. Ten sam odpływ co VR412 (249, 9%, 2,65 s). Sam stos rzeczy bez człowieka i bez żartu nie zatrzymuje.
+- VR420 (haem): 253, 5%, 2 polubienia. VR410: 277, 6%. VR399 (4 sceny): 254, 10%.
+- Najlepiej trzyma krótki mem z mówioną puentą: „Mama: ile dałeś” 263, 52% do końca (ale 0 reakcji).
+- Najwięcej polubień: „zdolny, tylko leniwy” 15, „Ciocia: a kiedy ślub?” 9.
+- Wejścia na profil z filmów: Windsor pokazuje 0 przy każdym z 15 filmów.
+- Zmiany: 28.12 12:00 „Na koncie: 0 zł” zamiast VR401; 29.12 22:30 „Ona: nic mi nie kupuj” zamiast VR403 (szkice 29.01.2027). 30.12 zostają 7:00 i 17:30.
+- VR423 (27.12 12:00) zostaje jako drugi i ostatni test stosu: wolniejsze tempo i konkretna marka w napisie.
+
+### Vintage Room: czyszczenie planu (27.12, 0:45)
+
+- Użytkownik: „ostatnich tik toków się nie da oglądać”. Po przejrzeniu klatek: okienko na czarnym tle, wszystkie takie same, w wielu żart nie pasuje do obrazu.
+- Nowa zasada: klip na cały ekran, twarz w pierwszej klatce, napis zgodny z tym, co pada. Bez okienek na czarnym tle. Najwyżej 2 posty dziennie (12:00 i 19:00).
+- Nowe: VR430–VR434 (`tools/vr_pelny.py`), ta sama treść co VR380, VR381, VR383, VR252, VR91, ale cały ekran i prostsze napisy.
+- Do szkiców: VR423, VR347, VR284, VR384, VR342, VR331, VR296, VR371, VR358, VR391, VR395.
+- Do szkiców także 9 czatów z 31.12–5.01. Szkice zajęte do 8.02.2027 20:00.
+- Zostały w starym wyglądzie: 1.01 14:30, 1.01 22:00, 2.01 14:30 (przerobić na cały ekran albo zdjąć).
+
+### Vintage Room: wątki komentarzy (27.12, 1:00)
+
+- Użytkownik przysłał 5 filmów @vintageszafa.pl i napisał „dokładnie takie mi zrób”. Układ: zmyślone komentarze, sklep oznacza kogoś, ten ktoś gasi jednym zdaniem, statyczny obraz ok. 10 s z popularną muzyką.
+- Różnica: zamiast prawdziwych osób z odznaką (Rodowicz, Lewandowski, politycy, makowkamusic) wymyślone postacie: Tata, Mąż, Zima, Mama, Dziewczyna, Portfel.
+- `tools/vr_kom.py`, pliki w `rolki/vintageroom/kom/`. Publikacja jako jedno zdjęcie z autoAddMusic=true.
+- Plan: 19:00 od 27.12 komentarze, 12:00 memy na cały ekran. Porównać po 24 h.
+- Zmiana 27.12, 1:15: użytkownik odrzucił postacie Tata, Mąż, Mama („mają być popularne”). Nowe G1–G6: Lewandowski, Ibisz, Małysz, Elsa, Rodowicz, Gessler, zawsze z dopiskiem „parodia”, bez odznaki, bez ich zdjęć; nie chwalą sklepu, rzeczy ze sklepu są przy komentarzu klienta. Bez polityków i Makówki.
+- 27.12, 1:20: użytkownik chce „kontrowersyjnych” jak u Vintage Szafy (Lewy, Tusk, Morawiecki, Makówka). Politycy wchodzą (H1, H3, H4): lekka satyra z obu stron, dopisek „parodia”. Makówki jako rozmówczyni nie ma (sprawa prawna wokół parodii), jest tylko motyw jajka (H2).
+- Plan: 27.12 H1, 28.12 G1, 29.12 H2, 30.12 H3 (19:00), 31.12 12:00 H4, 31.12 18:00 rolka 2026→2027 (w robocie). Zapas: G2, G3, G4, G5.
+- **VR440 „ja wychodzę z 2026”** (9,5 s): własna wersja przysłanego filmu z wybuchem 2026→2027. Kurtka 116 ze sklepu idzie sama do kamery, za nią wybuch i płonące 2027. Render 3D w Blenderze (`bpy` 5.3.1), nie generator AI; skrypty w tools/vr_2027 (tła, postać, ogień, składanie, dźwięk). Nogi: model Soldier z przykładów three.js (Mixamo), podkład: Mixkit 370. Generator wideo ElevenLabs wymaga płatnego planu. Plan: 31.12 18:00.
+- Memy w starym wyglądzie z 1.01 i 2.01 są w roboczych (9–10.02.2027). „Tata: Milionerzy” przeniesiony na 1.01 18:00.
