@@ -12,3 +12,7 @@ Przycięte do kwadratu, bez innych zmian. Autora i licencję podajemy w opisie p
 | lewandowski.jpg | KPRM | CC BY 3.0 pl | https://commons.wikimedia.org/wiki/File:Robert_Lewandowski_(2024).jpg |
 
 Pozostałe (palma, auto, mops, pudel, kot_okulary, koza oraz jajko, pies, pies2): kadry z Mixkit, Mixkit Stock Video Free License (nr 1191, 74, 45843, 1210, 49058, 14502, 14530, 1552, 1548).
+
+## Od 27.12: zdjęcia profilowe z TikToka i muzyka
+Na prośbę użytkownika Tusk, Morawiecki, Lewandowski i Małysz mają w postach zdjęcia z oficjalnych, zweryfikowanych profili TikTok: @donald_tusk, @mateuszmorawieckipl, @_rl9, @adammalyszofficial. Pobiera się je z `https://www.tiktok.com/embed/@nazwa`; samych plików nie trzymamy w repo (`VR_TT=<katalog> python3 tools/vr_kom.py`). Magda Gessler nie ma zweryfikowanego konta, więc zostaje zdjęcie z tabeli wyżej.
+Muzyka (`tools/vr_kom_film.py`): bity Mixkit 318, 281, 403, 369, 258, 293, „Mixkit Stock Music Free License”.

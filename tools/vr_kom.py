@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Zmyslone watki komentarzy (uklad jak u @vintageszafa.pl): ktos pisze, sklep oznacza postac, postac gasi jednym zdaniem.
-Znane osoby i postacie zawsze z dopiskiem "parodia", bez odznaki; nie chwala sklepu. Awatary: zdjecia na wolnej licencji (img/av/ZRODLA.md). Wynik: jedno zdjecie 1080x1920, muzyke dobiera TikTok.
+Znane osoby bez odznaki, nie chwala sklepu; "(PARODIA)" zawsze w opisie posta (przy nickach juz nie, decyzja z 27.12). Awatary: zdjecia na wolnej licencji (img/av/ZRODLA.md). Wynik: jedno zdjecie 1080x1920, muzyke dobiera TikTok.
 Zdjecia: rzeczy ze sklepu oraz kot (scikit-image "chelsea", CC0). Czcionka TikTok Sans (OFL).
 Uzycie: python3 tools/vr_kom.py [K1]"""
 import os, sys
@@ -29,6 +29,8 @@ J = {
 }
 FOTO = {"Donald Tusk": "tusk.jpg", "Mateusz Morawiecki": "morawiecki.jpg", "Robert Lewandowski": "lewandowski.jpg", "Adam Małysz": "malysz.jpg", "Magda Gessler": "gessler.jpg", "Maryla Rodowicz": "rodowicz.jpg", "Krzysztof Ibisz": "ibisz.jpg", "Ania": "palma.jpg", "Bartek": "auto.jpg", "Paweł": "mops.jpg", "Kuba": "pudel.jpg", "Ola": "kot_okulary.jpg", "Natalia": "koza.jpg"}
 FOTO = {k: v for k, v in FOTO.items() if os.path.exists(I + "av/" + v)}
+TT = os.environ.get("VR_TT", "")  # katalog ze zdjeciami profilowymi z TikToka (poza repo); bez niego zdjecia na wolnej licencji
+def foto(kto): p = os.path.join(TT, FOTO[kto]); return p if TT and os.path.exists(p) else I + "av/" + FOTO[kto]
 def kciuk(d, x, y):  # lapka w dol jak na TikToku
     d.line([(x+9, y+4), (x+24, y+4), (x+29, y+17), (x+27, y+20), (x+19, y+20), (x+20, y+29), (x+16, y+31), (x+9, y+19), (x+9, y+4)], fill=WHITE, width=3, joint="curve"); d.line([(x+9, y+19), (x+2, y+19), (x+2, y+4), (x+9, y+4)], fill=WHITE, width=3, joint="curve")
 def emoji(e, s):
@@ -36,7 +38,7 @@ def emoji(e, s):
 def avatar(kto, bg, e, s):
     k = s * 4
     if kto == VR: a = Image.open(R + "/rolki/vintageroom/profilowe/profil_A_monogram.jpg").convert("RGB").resize((k, k), Image.LANCZOS)
-    elif kto in FOTO: a = Image.open(I + "av/" + FOTO[kto]).convert("RGB").resize((k, k), Image.LANCZOS)
+    elif kto in FOTO: a = Image.open(foto(kto)).convert("RGB").resize((k, k), Image.LANCZOS)
     else:
         a = Image.new("RGB", (k, k), bg); g = emoji(e, 136).resize((int(k*.66),)*2, Image.LANCZOS); a.paste(g, ((k-g.width)//2, (k-g.height)//2), g)
     m = Image.new("L", (k, k), 0); ImageDraw.Draw(m).ellipse((0, 0, k-1, k-1), fill=255); a.putalpha(m); return a.resize((s, s), Image.LANCZOS)
@@ -68,8 +70,6 @@ def panel(watek):
         s = 104 if i == 0 else 92; ax = 62 if i == 0 else 150; tx = ax + s + 26
         im.alpha_composite(avatar(kto, bg, e, s), (ax, y)); d.text((tx, y), kto, font=FN, fill=(206, 198, 212)); w = d.textlength(kto, font=FN)
         if kto == VR: d.text((tx + w + 12, y), "· Twórca", font=FN, fill=CYAN)
-        elif i:
-            d.text((tx + w + 12, y), "· parodia", font=FM_P, fill=GREY)
         y += 52;
         toks = [(w, CYAN if t[0] == "@" else WHITE) for t in txt.split() for w in t.split("_")]  # @Imie_Nazwisko = oznaczenie
         for ln in linie(d, toks, 860 - tx):
