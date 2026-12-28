@@ -16,3 +16,8 @@ Pozostałe (palma, auto, mops, pudel, kot_okulary, koza oraz jajko, pies, pies2)
 ## Od 27.12: zdjęcia profilowe z TikToka i muzyka
 Na prośbę użytkownika Tusk, Morawiecki, Lewandowski i Małysz mają w postach zdjęcia z oficjalnych, zweryfikowanych profili TikTok: @donald_tusk, @mateuszmorawieckipl, @_rl9, @adammalyszofficial. Pobiera się je z `https://www.tiktok.com/embed/@nazwa`; samych plików nie trzymamy w repo (`VR_TT=<katalog> python3 tools/vr_kom.py`). Magda Gessler nie ma zweryfikowanego konta, więc zostaje zdjęcie z tabeli wyżej.
 Muzyka (`tools/vr_kom_film.py`): bity Mixkit 318, 281, 403, 369, 258, 293, „Mixkit Stock Music Free License”.
+
+## Od 28.12: wątki „K”
+- `trump.jpg`: [Donald Trump official portrait](https://commons.wikimedia.org/wiki/File:Donald_Trump_official_portrait.jpg), Shealeah Craighead, domena publiczna (kadr).
+- `czubowna.jpg`: [Krystyna Czubowna 2015](https://commons.wikimedia.org/wiki/File:Krystyna_Czubowna_2015.jpg), Kapitel, CC0 (kadr).
+- Mentzen: zdjęcie z jego zweryfikowanego profilu TikTok, plik poza repo.
