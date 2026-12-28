@@ -4,3 +4,5 @@ Podgląd wybranych sekund: `node shot.js arkusz.jpg 330 0 5 10`.
 `lib.js` = postać `Bean` (Kofeinek), człowiek ze szkła, organy, cząsteczki; `main.js` = sceny. Wszystkie modele własne.
 
 `krotka/` = wersja 59 s z naukowym lektorem (osobny scenariusz i sceny; kroki te same, skrypty otwierają stronę pod /kr/main.html).
+
+`cukier/` = film o cukrze (58 s, postać: kostka cukru). Sceny w `scenes.js`, `build.sh` skleja je w `main.js`; skrypty otwierają stronę pod /cu/main.html.
