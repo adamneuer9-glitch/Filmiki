@@ -1,0 +1,1 @@
+export const CH={c:0xff5a4a,e:0xff1a00,l:0xd83c30,k:0xffb04a};
