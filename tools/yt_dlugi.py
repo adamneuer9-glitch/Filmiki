@@ -4,7 +4,7 @@ Rysuje sceny z lektury_nowe.py od nowa w poziomie (bez plakietek, napisy = całe
   yt_dlugi.py seg <nazwa>...      -> rolki/yt_lektury/dlugie/seg/<nazwa>.mp4   (np. lalka_min lalka_kart)
   yt_dlugi.py still <nazwa> t...  -> podgląd klatek (katalog z env PODGLAD albo bieżący)
   yt_dlugi.py film <film>...      -> rolki/yt_lektury/dlugie/YT_<film>.mp4 + rozdziały .txt + miniatura .jpg
-Pominięte lektury z błędami w tekście lektora: kordian, zemsta, chlopi (POMIN)."""
+Kordian, Zemsta, Chłopi, Ferdydurke: teksty poprawione 29.12 (lektury_2027.py)."""
 import os, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -18,13 +18,14 @@ from PIL import Image, ImageDraw
 from anim import font, ease
 from lektury import YEL, WHITE, FLOOR_Y
 from lektury_nowe import REELS
+from lektury_2027 import INFO
 
 VO = f"{ROOT}/rolki/lektury"
 OUT = f"{ROOT}/rolki/yt_lektury/dlugie"
 SEG = f"{OUT}/seg"
 W, H, FPS = 1920, 1080, 30
 BG, PAN, GREY = (18, 16, 28), (34, 30, 52), (165, 160, 195)
-POMIN = {"kordian", "zemsta", "chlopi"}
+POMIN = set()  # lektury z błędem w tekście lektora
 TYT = {"lalka": ("LALKA", "Bolesław Prus", "Lalka"), "zbrodnia": ("ZBRODNIA I KARA", "Fiodor Dostojewski", "Zbrodnia i kara"),
        "wesele": ("WESELE", "Stanisław Wyspiański", "Wesele"), "tadeusz": ("PAN TADEUSZ", "Adam Mickiewicz", "Pan Tadeusz"),
        "dziady": ("DZIADY CZ. III", "Adam Mickiewicz", "Dziady cz. III"), "antygona": ("ANTYGONA", "Sofokles", "Antygona"),
@@ -34,6 +35,7 @@ TYT = {"lalka": ("LALKA", "Bolesław Prus", "Lalka"), "zbrodnia": ("ZBRODNIA I K
        "kamienie": ("KAMIENIE NA SZANIEC", "Aleksander Kamiński", "Kamienie na szaniec"),
        "ksiaze": ("MAŁY KSIĄŻĘ", "Antoine de Saint-Exupéry", "Mały Książę"), "balladyna": ("BALLADYNA", "Juliusz Słowacki", "Balladyna"),
        "romeo": ("ROMEO I JULIA", "William Szekspir", "Romeo i Julia"), "quovadis": ("QUO VADIS", "Henryk Sienkiewicz", "Quo vadis")}
+TYT.update({k: v[:3] for k, v in INFO.items()})
 A = ["lalka", "zbrodnia", "wesele", "tadeusz", "dziady", "antygona"]
 B = ["przedwiosnie", "ferdydurke", "tango", "dzuma", "jadro"]
 C = ["kamienie", "ksiaze", "balladyna", "romeo", "quovadis"]
@@ -43,6 +45,14 @@ FILMY = {  # nazwa: (tytuł na planszy, linie miniatury, lektury, części, ludz
     "matura_cz2": ("5 lektur na maturę, część 2: streszczenia + kartkówka", ["5 LEKTUR", "MATURA CZ. 2"], B, OBA, [("EDEK", "br", "fight"), ("ARTUR", "b", "up")]),
     "podstawowka": ("5 lektur na sprawdzian: streszczenia + kartkówka", ["5 LEKTUR", "NA SPRAWDZIAN"], C, OBA, [("ROMEO", "b", "hold"), ("JULIA", "p", "hold")]),
     "wszystkie16": ("16 lektur: szybka powtórka", ["16 LEKTUR", "W 1 FILMIE"], A + B + C, ("_min",), [("RASKOLNIKOW", "w", "think"), ("KREON", "r", "point")]),
+    "matura_cz3": ("5 lektur na maturę, część 3: streszczenia + kartkówka", ["5 LEKTUR", "MATURA CZ. 3"], ["makbet", "potop", "innyswiat", "rok1984", "zdazyc"], OBA, [("MAKBET", "r", "fight"), ("WINSTON", "b", "think")]),
+    "sprawdzian_cz2": ("6 lektur na sprawdzian, część 2: streszczenia + kartkówka", ["6 LEKTUR", "SPRAWDZIAN"], ["zemsta", "wigilijna", "latarnik", "dziady2", "syzyfowe", "starymorze"], OBA, [("SCROOGE", "g", "shrug"), ("PAPKIN", "y", "up")]),
+    "klasy46": ("5 lektur do klas 4–6: streszczenia + kartkówka", ["5 LEKTUR", "KLASY 4–6"], ["akademia", "placbroni", "pustynia", "hobbit", "narnia"], OBA, [("STAŚ", "b", "hold"), ("BILBO", "g", "up")]),
+    "matura_cz4": ("Chłopi, Kordian, Skąpiec: streszczenia + kartkówka", ["CHŁOPI, KORDIAN", "SKĄPIEC"], ["chlopi", "kordian", "skapiec"], OBA, [("BORYNA", "br", "fight"), ("HARPAGON", "g", "hold")]),
+    "pytania_matura": ("50 pytań z lektur na maturę", ["50 PYTAŃ", "NA MATURĘ"], ["lalka", "zbrodnia", "wesele", "tadeusz", "dziady", "makbet", "potop", "chlopi", "kordian", "rok1984"], ("_kart",), [("UCZEŃ", "w", "think"), ("MATURA", "y", "point")]),
+    "romantyzm": ("Romantyzm: 5 lektur, streszczenia + kartkówka", ["ROMANTYZM", "5 LEKTUR"], ["tadeusz", "dziady", "kordian", "balladyna", "dziady2"], OBA, [("KORDIAN", "w", "up"), ("BALLADYNA", "p", "fight")]),
+    "pytania_podstawowka": ("50 pytań z lektur ze szkoły podstawowej", ["50 PYTAŃ", "Z LEKTUR"], ["kamienie", "ksiaze", "zemsta", "wigilijna", "latarnik", "dziady2", "placbroni", "pustynia", "hobbit", "akademia"], ("_kart",), [("UCZEŃ", "b", "think"), ("KLASÓWKA", "o", "point")]),
+    "dramaty": ("8 dramatów: szybka powtórka", ["8 DRAMATÓW", "POWTÓRKA"], ["antygona", "makbet", "romeo", "skapiec", "balladyna", "zemsta", "wesele", "tango"], ("_min",), [("MAKBET", "r", "fight"), ("ANTYGONA", "w", "sad")]),
 }
 
 
@@ -233,7 +243,7 @@ def film(nm):
         karta(k, tyt, TYT[l][0], f"{i + 1} z {len(lek)} · {TYT[l][1]}", 2.0)
         roz.append((t, TYT[l][2]))
         for p in [k] + [f"{SEG}/{l}{c}.mp4" for c in czesci]:
-            if p.endswith("_kart.mp4"):
+            if p.endswith("_kart.mp4") and len(czesci) > 1:
                 roz.append((t, TYT[l][2] + " – kartkówka"))
             lst.append(p)
             t += dur(p)
@@ -246,7 +256,7 @@ def film(nm):
     subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-i", f"{SEG}/{nm}.txt", "-c", "copy", "-movflags", "+faststart", o])
     with open(f"{OUT}/YT_{nm}_rozdzialy.txt", "w", encoding="utf8") as f:
         f.write("\n".join(f"{int(a) // 60}:{int(a) % 60:02d} {b}" for a, b in roz))
-    miniatura(f"{OUT}/YT_{nm}_miniatura.jpg", linie, "STRESZCZENIA + KARTKÓWKA" if len(czesci) > 1 else "SZYBKA POWTÓRKA", ludzie)
+    miniatura(f"{OUT}/YT_{nm}_miniatura.jpg", linie, "STRESZCZENIA + KARTKÓWKA" if len(czesci) > 1 else "PYTANIA I ODPOWIEDZI" if czesci == ("_kart",) else "SZYBKA POWTÓRKA", ludzie)
     print(nm, round(dur(o), 1), round(os.path.getsize(o) / 1e6), "MB")
 
 

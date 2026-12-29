@@ -408,6 +408,69 @@ def P(d, t, name, x, y, s=1.0, txt=""):
         stickman(d, x, y - 200 * k, s=k, color=(245, 245, 245), pose=dict(la=0.6, ra=-0.6))
         d.polygon([(x - 34 * k, y - 400 * k), (x + 34 * k, y - 400 * k), (x, y - 470 * k)], fill=(245, 245, 245))
         label(d, x, y - 500 * k, "PAPIEŻ", YEL, 30)
+    elif name == "ring":
+        d.ellipse([x - 90 * k, y - 90 * k, x + 90 * k, y + 90 * k], outline=YEL, width=int(26 * k))
+        a = t * 2
+        d.ellipse([x + 78 * k * math.cos(a) - 12, y + 78 * k * math.sin(a) - 12, x + 78 * k * math.cos(a) + 12, y + 78 * k * math.sin(a) + 12], fill=(255, 250, 220))
+    elif name == "kite":
+        yy = y + 18 * math.sin(t * 2.5 + x)
+        d.polygon([(x, yy - 90 * k), (x + 65 * k, yy), (x, yy + 110 * k), (x - 65 * k, yy)], fill=(230, 80, 80))
+        d.line([(x, yy - 90 * k), (x, yy + 110 * k)], fill=(120, 30, 30), width=5)
+        d.line([(x, yy + 110 * k), (x + 30 * k, yy + 180 * k), (x - 10 * k, yy + 240 * k)], fill=(230, 230, 240), width=5)
+    elif name == "elephant":
+        g = (140, 145, 160)
+        for dx in (-120, -50, 50, 110):
+            d.rectangle([x + dx * k, y - 130 * k, x + (dx + 42) * k, y], fill=g)
+        d.ellipse([x - 170 * k, y - 330 * k, x + 170 * k, y - 80 * k], fill=g)
+        d.ellipse([x - 290 * k, y - 370 * k, x - 110 * k, y - 190 * k], fill=g)
+        q = 14 * math.sin(t * 3)
+        d.line([(x - 265 * k, y - 260 * k), (x - 300 * k, y - 150 * k), (x - 290 * k + q, y - 40 * k)], fill=g, width=int(44 * k), joint="curve")
+        d.ellipse([x - 190 * k, y - 360 * k, x - 80 * k, y - 190 * k], fill=(115, 120, 136))
+        d.ellipse([x - 250 * k, y - 310 * k, x - 232 * k, y - 292 * k], fill=(20, 20, 30))
+        d.line([(x - 250 * k, y - 215 * k), (x - 340 * k, y - 190 * k)], fill=(245, 240, 220), width=int(14 * k))
+    elif name == "lion":
+        g = (225, 170, 80)
+        for dx in (-110, -60, 70, 115):
+            d.rectangle([x + dx * k, y - 110 * k, x + (dx + 32) * k, y], fill=g)
+        d.ellipse([x - 140 * k, y - 220 * k, x + 160 * k, y - 80 * k], fill=g)
+        d.ellipse([x - 270 * k, y - 360 * k, x - 60 * k, y - 150 * k], fill=(160, 90, 35))
+        d.ellipse([x - 225 * k, y - 315 * k, x - 105 * k, y - 190 * k], fill=g)
+        for dx in (-195, -145):
+            d.ellipse([x + dx * k, y - 275 * k, x + (dx + 14) * k, y - 261 * k], fill=(20, 20, 30))
+        d.polygon([(x - 178 * k, y - 240 * k), (x - 152 * k, y - 240 * k), (x - 165 * k, y - 224 * k)], fill=(70, 40, 25))
+        w = 20 * math.sin(t * 3)
+        d.line([(x + 150 * k, y - 170 * k), (x + 230 * k, y - 230 * k + w)], fill=g, width=int(14 * k))
+        d.ellipse([x + 215 * k, y - 255 * k + w, x + 255 * k, y - 215 * k + w], fill=(160, 90, 35))
+    elif name == "barrel":
+        yy = y + 8 * math.sin(t * 3 + x)
+        d.rounded_rectangle([x - 90 * k, yy - 130 * k, x + 90 * k, yy], radius=int(40 * k), fill=(150, 100, 60))
+        for dy in (-105, -40):
+            d.rectangle([x - 90 * k, yy + dy * k, x + 90 * k, yy + (dy + 14) * k], fill=(90, 90, 100))
+    elif name == "sailboat":
+        xx = x + 15 * math.sin(t)
+        d.polygon([(xx - 190 * k, y - 60 * k), (xx + 190 * k, y - 60 * k), (xx + 130 * k, y), (xx - 130 * k, y)], fill=(150, 100, 70))
+        d.rectangle([xx - 6 * k, y - 340 * k, xx + 6 * k, y - 60 * k], fill=(120, 80, 50))
+        d.polygon([(xx + 14 * k, y - 330 * k), (xx + 14 * k, y - 90 * k), (xx + 150 * k, y - 90 * k)], fill=(235, 230, 215))
+    elif name == "fish":
+        yy = y + 14 * math.sin(t * 2.5)
+        d.ellipse([x - 170 * k, yy - 60 * k, x + 150 * k, yy + 60 * k], fill=(80, 130, 200))
+        d.polygon([(x + 130 * k, yy), (x + 230 * k, yy - 80 * k), (x + 230 * k, yy + 80 * k)], fill=(80, 130, 200))
+        d.polygon([(x - 160 * k, yy - 14 * k), (x - 160 * k, yy + 14 * k), (x - 290 * k, yy)], fill=(60, 100, 160))
+        d.polygon([(x - 60 * k, yy - 50 * k), (x + 50 * k, yy - 50 * k), (x + 10 * k, yy - 125 * k)], fill=(60, 100, 160))
+        d.ellipse([x - 120 * k, yy - 24 * k, x - 100 * k, yy - 4 * k], fill=(10, 10, 20))
+    elif name == "fishbone":
+        c = (240, 240, 230)
+        d.line([(x - 200 * k, y), (x + 190 * k, y)], fill=c, width=int(14 * k))
+        for i in range(7):
+            xx = x - 120 * k + i * 42 * k
+            h = (78 - i * 8) * k
+            d.line([(xx + 14 * k, y - h), (xx, y), (xx + 14 * k, y + h)], fill=c, width=int(10 * k))
+        d.polygon([(x - 150 * k, y - 50 * k), (x - 150 * k, y + 50 * k), (x - 250 * k, y)], fill=c)
+        d.ellipse([x - 190 * k, y - 16 * k, x - 170 * k, y + 4 * k], fill=(20, 20, 30))
+        d.line([(x + 250 * k, y - 65 * k), (x + 190 * k, y), (x + 250 * k, y + 65 * k)], fill=c, width=int(12 * k))
+    elif name == "fin":
+        xx = x + 40 * math.sin(t * 1.6 + x)
+        d.polygon([(xx - 60 * k, y), (xx + 60 * k, y), (xx + 40 * k, y - 120 * k)], fill=(130, 140, 155))
     else:
         raise KeyError(name)
 

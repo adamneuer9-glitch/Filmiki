@@ -567,3 +567,7 @@ for _n, (_zd, _linie) in HOOK.items():
 from lektury_hity import TEXTS as _HT, REELS as _HR  # noqa: E402  (23.12: seria „hity”)
 TEXTS.update(_HT)
 REELS.update(_HR)
+
+from lektury_2027 import TEXTS as _T27, REELS as _R27  # noqa: E402  (29.12: poprawki błędów + 16 nowych lektur)
+TEXTS.update(_T27)
+REELS.update(_R27)

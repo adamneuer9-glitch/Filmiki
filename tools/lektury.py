@@ -9,7 +9,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 import anim
 from anim import W, H, ease, font, stickman, find, words
 
-OUT = "/home/user/Filmiki/rolki/lektury"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = f"{ROOT}/rolki/lektury"
 os.makedirs(OUT, exist_ok=True)
 CX = 460
 BG1, BG2 = (26, 24, 38), (12, 11, 20)
@@ -1987,8 +1988,12 @@ def v2_render(name, ws, dur, draw):
         ff.stdin.write(frame(fi / anim.FPS).tobytes())
     ff.stdin.close()
     ff.wait()
-    subprocess.run(["bash", os.path.join(os.path.dirname(__file__), "mix_music.sh"), raw,
-                    "/home/user/Filmiki/rolki/muzyka/phonk_glodsukcesu.mp3", f"{OUT}/{sub}/LEK_{name}.mp4", "-15"], check=True)
+    # to samo co mix_music.sh (-15 dB), ale bez basha, żeby działało też na Windowsie
+    D = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", raw]))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-stream_loop", "-1", "-i", f"{ROOT}/rolki/muzyka/phonk_glodsukcesu.mp3", "-filter_complex",
+                    f"[1:a]volume=-15dB,afade=t=in:d=0.3,afade=t=out:st={max(0, D - 1.2):.2f}:d=1.2,atrim=0:{D}[m];[0:a]asplit=2[v][sc];"
+                    "[m][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[md];[v][md]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]",
+                    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", f"{OUT}/{sub}/LEK_{name}.mp4"], check=True)
     os.remove(raw)
     os.remove(va)
     print("v2", name, round(total, 1), "s")
@@ -2014,5 +2019,5 @@ if __name__ == "__main__":
     raw = f"{OUT}/{name}_raw.mp4"
     anim.render(dur, draw, voice, raw, tail=0.8)
     subprocess.run(["bash", os.path.join(os.path.dirname(__file__), "mix_music.sh"), raw,
-                    "/home/user/Filmiki/rolki/muzyka/phonk_glodsukcesu.mp3", f"{OUT}/LEK_{name}.mp4", "-17"], check=True)
+                    f"{ROOT}/rolki/muzyka/phonk_glodsukcesu.mp3", f"{OUT}/LEK_{name}.mp4", "-17"], check=True)
     os.remove(raw)

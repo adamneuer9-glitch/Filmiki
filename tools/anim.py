@@ -12,6 +12,8 @@ from PIL import Image, ImageDraw, ImageFont
 W, H, FPS, SR = 1080, 1920, 30, 44100
 XB = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
 BD = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
+if not os.path.exists(XB):  # Windows: czcionka z repo
+    XB = BD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "remotion_koc", "public", "Inter-ExtraBold.otf")
 _fonts = {}
 
 
