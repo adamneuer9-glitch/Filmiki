@@ -1071,3 +1071,8 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Długie filmy: `tools/yt_dlugi.py`, pliki `rolki/yt_lektury/dlugie/YT_*.mp4` (matura_klasyka 9:58, podstawowka 8:02, matura_cz2 7:36, wszystkie16 14:03). Plan: 29.12, 30.12, 2.01 i 3.01 o 16:30.
 - Shorts z 8:00 przesunięte na 10:00 (dzienny limit wgrywania Metricool na YouTube).
 - Błędy w tekście lektora do poprawy: Kordian (15 lat ≠ rok 1799), Zemsta (nikt nie strzela do murarzy), Chłopi (bitwa o las pod koniec zimy).
+
+### Zapas do 22.01.2027 i poprawki (29.12, po południu)
+- Poprawione teksty, głos i obraz: Chłopi, Zemsta, Kordian (też kartkówka), Ferdydurke; podmienione w kalendarzu. Stara, błędna wersja „Chłopów” wyszła na YT 29.12 o 13:00 (poprawiona: Short 4.01 10:00).
+- 16 nowych lektur, 32 rolki `rolki/lektury/v2/LEK_<nazwa>_min|_kart.mp4`: 7–22.01, codziennie 11:00 streszczenie i 20:00 kartkówka, jeden post na YT + IG + FB. Teksty: `tools/lektury_2027.py`, lektor: `tools/lektury_edge.py`.
+- Nowe długie filmy (YT, 16:30): 4.01 matura_cz4, 6.01 sprawdzian_cz2, 9.01 matura_cz3, 12.01 klasy46, 14.01 pytania_matura, 17.01 romantyzm, 19.01 pytania_podstawowka, 22.01 dramaty.
