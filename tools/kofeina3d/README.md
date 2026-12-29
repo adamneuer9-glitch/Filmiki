@@ -6,3 +6,5 @@ Podgląd wybranych sekund: `node shot.js arkusz.jpg 330 0 5 10`.
 `krotka/` = wersja 59 s z naukowym lektorem (osobny scenariusz i sceny; kroki te same, skrypty otwierają stronę pod /kr/main.html).
 
 `cukier/` = film o cukrze (58 s, postać: kostka cukru). Sceny w `scenes.js`, `build.sh` skleja je w `main.js`; skrypty otwierają stronę pod /cu/main.html.
+
+`cukier_ab/` = film „Sposób A kontra B” (81 s): cukry proste i złożone, efekty w czasie, porady. Strona pod /ab/main.html.
