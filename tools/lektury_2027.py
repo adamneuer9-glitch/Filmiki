@@ -410,7 +410,7 @@ MIN = {
   ("szkieletem", 1, dict(n="do portu wraca ze szkieletem ryby", o=[("river", 460, F), ("fishbone", 460, 1080)])),
   ("śni", 1, dict(n="śpi i śni o lwach", p=[(460, "SANTIAGO", "gr", "lie", .8)], o=[("stars", 460, 800)])),
   ("obiecuje", 1, dict(n="Manolin: znowu będziemy łowić razem", p=[(330, "SANTIAGO", "gr", "hold"), (600, "MANOLIN", "y", "up", .7)])),
-  ("sprawdzian", 1, spr("zniszczyć można,", "pokonać –", "nie"))]),
+  ("sprawdzian", 1, spr("zniszczyć: tak", "pokonać:", "nie"))]),
 "narnia": ("Weszła do starej szafy. A tam padał śnieg.", ["WESZŁA DO", "STAREJ SZAFY.", "PADAŁ TAM ŚNIEG"], dict(o=[("snow", 460, 700), ("door", 620, F)], p=[(300, "ŁUCJA", "p", "", .7)]),
  "Trwa wojna. Piotr, Zuzanna, Edmund i Łucja mieszkają na wsi, w domu Profesora. Łucja wchodzi do szafy i trafia do krainy Narnii. Poznaje tam fauna Tumnusa. Rządzi Biała Czarownica: zawsze jest zima, ale nigdy nie ma Bożego Narodzenia. Edmund zdradza rodzeństwo za słodycze i obietnicę, że będzie księciem. Bobry prowadzą pozostałych do lwa Aslana, prawdziwego króla. Czarownica żąda śmierci zdrajcy. Aslan oddaje za Edmunda własne życie, na Kamiennym Stole. Rano zmartwychwstaje. W wielkiej bitwie pokonuje Czarownicę. Dzieci zostają królami i królowymi. Po latach wracają przez szafę, a w domu minęła tylko chwila. Na sprawdzian zapamiętaj: dobro, poświęcenie i przebaczenie.",
  [("wojna", 1, dict(n="czwórka rodzeństwa w domu Profesora", p=[(200, "PIOTR", "b", "", .8), (380, "ZUZANNA", "v", "", .8), (560, "EDMUND", "g", "", .7), (730, "ŁUCJA", "p", "", .6)])),
