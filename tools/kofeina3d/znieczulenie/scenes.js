@@ -1,0 +1,15 @@
+HOOK(CB,'JEDEN ZASTRZYK','I BÓL ZNIKA',[['zastrzyk',syr(),-.75,.85,0,'zastrzyk'],['ząb',tooth(0xffffff,1),.75,1,0,'cisza',{bg:GR}]],0);
+BRN(1,1,'BÓL TO PRĄD',[['prąd',1,[-.1,-1.25,.3],0xffd23c,'z zęba',190,60],['mózgu',1,[.1,.2,.5],0xff5a4a,'tu czujesz ból',200,130]],[['nerwem',1,[[-.1,-1.25,.3],[0,-.7,.1],[.05,-.2,.2],[.1,.2,.5]],0xffd23c]]);
+SH(2,CV,'BRAMKI W NERWIE',[['bramki',gate(1),0,1.25,'sód wpada: prąd płynie',{bg:YL}]]);
+SH(3,CG,'LIDOKAINA',[['lidokaina',syr(),-.8,1,'lidokaina'],['blokuje',gate(0),.75,1.15,'bramka zamknięta',{bg:GR}]]);
+SH(4,CB,'SYGNAŁ STAJE',[['ząb',tooth(0xffffff,-1),-.8,1,'„boli!”',RD],['mózg',hbrain(),.8,1.05,'nic nie słyszy',{bg:GR}]],{ov:(t,S,z)=>{const c=S.at(0,1.35);mark(0,c[0],c[1],120,pop(t,w(4,'nie'))*z)}});
+SH(5,CO,'PO CO ADRENALINA?',[['adrenalinę',pen(0xff6a4a),-.8,.95,'adrenalina'],['dłużej',clock3(),.8,.85,'działa dłużej',{bg:GR}]]);
+SH(6,CB,'ILE TO TRWA?',[['ząb',tooth(),-.8,1,'ząb: ok. 1 godziny'],['warga',grp([mesh(SPHL,mat(0xe8506a,{roughness:.3,clearcoat:1}),null,[.5,.15,.2]),0,.52],[mesh(SPHL,mat(0xf2657c,{roughness:.3,clearcoat:1}),null,[.44,.17,.2]),0,.24]),.8,1,'warga: 3–5 godzin',{bg:YL}]]);
+SH(7,CR,'NAJCZĘSTSZY PROBLEM',[['zapalnym',tooth(0xffc8c0,-1),-.8,1.05,'stan zapalny',RD],['słabo',syr(),.8,1,'zastrzyk działa słabiej']],{hp:{smile:-.4,brow:[.5,-.3]}});
+SH(8,CV,'DLACZEGO? JEDNA Z TEORII',[['zakwaszona',lemon(),-.8,1,'kwaśna tkanka'],['utrudnia',gate(0),.75,1.05,'lek trudniej wchodzi']]);
+SH(9,CR,'DRUGI PROBLEM',[['warga',headH(0x6b3d1c,-1),0,1.15,'przygryziona warga',RD]],{hp:{smile:-.3}});
+SH(10,CR,'SPOSÓB A',[['gorąca',bowl(),-.8,.95,'gorąca zupa'],['zanim',clock3(),.8,.8,'zaraz po wizycie']],{k:'A',hp:{smile:.4,lid:.3}});
+SH(11,CG,'SPOSÓB B',[['czucie',clock3(),-.8,.85,'czekasz na czucie'],['lekach',sheet(),.8,1,'mówisz o lekach']],{k:'B',hp:{smile:.95}});
+SH(12,CB,'NADAL BOLI?',[['podnieś',bulb(1),-.8,.95,'daj znak',{bg:YL}],['dołożyć',syr(),.8,1,'dentysta dołoży']]);
+QS(13,[['rudzi','czy rudzi słabiej'],['znieczulenie','reagują na znieczulenie?']],()=>headH(0xd8581c));
+END(14,'BOISZ SIĘ DENTYSTY?','napisz','napisz szczerze','StatPearls, AAPD, PMC4173488, Anesthesiology 2005',CB);
