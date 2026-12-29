@@ -1,0 +1,15 @@
+HOOK(CB,'MAGNEZ NA SKURCZE?','RACZEJ NIE',[['',tabS(),-.75,.95,0,'magnez'],['najczęściej',tubb(0x3a9cff),.75,.95,1,'hit na skurcze?',{bg:YL}]]);
+BD(2,'PO CO CI MAGNEZ',[0,1.3,10.5,-.05,.9],[0,1.4,11.5,-.05,.9],(t,S)=>{S.base(t,{bpm:70,ves:sm(A(2),A(2)+.8,t),fade:.7});zap(S,S.o.mbr,t,w(2,'nerwy')-.1,0x6fc0ff,.7);S.hg.scale.setScalar(1.3+1.2*bl(t,w(2,'serce')+.1))},[['mięśnie','mięśnie',[-.8,1.75,.2],150,150],['nerwy','nerwy',[0,3.2,.4],210,90],['serce','serce',[.12,1.45,.4],170,120]]);
+SH(3,CV,'GDZIE GO MASZ',[['kościach',bone(),-.55,.95,'ponad połowa: kości',{bg:GR}],['krwi',tubeT(),1.05,.8,'krew: odrobina']]);
+SH(4,CO,'BADANIE KRWI?',[['badanie',tubeT(),-.75,1,'zwykłe badanie'],['zapasu',batt(0x9fd8ff,3),.75,.95,'cały zapas: ?']],{ov:(t,S,z)=>{const y=S.at(0,1.4)[1];mark(0,CX,y,120,pop(t,w(4,'nie'))*z)}});
+SH(5,CB,'CO MÓWIĄ BADANIA',[['przegląd',sheet(),-1,.95,'Cochrane 2020'],['magnez',tabS(),0,.8,'magnez'],['nie',bulb(0),1,.01]].slice(0,2).concat([['skurczów',dumb(),1.02,.75,'skurcze: bez zmian',RD]]));
+SH(6,CR,'BEZ WYRAŹNEJ RÓŻNICY',[['często',day(),-.75,1,'jak często'],['mocno',bulb(1),.75,.95,'jak mocno']],{hp:{smile:.1},ov:(t,S,z)=>{[[-.75,'często'],[.75,'mocno']].forEach(q=>{const c=S.at(q[0],1.5);mark(0,c[0],c[1],120,pop(t,w(6,q[1])+.25)*z)})}});
+SH(7,CR,'NAJCZĘSTSZY PROBLEM',[['bierzesz',pile(),-.75,.9,'za dużo naraz'],['toalecie',toilet(),.78,1,'toaleta',RD]],{hp:{smile:-.3,brow:[.4,-.3]}});
+BD(8,'DLACZEGO BIEGUNKA?',[0,.6,6.8,.05,.3],[.05,.5,6.2,.05,.25],(t,S)=>{S.base(t,{bpm:72,ves:0,gut:[0,sm(w(8,'wodę')-.2,w(8,'wodę')+.6,t)],st:0});zap(S,S.o.mgut,t,w(8,'jelit')-.1,0x3aa0ff,.8)},[['wodę','woda idzie do jelit',[.2,.1,.4],130,-200,{bg:'#9fd8ff'}]]);
+SH(9,CO,'ILE Z SUPLEMENTÓW?',[['najwyżej',tabS(),-.6,.75],['porcjach',tabS(),.6,.75]],{big:['250','250 mg',130],sub:[['urząd','niemiecki urząd BfR',CX,560,40,{bg:YL}],['dwóch','na dzień, w 2 porcjach',CX,785,42]]});
+SH(10,CR,'SPOSÓB A',[['garść',pile(),-.7,.95,'garść tabletek'],['zero',grp([virus(0x8a8aa0),0,.45]),.8,.01]].slice(0,1).concat([['pytań',phone(),.8,1,'zero pytań']]),{k:'A',hp:{smile:.4,lid:.3}});
+SH(11,CG,'SPOSÓB B',[['orzechy',bowl(),-.95,.85,'orzechy, kasza'],['rozciąganie',dumb(),.9,.85,'rozciąganie']],{k:'B',hp:{smile:.95}});
+SH(12,CB,'CZĘSTE SKURCZE?',[['lekarzowi',sheet(0xff4f5a),-.75,1,'lista leków'],['niektóre',box(0x3a78ff,0xffffff),.8,.95,'mogą je wywoływać',{bg:YL}]]);
+BD(13,'CHORE NERKI?',[0,.8,6,.05,.45],[0,.7,5.6,.05,.45],(t,S)=>{S.base(t,{bpm:70,ves:0,fade:.7});KG.forEach(g=>g.material.opacity=.8*sm(w(13,'nerki')-.1,w(13,'nerki')+.2,t)*(.75+.25*Math.sin(t*8)))},[['nerki','najpierw lekarz',[.4,.5,.1],140,-190,RD]],{hp:{smile:.1}});
+QS(14,[['ciąży','czy pomaga w ciąży?'],['zmierzyć','jak zmierzyć zapas?']],()=>tabS());
+END(15,'BIERZESZ MAGNEZ?','napisz','napisz, na co','Cochrane 2020, BfR 2017, BMJ Best Practice, NHS',CB);
