@@ -1064,3 +1064,4 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Użytkownik podał kod rabatowy **TIKTOK10** (wysokości rabatu nie podał, nie pisać „10%”). Jest w opisie każdego posta („link w bio, kod TIKTOK10”), a mała linijka „vintageroom.pl · kod TIKTOK10” na co drugim obrazku (pliki *_kod.jpg): L01 M02 M04 L04 K08 M01 K06 K10 K11 M06 M03 M05 K03. Porównać zasięg z wersjami bez linijki.
 - Odstępy: 7:00, 12:00, 17:30, 22:30 (5–5,5 h, w nocy 8,5 h). Dane: przy odstępach ok. 2 h (21.12) było 18–35 wyświetleń, przy 5 h wątki mają 301–656. Pora dnia bez wyraźnego wpływu (wątki: 7:00 509; 17:30 485, 301; 22:30 656, 390).
 - Tworzenie nowych postów w Metricoolu potrafi wisieć ok. 10 min i restartować sesję: zakładać po jednym, po restarcie sprawdzić plan. Edycja istniejących działa od ręki.
+- 29.12, 11:40: 4.01 22:30 (K03) założone, plan pełny. Przekazanie do nowego czatu: PRZEKAZANIE_VINTAGEROOM_2912.md.
