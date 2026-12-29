@@ -1,0 +1,15 @@
+HOOK(CO,'LEKI NA ALERGIĘ:','CZEMU ŚPISZ?',[['śpisz',moon(),-.75,.85,0,'usypia'],['innych',grp([sun(),0,.75]),.8,.6,0,'nie usypia',{bg:YL}]]);
+SH(2,CG,'JAK ZACZYNA SIĘ ALERGIA',[['pyłek',flower(),-.8,1,'pyłek'],['wrogiem',grp([virus(0xffb02e),0,.45]),.8,1,'„wróg!”',RD]]);
+SH(3,CR,'HISTAMINA',[['komórki',grp([cell(0xc79bff),0,.6]),-.95,.8,'komórka'],['histaminę',grp([mesh(SPHL,mat(0xff5a4a),null,.2),-.2,.2],[mesh(SPHL,mat(0xff5a4a),null,.2),.25,.22],[mesh(SPHL,mat(0xff5a4a),null,.2),.02,.55]),0,.9,'histamina',RD],['katar',headH(0x6b3d1c,-1),1.02,.8,'katar i łzy']],{hp:{smile:-.3,brow:[.3,-.3]}});
+SH(4,CB,'CO ROBI LEK',[['lek',tabS(),-.8,.95,'lek na miejscu',{bg:GR}],['histamina',grp([mesh(SPHL,mat(0xff5a4a),null,.24),-.2,.24],[mesh(SPHL,mat(0xff5a4a),null,.24),.32,.24]),.8,.95,'histamina: brak miejsca']]);
+BRN(5,5,'HACZYK JEST W MÓZGU',[['czujność',5,[0,.05,.5],0xffd23c,'histamina = czujność',210,150]],[]);
+SH(6,CV,'STARSZE LEKI',[['starsze',tabS(),-.95,.8,'starszy lek'],['mózgu',hbrain(),0,.95,'wchodzi',RD],['senny',moon(),1.02,.75,'senność']],{hp:{smile:.1,lid:.55}});
+SH(7,CG,'NOWSZE LEKI',[['nowsze',tabS(),-.8,.95,'nowszy lek'],['nie',hbrain(),.8,1.05,'prawie nie wchodzi',{bg:GR}]],{ov:(t,S,z)=>{const c=S.at(0,1.35);mark(0,c[0],c[1],110,pop(t,w(7,'nie')+.2)*z)}});
+SH(8,CR,'NAJCZĘSTSZY PROBLEM',[['stary',tabS(),-.85,.9,'stary lek'],['kierownicą',car(),.7,.95,'jazda autem',RD]],{hp:{smile:-.2,lid:.5}});
+SH(9,CV,'DRUGI PROBLEM: NOS',[['tabletka',tabS(),-.8,.9,'tabletka'],['nos',headH(0x6b3d1c,-1),.8,1,'nos nadal zatkany']],{hp:{smile:-.1}});
+SH(10,CG,'CO LEPSZE NA NOS',[['spray',spray(),-.8,1.05,'spray ze sterydem',{bg:GR}],['farmaceutę',box(0x2fb56a,0xffffff),.85,.95,'zapytaj w aptece']]);
+SH(11,CR,'SPOSÓB A',[['przypadkowa',tabS(),-1,.75,'byle co'],['alkohol',beer(),0,.8,'alkohol'],['jazda',car(),1,.65,'jazda autem']],{k:'A',hp:{smile:.2,lid:.45}});
+SH(12,CG,'SPOSÓB B',[['nowszej',tabS(),-1,.75,'nowszy lek'],['ulotka',sheet(),0,.8,'ulotka'],['mycie',headH(0x3a6fc0),1.02,.75,'umyte włosy']],{k:'B',hp:{smile:.95}});
+SH(13,CR,'TO JUŻ GROŹNE',[['duszność',headH(0x6b3d1c,-1),-.85,.82,'duszność, obrzęk'],['dzwoń',phone(0xff3b4e),.8,1,'zadzwoń',RD]],{hp:{smile:-.4,lid:0},ov:(t,S,z)=>big('112',CX,430,130,'#ffe070',pop(t,w(13,'112')-.05)*z)});
+QS(14,[['dlaczego','dlaczego alergii'],['coraz','jest coraz więcej?']],()=>flower());
+END(15,'NA CO MASZ ALERGIĘ?','alergię','napisz w komentarzu','AAFP 2015, PMC4243871, PMC3650962',CO);
