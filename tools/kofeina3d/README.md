@@ -8,3 +8,4 @@ Podgląd wybranych sekund: `node shot.js arkusz.jpg 330 0 5 10`.
 `cukier/` = film o cukrze (58 s, postać: kostka cukru). Sceny w `scenes.js`, `build.sh` skleja je w `main.js`; skrypty otwierają stronę pod /cu/main.html.
 
 `cukier_ab/` = film „Sposób A kontra B” (81 s): cukry proste i złożone, efekty w czasie, porady. Strona pod /ab/main.html.
+- `ibuprofen/` – film „Skąd tabletka wie, gdzie boli?” (78 s), wynik w `rolki/ibuprofen/`. Kolejność: tts.py, wh.py, align.py, build.sh, render.js, sfx.py.
