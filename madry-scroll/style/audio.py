@@ -57,6 +57,27 @@ if f=='pompa':
     for i in range(24): add(at('zaznacza')+i*.17,nz(.07,900,4000,lambda p:np.sin(np.pi*p)),.045)
     add(at('pompa'),kick(),.4);add(at('zdejmują')+.1,tone(520,1.2,4),.09);add(at('zdejmują')+.1,tone(1337,.9,6),.05)
     for w in ('Lekarze','Chodzi','daleko','Ósmego','Epidemia'): add(at(w)-.3,wh(.7,800),.08)
+if f=='akta':
+    for F,a in ((55,1),(65.4,.5),(110,.3)): bed+=a*np.sin(2*np.pi*F*t+.7*np.sin(t*.25+F))
+    bed*=.017
+    for q in W:
+        for k in range(min(4,len(q['w'])//2)): add(q['a']+k*.07,nz(.03,1500,6000,lambda p:(1-p)**4),.03)
+    for w in ('archiwach','serca','skrytykowania','tłuszcz','szesnastym','zapłacił'): add(at(w),kick(),.6)
+    for w in ('Więc','Branża','Potem','Dwa','Uwaga','Ale'): add(at(w)-.2,nz(.35,900,5000,lambda p:np.sin(np.pi*p)**2),.07)
+if f=='nastroj':
+    for s in S: add(s-.08,pop(420),.16)
+    for i,w in enumerate(('przyciski','kolory','kolejność')): add(at(w),pop(500+i*120),.18)
+    for w in ('wyszło','jednego','ułożył','testy'): add(at(w),kick(),.45)
+    for i in range(20): add(at('wybiera')+i*.06,pop(500+(i*97)%500),.05)
+if f=='zeby':
+    for F,a in ((98,1),(147,.5),(196,.3)): bed+=a*np.sin(2*np.pi*F*t)*(.7+.3*np.sin(t*.6+F))
+    bed*=.010
+    for s in S: add(s,tone(1046,.25,14),.05);add(s+.09,tone(1568,.3,12),.035)
+    for w in ('hamulec','nikt','ludziach'): add(at(w),kick(),.45)
+    for w in ('wyrosnąć','rosnąć'): add(at(w),wh(.9,2500),.07)
+if f=='szczep':
+    for w in ('Dosłownie','wycinają','błędów','trzydziestu','szukać','działa','procent','uważaj','znaczy','testują'): add(at(w)-.05,kick(),.6);add(at(w)-.05,nz(.12,800,6000,lambda p:(1-p)**2),.09)
+    for s in S: add(s-.15,wh(.3,3000),.06)
 e=np.convolve(np.abs(v),np.ones(4800)/4800,'same');m=v+(fx+bed)*(1-.35*np.clip(e/.06,0,1));k=int(.6*SR);m[-k:]*=np.linspace(1,0,k);m=np.tanh(m*1.05)
 with wave.open(f'{f}.wav','wb') as q:q.setnchannels(1);q.setsampwidth(2);q.setframerate(SR);q.writeframes((np.clip(m,-1,1)*32767).astype('<i2').tobytes())
 print(f,'fx/głos',round(float(np.sqrt((fx**2).mean()+(bed**2).mean())/np.sqrt((v**2).mean())),2))

@@ -18,3 +18,8 @@ const line=(p,c,w,k=1)=>{let L=0,s=[];for(let i=1;i<p.length;i++){const d=hypot(
 const img=u=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=u});
 const M='node_modules/@fontsource/';
 async function font(n,p,w){for(const s of ['latin','latin-ext']){const f=new FontFace(n,`url(${M}${p}/files/${p}-${s}-${w}-normal.woff2)`,{weight:w,unicodeRange:s==='latin'?'U+0000-00FF,U+2000-206F,U+2212,U+D7':'U+0100-02FF'});await f.load();document.fonts.add(f)}}
+const S0=i=>sent[i][0].a;
+/** sceny: [nr zdania, funkcja(czas od początku sceny, czas)] */
+function play(sc,t){let k=0;for(let i=0;i<sc.length;i++)if(t>=S0(sc[i][0])-.08)k=i;const a=sc[k][0]?S0(sc[k][0])-.08:0;sc[k][1](t-a,t);return t-a}
+/** napisy: całe zdanie, słowa pojawiają się z głosem */
+function cap(t,{Y=1440,px=54,f,c='#fff',dim,w='',mw=860,box,pad=26,lh=1.25,st,sw=12}){const s=cur(t);if(!s)return;F(px,f,w);const q=wrap(s.map(z=>z.w).join(' '),mw);let i=0;q.forEach((l,j)=>{F(px,f,w);const ws=l.split(' '),W=x.measureText(l).width,y=Y+(j-(q.length-1)/2)*px*lh;if(box){x.fillStyle=box;x.fillRect(540-W/2-pad,y-px*.62,W+2*pad,px*1.26)}let X=540-W/2;for(const z of ws){const on=t>=s[i].a-.05;i++;if(on||dim)T(z,X,y,px,f,on?c:dim,{al:'left',w,st:on?st:undefined,sw});F(px,f,w);X+=x.measureText(z+' ').width}})}

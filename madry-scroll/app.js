@@ -1,20 +1,20 @@
 {
 const $=i=>document.getElementById(i),feed=$('feed'),KEY='madry-scroll-v1',VK='madry-scroll-glos';
-const TOPICS={psychologia:'Psychologia',biznes:'Biznes',historia:'Historia',nauka:'Nauka',zdrowie:'Zdrowie',ai:'AI',drogi:'Drogi'};
-const LIMITS=[0,5,10,20],STEPS=[1,3,7,21,60],MAPS=['seen','saved','quiz','mem','rate'];
+const TOPICS={psychologia:'Psychologia',biznes:'Biznes',historia:'Historia',nauka:'Nauka',zdrowie:'Zdrowie',ai:'AI',drogi:'Drogi',ukryte:'Ukrywane',testy:'W testach'};
+const LIMITS=[0,5,10,20],STEPS=[1,3,7,21,60],MAPS=['seen','saved','quiz','mem','rate','like','rep','note','no','w'];
 const WHY=['Dobrze wytłumaczone','Zaskakujące','Nudne','Za trudne','Za szybko','Słaby głos','Słaby obraz'];
 const day=(add=0)=>{const d=new Date();d.setDate(d.getDate()+add);return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-')};
 for(const c of CARDS)c.qs=[[c.q,c.o,c.k,c.p]];
 const ALL=[...FILMS,...CARDS],by=k=>{const id=k.split('~')[0];return ALL.find(c=>c.id===id)};
 const pool=()=>(S.prefs.cards?ALL:FILMS).filter(c=>S.prefs.topics.includes(c.t)&&(c.st||!c.f||S.prefs.old!==false));
-const fresh=()=>({epoch:0,seen:{},saved:{},quiz:{},mem:{},rate:{},prefs:{t:0,v:4,limit:0,cards:false,topics:Object.keys(TOPICS)}});
+const fresh=()=>({epoch:0,seen:{},saved:{},quiz:{},mem:{},rate:{},like:{},rep:{},note:{},no:{},w:{},prefs:{t:0,v:5,limit:0,cards:false,topics:Object.keys(TOPICS)}});
 let S=fresh();
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 // starsze ustawienia: dochodzą nowe tematy, dawny limit znika (można go znów włączyć)
 // poza Claude (własna strona, testy) filmy leżą w folderze v
 const OWN=/github\.io$|^localhost$|^127\./.test(location.hostname);
 const url=f=>!OWN&&FILMS.find(c=>c.f===f)?.u||'v/'+f+'.mp4';
-const up=p=>!p?.t?fresh().prefs:p.v>=4?p:{...p,v:4,cards:!!(p.v&&p.cards),limit:p.v>=3?p.limit:0,topics:[...new Set([...p.topics,...(p.v?[]:['zdrowie']),'ai','drogi'])]};
+const up=p=>!p?.t?fresh().prefs:p.v>=5?p:p.v===4?{...p,v:5,topics:[...new Set([...p.topics,'ukryte','testy'])]}:{...p,v:5,cards:!!(p.v&&p.cards),limit:p.v>=3?p.limit:0,topics:[...new Set([...p.topics,...(p.v?[]:['zdrowie']),'ai','drogi','ukryte','testy'])]};
 S.prefs=up(S.prefs);
 // Łączenie zapisów z dwóch urządzeń: przy każdym wpisie wygrywa nowszy
 function merge(a,b){
@@ -57,7 +57,13 @@ const whyRow=id=>stars(id)?`<div class="row why">${WHY.map((w,i)=>`<button data-
 const rateLbl=id=>stars(id)?`Ocena ${stars(id)}`:'Oceń';
 const card=c=>`<section class="${c.t}" data-card="${c.id}"><div class="in"><div class="pic"><svg viewBox="0 0 320 200" aria-hidden="true">${c.s}</svg></div><div class="kind">${TOPICS[c.t]}</div><h2>${c.h}</h2><p>${c.p}</p><p class="use">${c.u}</p><div class="row">${saveBtn(c.id)}${deep(c)}</div></div></section>`;
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="w" d="M15.500 9a4.200 4.200 0 010 6M18 6.500a7.800 7.800 0 010 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg>';
-const film=(c,again)=>`<section class="film" data-card="${c.id}" data-film="${c.f}"><div class="box"><img src="v/${c.f}.jpg" alt="" loading="lazy"><button class="play" data-play aria-label="Odtwórz"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 2.500v19l16-9.500z"/></svg></button><button class="msg" data-loud hidden>Włącz dźwięk</button><div class="hud"><div class="ttl"><div><div class="kind">${TOPICS[c.t]}${again?' · powtórka':''}</div><h2>${c.h}</h2></div><div class="vol"><div class="vp" hidden></div><button data-vol aria-label="Głośność">${SPK}</button></div></div><div class="trk" data-seek><i></i></div><div class="row four">${saveBtn(c.id)}<button data-ratep="${c.id}">${rateLbl(c.id)}</button><button data-ask>Pytania</button><button data-info="${c.id}">Źródła</button></div></div><div class="ask" hidden></div></div></section>`;
+const IC={like:'<path d="M12 20.500S3 15.200 3 8.900C3 6 5.200 4 7.700 4 9.500 4 11.100 5 12 6.600 12.900 5 14.500 4 16.300 4 18.800 4 21 6 21 8.900c0 6.300-9 11.600-9 11.600z"/>',
+  note:'<path d="M12 4c5 0 9 3.200 9 7.300s-4 7.300-9 7.300c-1 0-2-.1-2.900-.4L4.500 20.500l1-3.700C3.900 15.500 3 13.500 3 11.300 3 7.200 7 4 12 4z"/>',
+  saved:'<path d="M6 3.500h12v17l-6-4.500-6 4.500z"/>',rep:'<path d="M4 11V9.500A3.500 3.500 0 017.500 6H19m-3.500-3.500L19 6l-3.500 3.500M20 13v1.500a3.500 3.500 0 01-3.500 3.500H5m3.500 3.500L5 18l3.500-3.500" fill="none"/>'};
+const on=(k,id)=>k==='note'?!!(S.note[id]?.x||S.no[id]?.on):!!S[k][id]?.on;
+const NAME={like:'Lubię to',note:'Komentarz',saved:'Zapisz na powtórki',rep:'Repost: więcej takich'};
+const rail=id=>`<div class="rail">${['like','note','saved','rep'].map(k=>`<button data-act="${k}" data-id="${id}" aria-label="${NAME[k]}" aria-pressed="${on(k,id)}"><svg viewBox="0 0 24 24">${IC[k]}</svg></button>`).join('')}<div class="vol"><div class="vp" hidden></div><button data-vol aria-label="Głośność">${SPK}</button></div></div>`;
+const film=(c,again)=>`<section class="film" data-card="${c.id}" data-film="${c.f}"><div class="box"><img src="v/${c.f}.jpg" alt="" loading="lazy"><button class="play" data-play aria-label="Odtwórz"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 2.500v19l16-9.500z"/></svg></button><button class="msg" data-loud hidden>Włącz dźwięk</button><div class="hud"><div class="ttl"><div><div class="kind">${TOPICS[c.t]}${again?' · powtórka':''}</div><h2>${c.h}</h2></div></div><div class="trk" data-seek><i></i></div><div class="row four"><button data-ratep="${c.id}">${rateLbl(c.id)}</button><button data-ask>Pytania</button><button data-info="${c.id}">Źródła</button></div></div>${rail(c.id)}<div class="fast" hidden>2× szybciej</div><div class="ask" hidden></div></div></section>`;
 const info=(cls,h,p,btn)=>`<section class="koniec" data-end="${cls}"><div class="in mid"><h2>${h}</h2><p>${p}</p><div class="stats">${stats()}</div><div class="row">${btn}</div></div></section>`;
 const mastered=()=>Object.values(S.mem).filter(m=>m.s>=2).length;
 const stats=()=>{const d=day(),n=Object.values(S.seen).filter(x=>x.d===d).length,q=Object.entries(S.quiz).filter(([k,x])=>x.d===d&&k.includes('~'));
@@ -65,15 +71,24 @@ const stats=()=>{const d=day(),n=Object.values(S.seen).filter(x=>x.d===d).length
 
 // ---------- kanał: dokłada kolejne ekrany, zanim dojedziesz do końca
 let cur=0,extra=0,since=0,told=false,used=new Set(),again=[],built='',stop=false;
-const taste=t=>{const r=FILMS.filter(c=>c.t===t&&stars(c.id)).map(c=>stars(c.id));return r.length?r.reduce((a,b)=>a+b,0)/r.length:3.5};
+// punkty filmu: repost i serduszko ważą najwięcej, potem oglądanie do końca; przewinięcie po chwili działa na minus
+const pts=id=>{const w=S.w[id],s=stars(id);return (on('rep',id)?5:0)+(on('like',id)?3:0)+(isSaved(id)?2:0)+(S.note[id]?.x?1:0)+(s?(s-3)*1.5:0)-(S.no[id]?.on?7:0)
+  +(w?(w.p>=.95?2:w.p>=.6?1:w.p<.2?-3:w.p<.4?-1:0)+Math.min(2,(w.n-1)*1):0)};
+const touchd=id=>S.w[id]||S.rate[id]||on('like',id)||on('rep',id)||S.no[id]?.on;
+let TS={};
+function learn(){TS={t:{},st:{},g:{}};const add=(m,k,v)=>{const o=m[k]??=[0,0];o[0]+=v;o[1]++};
+  for(const c of FILMS)if(touchd(c.id)){const v=pts(c.id);add(TS.t,c.t,v);add(TS.st,c.st||'3d',v);(c.g||[]).forEach(g=>add(TS.g,g,v))}}
+const av=(m,k)=>m[k]?m[k][0]/(m[k][1]+1):0;
+const fit=c=>av(TS.t,c.t)+.7*av(TS.st,c.st||'3d')+(c.g||[]).reduce((a,g)=>a+av(TS.g,g),0)/Math.max(1,(c.g||[]).length);
 function nextNew(){
   const L=pool().filter(c=>!S.seen[c.id]&&!used.has(c.id));if(!L.length)return null;
-  // wyżej oceniane tematy częściej, ale nie dwa razy z rzędu ten sam temat ani ten sam styl obrazu
+  // więcej tego, co się podoba, ale co piąty film to próba czegoś innego; nie dwa razy z rzędu ten sam temat ani styl obrazu
+  learn();const probe=used.size%5===4;
   const p=by([...feed.children].filter(s=>s.dataset.card).at(-1)?.dataset.card||''),last=p?.t;
-  return L.map((c,i)=>[c,taste(c.t)*2-i*.35-(c.t===last?6:0)-(p&&c.st===p.st?30:0)]).sort((a,b)=>b[1]-a[1])[0][0]}
+  return L.map((c,i)=>[c,(probe?Math.random()*6:fit(c)*1.5+Math.random())-i*.12-(c.t===last?6:0)-(p&&c.st===p.st?30:0)]).sort((a,b)=>b[1]-a[1])[0][0]}
 function nextOld(){
-  if(!again.length){const L=pool().filter(c=>S.seen[c.id]||used.has(c.id)),ok=L.filter(c=>!stars(c.id)||stars(c.id)>2);
-    again=(ok.length?ok:L).map(c=>[c,(stars(c.id)||3)+Math.random()*2.500]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  if(!again.length){const L=pool().filter(c=>S.seen[c.id]||used.has(c.id)),ok=L.filter(c=>!S.no[c.id]?.on&&(!stars(c.id)||stars(c.id)>2));
+    again=(ok.length?ok:L).map(c=>[c,pts(c.id)+Math.random()*4]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
     if(again.length>1&&again[0].id===[...feed.children].filter(s=>s.dataset.card).at(-1)?.dataset.card)again.push(again.shift())}
   return again.shift()}
 const put=h=>{const x=document.createElement('div');x.innerHTML=h;const s=x.firstChild;feed.append(s);seer.observe(s);return s};
@@ -113,7 +128,9 @@ function volPanel(){const p=q$('.vp');p.hidden=false;
   p.innerHTML=canVol?`<input type="range" min="0" max="100" value="${V.muted?0:Math.round(V.volume*100)}" aria-label="Głośność">`:'<span>Głośniej lub ciszej: przyciski z boku telefonu</span>';
   clearTimeout(vt);vt=setTimeout(()=>p.hidden=true,4000)}
 const keepVol=()=>{try{localStorage.setItem(VK,JSON.stringify(G))}catch{}};
-function halt(){want=null;V.pause();V.hidden=true;V.remove();if(at){q$('.play').hidden=false;q$('.msg').hidden=true;q$('.vp').hidden=true}at=null}
+let W=null; // ile obejrzano tego filmu
+const watched=()=>{if(!W||!W.d||W.sec<.7)return;const o=S.w[W.id],p=Math.min(1,W.max/W.d);S.w[W.id]={p:+Math.max(p,W.p0).toFixed(2),n:(o?.n||0)+(W.done?0:1),t:Date.now()};W.done=1;save()};
+function halt(){watched();W=null;slow();want=null;V.pause();V.hidden=true;V.remove();if(at){q$('.play').hidden=false;q$('.msg').hidden=true;q$('.vp').hidden=true}at=null}
 async function run(){const s=at;if(!s)return;V.hidden=false;q$('.play').hidden=true;
   try{V.muted=G.m;await V.play();forced=false;q$('.msg',s).hidden=true}
   catch(e){if(at!==s||e.name==='AbortError')return;
@@ -121,6 +138,7 @@ async function run(){const s=at;if(!s)return;V.hidden=false;q$('.play').hidden=t
   vol()}
 function start(s){
   if(at===s)return;halt();at=s;const f=s.dataset.film;q$('.ask').hidden=true;s._st=null;
+  W={id:s.dataset.card,max:0,sec:0,last:0,p0:0,d:0};
   V.src=blobs[f]?.u||url(f);q$('.box').insertBefore(V,q$('.play'));
   const nx=[...feed.children].slice([...feed.children].indexOf(s)+1).find(x=>x.dataset.film);
   if(nx)setTimeout(()=>{if(at===s)load(nx.dataset.film)},3000);
@@ -131,8 +149,26 @@ V.addEventListener('error',async()=>{const s=at;if(!s||s._t)return;s._t=1;const 
 async function jump(x){const s=at,k=V.seekable;if(k.length&&k.end(k.length-1)>=x-.5){V.currentTime=x;return}
   const busy=want!==null;want=x;if(busy)return;const u=await load(s.dataset.film).p;if(at===s&&u){V.src=u;V.addEventListener('loadedmetadata',()=>{V.currentTime=want;want=null;run()},{once:true})}else want=null}
 const seen=()=>{const id=at.dataset.card;if(!S.seen[id]){S.seen[id]={d:day(),t:Date.now()};save();count()}};
-V.addEventListener('timeupdate',()=>{if(!at||!V.duration)return;q$('.trk i').style.backgroundSize=100*V.currentTime/V.duration+'% 100%';if(V.currentTime>8&&!forced)seen()});
-V.addEventListener('ended',()=>{if(!at)return;seen();ask()});
+V.addEventListener('timeupdate',()=>{if(!at||!V.duration)return;if(W){const g=V.currentTime-W.last;if(g>0&&g<1.500){W.sec+=g;W.max=Math.max(W.max,V.currentTime)}W.last=V.currentTime;W.d=V.duration}q$('.trk i').style.backgroundSize=100*V.currentTime/V.duration+'% 100%';if(V.currentTime>8&&!forced)seen()});
+V.addEventListener('ended',()=>{if(!at)return;if(W)W.max=V.duration;watched();seen();ask()});
+// przytrzymanie palca: 2× szybciej, puszczenie: normalnie
+let fast=false,ht,px=0,py=0,mute=0;
+function slow(){clearTimeout(ht);if(!fast)return;fast=false;V.playbackRate=1;mute=Date.now();if(at)q$('.fast').hidden=true}
+document.addEventListener('pointerdown',e=>{if(!at||e.button||!e.target.closest('.box')||e.target.closest('.hud,.ask,.rail,button'))return;
+  px=e.clientX;py=e.clientY;clearTimeout(ht);ht=setTimeout(()=>{if(!at||V.paused)return;fast=true;V.playbackRate=2;q$('.fast').hidden=false},320)});
+document.addEventListener('pointermove',e=>{if(!fast&&Math.hypot(e.clientX-px,e.clientY-py)>10)clearTimeout(ht)});
+for(const n of['pointerup','pointercancel','blur'])addEventListener(n,slow);
+document.addEventListener('touchmove',e=>{if(fast)e.preventDefault()},{passive:false});
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.box'))e.preventDefault()});
+// serduszko, repost, zapis, komentarz
+const paintRail=id=>document.querySelectorAll(`[data-act][data-id="${id}"]`).forEach(b=>b.setAttribute('aria-pressed',on(b.dataset.act,id)));
+function react(k,id,v=!on(k,id)){S[k][id]={on:v,t:Date.now()};if(v&&S.no[id]?.on)S.no[id]={on:false,t:Date.now()};
+  if(k==='saved'&&v&&!S.mem[id+'~0'])S.mem[id+'~0']={s:0,d:day(1),n:0,t:Date.now()};
+  save();paintRail(id);fresher()}
+// po każdej reakcji układa od nowa filmy, których jeszcze nie widać
+function fresher(){while(feed.children.length>cur+2){const x=feed.lastChild;if(x.dataset.card)used.delete(x.dataset.card);x.remove()}more()}
+function heart(e){const h=document.createElement('div');h.className='pop';h.innerHTML=`<svg viewBox="0 0 24 24">${IC.like}</svg>`;const b=q$('.box').getBoundingClientRect();h.style.left=e.clientX-b.left+'px';h.style.top=e.clientY-b.top+'px';q$('.box').append(h);setTimeout(()=>h.remove(),800)}
+let nid=null;function noteP(id){nid=id;hold();$('nX').value=S.note[id]?.x||'';$('nN').setAttribute('aria-pressed',!!S.no[id]?.on);$('nN').className=S.no[id]?.on?'full':'';$('dN').showModal()}
 
 // ---------- po filmie: 3 pytania, błędne wracają od razu na koniec, potem ocena
 function ask(){V.pause();const c=by(at.dataset.card);at._st={L:c.qs.map((_,n)=>keyOf(c,n)),i:0,ok:0,all:c.qs.length,q:null,mode:'q'};paint()}
@@ -140,7 +176,7 @@ function rateP(){V.pause();at._st={mode:'r',only:true};paint()}
 function paint(){const a=q$('.ask'),T=at._st,c=by(at.dataset.card);a.hidden=false;
   if(T.mode==='q'){T.q??=newQ(T.L[T.i]);
     a.innerHTML=qHtml(T.q,T.i<T.all?`Pytanie ${T.i+1} z ${T.all}`:'Jeszcze raz to, co się nie udało',x=>`<div class="row">${x?`<button class="full" data-step>${T.i+1<T.L.length?'Następne pytanie':'Dalej'}</button>`:''}<button data-again>Obejrzyj jeszcze raz</button></div>`)}
-  else a.innerHTML=`<div class="kind">${T.only?TOPICS[c.t]:`Dobre odpowiedzi: ${T.ok} z ${T.all}`}</div><h2>Jak oceniasz ten film?</h2>${starRow(c.id)}<p>${stars(c.id)?'Co o tym zdecydowało? Możesz zaznaczyć kilka.':'Wyżej oceniane tematy pokazują się częściej, a słabe filmy nie wracają.'}</p>${whyRow(c.id)}<div class="row"><button class="full" data-next>Następny film</button>${T.only?'<button data-back>Wróć do filmu</button>':'<button data-again>Obejrzyj jeszcze raz</button>'}</div>`;
+  else a.innerHTML=`<div class="kind">${T.only?TOPICS[c.t]:`Dobre odpowiedzi: ${T.ok} z ${T.all}`}</div><h2>Jak oceniasz ten film?</h2>${starRow(c.id)}<p>${stars(c.id)?'Co o tym zdecydowało? Możesz zaznaczyć kilka.':'To, co się podoba, pokazuje się częściej, a słabe filmy nie wracają.'}</p>${whyRow(c.id)}<div class="row"><button class="full" data-next>Następny film</button>${T.only?'<button data-back>Wróć do filmu</button>':'<button data-again>Obejrzyj jeszcze raz</button>'}</div>`;
   a.scrollTop=0}
 function step(){const T=at._st;T.i++;T.q=null;if(T.i>=T.L.length)T.mode='r';paint()}
 
@@ -161,6 +197,8 @@ const go=n=>feed.children[Math.max(0,Math.min(feed.children.length-1,cur+n))].sc
 
 // ---------- okna
 const mini=id=>stars(id)?'★'.repeat(stars(id))+'☆'.repeat(5-stars(id)):'bez oceny';
+function gust(){learn();const T=Object.entries(TS.t).map(([k])=>[TOPICS[k],av(TS.t,k)]).sort((a,b)=>b[1]-a[1]),up=T.filter(x=>x[1]>.3).slice(0,3),dn=T.filter(x=>x[1]<-.3).slice(-2);
+  return `<h3>Czego apka się nauczyła</h3><p>${up.length?'Pokazuje częściej: '+up.map(x=>x[0]).join(', ')+'.':'Jeszcze za mało sygnałów. Daj kilka serduszek.'}${dn.length?' Rzadziej: '+dn.map(x=>x[0]).join(', ')+'.':''}</p>`}
 function list(){
   const row=c=>`<details class="${c.t}"><summary>${c.h}<span>${mini(c.id)}</span></summary><div><p>${c.p}</p>${c.f?starRow(c.id):''}<div class="row">${c.f?`<button class="full" data-watch="${c.id}">Obejrzyj</button>`:''}${saveBtn(c.id)}${c.l?deep(c):''}</div></div></details>`;
   const sv=Object.keys(S.saved).filter(isSaved).sort((a,b)=>S.saved[b].t-S.saved[a].t).map(by),r=FILMS.filter(c=>stars(c.id)).sort((a,b)=>stars(b.id)-stars(a.id)),rest=FILMS.filter(c=>!stars(c.id));
@@ -168,6 +206,7 @@ function list(){
   $('lS').innerHTML=`<div class="stats"><div><b>${n}/${FILMS.length}</b>filmów</div><div><b>${tm}/${tq}</b>zapamiętanych pytań</div><div><b>${soon}</b>do powtórki do jutra</div></div>
   <div class="tp">${Object.entries(TOPICS).map(([t,v])=>{const F=FILMS.filter(c=>c.t===t),a=F.length*3,m=F.flatMap(c=>c.qs.map((_,i)=>S.mem[keyOf(c,i)])).filter(Boolean),p=m.reduce((x,y)=>x+Math.min(1,(y.s+1)/3),0)/a;return `<div><span>${v}</span><i style="background-size:${Math.round(p*100)}% 100%"></i><span>${Math.round(p*100)}%</span></div>`}).join('')}</div>
   <p class="sm">Pasek rośnie, gdy odpowiadasz dobrze w kolejnych powtórkach. Zapamiętane = dobrze co najmniej trzy razy z przerwami.</p>
+  ${gust()}
   ${sv.length?'<h3>Zapisane</h3>'+sv.map(row).join(''):''}<h3>Twój ranking</h3>${r.length?r.map(row).join(''):'<p>Po pierwszej ocenie zobaczysz tu filmy od najlepszego.</p>'}${rest.length?'<h3>Jeszcze bez oceny</h3>'+rest.map(row).join(''):''}`}
 function prefs(){
   $('fT').innerHTML='<legend>Tematy</legend>'+Object.entries(TOPICS).map(([k,v])=>`<label><input type="checkbox" id="t-${k}" value="${k}" ${S.prefs.topics.includes(k)?'checked':''}>${v}</label>`).join('');
@@ -177,9 +216,13 @@ let armed=false;
 const hold=()=>{if(at){V.pause();q$('.play').hidden=false}};
 function open(k){hold();if(k==='S')list();else{prefs();armed=false;$('bR').textContent='Zacznij od nowa'}$('d'+k).showModal()}
 
+let tap=0;
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');
-  if(!b&&at&&e.target.closest('.box')&&!e.target.closest('.hud,.ask')){if(V.paused)run();else hold();return}
+  if(!b&&at&&e.target.closest('.box')&&!e.target.closest('.hud,.ask,.rail')){if(Date.now()-mute<400)return;
+    if(tap){clearTimeout(tap);tap=0;heart(e);if(!on('like',at.dataset.card))react('like',at.dataset.card);if(V.paused)run();return}
+    if(V.paused)run();else{const s0=at;tap=setTimeout(()=>{tap=0;if(at===s0)hold()},270);return}
+    tap=setTimeout(()=>tap=0,270);return}
   if(e.target.tagName==='DIALOG')return e.target.close();
   if(!b)return;const D=b.dataset,s=b.closest('section');
   if('close' in D)b.closest('dialog').close();
@@ -196,16 +239,20 @@ document.addEventListener('click',e=>{
   else if('back' in D){q$('.ask').hidden=true;run()}
   else if('ask' in D)ask();
   else if('step' in D)step();
+  else if(D.act)D.act==='note'?noteP(D.id):react(D.act,D.id);
+  else if(D.chip){const v=$('nX').value.trim();if(!v.includes(D.chip))$('nX').value=(v?v+' ':'')+D.chip+'.'}
+  else if('no' in D){const v=!S.no[nid]?.on;S.no[nid]={on:v,t:Date.now()};if(v)for(const k of['like','rep'])if(on(k,nid))S[k][nid]={on:false,t:Date.now()};save();paintRail(nid);$('dN').close();fresher();if(v)go(1);else run()}
+  else if('send' in D){const v=$('nX').value.trim().slice(0,600);if(v||S.note[nid])S.note[nid]={x:v,d:day(),t:Date.now()};save();paintRail(nid);$('dN').close();if(at)run()}
   else if(D.ratep)rateP();
   else if(D.opt){const i=+D.opt;
     if('recall' in s.dataset){answer(s._q,i);fillRecall(s)}
     else{const T=at._st,ok=answer(T.q,i);if(T.i<T.all){if(ok)T.ok++;else T.L.push(T.L[T.i])}paint()}}
-  else if(D.star){const id=D.id,n=+D.star;S.rate[id]={s:n,w:S.rate[id]?.w||[],t:Date.now()};save();after(b,id)}
+  else if(D.star){const id=D.id,n=+D.star;S.rate[id]={s:n,w:S.rate[id]?.w||[],t:Date.now()};save();after(b,id);if(!b.closest('dialog'))fresher()}
   else if(D.why){const id=D.id,i=+D.why,w=S.rate[id].w||[];S.rate[id]={...S.rate[id],w:w.includes(i)?w.filter(x=>x!==i):[...w,i],t:Date.now()};save();after(b,id)}
   else if(D.info){const c=by(D.info);hold();$('iH').textContent=c.h;$('iP').textContent=c.p;$('iS').textContent='Źródła: '+c.src+(c.t==='zdrowie'?'. Materiał edukacyjny, nie porada lekarska.':'');$('iL').innerHTML=c.l?deep(c):'';$('dI').showModal()}
   else if(D.watch){$('dS').close();const x=document.createElement('div');x.innerHTML=film(by(D.watch),!!S.seen[D.watch]);const n=x.firstChild;feed.insertBefore(n,feed.children[cur+1]||null);seer.observe(n);used.add(D.watch);n.scrollIntoView()}
   else if(D.save){const id=D.save,on=!isSaved(id);S.saved[id]={on,t:Date.now()};if(on&&!S.mem[id+'~0'])S.mem[id+'~0']={s:0,d:day(1),n:0,t:Date.now()};save();
-    document.querySelectorAll(`[data-save="${id}"]`).forEach(x=>{x.textContent=on?'Zapisane':'Zapisz';x.className=on?'full':'';x.setAttribute('aria-pressed',on)})}
+    document.querySelectorAll(`[data-save="${id}"]`).forEach(x=>{x.textContent=on?'Zapisane':'Zapisz';x.className=on?'full':'';x.setAttribute('aria-pressed',on)});paintRail(id)}
 });
 function after(b,id){document.querySelectorAll(`[data-ratep="${id}"]`).forEach(x=>x.textContent=rateLbl(id));
   if(b.closest('dialog')){b.closest('details').querySelector('summary span').textContent=mini(id);b.closest('.stars').outerHTML=starRow(id)}else paint()}
@@ -213,7 +260,7 @@ $('bS').onclick=()=>open('S');$('bU').onclick=()=>open('U');
 $('dU').addEventListener('change',e=>{
   const t=[...$('fT').querySelectorAll(':checked')].map(x=>x.value);
   if(!t.length){e.target.checked=true;return}
-  S.prefs={t:Date.now(),v:4,cards:$('k-cards').checked,old:$('k-old').checked,topics:t,limit:+$('fL').querySelector(':checked').value};save();
+  S.prefs={t:Date.now(),v:5,cards:$('k-cards').checked,old:$('k-old').checked,topics:t,limit:+$('fL').querySelector(':checked').value};save();
   // zostaje bieżący ekran, zmienia się to, co po nim
   while(feed.children.length>cur+1)feed.lastChild.remove();
   used=new Set([...feed.children].map(x=>x.dataset.card).filter(Boolean));again=[];stop=false;told=false;more();count()});
@@ -226,7 +273,7 @@ document.addEventListener('input',e=>{if(!e.target.closest('.vp'))return;const v
 addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.target.closest?.('input')||e.target.closest?.('button,a')&&e.key===' ')return;
   if(['ArrowDown','PageDown',' ','j'].includes(e.key)){e.preventDefault();go(1)}
   if(['ArrowUp','PageUp','k'].includes(e.key)){e.preventDefault();go(-1)}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){hold();return}if(built!==day())build()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){watched();hold();return}if(built!==day())build()});
 
 // zapisane w poprzedniej wersji też trafiają do powtórek
 for(const id in S.saved)if(by(id)&&isSaved(id)&&!S.mem[id+'~0'])S.mem[id+'~0']={s:Math.min(4,S.saved[id].step||0),d:S.saved[id].due||day(1),n:0,t:S.saved[id].t};

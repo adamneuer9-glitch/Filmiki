@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8">
 <title>Mądry scroll</title>
-<meta name="claude:search" content="Prywatny kanał krótkich filmów z różnymi lektorami i w różnych stylach (mapa satelitarna, ekran telefonu, zeszyt, gra 8-bit, stara mapa, postać 3D), przesuwanych w górę. Filmy z psychologii, biznesu, historii, nauki, zdrowia, AI i przepisów drogowych, trzy pytania po każdym, oceny filmów w gwiazdkach i powtórki po kilku dniach. Pełnoekranowe wideo. Inne nazwy: mądrzejszy TikTok, microlearning, edukacyjne rolki.">
+<meta name="claude:search" content="Prywatny kanał krótkich filmów z różnymi lektorami i w różnych stylach (mapa satelitarna, ekran telefonu, zeszyt, gra 8-bit, stara mapa, postać 3D), przesuwanych w górę. Filmy z psychologii, biznesu, historii, nauki, zdrowia, AI i przepisów drogowych, trzy pytania po każdym, serduszka, reposty, komentarze i gwiazdki i powtórki po kilku dniach. Pełnoekranowe wideo. Inne nazwy: mądrzejszy TikTok, microlearning, edukacyjne rolki.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mądry scroll"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0b0818">
 <link rel="apple-touch-icon" href="ikona-180.png"><link rel="manifest" href="manifest.json">
@@ -17,6 +17,8 @@ body{margin:0;font:16px/1.5 Onest,system-ui,sans-serif;overflow:hidden;color-sch
 .zdrowie{--g:#0b6b74;--i:#effcff;--p:#084f56;--a:#ffd84d}
 .ai{--g:#3a2fb8;--i:#f3f1ff;--p:#271f86;--a:#7ff0d0}
 .drogi{--g:#2b3340;--i:#f4f7fb;--p:#1b212b;--a:#ffd02e}
+.ukryte{--g:#1d1a17;--i:#f3ead9;--p:#0f0d0b;--a:#ff5a3c}
+.testy{--g:#0c5fa8;--i:#f2f9ff;--p:#08467d;--a:#b6ff5c}
 .koniec{--g:#0f5a43;--i:#f0fff5;--p:#0a4231;--a:#ffd84d}
 .film{--g:#0b0818;--i:#fff;--p:#1b1530;--a:#ffc83d}
 .film .box{position:relative;height:100%;width:min(100%,calc((100vh) * .5625));margin:auto;overflow:hidden;background:#0b0818;cursor:pointer}
@@ -36,9 +38,18 @@ section.film{height:100%;min-height:0}
 .ask h2{font-size:27px}
 .ttl{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .vol{position:relative;flex:none}
-.hud .vol button{width:48px;height:48px;padding:0;border-radius:50%;display:grid;place-items:center}
+.rail{position:absolute;right:8px;bottom:172px;display:grid;gap:10px;cursor:default}
+.rail button{width:50px;height:50px;min-height:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#0b081873;color:#fff}
+.rail svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rail [aria-pressed=true]{background:#fff;color:#c2125b}.rail [aria-pressed=true] svg{fill:currentColor}
+.rail [data-act=rep][aria-pressed=true]{color:#0b6b74}.rail [data-act=rep] svg{fill:none!important}
+.fast{position:absolute;top:66px;left:0;right:0;margin:auto;width:max-content;background:#fff;color:#0b0818;font-weight:800;padding:8px 18px;border-radius:20px;pointer-events:none}
+.pop{position:absolute;width:120px;height:120px;margin:-60px;pointer-events:none;color:#ff2f6d;animation:pop .8s both}.pop svg{fill:currentColor;width:100%}
+@keyframes pop{0%{transform:scale(.3);opacity:0}25%{transform:scale(1.15);opacity:1}45%{transform:scale(1)}100%{transform:scale(1) translateY(-40px);opacity:0}}
+.box{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.box img,.box video{pointer-events:none}
+textarea{font:16px/1.45 Onest,system-ui,sans-serif;width:100%;min-height:96px;padding:14px;border:2px solid #17130a;border-radius:18px;color:inherit;background:#fff;resize:vertical}
 .vol svg{width:25px;height:25px}.vol .x,.vol .off .w{display:none}.vol .off .x{display:inline}
-.vp{position:absolute;right:0;bottom:58px;background:#fff;color:#0b0818;border-radius:24px;padding:10px 18px;font-size:14px;line-height:1.3;width:220px;font-weight:600}
+.vp{position:absolute;right:58px;bottom:0;background:#fff;color:#0b0818;border-radius:24px;padding:10px 18px;font-size:14px;line-height:1.3;width:220px;font-weight:600}
 .vp input{width:100%;height:28px;accent-color:#c2125b;display:block}
 .hud .four{flex-wrap:nowrap;gap:7px}.hud .four button{flex:1 1 auto;padding:8px 6px;font-size:14px;white-space:nowrap}
 .stars{display:flex;gap:4px}
@@ -105,6 +116,11 @@ details>div{display:grid;gap:12px;padding-bottom:16px}
 <main id="feed" tabindex="0" aria-label="Filmy"></main>
 <dialog id="dS" aria-label="Postępy"><div class="sh"><header><h2>Postępy</h2><button data-close>Zamknij</button></header><div class="list" id="lS"></div></div></dialog>
 <dialog id="dI" aria-label="Źródła"><div class="sh"><header><h2 id="iH"></h2><button data-close>Zamknij</button></header><p id="iP"></p><p class="sm" id="iS"></p><div class="row" id="iL"></div></div></dialog>
+<dialog id="dN" aria-label="Komentarz"><div class="sh"><header><h2>Komentarz</h2><button data-close>Zamknij</button></header>
+<textarea id="nX" maxlength="600" aria-label="Treść komentarza" placeholder="Np. zrób więcej o tym albo film o…"></textarea>
+<div class="row"><button data-chip="Więcej takich">Więcej takich</button><button data-chip="Chcę drugą część">Druga część</button><button data-chip="Za długie">Za długie</button><button data-chip="Nudne">Nudne</button></div>
+<div class="row"><button class="full" data-send>Zapisz komentarz</button><button id="nN" data-no aria-pressed="false">Nie interesuje mnie</button></div>
+<p class="sm">Komentarze czyta Claude, gdy przygotowuje nowe filmy.</p></div></dialog>
 <dialog id="dU" aria-label="Ustawienia"><div class="sh"><header><h2>Ustawienia</h2><button data-close>Zamknij</button></header>
 <fieldset id="fT"><legend>Tematy</legend></fieldset><fieldset id="fL"><legend>Nowych filmów dziennie</legend></fieldset><fieldset id="fK"><legend>Dodatkowo</legend></fieldset>
 <p class="sm" id="sync"></p><div class="row"><button id="bR">Zacznij od nowa</button></div></div></dialog>
