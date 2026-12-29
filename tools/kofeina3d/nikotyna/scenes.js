@@ -1,0 +1,15 @@
+HOOK(CR,'NIKOTYNA W MÓZGU','10–20 SEKUND',[['sekund',clock3(),-.8,.8,0,'10–20 sekund'],['mózgu',hbrain(),.8,1.05,0,'już w mózgu',{bg:YL}]],2);
+BD(2,'PŁUCA I KREW',[0,1.6,7.2,0,1.2],[0,1.5,6.6,0,1.2],(t,S)=>{S.base(t,{bpm:90,ves:sm(w(2,'krwi')-.3,w(2,'krwi')+.4,t),fade:.9});S.o.mlu.opacity=lerp(BS.lu,.75,sm(w(2,'płuca')-.2,w(2,'płuca')+.3,t));S.o.mlu.emissive.set(0xffb060);S.o.mlu.emissiveIntensity=.3},[['płuca','płuca',[.4,1.6,.2],160,-180]]);
+BD(3,'PROSTO DO MÓZGU',[0,1.6,7,0,1.3],[0,2.5,6.4,0,2.4],(t,S)=>{S.base(t,{bpm:100,ves:1,fade:.8});zap(S,S.o.mbr,t,w(3,'mózgu')-.3,0xffb030,.9)},[['mózgu','mózg',[.1,3.1,.4],190,140,{bg:YL}]]);
+BRN(4,4,'CO TAM ROBI',[['zamki',4,[.1,-.25,.45],0x4fc8ff,'zamki (receptory)',190,190],['dopamina',4,[-.05,.3,.6],0xffd23c,'dopamina ↑',210,110]],[]);
+CV2(5,'ILE ZOSTAJE?',h=>.12+1.5*Math.pow(.5,h/2),8,[[0,'papieros'],[2,'2 h'],[8,'8 h']],()=>[[A(5)+.2,.05],[w(5,'połowy'),2],[B(5),6.5]],[['połowy','połowa po ok. 2 godzinach',CX+20,440,46,{bg:YL}]],{col:0xffa040});
+SH(6,CR,'GŁÓD NIKOTYNOWY',[['mózg',hbrain(),-.8,1.05,'„daj jeszcze!”',RD],['zły',batt(0xff5a4a,1),.8,.95,'złość, napięcie']],{hp:{smile:-.5,brow:[-.3,.5]}});
+SH(7,CV,'NAJCZĘSTSZY MIT',[['papieros',cig(),0,1.2,'„papieros uspokaja”',{bg:YL}]]);
+SH(8,CB,'CO USPOKAJA NAPRAWDĘ?',[['głód',batt(0xff5a4a,1),-.8,.95,'głód'],['wywołał',cig(),.8,.95,'sam go wywołał',RD]]);
+SH(9,CR,'GDY RZUCASZ',[['pierwszy',day(),-.75,1,'tydzień 1',RD],['tydzień',batt(0xff5a4a,1),.8,.9,'najtrudniej']],{hp:{smile:-.3}});
+SH(10,CG,'POTEM JEST LŻEJ',[['objawów',batt(0x5fe07a,3),-.8,.95,'objawy słabną'],['tygodniach',day(),.8,1,'po 2–4 tygodniach',{bg:GR}]],{hp:{smile:.95}});
+SH(11,CR,'SPOSÓB A',[['sam',phone(),-.8,.9,'bez planu'],['paczka',grp([cig(),0,0],[cig(),.06,.2,-.08]),.8,.9,'paczka w szufladzie']],{k:'A',hp:{smile:.2,lid:.3}});
+SH(12,CG,'SPOSÓB B',[['data',day(),-1,.8,'data'],['wsparcie',grp([headH(0x6b3d1c),-.35,0,0,.8],[headH(0x2c2c3c),.4,0,-.1,.8]),0,.75,'bliscy'],['lekach',sheet(0xff4f5a),1.02,.8,'lekarz']],{k:'B',hp:{smile:.95}});
+SH(13,CV,'A E-PAPIEROS?',[['e-papieros',vape(),-.7,1.05,'to nie zwykła para'],['uzależnia',hbrain(),.8,1.05,'też uzależnia',RD]].map((d,i)=>i?d:['',...d.slice(1)]));
+QS(14,[['wielu','co e-papieros robi'],['latach','po wielu latach?']],()=>grp([vape(),0,-.1,0,.8]));
+END(15,'PALISZ CZY RZUCASZ?','napisz','napisz, co pomaga','PMC2953858 (Benowitz), NBK222359, UCSF, WHO',CR);
