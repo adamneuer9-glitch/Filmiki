@@ -1,0 +1,13 @@
+HOOK(CG,'KWAS SALICYLOWY','KIEDY POMAGA?',[['',spray(0x3fce62),-.75,1.05,0,'kwas salicylowy'],['sięgnąć',pore(1),.8,.9,1,'zatkany por',{bg:YL}]]);
+SH(2,CO,'SKĄD ZASKÓRNIK?',[['łoju',pore(0,.24),-.8,.9,'łój + martwe komórki'],['zaskórnik',pore(1),.8,.9,'zaskórnik',RD]]);
+SH(3,CG,'JAK DZIAŁA?',[['rozluźnia',pore(1),-.8,.9,'korek'],['rozpada',pore(0,.16),.8,.9,'por odetkany',{bg:GR}]],{hp:{smile:.95}});
+SH(4,CB,'LUBI TŁUSZCZ',[['tłuszczu',salm(),-.75,.9,'kwas salicylowy'],['tłustej',pore(0,.24),.85,.9,'tłusta skóra',{bg:YL}]]);
+SH(5,CV,'KIEDY STOSOWAĆ?',[['zaskórnikach',pore(1),-.85,.8,'zaskórniki'],['stężeniu',spray(0x3fce62),.85,.8,'stężenie',{bg:GR}]],{big:['pół','0,5–2%']});
+SH(6,CB,'CO POKAZAŁO BADANIE?',[['12',day(),-.8,1.05,'12 tygodni'],['25',price('25%',0x5fe07a),.8,1.05,'większy spadek zmian',{bg:GR}]]);
+SH(7,CR,'KIEDY TO ZA MAŁO?',[['guzki',std(pg(),.42),-.75,1.35,'głębokie guzki',RD],['dermatologa',headH(0xc8ccd8),.85,.95,'dermatolog',{bg:GR}]],{hp:{smile:.1}});
+SH(8,CO,'NAJCZĘSTSZY MIT',[['piecze',std(pg(),.42),0,1.5,'„piecze, więc działa”']]);
+SH(9,CR,'JAK JEST NAPRAWDĘ',[['pieczenie',std(pg(),.42),-.75,1.35,'to podrażnienie',RD],['gorzej',pore(1),.85,.9,'skóra wygląda gorzej']],{hp:{smile:-.1}});
+SH(10,CR,'SPOSÓB A',[['kwas',spray(0x3fce62),-1.08,.8,'kwas'],['peeling',tubb(0xff8a5a),.03,.8,'peeling'],['retinol',spray(0x8a5cff),1.08,.8,'retinol']],{k:'A',hp:{smile:.3,lid:.35}});
+SH(11,CG,'SPOSÓB B',[['warstwa',spray(0x3fce62),-1.08,.8,'cienko, 1× dziennie'],['krem',tubb(0x7fd0ff),.03,.8,'krem'],['filtr',std(sun(),.6),1.12,.62,'rano filtr']],{k:'B',hp:{smile:.95}});
+SH(12,CR,'KIEDY UWAŻAĆ?',[['aspirynę',pile(),-.8,1,'uczulenie na aspirynę',RD],['ciąży',phone(0x5fe07a),.85,1,'ciąża: spytaj lekarza']],{hp:{smile:.1}});
+END(13,'NA CO TEN KWAS?','guzki','zaskórniki czy bolesne guzki','AAD 2024; Cleveland Clinic; DailyMed. To nie porada lekarska',CG);

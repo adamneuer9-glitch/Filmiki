@@ -1,0 +1,13 @@
+HOOK(CO,'IZOTRETYNOINA','JAK DZIAŁA?',[['',capsule(),-.75,1.05,0,'lek na trądzik'],['zasady',sheet(0xff3b4e),.85,1.05,1,'twarde zasady',{bg:YL}]]);
+SH(2,CR,'CZTERY PRZYCZYNY',[['łoju',pore(0,.24),-1.08,.62,'dużo łoju'],['zatkane',pore(1),0,.62,'zatkany por'],['bakterie',std(bact(),0),1.1,.72,'bakterie']],{ov:(t,S,z)=>chip('+ stan zapalny',CX,440,60,{k:pop(t,w(2,'stan')-.05)*z,bg:'#ff3b4e',fg:'#fff'})});
+SH(3,CG,'DZIAŁA NA WSZYSTKIE',[['izotretynoina',capsule(),0,1.1,'na każdą z przyczyn',{bg:GR}]],{big:['cztery','4 z 4']});
+SH(4,CB,'GRUCZOŁY ŁOJOWE',[['gruczoły',pore(1,.25),-.8,.9,'przed'],['mniej',pore(0,.09),.8,.9,'w trakcie leczenia',{bg:GR}]]);
+SH(5,CO,'SKUTEK UBOCZNY',[['usta',lipsD(),-.75,1,'suche usta'],['skóra',pore(0,.09),.85,.9,'sucha skóra']],{hp:{smile:.1}});
+SH(6,CR,'NAJWAŻNIEJSZA ZASADA',[['brać',capsule(),0,1.1,'nie w ciąży!',RD]],{hp:{smile:-.4,brow:[.5,-.3]},ov:(t,S,z)=>{const p=S.at(0,1.5);mark(0,p[0],p[1],170,pop(t,w(6,'wolno'))*z)}});
+SH(7,CB,'BADANIA',[['testy',sheet(),-.8,1.05,'testy ciążowe'],['krwi',tubeT(),.8,1,'wątroba i tłuszcze',{bg:YL}]]);
+SH(8,CV,'NASTRÓJ',[['nastrój',hbrain(.42),-.75,1,'gorszy nastrój?'],['lekarzowi',phone(0x5fe07a),.85,1,'od razu do lekarza',{bg:GR}]],{hp:{smile:.1}});
+SH(9,CO,'NAJCZĘSTSZY MIT',[['kuracji',day(),-.75,1.05,'po kuracji'],['nigdy',pore(0,.1),.85,.9,'„już nigdy”']]);
+SH(10,CR,'JAK JEST NAPRAWDĘ',[['wrócił',pore(1),0,.8,'trądzik wrócił']],{big:['20','ponad 20%']});
+SH(11,CR,'NA RECEPTĘ',[['znajomych',capsule(),-.8,1,'nie od znajomych',RD],['witaminy',tubb(0xffb13c),.85,1,'bez witaminy A',RD]],{hp:{smile:0}});
+QS(12,[['dokładnie','jak dokładnie'],['działa','działa w komórkach?']],()=>capsule());
+END(13,'ILE PRZYCZYN?','przyczyn','na ile działa?','EMA; JAMA Dermatology 2025. To nie porada lekarska',CO);

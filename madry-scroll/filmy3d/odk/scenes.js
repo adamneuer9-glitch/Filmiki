@@ -1,0 +1,13 @@
+HOOK(CV,'CZEGO MEDYCYNA','JESZCZE NIE WIE?',[['',hbrain(.42),-.75,1,0,'zagadki medycyny'],['ai',robot(),.8,1,1,'pomoże AI?',{bg:YL}]]);
+SH(2,CO,'ZAGADKA: TRĄDZIK',[['ciężki',pore(1),-.8,.9,'ciężki trądzik',RD],['gładką',pore(0,.12),.8,.9,'gładka skóra',{bg:GR}]]);
+SH(3,CB,'ZAGADKA: ŁUSZCZYCA',[['genów',dna(),-.8,1,'część genów znamy',{bg:GR}],['mechanizm',price('?',0xffffff),.85,1.05,'cały mechanizm: nie']]);
+SH(4,CV,'CO POTRAFI AI?',[['zdjęć',phone(0xff9a6a),-1.08,.8,'zdjęcia'],['genów',dna(),.03,.8,'geny'],['cząsteczek',salm(),1.1,.72,'cząsteczki']]);
+SH(5,CG,'ZDJĘCIA SKÓRY',[['rozpoznaje',robot(),-.8,.75,'AI'],['dermatolog',headH(0xc8ccd8),.85,.74,'doświadczony dermatolog']],{big:['podobnie','podobny wynik',96]});
+SH(6,CR,'GDZIE SIĘ MYLI?',[['ciemną',skinT(0x7a4a2c),-.8,1.05,'gorzej',RD],['jasnej',skinT(0xf4c8a4),.8,1.05,'na tym się uczyła']],{hp:{smile:-.1}});
+SH(7,CB,'NOWY ANTYBIOTYK',[['antybiotyk',capsule(0x5fe07a),-.75,1,'zaprojektowany z AI',{bg:GR}],['gronkowcem',bact(0xffc23a),.85,1,'oporny gronkowiec']],{ov:(t,S,z)=>{const p=S.at(.85,1.42);mark(0,p[0],p[1],120,pop(t,w(7,'usunął'))*z*(t>w(7,'gronkowcem')?1:0))}});
+SH(8,CO,'DO APTEKI DALEKO',[['apteki',box(0x3fce62,0xff4058),-.75,1,'apteka'],['ludziach',headH(0x6b3d1c),.85,.95,'najpierw badania',{bg:YL}]]);
+SH(9,CV,'NAJDALEJ ZASZEDŁ',[['płuc',lungs(),-1.05,.85,'włóknienie płuc'],['ai',robot(),.05,.75,'pomysł AI'],['trzecia',price('3',0xffd23c),1.1,.75,'faza badań',{bg:YL}]]);
+SH(10,CO,'NAJCZĘSTSZY MIT',[['zastąpi',robot(),-.75,1,'AI'],['lekarza',headH(0xc8ccd8),.85,.95,'zamiast lekarza?']]);
+SH(11,CG,'JAK JEST NAPRAWDĘ',[['podpowiada',bulb(1),-.75,1,'AI podpowiada'],['badania',tubeT(),.85,1,'badania sprawdzają',{bg:GR}]]);
+QS(12,[['lek','który lek'],['skórę','zadziała na twoją skórę?']],()=>capsule(0x8a5cff),{name:'CZEGO JESZCZE NIE WIEMY?'});
+END(13,'KTÓRA ZAGADKA?','najpierw','powinna być pierwsza?','npj Digital Medicine 2024; Cell 2025; Nature Medicine 2025',CV);

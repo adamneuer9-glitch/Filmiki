@@ -1,17 +1,18 @@
 {
 const $=i=>document.getElementById(i),feed=$('feed'),KEY='madry-scroll-v1',VK='madry-scroll-glos';
-const TOPICS={psychologia:'Psychologia',biznes:'Biznes',historia:'Historia',nauka:'Nauka',zdrowie:'Zdrowie'};
+const TOPICS={psychologia:'Psychologia',biznes:'Biznes',historia:'Historia',nauka:'Nauka',zdrowie:'Zdrowie',ai:'AI',drogi:'Drogi'};
 const LIMITS=[0,5,10,20],STEPS=[1,3,7,21,60],MAPS=['seen','saved','quiz','mem','rate'];
 const WHY=['Dobrze wytłumaczone','Zaskakujące','Nudne','Za trudne','Za szybko','Słaby głos','Słaby obraz'];
 const day=(add=0)=>{const d=new Date();d.setDate(d.getDate()+add);return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-')};
 for(const c of CARDS)c.qs=[[c.q,c.o,c.k,c.p]];
 const ALL=[...FILMS,...CARDS],by=k=>{const id=k.split('~')[0];return ALL.find(c=>c.id===id)};
 const pool=()=>(S.prefs.cards?ALL:FILMS).filter(c=>S.prefs.topics.includes(c.t));
-const fresh=()=>({epoch:0,seen:{},saved:{},quiz:{},mem:{},rate:{},prefs:{t:0,v:3,limit:0,cards:false,topics:Object.keys(TOPICS)}});
+const fresh=()=>({epoch:0,seen:{},saved:{},quiz:{},mem:{},rate:{},prefs:{t:0,v:4,limit:0,cards:false,topics:Object.keys(TOPICS)}});
 let S=fresh();
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
-// starsze ustawienia: dochodzi Zdrowie, limit znika (można go znów włączyć)
-const up=p=>!p?.t?fresh().prefs:p.v>=3?p:{...p,v:3,cards:!!(p.v&&p.cards),limit:0,topics:p.v?p.topics:[...new Set([...p.topics,'zdrowie'])]};
+// starsze ustawienia: dochodzą nowe tematy, dawny limit znika (można go znów włączyć)
+const url=f=>FILMS.find(c=>c.f===f)?.u||'v/'+f+'.mp4';
+const up=p=>!p?.t?fresh().prefs:p.v>=4?p:{...p,v:4,cards:!!(p.v&&p.cards),limit:p.v>=3?p.limit:0,topics:[...new Set([...p.topics,...(p.v?[]:['zdrowie']),'ai','drogi'])]};
 S.prefs=up(S.prefs);
 // Łączenie zapisów z dwóch urządzeń: przy każdym wpisie wygrywa nowszy
 function merge(a,b){
@@ -102,7 +103,7 @@ const V=document.createElement('video');V.playsInline=true;V.setAttribute('plays
 let G={v:1,m:false};try{Object.assign(G,JSON.parse(localStorage.getItem(VK)||'{}'))}catch{}
 V.volume=.5;const canVol=Math.abs(V.volume-.5)<.01;V.volume=G.v; // iPhone nie pozwala stronie zmieniać głośności
 let want=null,blobs={},at=null,forced=false,vt;
-const load=f=>blobs[f]??=(()=>{const o={};o.p=fetch('v/'+f+'.mp4').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>o.u=URL.createObjectURL(b)).catch(()=>{delete blobs[f];return null});
+const load=f=>blobs[f]??=(()=>{const o={};o.p=fetch(url(f)).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>o.u=URL.createObjectURL(b)).catch(()=>{delete blobs[f];return null});
   const old=Object.keys(blobs).filter(k=>k!==at?.dataset.film&&blobs[k].u);if(old.length>2){URL.revokeObjectURL(blobs[old[0]].u);delete blobs[old[0]]}return o})();
 const q$=(c,s=at)=>s?.querySelector(c);
 function vol(){if(!at)return;const off=V.muted||(canVol&&V.volume===0);q$('[data-vol]').classList.toggle('off',off);q$('[data-vol]').setAttribute('aria-label',off?'Włącz dźwięk':'Głośność')}
@@ -118,7 +119,7 @@ async function run(){const s=at;if(!s)return;V.hidden=false;q$('.play').hidden=t
   vol()}
 function start(s){
   if(at===s)return;halt();at=s;const f=s.dataset.film;q$('.ask').hidden=true;s._st=null;
-  V.src=blobs[f]?.u||'v/'+f+'.mp4';q$('.box').insertBefore(V,q$('.play'));
+  V.src=blobs[f]?.u||url(f);q$('.box').insertBefore(V,q$('.play'));
   const nx=[...feed.children].slice([...feed.children].indexOf(s)+1).find(x=>x.dataset.film);
   if(nx)setTimeout(()=>{if(at===s)load(nx.dataset.film)},3000);
   run()}
@@ -210,7 +211,7 @@ $('bS').onclick=()=>open('S');$('bU').onclick=()=>open('U');
 $('dU').addEventListener('change',e=>{
   const t=[...$('fT').querySelectorAll(':checked')].map(x=>x.value);
   if(!t.length){e.target.checked=true;return}
-  S.prefs={t:Date.now(),v:3,cards:$('k-cards').checked,topics:t,limit:+$('fL').querySelector(':checked').value};save();
+  S.prefs={t:Date.now(),v:4,cards:$('k-cards').checked,topics:t,limit:+$('fL').querySelector(':checked').value};save();
   // zostaje bieżący ekran, zmienia się to, co po nim
   while(feed.children.length>cur+1)feed.lastChild.remove();
   used=new Set([...feed.children].map(x=>x.dataset.card).filter(Boolean));again=[];stop=false;told=false;more();count()});

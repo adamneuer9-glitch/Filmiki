@@ -1,0 +1,13 @@
+HOOK(CG,'AI CI POMOŻE','ALBO ZASZKODZI',[['',robot(),-.7,1,0,'czat AI'],['użyjesz',headH(0x6b3d1c),.85,.95,1,'zależy od ciebie',{bg:YL}]]);
+SH(2,CB,'WIELKIE BADANIE',[['758',grp([headH(0x3a2a1c),-.3,0,0,.75],[headH(0xd8a040),.35,0,.1,.75]),-.65,.88,'758 konsultantów'],['ai',robot(),.85,.95,'z AI albo bez']]);
+SH(3,CG,'ZADANIE PASUJE DO AI',[['pasujących',robot(0x5fe0c0),-.85,.78,'z AI'],['lepszą',sheet(0x3fce62),.85,1.05,'szybciej i lepiej',{bg:GR}]],{big:['25','+25%'],hp:{smile:.95}});
+SH(4,CR,'ZADANIE ZA TRUDNE',[['trudne',mount(),-.75,1,'za trudne dla AI'],['odwróciło',robot(0xff8a8a),.85,.95,'i odwrotny wynik',RD]],{hp:{smile:-.2}});
+SH(5,CR,'DOBRE ODPOWIEDZI',[['85',price('85%',0x5fe07a),-.8,1.05,'bez AI',{bg:GR}],['60',price('60–70%',0xff5a6a),.8,1.05,'z AI',RD]],{hp:{smile:-.2}});
+SH(6,CB,'JAK PYTAĆ?',[['cel',price('CEL',0xffd23c),-1.08,.75,'po co?'],['odbiorcę',headH(0x3a2a1c),.03,.8,'dla kogo?'],['wiesz',sheet(),1.1,.9,'co już wiem']]);
+SH(7,CO,'DODAJ PRZYKŁAD',[['przykład',std(sheet(0x3fce62),0),-.8,1.1,'1 dobry wzór',{bg:GR}],['długi',grp([sheet(),-.2,0,-.1],[sheet(),0,.03,.05],[sheet(),.2,.06,.15]),.8,.9,'długi opis']]);
+SH(8,CV,'NIECH AI ZAPYTA',[['ai',robot(),-.75,1,'AI'],['pytania',price('?',0xffd23c),.85,1.05,'najpierw pytania',{bg:YL}]]);
+SH(9,CO,'NAJCZĘSTSZY MIT',[['magiczne',gift(),0,1.15,'„magiczne polecenie”']]);
+SH(10,CG,'POPRAWIAJ',[['poprawek',sheet(0xff5a6a),-.8,1.05,'wersja 1'],['dlaczego',sheet(0x3fce62),.8,1.05,'lepsza wersja',{bg:GR}]]);
+SH(11,CR,'SPOSÓB A',[['kopiujesz',sheet(0xff5a6a),-.8,1.05,'kopiuj'],['wysyłasz',plane3(),.85,1,'wyślij bez czytania']],{k:'A',hp:{smile:.3,lid:.35}});
+SH(12,CG,'SPOSÓB B',[['liczby',price('123',0xffd23c),-1.08,.8,'liczby'],['nazwiska',headH(0x20202c),.03,.8,'nazwiska'],['źródła',book(1),1.08,.72,'źródła']],{k:'B',hp:{smile:.95}});
+END(13,'CO ZLECISZ AI?','sprawdzisz','i jak to sprawdzisz','Dell’Acqua i in., Harvard i BCG, Organization Science',CG);

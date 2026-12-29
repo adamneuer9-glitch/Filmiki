@@ -1,0 +1,13 @@
+HOOK(CO,'AI W FIRMIE:','ZYSK CZY STRATA?',[['',robot(),-.75,1,0,'AI'],['firmach',coins(7),.85,1,1,'twój zysk',{bg:YL}]]);
+SH(2,CB,'BADANIE W KENII',[['640',grp([headH(0x20202c),-.3,0,0,.75],[headH(0x3a2a1c),.35,0,.1,.75]),-.65,.88,'640 firm'],['doradcę',phone(0x5fe07a),.9,1,'doradca AI',{bg:YL}]]);
+SH(3,CV,'ŚREDNI WYNIK',[['średnio',coins(5),-.8,1,'bez AI'],['różnicy',coins(5),.8,1,'z AI']],{big:['różnicy','bez różnicy',110]});
+SH(4,CG,'A W ŚRODKU?',[['najlepsi',price('+15%',0x5fe07a),-.8,1.05,'najlepsi',{bg:GR}],['najsłabsi',price('-10%',0xff5a6a),.8,1.05,'najsłabsi',RD]]);
+SH(5,CO,'SKĄD TA RÓŻNICA?',[['rady',sheet(),-.75,1.05,'wybór rady'],['wdrożyli',dumb(),.8,1,'wdrożenie',{bg:YL}]]);
+SH(6,CB,'GDZIE POMAGA PEWNIEJ?',[['powtarzalnej',grp([sheet(),-.2,0,-.1],[sheet(),.15,.02,.05]),-.75,.95,'powtarzalna praca'],['obsłudze',headH(0xb05a2a),.85,.95,'obsługa klienta',{bg:GR}]]);
+SH(7,CG,'OBSŁUGA KLIENTA',[['pracownicy',headH(0xb05a2a),-.85,.75,'pracownik + AI'],['spraw',sheet(0x3fce62),.8,1.05,'spraw na godzinę',{bg:GR}]],{big:['15','+15%'],hp:{smile:.95}});
+SH(8,CO,'NAJCZĘSTSZY MIT',[['sama',robot(),0,1.15,'„sama rozkręci firmę”']]);
+SH(9,CR,'AI PRZYSPIESZA WSZYSTKO',[['przyspiesza',car(),-.75,.85,'dobry proces'],['bałagan',grp([carton(),-.3,0,0,.8],[carton(0xc98a48),.3,0,.1,.8],[carton(0xe0ac6a),0,.46,.05,.75]),.85,.95,'bałagan też',RD]]);
+SH(10,CR,'SPOSÓB A',[['pięć',robot(0xff8a8a),-1.08,.72,'narzędzie 1'],['narzędzi',phone(0xffd23c),.03,.8,'narzędzie 2'],['naraz',robot(0xb48aff),1.1,.72,'narzędzie 3…']],{k:'A',hp:{smile:.3,lid:.35}});
+SH(11,CG,'SPOSÓB B',[['jedno',sheet(0x3fce62),-.8,1.05,'1 zadanie'],['czas',clk(3),.85,.9,'czas przed i po',{bg:GR}]],{k:'B',hp:{smile:.95}});
+SH(12,CB,'POTEM SKALUJ',[['instrukcję',sheet(),-.8,1.05,'instrukcja'],['skaluj',grp([sheet(),-.35,0,0,.7],[sheet(),.05,0,.1,.7],[sheet(),.45,0,.2,.7]),.75,1,'cała firma',{bg:YL}]]);
+END(13,'KTÓRE ZADANIE?','tydzień','zabiera najwięcej czasu','Otis i in., Management Science; Brynjolfsson i in. 2025, QJE',CO);

@@ -1,0 +1,13 @@
+HOOK(CV,'TWOJA ROLKA:','PIERWSZE 3 SEKUNDY',[['',reel(),-.75,1,0,'twoja rolka'],['zobaczy',clk(3),.85,.85,1,'3 sekundy',{bg:YL}]]);
+SH(2,CB,'TRZY WAŻNE SYGNAŁY',[['czas',clk(4),-1.08,.7,'czas oglądania'],['polubienia',std(heart3(),.62),.03,.62,'polubienia'],['wysłania',plane3(),1.1,.8,'wysłania',{bg:YL}]]);
+SH(3,CG,'JAK ZACZĄĆ?',[['obietnicy',gift(),-.75,1,'obietnica'],['pytania',price('?',0xffd23c),.85,1.05,'pytanie',{bg:YL}]]);
+SH(4,CO,'TRZYMAJ TEMPO',[['nowy',grp([reel(0,0x3a9cff),-.35,0,-.1,.8],[reel(0,0x5fe07a),.35,0,.1,.8]),-.6,.95,'nowy obraz'],['sekund',clk(2),.95,.8,'co kilka sekund']]);
+SH(5,CV,'NAPISY',[['napisy',reel(0,0x8a5cff),-.75,1,'z napisami',{bg:GR}],['dźwięku',note8(0x9a9ab0),.85,.9,'bez dźwięku']],{ov:(t,S,z)=>{const p=S.at(.85,1.45);mark(0,p[0],p[1],110,pop(t,w(5,'dźwięku'))*z)}});
+SH(6,CR,'UWAGA NA BRZEGI',[['brzegów',reel(1,0x3a9cff),0,1.1,'czerwone = zasłonięte',RD]]);
+SH(7,CO,'NAJCZĘSTSZY MIT',[['modną',note8(0xffffff),0,1.1,'„wystarczy modna muzyka”']]);
+SH(8,CR,'JAK JEST NAPRAWDĘ',[['muzyka',note8(0xffffff),-.75,1,'muzyka'],['nudnego',moon(),.85,1,'nudny początek',RD]]);
+SH(9,CR,'SPOSÓB A',[['zmieniasz',reel(0,0xff5a6a),-1.08,.8,'inny temat'],['wszystko',note8(),.03,.8,'inna muzyka'],['naraz',clk(5),1.1,.72,'inna długość']],{k:'A',hp:{smile:.3,lid:.35}});
+SH(10,CG,'SPOSÓB B',[['film',reel(0,0x3a9cff),-.8,1,'początek 1'],['początki',reel(0,0x5fe07a),.8,1,'początek 2',{bg:GR}]],{k:'B',hp:{smile:.95}});
+SH(11,CB,'DWIE LICZBY',[['zostało',clk(3),-.8,.9,'zostało po 3 s'],['wysłało',plane3(),.85,1,'wysłało dalej',{bg:YL}]]);
+QS(12,[['film','który film'],['wybuchnie','wybuchnie?']],()=>reel(),{name:'CZEGO NIKT NIE WIE?'});
+END(13,'PIERWSZE ZDANIE?','następnej','następna rolka','Adam Mosseri 2025; Instagram for Creators',CV);

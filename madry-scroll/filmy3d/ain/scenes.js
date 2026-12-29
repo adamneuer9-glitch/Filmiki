@@ -1,0 +1,13 @@
+HOOK(CV,'AI W 2026 ROKU','3 WAŻNE ZMIANY',[['',robot(),-.7,1,0,'AI'],['ciebie',headH(0x6b3d1c),.85,.95,1,'a co z tobą?',{bg:YL}]]);
+SH(2,CB,'1. DŁUŻSZE ZADANIA',[['ai',robot(),-.75,1,'AI'],['dłuższe',sheet(),.85,1.05,'coraz dłuższe zadania',{bg:YL}]]);
+SH(3,CB,'POCZĄTEK 2025',[['radziła',robot(0xb8c0d0),-.75,1,'AI w 2025'],['godziny',clk(1),.85,.9,'praca na ok. 1 godzinę']]);
+SH(4,CG,'KONIEC 2026',[['modele',robot(0x5fe0c0),-.8,.78,'najlepsze AI'],['godzin',grp([clk(12),-.3,0,-.1,.75],[clk(6),.35,0,.1,.75]),.75,.8,'kilkanaście godzin +',{bg:GR}]],{ov:(t,S,z)=>big('1 na 2 próby',CX,440,100,'#ffe070',pop(t,w(4,'połowie')-.05)*z)});
+SH(5,CO,'2. LEK Z POMOCĄ AI',[['lek',capsule(0x8a5cff),-.75,1,'lek'],['trzeciej',price('3',0xffd23c),.85,1.05,'faza badań',{bg:YL}]]);
+SH(6,CV,'NA CO MA DZIAŁAĆ?',[['płuc',lungs(),-.75,1,'choroba płuc'],['okaże',price('?',0xffffff),.85,1.05,'jeszcze nie wiadomo']]);
+SH(7,CB,'3. NOWE ZASADY W UNII',[['chatbot',phone(0x3a9cff),-.75,1,'chatbot'],['maszyną',robot(),.8,.95,'„jestem maszyną”',{bg:GR}]]);
+SH(8,CR,'DEEPFAKE',[['deepfake',reel(0,0x8a5cff),-.75,1,'fałszywy film'],['fałszywy',price('AI',0xffd23c),.85,1.05,'musi mieć oznaczenie',{bg:YL}]]);
+SH(9,CO,'NAJCZĘSTSZY MIT',[['oznaczenia',reel(0,0x9a9ab0),0,1.1,'„brak oznaczenia = prawda”']]);
+SH(10,CG,'JAK SPRAWDZIĆ?',[['kto',headH(0x20202c),-.75,.95,'kto to wrzucił?'],['inni',sheet(),.85,1.05,'czy piszą o tym inni?',{bg:GR}]]);
+SH(11,CR,'TELEFON O PIENIĄDZE',[['dzwoni',phone(0xff5a6a),-.8,1,'rozłącz się',RD],['oddzwoń',phone(0x5fe07a),.8,1,'oddzwoń na znany numer',{bg:GR}]],{hp:{smile:.2}});
+QS(12,[['szybko','jak szybko AI'],['poprawiać','będzie się poprawiać?']],()=>robot(),{name:'CZEGO NIKT NIE WIE?'});
+END(13,'CO TRZEBA OZNACZAĆ?','unii','w Unii od sierpnia 2026','Komisja Europejska (AI Act, art. 50); METR; Insilico Medicine',CV);

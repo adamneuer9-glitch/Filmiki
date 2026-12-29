@@ -1,0 +1,13 @@
+HOOK(CR,'STRACISZ PRAWO JAZDY','ŁATWIEJ NIŻ KIEDYŚ',[['',car(),-.7,.85,0,'ty'],['stracić',sheet(0xff3b4e),.9,1,0,'prawo jazdy',{bg:YL}]]);
+SH(2,CR,'PONAD 50 ZA SZYBKO',[['50',price('+50',0xff5a6a),-.8,1.05,'km/h ponad limit',RD],['3',day(),.85,1.05,'bez prawa jazdy']],{big:['3','3 miesiące'],hp:{smile:-.2}});
+SH(3,CB,'GDZIE TO DZIAŁA?',[['zabudowanym',sign('50'),-.8,.95,'zabudowany: już było'],['marca',road(),.8,.95,'poza miastem: nowość',{bg:YL}]]);
+SH(4,CO,'KTÓRE DROGI?',[['jezdnią',road(),0,1.15,'1 jezdnia, 2 kierunki',{bg:YL}]]);
+SH(5,CV,'PRZYKŁAD',[['90',sign('90'),-.8,1,'limit'],['141',price('141',0xff5a6a),.8,1.05,'o 51 za dużo',RD]],{hp:{smile:-.2}});
+SH(6,CG,'HULAJNOGA ELEKTRYCZNA',[['hulajnoga',scoot(),0,.82,'hulajnoga']],{big:['13','od 13 lat']});
+SH(7,CB,'MŁODSZE DZIECKO',[['młodsze',grp([headH(0xd8a040),0,0,0,.8]),-.8,1,'strefa zamieszkania'],['dorosłego',headH(0x3a2a1c),.8,1,'z dorosłym',{bg:GR}]]);
+SH(8,CV,'ODSTĘP NA AUTOSTRADZIE',[['odstępu',road(0),-.75,.95,'odstęp'],['połowę',price('÷ 2',0xffd23c),.85,1,'prędkość na pół',{bg:YL}]]);
+SH(9,CG,'POLICZ',[['120',price('120',0x3a9cff),-.8,1.05,'km/h'],['60',price('60 m',0x5fe07a),.8,1.05,'minimum',{bg:GR}]],{hp:{smile:.95}});
+SH(10,CO,'NAJCZĘSTSZY MIT',[['pieszy',zebra(),0,1.2,'„dopiero na pasach”']]);
+SH(11,CG,'JAK JEST NAPRAWDĘ',[['wtedy',zebra(),-.75,.95,'już gdy wchodzi',{bg:GR}],['tramwaj',grp([mesh(rbox(1.1,.65,.5,.1),mat(0xffc21c,{roughness:.3,clearcoat:1}),[0,.45,0])],[mesh(rbox(.9,.24,.52,.03),mat(0x9fd8ff),[0,.55,0])]),.85,.85,'wyjątek: tramwaj',RD]]);
+SH(12,CB,'SPRAWDZAJ ZMIANY',[['przepisy',sheet(),-.75,1.05,'przepisy'],['stronie',phone(0x3a9cff),.85,1,'strona policji',{bg:YL}]]);
+END(13,'JAKI ODSTĘP?','140','140 km/h na autostradzie','Policja.pl i Ministerstwo Infrastruktury, 2026',CB);
