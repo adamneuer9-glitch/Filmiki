@@ -1,0 +1,15 @@
+const T0=(i,s,d=-.05)=>w(i,s)+d;
+HOOK(CV,'CZYTASZ DRUGI RAZ?','SŁABY SPOSÓB',[['',book(1),-.7,1.1,0,'notatki'],['lepszy',hbrain(.4),.85,1,1,'jest lepszy',{bg:GR}]]);
+SH(2,CB,'BADANIE Z 2006 ROKU',[['studentom',grp([headH(0x3a2a1c),-.3,0,0,.75],[headH(0xd8a040),.35,0,.1,.75]),-.6,.88,'studenci'],['tekst',sheet(),.9,1,'tekst do nauki']]);
+SH(3,CO,'DWIE GRUPY',[['czytali',book(1),-.8,1,'czytają w kółko'],['pamięci',grp([book(0),-.3,0,-.1,.8],[hbrain(.3),.38,.1,.1]),.8,1,'mówią z pamięci',{bg:GR}]]);
+BARS(4,'PO 5 MINUTACH',[['81','czytanie',81,0xffb13c,-.75],['75','odpytywanie',75,0xff6ab0,.75]]);
+BARS(5,'PO TYGODNIU',[['40','czytanie',40,0xffb13c,-.75],['61','odpytywanie',61,0xff6ab0,.75]],{hp:{smile:1}});
+BRN(6,6,'DLACZEGO TO DZIAŁA?',[['wyciągasz',6,[.35,.3,.3],0xffd23c,'wspomnienie',200,130]],[['wzmacniasz',6,[[-.6,-.25,.35],[-.25,.25,.6],[.05,.0,.6],[.35,.3,.3]],0x2fffd0],['drogę',6,[[-.6,-.3,.35],[-.2,.1,.65],[.1,-.1,.6],[.35,.28,.3]],0x2fffd0]]);
+SH(7,CO,'ZŁUDZENIE WIEDZY',[['znajomo',book(1),-.75,1.05,'„znam to”'],['umiesz',bulb(0),.85,1,'umiesz?']],{ov:(t,S,z)=>{const c=S.at(.85,1.55);big('?',c[0],c[1]-30,150,'#ffd23c',pop(t,T0(7,'umiesz'))*z)}});
+SH(8,CR,'NAJCZĘSTSZY MIT',[['test',sheet(0xff4058),-.75,1.05,'test'],['sprawdza',tubb(0x5a6ab0),.8,.01]].slice(0,1).concat([['sprawdza',clk(5),.85,.85,'tylko sprawdza?']]));
+SH(9,CG,'TEST TEŻ UCZY',[['przypominanie',hbrain(.45),-.7,1,'przypominanie'],['uczy',batt(0x5fe07a,3),.85,1,'nauka',{bg:GR}]],{hp:{smile:.95}});
+SH(10,CR,'SPOSÓB A',[['czytasz',book(1),-.75,1.05,'czytanie 3. raz'],['żółto',sheet(0xffd23c),.85,1,'wszystko na żółto']],{k:'A',hp:{smile:.3,lid:.35}});
+SH(11,CG,'SPOSÓB B',[['zamykasz',book(0),-1.05,.9,'zamknij'],['mówisz',hbrain(.36),0,.95,'3 rzeczy'],['sprawdzasz',book(1),1.1,.72,'sprawdź']],{k:'B',hp:{smile:.95}});
+SH(12,CB,'KIEDY POWTÓRZYĆ',[['jutro',day(),-1.05,.9,'jutro'],['trzy',day(),0,.9,'za 3 dni'],['tydzień',day(),1.05,.9,'za tydzień']]);
+QS(13,[['przerwa','jaka przerwa'],['najlepsza','jest najlepsza dla ciebie?']],()=>clk(4));
+END(14,'JAKI BYŁ WYNIK?','tygodniu','powiedz z pamięci','Roediger i Karpicke 2006, Psychological Science',CV);

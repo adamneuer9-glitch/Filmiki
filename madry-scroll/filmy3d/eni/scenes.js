@@ -1,0 +1,14 @@
+const T0=(i,s,d=-.05)=>w(i,s)+d;
+HOOK(CR,'ENIGMĘ PIERWSI','ZŁAMALI POLACY',[['',enigma(),-.7,.42,0,'Enigma'],['siedem',day(),.85,1,1,'koniec 1932 roku',{bg:YL}]]);
+MCH(2,'CO ROBIŁA ENIGMA?',()=>[[T0(2,'wciskasz'),'A',''],[T0(2,'wciskasz')+.43,'A',''],[T0(2,'zapala'),'A','R'],[T0(2,'zapala')+.4,'A','R'],[T0(2,'zupełnie')+.3,'A','R']],{ov:(t,S,z)=>chip('A → R',CX,420,74,{k:pop(t,T0(2,'zapala'))*z,bg:YL})});
+MCH(3,'TRZY WIRNIKI',()=>['R','K','T','B','W','M','F','Z'].map((c,k)=>[T0(3,'każdym')+k*.42,'A',c]),{ov:(t,S,z,q)=>{let n=-1;q.forEach((k,m)=>{if(t>=k[0])n=m});if(n>=0)chip('A → '+q[n][2],CX,420,74,{k:pop(t,q[0][0])*z,bg:YL})}});
+SH(4,CB,'„NIE DO ZŁAMANIA”',[['niemcy',enigma(),-.6,.44,'szyfr co chwilę inny'],['nikt',grp([key(),0,.5]),.9,.01]].slice(0,1),{hp:{smile:-.2,brow:[.4,-.3]},ov:(t,S,z)=>big('?',S.at(.8,0)[0],S.at(0,1.6)[1],260,'#ffd23c',pop(t,T0(4,'nikt'))*z)});
+SH(5,CR,'TRZECH MATEMATYKÓW',[['rejewskiego',headH(0x3a2a1c),-1.02,.76,'Rejewski'],['różyckiego',headH(0x6b4a2c),0,.76,'Różycki'],['zygalskiego',headH(0x1c1814),1.02,.76,'Zygalski']]);
+SH(6,CV,'DOKUMENTY I RÓWNANIA',[['dokumenty',sheet(0xff4058),-.75,1.05,'tajne dokumenty'],['równania',book(1),.8,1,'równania',{bg:YL}]]);
+MCH(7,'ODTWORZYŁ JĄ Z OBLICZEŃ',()=>[...Array(12)].map((_,k)=>[A(7)+.3+k*.42,'','']),{ov:(t,S,z)=>{big('1932',CX,430,130,'#ffd23c',pop(t,T0(7,'1932'))*z);chip('bez oglądania maszyny',CX,545,44,{k:pop(t,T0(7,'nigdy'))*z})}});
+SH(8,CB,'LIPIEC 1939',[['polacy',grp([gift(),0,0,0,.95]),-1,.95,'polska wiedza'],['brytyjczykom',headH(0xd8a040),.08,.76,'Brytyjczycy'],['francuzom',headH(0x2a1c14),1.08,.76,'Francuzi']]);
+SH(9,CR,'NAJCZĘSTSZY MIT',[['enigmę',enigma(),-.75,.43,'Enigma'],['alan',headH(0x4a3020),.8,.95,'sam Alan Turing?']]);
+SH(10,CG,'JAK BYŁO NAPRAWDĘ',[['nową',tubb(0x3a6a8a),.98,.8,'nowa maszyna'],['turing',headH(0x4a3020),0,.8,'Turing'],['polskich',book(0,0xff4058),-1,.85,'polskie odkrycia',{bg:YL}]]);
+MCH(11,'SŁABY PUNKT',()=>[[T0(11,'żadna'),'A','K'],[T0(11,'żadna')+.42,'A','P'],[T0(11,'mogła'),'A','W'],[T0(11,'mogła')+.42,'A','D'],[T0(11,'samą'),'A','M']],{ov:(t,S,z)=>{const k=pop(t,T0(11,'zamienić'))*z;big('A → A',CX,430,120,'#fff',k);mark(0,CX,430,150,pop(t,T0(11,'samą'))*z)}});
+QS(12,[['złamanie','o ile lat'],['skróciło','skróciło to wojnę?']],()=>grp([enigma(),0,-.3,0,.45]),{name:'CZEGO NIE WIEMY?'});
+END(13,'TO BYŁ ZESPÓŁ','zespół','Rejewski, Różycki, Zygalski','NSA, GCHQ, UK Government History Blog',CR);

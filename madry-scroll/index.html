@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8">
 <title>Mądry scroll</title>
-<meta name="claude:search" content="Prywatna apka z kartami wiedzy przesuwanymi w górę jak krótkie filmy. Dzienna porcja kart z psychologii, biznesu, historii i nauki, pytania sprawdzające, zapisywanie i powtórki po kilku dniach. Pełnoekranowe kolorowe karty z prostą grafiką. Inne nazwy: fiszki, microlearning, mądrzejszy TikTok.">
+<meta name="claude:search" content="Prywatny kanał krótkich filmów 3D z lektorem, przesuwanych w górę. Dzienna porcja z psychologii, biznesu, historii, nauki i zdrowia, pytanie po każdym filmie, zapisywanie i powtórki po kilku dniach. Pełnoekranowe wideo z kolorową postacią. Inne nazwy: mądrzejszy TikTok, microlearning, edukacyjne rolki.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap">
 <style>
@@ -12,7 +12,25 @@ body{margin:0;font:16px/1.5 Onest,system-ui,sans-serif;overflow:hidden;color-sch
 .biznes{--g:#ffd02e;--i:#17130a;--p:#fff3bd;--a:#e2371f}
 .historia{--g:#a8321d;--i:#fff1df;--p:#7c1f10;--a:#ffc65c}
 .nauka{--g:#123f9c;--i:#f2f7ff;--p:#0b2c73;--a:#7fe3ff}
+.zdrowie{--g:#0b6b74;--i:#effcff;--p:#084f56;--a:#ffd84d}
 .koniec{--g:#0f5a43;--i:#f0fff5;--p:#0a4231;--a:#ffd84d}
+.film{--g:#0b0818;--i:#fff;--p:#1b1530;--a:#ffc83d}
+.film .box{position:relative;height:100%;width:min(100%,calc((100vh) * .5625));margin:auto;overflow:hidden;background:#0b0818;cursor:pointer}
+section.film{height:100%;min-height:0}
+.box img,.box video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.box .hud{position:absolute;inset:auto 0 0;padding:44px 16px 16px;display:grid;gap:10px;background:linear-gradient(#0b081800,#0b0818d9 45%);cursor:default}
+.hud h2{font-size:19px;line-height:1.2}
+.hud button{min-height:44px;padding:8px 15px;font-size:15px;background:#0b081880}
+.hud button.full{background:#fff;color:#0b0818}
+.trk{height:20px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.trk i{display:block;height:5px;width:100%;border-radius:3px;background:linear-gradient(#ffc83d,#ffc83d) no-repeat #ffffff50;background-size:0 100%}
+.box .play{position:absolute;inset:0;margin:auto;width:92px;height:92px;padding:0;border-radius:50%;border:0;background:#fff;color:#0b0818}
+.play svg{width:40px;height:40px;margin-left:6px}
+.box .msg{position:absolute;top:57px;left:0;right:0;margin:auto;width:max-content;max-width:90%;background:#fff;color:#0b0818;border:0}
+.ask{position:absolute;inset:0;background:#0b0818ee;padding:70px 20px 20px;display:flex;flex-direction:column;justify-content:center;gap:16px;overflow:auto;cursor:default}
+.ask h2{font-size:27px}
+.ask .ok{background:#fff;color:#0b0818;border-color:#fff}
+[hidden]{display:none!important}
 button,a.b{font:600 16px/1.2 Onest,system-ui,sans-serif;color:inherit;min-height:46px;padding:10px 18px;border-radius:23px;border:2px solid currentColor;background:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--a);outline-offset:3px}
 .full{background:var(--i);color:var(--g);border-color:var(--i)}
@@ -60,11 +78,13 @@ details>div{display:grid;gap:12px;padding-bottom:16px}
 </style></head><body>
 <div id="bar"></div>
 <nav id="top"><b id="cnt" aria-live="polite"></b><button id="bS">Zapisane</button><button id="bU">Ustawienia</button></nav>
-<main id="feed" tabindex="0" aria-label="Karty na dziś"></main>
-<dialog id="dS" aria-label="Zapisane karty"><div class="sh"><header><h2>Zapisane</h2><button data-close>Zamknij</button></header><div class="list" id="lS"></div></div></dialog>
+<main id="feed" tabindex="0" aria-label="Filmy na dziś"></main>
+<dialog id="dS" aria-label="Zapisane"><div class="sh"><header><h2>Zapisane</h2><button data-close>Zamknij</button></header><div class="list" id="lS"></div></div></dialog>
+<dialog id="dI" aria-label="Źródła"><div class="sh"><header><h2 id="iH"></h2><button data-close>Zamknij</button></header><p id="iP"></p><p class="sm" id="iS"></p><div class="row" id="iL"></div></div></dialog>
 <dialog id="dU" aria-label="Ustawienia"><div class="sh"><header><h2>Ustawienia</h2><button data-close>Zamknij</button></header>
-<fieldset id="fT"><legend>Tematy</legend></fieldset><fieldset id="fL"><legend>Nowych kart dziennie</legend></fieldset>
+<fieldset id="fT"><legend>Tematy</legend></fieldset><fieldset id="fL"><legend>Nowych filmów dziennie</legend></fieldset><fieldset id="fK"><legend>Dodatkowo</legend></fieldset>
 <p class="sm" id="sync"></p><div class="row"><button id="bR">Zacznij od nowa</button></div></div></dialog>
+<script src="films.js"></script>
 <script src="cards.js"></script>
 <script src="app.js"></script>
 </body></html>
