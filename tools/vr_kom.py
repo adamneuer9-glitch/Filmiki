@@ -147,8 +147,11 @@ def panel(watek):
         y += 12; d.text((tx, y), czas, font=FM, fill=GREY); d.text((tx + d.textlength(czas, font=FM) + 34, y), "Odpowiedz", font=FMB, fill=(214, 206, 220))
         serce(d, 700, y + 4); d.text((742, y), str(lub), font=FM, fill=GREY); kciuk(d, 818, y + 4); y += 40 + 38
     return im.crop((0, 0, 1080, y + 4)).convert("RGB")
+KOD = "L01 M02 M04 L04 K08 M01 K06 K10 K11 M06 M03 M05 K03".split()
 if __name__ == "__main__":
     for n, wt in J.items():
         if len(sys.argv) > 1 and sys.argv[1] not in n: continue
         p = panel(wt); y0 = max(230, (1920 - p.height)//2 - 110); assert y0 + p.height <= 1480, (n, y0 + p.height)
         bg = p.resize((1080, 1920)).filter(ImageFilter.GaussianBlur(95)); bg.paste(p, (0, y0)); bg.save(O + n + ".jpg", quality=94); print(n, p.height, y0)
+        if n[:3] in KOD:  # delikatna wstawka z kodem rabatowym pod watkiem
+            d = ImageDraw.Draw(bg); d.text((62, min(y0 + p.height + 22, 1450)), "vintageroom.pl  ·  kod TIKTOK10", font=FM, fill=(196, 186, 204)); bg.save(O + n + "_kod.jpg", quality=94)
