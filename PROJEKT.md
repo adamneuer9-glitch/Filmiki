@@ -1065,3 +1065,9 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Odstępy: 7:00, 12:00, 17:30, 22:30 (5–5,5 h, w nocy 8,5 h). Dane: przy odstępach ok. 2 h (21.12) było 18–35 wyświetleń, przy 5 h wątki mają 301–656. Pora dnia bez wyraźnego wpływu (wątki: 7:00 509; 17:30 485, 301; 22:30 656, 390).
 - Tworzenie nowych postów w Metricoolu potrafi wisieć ok. 10 min i restartować sesję: zakładać po jednym, po restarcie sprawdzić plan. Edycja istniejących działa od ręki.
 - 29.12, 11:40: 4.01 22:30 (K03) założone, plan pełny. Przekazanie do nowego czatu: PRZEKAZANIE_VINTAGEROOM_2912.md.
+
+## 29.12.2026 – LekturyWminute: długie filmy na YouTube, TikTok bez lektur
+- Decyzja użytkownika: Instagram = rolki, YouTube = długie filmy + rolki (Shorts), na TikToku żadnych lektur (konto będzie o czymś innym). TikTok zdjęty ze wszystkich zaplanowanych postów.
+- Długie filmy: `tools/yt_dlugi.py`, pliki `rolki/yt_lektury/dlugie/YT_*.mp4` (matura_klasyka 9:58, podstawowka 8:02, matura_cz2 7:36, wszystkie16 14:03). Plan: 29.12, 30.12, 2.01 i 3.01 o 16:30.
+- Shorts z 8:00 przesunięte na 10:00 (dzienny limit wgrywania Metricool na YouTube).
+- Błędy w tekście lektora do poprawy: Kordian (15 lat ≠ rok 1799), Zemsta (nikt nie strzela do murarzy), Chłopi (bitwa o las pod koniec zimy).
