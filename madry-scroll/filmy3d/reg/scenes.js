@@ -1,0 +1,14 @@
+const T0=(i,s,d=-.05)=>w(i,s)+d;
+HOOK(CG,'KIEDY PIENIĄDZE','SIĘ PODWOJĄ?',[['',coins(4),-.75,1.05,0,'dziś'],['podwoją',coins(8),.8,1.05,0,'kiedyś',{bg:YL}]]);
+SH(2,CB,'REGUŁA 72',[['podziel',price('72',0xffd23c),-1.05,.8,'72'],['procent',price('%',0x3a9cff),.05,.8,'procent zysku'],['lat',day(),1.1,.95,'liczba lat',{bg:GR}]]);
+SH(3,CV,'6% ROCZNIE',[['6',price('6%',0x3a9cff),-.75,1.05,'72 : 6'],['12',day(),.85,1.05,'lat',{bg:GR}]],{big:['12','12 lat']});
+SH(4,CG,'8% ROCZNIE',[['8',price('8%',0x5fe07a),-.75,1.05,'72 : 8'],['9',day(),.85,1.05,'lat',{bg:GR}]],{big:['9','9 lat'],hp:{smile:.95}});
+SH(5,CO,'PROCENT SKŁADANY',[['wpłata',coins(3),-1.05,.95,'wpłata'],['wcześniejszy',coins(5,0xffa030),0,.95,'+ zysk'],['składany',coins(8),1.05,.95,'zysk od zysku',{bg:GR}]]);
+SH(6,CR,'A INFLACJA?',[['inflacja',price('6%',0xff5a6a),-.75,1.05,'inflacja'],['6',coins(7),.85,1,'twoja gotówka']],{hp:{smile:-.1}});
+SH(7,CR,'PO 12 LATACH',[['12',coins(8),-.8,1,'dziś'],['połowę',coins(4,0xff8a5a),.8,1,'kupi połowę',RD]],{hp:{smile:-.4,brow:[.5,-.3]}});
+SH(8,CO,'NAJCZĘSTSZY MIT',[['większy',coins(8),-.75,1,'większy zysk'],['lepsza',gift(),.85,1,'lepsza okazja?']]);
+SH(9,CB,'ZYSK I RYZYKO',[['zysk',coins(8),-.75,1,'większy zysk'],['ryzyko',grp([pg(),0,.42]),.85,1.35,'większe ryzyko',RD]]);
+SH(10,CR,'SPOSÓB A',[['podwojenie',phone(0xffd23c),-.75,1,'„x2 w rok!”'],['wpłacasz',coins(6),.85,1,'od razu wpłata']],{k:'A',hp:{smile:.3,lid:.35}});
+SH(11,CG,'SPOSÓB B',[['100',price('100%',0xffd23c),-.75,1.05,'rocznie?!'],['pytasz',sheet(0x3fce62),.85,1.05,'skąd ten zysk?',{bg:GR}]],{k:'B',hp:{smile:.95}});
+QS(12,[['procent','jaki procent'],['dostaniesz','naprawdę dostaniesz?']],()=>coins(5),{name:'CZEGO REGUŁA NIE WIE?'});
+END(13,'PO ILU LATACH?','rocznie','9% rocznie','Reguła 72, przybliżenie. To nie porada finansowa',CG);

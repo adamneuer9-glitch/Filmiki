@@ -1,0 +1,6 @@
+// node shot.js out.jpg skala t1 t2 ...   (arkusz podglądu; kilka stron równolegle)
+const {chromium}=require('playwright'),fs=require('fs'),{execFileSync}=require('child_process');const [,,out,sc,...ts]=process.argv;
+(async()=>{const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const d='pv_'+process.pid;fs.mkdirSync(d);const N=Math.min(3,ts.length);let q=0;
+await Promise.all([...Array(N)].map(async()=>{const p=await b.newPage();p.on('pageerror',e=>{console.log('ERR',e.stack.slice(0,500));process.exit(1)});p.on('console',m=>m.type()=='error'&&console.log(m.text()));await p.goto('http://localhost:8931/naw/main.html');await p.waitForFunction('window.ready',null,{timeout:60000});
+while(q<ts.length){const i=q++;try{const u=await p.evaluate(t=>{frame(t);return document.querySelector('canvas').toDataURL('image/jpeg',.92)},+ts[i]);fs.writeFileSync(`${d}/${String(i).padStart(3,'0')}.jpg`,Buffer.from(u.split(',')[1],'base64'))}catch(e){console.log(ts[i],e.message.slice(0,400))}}}));await b.close();
+execFileSync('ffmpeg',['-v','error','-y','-framerate','1','-i',`${d}/%03d.jpg`,'-vf',`scale=${sc}:-1,tile=${Math.min(ts.length,process.env.C||6)}x${Math.ceil(ts.length/Math.min(ts.length,process.env.C||6))}:padding=6`,'-frames:v','1','-q:v','3',out]);fs.rmSync(d,{recursive:true})})()

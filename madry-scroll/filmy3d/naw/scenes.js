@@ -1,0 +1,14 @@
+const T0=(i,s,d=-.05)=>w(i,s)+d;
+HOOK(CV,'NAWYK W 21 DNI?','TO MIT',[['',day(),-.75,1.1,0,'21 dni?'],['mit',hbrain(.42),.85,1,0,'mózg potrzebuje więcej',{bg:YL}]]);
+SH(2,CB,'BADANIE Z LONDYNU',[['96',grp([headH(0x3a2a1c),-.3,0,0,.75],[headH(0xd8a040),.35,0,.1,.75]),-.6,.88,'96 osób'],['jedną',day(),.9,1.05,'1 rzecz dziennie',{bg:YL}]]);
+SH(3,CO,'NA PRZYKŁAD',[['wodę',wcup(),-.75,1,'szklanka wody'],['spacer',shoe(0x3a9cff),.75,.9,'krótki spacer']]);
+SH(4,CG,'TYPOWY WYNIK',[['samo',hbrain(.42),0,1,'„samo się robi”']],{big:['66','66 dni'],hp:{smile:.95}});
+SH(5,CR,'OGROMNE RÓŻNICE',[['18',grp([day()]),-.75,.8,'18 dni',{bg:GR}],['254',grp([day(),-.28],[day(),.32,0,-.1],[day(),.02,.7,-.05]),.8,.72,'254 dni',RD]]);
+SH(6,CB,'CO WCHODZI SZYBCIEJ?',[['szklanka',wcup(),-.75,1,'szybciej',{bg:GR}],['ćwiczenia',dumb(),.75,1,'wolniej']]);
+BRN(7,7,'DLACZEGO TO DZIAŁA?',[['sygnał',7,[-.5,.2,.45],0xffd23c,'sygnał',-190,-60],['czynnością',7,[.45,.1,.4],0x5fe07a,'czynność',200,130]],[['łączy',7,[[-.5,.2,.45],[-.15,.4,.6],[.15,.3,.6],[.45,.1,.4]],0x2fffd0]]);
+SH(8,CR,'NAJCZĘSTSZY MIT',[['opuszczony',day(),-.75,1.05,'1 dzień przerwy'],['psuje',hbrain(.42),.85,1,'wszystko stracone?']],{ov:(t,S,z)=>{const p=S.at(-.75,1.4);mark(0,p[0],p[1],110,pop(t,T0(8,'dzień'))*z)}});
+SH(9,CG,'PRAWIE BEZ ZMIAN',[['przerwy',day(),-.75,1.05,'przerwa'],['nic',batt(0x5fe07a,3),.85,1,'nawyk rośnie dalej',{bg:GR}]],{hp:{smile:.95}});
+SH(10,CR,'SPOSÓB A',[['pięć',dumb(),-1.05,.75,'siłownia'],['nawyków',book(1),.05,.72,'nauka'],['zero',wcup(),1.08,.8,'dieta…']],{k:'A',hp:{smile:.3,lid:.35}});
+SH(11,CG,'SPOSÓB B',[['mała',shoe(0x3a9cff),-.75,.9,'1 mała rzecz'],['sygnale',clk(2),.85,.8,'ten sam sygnał',{bg:GR}]],{k:'B',hp:{smile:.95}});
+QS(12,[['dokładnie','ile dni'],['właśnie','potrzebujesz ty?']],()=>day());
+END(13,'CO ZROBISZ DZIŚ?','obiedzie','po obiedzie','Lally i in. 2010, European Journal of Social Psychology',CV);

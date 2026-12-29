@@ -1,0 +1,14 @@
+const T0=(i,s,d=-.05)=>w(i,s)+d;
+HOOK(CG,'TĘ CHOROBĘ LUDZIE','WYMAZALI',[['',std(virus(0xff5a5a),.45),-.75,1.1,0,'ospa prawdziwa'],['jedyną',globe(),.8,1,1,'jedyna taka',{bg:YL}]]);
+SH(2,CR,'JAK GROŹNA?',[['trzy',day(),-.8,1.05,'ponad 3000 lat'],['30',std(virus(0xff5a5a),.45),.8,1.1,'do 30% chorych umierało',{...RD}]],{hp:{smile:-.3,brow:[.5,-.3]}});
+SH(3,CB,'ROK 1796',[['edward',headH(0xc8ccd8),-.75,.95,'Edward Jenner'],['dziwnego',sheet(),.85,1,'zagadka',{bg:YL}]]);
+SH(4,CO,'DOJARKI',[['dojarki',headH(0xd8a040),-1,.8,'dojarka'],['krowianką',cow(),.15,.75,'łagodna krowianka'],['ospę',std(virus(0x9a9ab0),.45),1.12,.85,'brak ospy',{bg:GR}]],{ov:(t,S,z)=>{const p=S.at(1.12,1.42);mark(0,p[0],p[1],110,pop(t,T0(4,'ospę'))*z)}});
+SH(5,CG,'PIERWSZA SZCZEPIONKA',[['krowianka',std(virus(0x5fd04a),.45),-.8,1,'krowianka uczy'],['szczepienia',syr(),.8,.95,'szczepienie',{bg:GR}]],{hp:{smile:.9}});
+SH(6,CB,'ROK 1967',[['wielka',globe(),-.75,1.05,'cały świat'],['akcja',syr(),.8,.95,'wielka akcja',{bg:YL}]]);
+SH(7,CV,'SPRYTNY PLAN',[['chorego',ring0(),0,.95,'zaszczep wszystkich dookoła',{bg:GR}]]);
+SH(8,CO,'OSTATNI PRZYPADEK',[['ostatni',std(virus(0xffb13c),.45),-.75,1,'ostatni'],['somalii',globe(),.8,1,'Somalia']],{big:['1977','1977']});
+SH(9,CG,'KONIEC OSPY',[['koniec',std(virus(0x9a9ab0),.45),0,1.05,'zniknęła']],{big:['trzy','1980'],hp:{smile:1},ov:(t,S,z)=>{const p=S.at(0,1.45);mark(0,p[0],p[1],170,pop(t,T0(9,'koniec'))*z)}});
+SH(10,CR,'NAJCZĘSTSZY MIT',[['łatwo',syr(),-.75,.95,'„łatwo”'],['każdej',std(virus(0x8a5cff),.45),.8,1.05,'każda choroba?']]);
+SH(11,CB,'DLACZEGO OSPA?',[['ludziach',headH(0x6b3d1c),-.75,.95,'ospa: tylko ludzie',{bg:GR}],['zwierzętach',cow(),.75,.85,'grypa: też zwierzęta',RD]]);
+QS(12,[['dokładnie','skąd dokładnie'],['wzięła','wzięła się u ludzi?']],()=>std(virus(0xff5a5a),.4));
+END(13,'KTÓRY TO BYŁ ROK?','naturalny','powiedz z pamięci','WHO: Smallpox; CDC: History of Smallpox',CG);

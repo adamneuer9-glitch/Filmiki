@@ -1,0 +1,14 @@
+const T0=(i,s,d=-.05)=>w(i,s)+d;
+HOOK(CO,'MARŻA I NARZUT','TO NIE TO SAMO',[['',price('60%',0x5fe07a),-.75,1.05,0,'marża'],['narzut',price('150%',0xffd23c),.8,1.05,0,'narzut',{bg:YL}]]);
+SH(2,CB,'PRZYKŁAD',[['buty',shoe(),-1.05,.72,'koszt 40 zł'],['sprzedajesz',price('100 zł',0x3a9cff),.05,.8,'cena 100 zł'],['zysk',coins(6),1.1,.9,'zysk 60 zł',{bg:GR}]]);
+SH(3,CV,'NARZUT: OD KOSZTU',[['kosztu',shoe(),-.75,.95,'60 : 40'],['150',coins(8),.85,1,'narzut',{bg:YL}]],{big:['150','150%']});
+SH(4,CG,'MARŻA: OD CENY',[['ceny',price('100 zł',0x3a9cff),-.75,1.05,'60 : 100'],['czyli',coins(5),.85,1,'marża',{bg:GR}]],{big:['czyli','60%']});
+SH(5,CB,'TEN SAM ZYSK',[['zysk',coins(6),-1.05,.9,'60 zł'],['dwie',price('60%',0x5fe07a),.05,.8,'marża'],['różne',price('150%',0xffd23c),1.12,.8,'narzut']]);
+SH(6,CR,'UWAGA NA RABAT',[['rabat',price('100',0xffffff,1),-.75,1.05,'−20%',RD],['80',price('80 zł',0xffd23c),.8,1.05,'nowa cena']]);
+SH(7,CR,'CO ZOSTAJE?',[['60',coins(6),-.8,1.05,'było 60 zł'],['40',coins(4,0xff8a5a),.8,1.05,'jest 40 zł',RD]],{hp:{smile:-.2},ov:(t,S,z)=>big('−1/3',CX,440,120,'#ffe070',pop(t,T0(7,'trzecią'))*z)});
+SH(8,CO,'NAJCZĘSTSZY MIT',[['rabatu',price('-20%',0xff5a6a),-.75,1.05,'rabat 20%'],['zysku',coins(5),.85,1,'zysk −20%?']]);
+SH(9,CG,'JAK JEST NAPRAWDĘ',[['zysku',coins(4),-.8,1,'zysk maleje',RD],['koszt',shoe(),.75,.95,'koszt bez zmian']]);
+SH(10,CR,'SPOSÓB A',[['zniżkę',price('-20%',0xff5a6a),-.75,1.05,'na oko'],['sprzedało',carton(),.85,1,'„ale poszło!”']],{k:'A',hp:{smile:.3,lid:.35}});
+SH(11,CG,'SPOSÓB B',[['rabacie',price('-20%',0x5fe07a),-1.08,.78,'rabat'],['podatku',sheet(),.05,.85,'podatek'],['wysyłce',carton(),1.1,.9,'wysyłka']],{k:'B',hp:{smile:.95}});
+QS(12,[['osób','ile osób'],['kupi','kupi więcej?']],()=>coins(5),{name:'CZEGO WZÓR NIE WIE?'});
+END(13,'JAKA TO MARŻA?','sprzedajesz','koszt 50 zł, cena 100 zł','wzory na marżę i narzut, podręczniki rachunkowości',CO);

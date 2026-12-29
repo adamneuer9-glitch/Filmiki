@@ -24,7 +24,16 @@ N=len(L)
 for i in range(1,N): add(A(i)-.32,whoosh(.42),.09)
 add(0,whoosh(.45,2200),.13)
 seen=set();k=0
-for i,z in re.findall(r"w\((\d+),'([^']+)'\)",open('scenes.js').read())+[(p,u) for p,D in re.findall(r"plate\(.*?\),(\d+),'[^']*',\{[^}]*\},(\[\[.*\]\])\);",open('scenes.js').read()) for u in re.findall(r"\['([^']+)',",D)]:
+W=[]
+for l in open('scenes.js').read().split('\n'):
+    m=re.search(r"\b(SH|HOOK|QS|BRN|BARS|END|PLN|MCH|ORB)\((?:(\d+),)?",l)
+    if not m: continue
+    i0=int(m[2] or 0)
+    for z in re.findall(r"\['([^' ]+)',",l)+[u for _,u in re.findall(r"(?:T0|w)\((\d+),'([^']+)'",l)]:
+        for i in ([i0] if m[2] else [0,1]):
+            if any(q['w'].lower().strip('„”').startswith(z) for q in L[i]['words']): W.append((i,z));break
+W.sort(key=lambda q:w(*q))
+for i,z in W:
     if (i,z) in seen: continue
     seen.add((i,z));c=w(int(i),z)-.04
     if any(abs(c-o)<.3 for o in seen if isinstance(o,float)): continue

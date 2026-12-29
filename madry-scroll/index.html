@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8">
 <title>Mądry scroll</title>
-<meta name="claude:search" content="Prywatny kanał krótkich filmów 3D z lektorem, przesuwanych w górę. Dzienna porcja z psychologii, biznesu, historii, nauki i zdrowia, pytanie po każdym filmie, zapisywanie i powtórki po kilku dniach. Pełnoekranowe wideo z kolorową postacią. Inne nazwy: mądrzejszy TikTok, microlearning, edukacyjne rolki.">
+<meta name="claude:search" content="Prywatny kanał krótkich filmów 3D z lektorem, przesuwanych w górę. Filmy z psychologii, biznesu, historii, nauki i zdrowia, trzy pytania po każdym, oceny filmów w gwiazdkach i powtórki po kilku dniach. Pełnoekranowe wideo z kolorową postacią. Inne nazwy: mądrzejszy TikTok, microlearning, edukacyjne rolki.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap">
 <style>
@@ -27,8 +27,28 @@ section.film{height:100%;min-height:0}
 .box .play{position:absolute;inset:0;margin:auto;width:92px;height:92px;padding:0;border-radius:50%;border:0;background:#fff;color:#0b0818}
 .play svg{width:40px;height:40px;margin-left:6px}
 .box .msg{position:absolute;top:57px;left:0;right:0;margin:auto;width:max-content;max-width:90%;background:#fff;color:#0b0818;border:0}
-.ask{position:absolute;inset:0;background:#0b0818ee;padding:70px 20px 20px;display:flex;flex-direction:column;justify-content:center;gap:16px;overflow:auto;cursor:default}
+.ask{position:absolute;inset:0;background:#0b0818ee;padding:70px 20px 20px;display:flex;flex-direction:column;gap:16px;overflow:auto;cursor:default}
+.ask>:first-child{margin-top:auto}.ask>:last-child{margin-bottom:auto}
 .ask h2{font-size:27px}
+.ttl{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.vol{position:relative;flex:none}
+.hud .vol button{width:48px;height:48px;padding:0;border-radius:50%;display:grid;place-items:center}
+.vol svg{width:25px;height:25px}.vol .x,.vol .off .w{display:none}.vol .off .x{display:inline}
+.vp{position:absolute;right:0;bottom:58px;background:#fff;color:#0b0818;border-radius:24px;padding:10px 18px;font-size:14px;line-height:1.3;width:220px;font-weight:600}
+.vp input{width:100%;height:28px;accent-color:#c2125b;display:block}
+.hud .four{flex-wrap:nowrap;gap:7px}.hud .four button{flex:1 1 auto;padding:8px 6px;font-size:14px;white-space:nowrap}
+.stars{display:flex;gap:4px}
+.stars button{width:54px;height:54px;min-height:0;padding:7px;border:0;border-radius:14px}
+.stars svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.stars .on svg{fill:#ffc83d;stroke:#ffc83d}
+dialog .stars .on svg{stroke:currentColor}
+.why button{min-height:44px;padding:8px 14px;font-size:15px}
+.ask .full{background:#fff;color:#0b0818;border-color:#fff}
+h3{margin:10px 0 0;font-size:20px}
+summary span{display:block;font-size:14px;font-weight:400;letter-spacing:.06em}
+.tp{display:grid;gap:8px}.tp div{display:grid;grid-template-columns:104px 1fr 44px;gap:10px;align-items:center;font-size:15px}
+.tp i{height:10px;border-radius:5px;background:linear-gradient(#c2125b,#c2125b) no-repeat #e9e4ea}
+dialog .stats b{font-size:32px}
 .ask .ok{background:#fff;color:#0b0818;border-color:#fff}
 [hidden]{display:none!important}
 button,a.b{font:600 16px/1.2 Onest,system-ui,sans-serif;color:inherit;min-height:46px;padding:10px 18px;border-radius:23px;border:2px solid currentColor;background:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
@@ -77,9 +97,9 @@ details>div{display:grid;gap:12px;padding-bottom:16px}
 @media(prefers-reduced-motion:no-preference){#feed{scroll-behavior:smooth}}
 </style></head><body>
 <div id="bar"></div>
-<nav id="top"><b id="cnt" aria-live="polite"></b><button id="bS">Zapisane</button><button id="bU">Ustawienia</button></nav>
-<main id="feed" tabindex="0" aria-label="Filmy na dziś"></main>
-<dialog id="dS" aria-label="Zapisane"><div class="sh"><header><h2>Zapisane</h2><button data-close>Zamknij</button></header><div class="list" id="lS"></div></div></dialog>
+<nav id="top"><b id="cnt" aria-live="polite"></b><button id="bS">Postępy</button><button id="bU">Ustawienia</button></nav>
+<main id="feed" tabindex="0" aria-label="Filmy"></main>
+<dialog id="dS" aria-label="Postępy"><div class="sh"><header><h2>Postępy</h2><button data-close>Zamknij</button></header><div class="list" id="lS"></div></div></dialog>
 <dialog id="dI" aria-label="Źródła"><div class="sh"><header><h2 id="iH"></h2><button data-close>Zamknij</button></header><p id="iP"></p><p class="sm" id="iS"></p><div class="row" id="iL"></div></div></dialog>
 <dialog id="dU" aria-label="Ustawienia"><div class="sh"><header><h2>Ustawienia</h2><button data-close>Zamknij</button></header>
 <fieldset id="fT"><legend>Tematy</legend></fieldset><fieldset id="fL"><legend>Nowych filmów dziennie</legend></fieldset><fieldset id="fK"><legend>Dodatkowo</legend></fieldset>
