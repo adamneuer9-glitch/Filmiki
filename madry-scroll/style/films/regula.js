@@ -1,0 +1,25 @@
+// styl: wielkie słowa, ostry montaż
+async function init(){await font('An','anton',400)}
+const P5=[['#f4f1e8','#111'],['#ff3d2e','#fff'],['#111','#f4f1e8'],['#1b4dff','#fff'],['#ffd400','#111'],['#00a86b','#fff']];
+function big(s,Y,px,c,t,a,o={}){const k=(t-a)/.13;if(k<0)return;T(s,540+(o.dx||0),Y,px,'An',c,{sc:k<1?1.7-.7*k:1+.02*min(1,(t-a)*.4),a:cl(k*2),mw:900,rot:o.rot||0})}
+const bg=c=>{x.fillStyle=c;x.fillRect(0,0,1080,1920)};
+function trio(n,t,A,c,Y=760,px=300){n.forEach((v,i)=>{const k=(t-A[i])/.13;if(k<0)return;T(v,540+(i-1)*300,Y,px,'An',c,{sc:k<1?1.8-.8*k:1,a:cl(k*2),mw:270})})}
+function stamp(s,Y,t,a,c,ok){const k=(t-a)/.12;if(k<0)return;x.save();x.translate(540,Y);x.rotate(ok?-.06:.05);const z=k<1?2-k:1;x.scale(z,z);F(150,'An');const w=min(880,x.measureText(s).width+90);x.fillStyle=c;x.fillRect(-w/2,-112,w,224);T(s,0,8,150,'An','#fff',{mw:w-60});x.restore()}
+function draw(t){const A=w=>at(...[].concat(w));const sh=[at('Nie',1)].reduce((s,a)=>s+(t>a&&t<a+.35?(1-(t-a)/.35)*26:0),0);x.save();if(sh)x.translate(sin(t*90)*sh,cos(t*77)*sh);
+ const s=[at('Te'),at('Podawaj'),at('Osiem'),at('Dwadzieścia'),at('Już'),at('Nie',1)>at('Spróbuj')?at('nie'):at('Nie'),0];
+ const tNie=TL.words.find(q=>q.w==='Nie!').a,tS=at('Spróbuj'),t5=at('Pięć'),tR=at('Reguła'),tB=at('badaniu')-.1,tD=at('Dlaczego'),tN=at('najwięcej')-.1,tM=TL.words.filter(q=>q.w==='Masz')[0].a,tX=TL.words.filter(q=>q.w==='Nie').pop().a,tZ=at('Zapytaj');
+ if(t<s[0]){const i=t<at('Cztery')?0:t<at('Sześć')?1:2,[b,f]=P5[[1,3,4][i]];bg(b);big(['2','4','6'][i],860,1150,f,t,[0,at('Cztery'),at('Sześć')][i])}
+ else if(t<s[1]){bg(P5[0][0]);trio(['2','4','6'],t,[0,0,0],'#111',620,360);big('ZGADNIJ',980,240,'#ff3d2e',t,at('Zgadnij'));big('MOJĄ REGUŁĘ',1230,200,'#111',t,at('jakiej'))}
+ else if(t<s[2]){const p=at('pasuje'),n=at('nie');bg(t<p?'#111':t<n?'#00a86b':'#ff3d2e');if(t<p){big('TWOJE',620,300,'#f4f1e8',t,s[1]);big('TRÓJKI',930,300,'#ffd400',t,at('trójki'))}else{big(t<n?'PASUJE':'NIE',t<n?860:720,t<n?340:420,'#fff',t,t<n?p:n);if(t>=n)big('PASUJE',1080,320,'#fff',t,at('pasuje',1))}}
+ else if(t<s[4]){const a=t<s[3],q=a?at('Pasuje',2):at('Pasuje',3);bg(a?'#1b4dff':'#ffd400');const c=a?'#fff':'#111';trio(a?['8','10','12']:['20','22','24'],t,a?[s[2],at('dziesięć'),at('dwanaście')]:[s[3],at('dwadzieścia',1),at('dwadzieścia',2)],c,720,330);stamp('PASUJE',1080,t,q,'#00a86b',1)}
+ else if(t<tNie){bg('#f4f1e8');big('JUŻ WIESZ?',560,230,'#111',t,s[4]);big('+2',930,620,'#1b4dff',t,at('Co')+.1);big('CO DWA W GÓRĘ',1330,150,'#111',t,at('górę'))}
+ else if(t<tS){bg('#ff3d2e');big('NIE!',860,820,'#fff',t,tNie)}
+ else if(t<tR){const a=t<t5;bg(a?'#111':'#f4f1e8');const c=a?'#f4f1e8':'#111';if(a&&t<at('Jeden'))big('SPRÓBUJ INACZEJ',860,230,'#ffd400',t,tS);trio(a?['1','2','3']:['5','17','100'],t,a?[at('Jeden'),at('dwa',3),at('trzy')]:[t5,at('siedemnaście'),at('sto')],c,720,a?420:360);stamp(a?'PASUJE':'TEŻ PASUJE',1100,t,a?at('Pasuje',4):at('Też'),'#00a86b',1)}
+ else if(t<tB){bg('#ffd400');[['KAŻDA','każda',480],['LICZBA','liczba',740],['WIĘKSZA','większa',1000],['OD POPRZEDNIEJ','od',1230]].forEach(([s,w,Y],i)=>big(s,Y,i==3?170:270,i==2?'#ff3d2e':'#111',t,at(w)));const k=at('Tylko');if(t>k){bg('#111');big('TYLKO TYLE.',860,260,'#ffd400',t,k)}}
+ else if(t<tD){bg('#1b4dff');const k=at('osiemdziesiąt');if(t<at('1960'))big('BADANIE',860,300,'#fff',t,tB);else if(t<k)big('1960',860,480,'#fff',t,at('1960'));else{big('80%',560,560,'#ffd400',t,k);for(let i=0;i<10;i++){const a=k+.5+i*.09,z=cl((t-a)/.12);if(z<=0)continue;const X=180+(i%5)*180,Y=960+floor(i/5)*230;x.fillStyle=i<8?'#ff3d2e':'#fff';x.beginPath();x.arc(X,Y,34*z,0,TAU);x.fill();x.beginPath();x.roundRect(X-46*z,Y+44,92*z,100*z,[40,40,0,0]);x.fill()}big('POMYŁKA ZA PIERWSZYM RAZEM',1420,90,'#fff',t,at('pomyliło'))}}
+ else if(t<tN){bg('#111');if(t<at('Sprawdzali'))big('DLACZEGO?',860,280,'#fff',t,tD);else{big('SZUKALI TYLKO',560,190,'#fff',t,at('Sprawdzali'));for(let i=0;i<9;i++){const a=at('głównie')+i*.14;big('TAK',820+floor(i/3)*170,150,'#00a86b',t,a,{dx:(i%3-1)*280})}}}
+ else if(t<tM){bg('#ff3d2e');big('NAJWIĘCEJ UCZY',560,200,'#111',t,tN+.1);big('NIE',850,460,'#fff',t,at('nie',2)-.05);big('PASUJE',1210,300,'#fff',t,at('pasuje',6)<tM?at('pasuje',6):tN+2)}
+ else if(t<tX){const o=t<at('Opinię');bg(o?'#ffd400':'#00a86b');big(o?'POMYSŁ':'OPINIA',700,320,o?'#111':'#fff',t,o?tM:at('Opinię'));big(o?'NA BIZNES?':'O KIMŚ?',1020,250,o?'#111':'#fff',t,o?at('biznes'):at('kimś'))}
+ else if(t<tZ){bg('#f4f1e8');big('MAM RACJĘ',860,280,'#111',t,tX);const k=cl((t-at('dowodów'))/.18);if(k>0){x.save();x.translate(540,860);x.rotate(-.12);x.fillStyle='#ff3d2e';x.fillRect(-470,-24,940*k,48);x.restore()}}
+ else{bg('#111');[['CO BY MNIE','co',2,540,200,'#fff'],['PRZEKONAŁO,','przekonało',0,780,210,'#ffd400'],['ŻE SIĘ','się',1,1010,200,'#fff'],['MYLĘ?','mylę',0,1290,340,'#ff3d2e']].forEach(([s,w,n,Y,p,c])=>{let a;try{a=w==='co'?TL.words.filter(q=>N(q.w)==='co').pop().a:w==='się'?TL.words.filter(q=>N(q.w)==='się').pop().a:at(w)}catch{a=tZ}big(s,Y,p,c,t,a)})}
+ x.restore()}

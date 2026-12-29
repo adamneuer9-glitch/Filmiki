@@ -1,0 +1,62 @@
+import json,sys,subprocess,numpy as np,wave
+f=sys.argv[1];SR=48000;tl=json.load(open(f'tl_{f}.json'));W=tl['words'];n=int(tl['total']*SR);rng=np.random.default_rng(3)
+v=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f+'.mp3','-ar','48000','-ac','1','-f','f32le','-'],capture_output=True).stdout,np.float32)[:n]
+v=np.pad(v,(0,n-len(v)));v=v*(.14/np.sqrt(np.mean(v[np.abs(v)>.01]**2)));fx=np.zeros(n);bed=np.zeros(n);t=np.arange(n)/SR
+N=lambda s:''.join(c for c in s.lower() if c.isalnum())
+def at(w,k=0): return [q['a'] for q in W if N(q['w'])==N(w)][k]
+S=[W[0]['a']]+[b['a'] for a,b in zip(W,W[1:]) if a['w'][-1] in '.?!:']
+def add(T,a,g):
+    k=max(0,int(T*SR));m=min(len(a),n-k)
+    if m>0: fx[k:k+m]+=a[:m]*g
+R=lambda d:np.arange(int(d*SR))/SR
+def lp(a,fc): X=np.fft.rfft(a);q=np.fft.rfftfreq(len(a),1/SR);return np.fft.irfft(X/(1+(q/fc)**4),len(a))
+def nz(d,lo,hi,env): a=rng.normal(size=int(d*SR));y=lp(a,hi)-lp(a,lo);return y/np.abs(y).max()*env(R(d)/d)
+wh=lambda d=.6,hi=1300:nz(d,180,hi,lambda p:np.sin(np.pi*p)**2)
+def tone(F,d,k=6,sq=0): q=R(d);y=np.sin(2*np.pi*F*q);y=np.sign(y)*.5 if sq else y;return y*np.exp(-q*k)*np.minimum(1,q/.004)
+def pop(F=600): q=R(.12);return np.sin(2*np.pi*(F*q+F*2*q*q))*np.exp(-q*34)*np.minimum(1,q/.003)
+def kick(): q=R(.3);return np.sin(2*np.pi*(52*q+9*(1-np.exp(-q*28))))*np.exp(-q*13)
+if f=='mapa':
+    for F,a in ((110,1),(164.8,.7),(220,.45),(261.6,.35),(329.6,.2)): bed+=a*np.sin(2*np.pi*F*t+np.sin(t*.4+F))*(.75+.25*np.sin(t*.23+F))
+    bed*=.0085
+    for w,k in (('Złap',0),('Skąd',0),('odwzorowanie',0),('Ceną',0),('Rosja',0),('Teraz',0),('Więc',0)): add(at(w,k)-.35,wh(.9),.10)
+    add(at('czternaście'),kick(),.4);add(at('1569'),kick(),.35);add(at('przesuń')-.1,wh(1.8,900),.09);add(at('zapytaj')+.1,wh(1.9,900),.1)
+    for w in ('dalej','większe'): add(at(w),pop(420),.12)
+if f=='blik':
+    for T in (.1,1.2,3.3,5.0,18.0,22.0,23.2,at('Zapytaj'),at('tylko',1)-.1): add(T,pop(700),.2);add(T+.07,pop(980),.12)
+    add(at('Stop'),kick(),.7);add(at('Stop'),tone(196,.7,4),.12)
+    for i in range(10): add(at('pisze',1)+.1+i*.16,pop(560+i*45),.12)
+    for w,k in (('pośpiech',0),('wymówka',0),('kod',0),('pieniądze',0),('najpierw',0),('potem',1)): add(at(w,k),kick(),.35)
+    add(at('wypłaci'),nz(1.2,400,3500,lambda p:(np.sin(p*140)>0)*.6*(1-p)),.09)
+    for a,b in ((at('Zadzwoń'),at('odbiera')),(at('Kod',1)+.4,at('Zapamiętaj'))):
+        T=a+.5
+        while T<b-.7: add(T,(tone(425,.8,.6)*np.minimum(1,(.8-R(.8))/.03)),.035);T+=2
+if f=='pudelka':
+    for s in S:
+        for k in range(5): add(s+.05+k*.13,nz(.12,1800,6500,lambda p:np.sin(np.pi*p)),.035)
+    add(at('błąd'),kick(),.3);add(at('sto')-.1,nz(.8,1500,6000,lambda p:(np.sin(p*150)>0)*1.),.04);add(at('otwiera',2),nz(1.3,1500,6000,lambda p:(np.sin(p*170)>0)*1.),.04)
+if f=='regula':
+    hits=[q['a'] for q in W if len(N(q['w']))>3 or q['w'][-1] in '.!?,'];[add(h,kick(),.42) for h in hits]
+    for q in W:
+        if q['w'].rstrip('.')=='Pasuje': add(q['a'],tone(880,.35,9),.07);add(q['a']+.08,tone(1174,.4,9),.07)
+    add(at('Nie',1),tone(98,.7,4),.35)
+    for T in np.arange(0,tl['total']-1,.5): add(T,nz(.04,5000,12000,lambda p:(1-p)**3),.03)
+if f=='gra':
+    sc=[220,262,330,392,440,392,330,262,175,220,262,349,392,349,262,220]
+    for i,T in enumerate(np.arange(0,tl['total']-.3,.16)):
+        F=sc[(i//1)%16]*(1 if (i//32)%2==0 else .891);add(T,lp(tone(F,.15,14,1),3500),.028)
+        if i%4==0: add(T,lp(tone(F/4,.3,7,1),900),.05)
+    for w,k,c in (('trzy',0,3),('pięć',0,5),('jednym',0,1),('pieniądze',0,4)):
+        for i in range(c): add(at(w,k)+i*.09,lp(tone(988,.08,9,1),5000),.07);add(at(w,k)+.06+i*.09,lp(tone(1319,.25,9,1),5000),.07)
+    for i,F in enumerate((523,659,784,1047)): add(at('Wygrał')+i*.11,lp(tone(F,.3,6,1),5000),.09);add(at('wygrał',1)+i*.11,lp(tone(F,.3,6,1),5000),.09)
+    for w,k in (('Oszukasz',0),('Oszukacie',0),('Oszukali',0)): add(at(w,k),lp(tone(110,.3,7,1),1500),.16)
+if f=='pompa':
+    for F,a in ((55,1),(82.4,.6),(110,.4),(130.8,.25)): bed+=a*np.sin(2*np.pi*F*t+.6*np.sin(t*.3+F))
+    bed*=.016;bed+=lp(rng.normal(size=n),420)*.012
+    for q in W:
+        for k in range(min(4,len(q['w'])//2)): add(q['a']+k*.07,nz(.03,1500,6000,lambda p:(1-p)**4),.05)
+    for i in range(24): add(at('zaznacza')+i*.17,nz(.07,900,4000,lambda p:np.sin(np.pi*p)),.045)
+    add(at('pompa'),kick(),.4);add(at('zdejmują')+.1,tone(520,1.2,4),.09);add(at('zdejmują')+.1,tone(1337,.9,6),.05)
+    for w in ('Lekarze','Chodzi','daleko','Ósmego','Epidemia'): add(at(w)-.3,wh(.7,800),.08)
+e=np.convolve(np.abs(v),np.ones(4800)/4800,'same');m=v+(fx+bed)*(1-.35*np.clip(e/.06,0,1));k=int(.6*SR);m[-k:]*=np.linspace(1,0,k);m=np.tanh(m*1.05)
+with wave.open(f'{f}.wav','wb') as q:q.setnchannels(1);q.setsampwidth(2);q.setframerate(SR);q.writeframes((np.clip(m,-1,1)*32767).astype('<i2').tobytes())
+print(f,'fx/głos',round(float(np.sqrt((fx**2).mean()+(bed**2).mean())/np.sqrt((v**2).mean())),2))

@@ -6,12 +6,14 @@ const WHY=['Dobrze wytłumaczone','Zaskakujące','Nudne','Za trudne','Za szybko'
 const day=(add=0)=>{const d=new Date();d.setDate(d.getDate()+add);return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-')};
 for(const c of CARDS)c.qs=[[c.q,c.o,c.k,c.p]];
 const ALL=[...FILMS,...CARDS],by=k=>{const id=k.split('~')[0];return ALL.find(c=>c.id===id)};
-const pool=()=>(S.prefs.cards?ALL:FILMS).filter(c=>S.prefs.topics.includes(c.t));
+const pool=()=>(S.prefs.cards?ALL:FILMS).filter(c=>S.prefs.topics.includes(c.t)&&(c.st||!c.f||S.prefs.old!==false));
 const fresh=()=>({epoch:0,seen:{},saved:{},quiz:{},mem:{},rate:{},prefs:{t:0,v:4,limit:0,cards:false,topics:Object.keys(TOPICS)}});
 let S=fresh();
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 // starsze ustawienia: dochodzą nowe tematy, dawny limit znika (można go znów włączyć)
-const url=f=>FILMS.find(c=>c.f===f)?.u||'v/'+f+'.mp4';
+// poza Claude (własna strona, testy) filmy leżą w folderze v
+const OWN=/github\.io$|^localhost$|^127\./.test(location.hostname);
+const url=f=>!OWN&&FILMS.find(c=>c.f===f)?.u||'v/'+f+'.mp4';
 const up=p=>!p?.t?fresh().prefs:p.v>=4?p:{...p,v:4,cards:!!(p.v&&p.cards),limit:p.v>=3?p.limit:0,topics:[...new Set([...p.topics,...(p.v?[]:['zdrowie']),'ai','drogi'])]};
 S.prefs=up(S.prefs);
 // Łączenie zapisów z dwóch urządzeń: przy każdym wpisie wygrywa nowszy
@@ -66,9 +68,9 @@ let cur=0,extra=0,since=0,told=false,used=new Set(),again=[],built='',stop=false
 const taste=t=>{const r=FILMS.filter(c=>c.t===t&&stars(c.id)).map(c=>stars(c.id));return r.length?r.reduce((a,b)=>a+b,0)/r.length:3.5};
 function nextNew(){
   const L=pool().filter(c=>!S.seen[c.id]&&!used.has(c.id));if(!L.length)return null;
-  // wyżej oceniane tematy częściej, ale nie dwa razy z rzędu ten sam temat
-  const last=by([...feed.children].filter(s=>s.dataset.card).at(-1)?.dataset.card||'')?.t;
-  return L.map((c,i)=>[c,taste(c.t)*2-i*.35-(c.t===last?6:0)]).sort((a,b)=>b[1]-a[1])[0][0]}
+  // wyżej oceniane tematy częściej, ale nie dwa razy z rzędu ten sam temat ani ten sam styl obrazu
+  const p=by([...feed.children].filter(s=>s.dataset.card).at(-1)?.dataset.card||''),last=p?.t;
+  return L.map((c,i)=>[c,taste(c.t)*2-i*.35-(c.t===last?6:0)-(p&&c.st===p.st?30:0)]).sort((a,b)=>b[1]-a[1])[0][0]}
 function nextOld(){
   if(!again.length){const L=pool().filter(c=>S.seen[c.id]||used.has(c.id)),ok=L.filter(c=>!stars(c.id)||stars(c.id)>2);
     again=(ok.length?ok:L).map(c=>[c,(stars(c.id)||3)+Math.random()*2.500]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
@@ -170,7 +172,7 @@ function list(){
 function prefs(){
   $('fT').innerHTML='<legend>Tematy</legend>'+Object.entries(TOPICS).map(([k,v])=>`<label><input type="checkbox" id="t-${k}" value="${k}" ${S.prefs.topics.includes(k)?'checked':''}>${v}</label>`).join('');
   $('fL').innerHTML='<legend>Nowych filmów dziennie</legend>'+LIMITS.map(n=>`<label><input type="radio" name="lim" id="l-${n}" value="${n}" ${S.prefs.limit===n?'checked':''}>${n||'Bez limitu'}</label>`).join('');
-  $('fK').innerHTML=`<legend>Dodatkowo</legend><label><input type="checkbox" id="k-cards" ${S.prefs.cards?'checked':''}>Karty do czytania</label>`}
+  $('fK').innerHTML=`<legend>Dodatkowo</legend><label><input type="checkbox" id="k-cards" ${S.prefs.cards?'checked':''}>Karty do czytania</label><label><input type="checkbox" id="k-old" ${S.prefs.old!==false?'checked':''}>Starsze filmy z postacią 3D</label>`}
 let armed=false;
 const hold=()=>{if(at){V.pause();q$('.play').hidden=false}};
 function open(k){hold();if(k==='S')list();else{prefs();armed=false;$('bR').textContent='Zacznij od nowa'}$('d'+k).showModal()}
@@ -211,7 +213,7 @@ $('bS').onclick=()=>open('S');$('bU').onclick=()=>open('U');
 $('dU').addEventListener('change',e=>{
   const t=[...$('fT').querySelectorAll(':checked')].map(x=>x.value);
   if(!t.length){e.target.checked=true;return}
-  S.prefs={t:Date.now(),v:4,cards:$('k-cards').checked,topics:t,limit:+$('fL').querySelector(':checked').value};save();
+  S.prefs={t:Date.now(),v:4,cards:$('k-cards').checked,old:$('k-old').checked,topics:t,limit:+$('fL').querySelector(':checked').value};save();
   // zostaje bieżący ekran, zmienia się to, co po nim
   while(feed.children.length>cur+1)feed.lastChild.remove();
   used=new Set([...feed.children].map(x=>x.dataset.card).filter(Boolean));again=[];stop=false;told=false;more();count()});
