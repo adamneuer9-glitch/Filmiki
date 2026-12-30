@@ -1082,3 +1082,4 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Odcinek 1: rolki/sasiad_wierci/SW01_1_stycznia_7_00.mp4 (45 s, Voyage Voyage – Electro Edit w pliku). Kod: Claude-montaz/narzedzia/sasiad_wierci.
 - Odcinek 2: rolki/sasiad_wierci/SW02_prezent_konsola.mp4 (38 s; kot Prezes jako prezent, karp z Wodociągów). Wstawiany 30.12 na TikToka od razu po zrobieniu, na prośbę właściciela; kolejne odcinki tak samo.
 - Odcinek 3: rolki/sasiad_wierci/SW03_koleda.mp4 (33 s; ksiądz po kolędzie, Ty udajesz lodówkę). Wstawiany 30.12 na TikToka od razu po odcinku 2.
+- Odcinek 3, nowa wersja: rolki/sasiad_wierci/SW03b_lodowka.mp4 (40 s; nowy początek i zakończenie), TikTok 30.12 o 18:30. Stara SW03_koleda.mp4 ukryta na TikToku, nie publikować ponownie. Odstęp między odcinkami min. 7 h.
