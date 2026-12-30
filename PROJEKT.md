@@ -1076,3 +1076,7 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Poprawione teksty, głos i obraz: Chłopi, Zemsta, Kordian (też kartkówka), Ferdydurke; podmienione w kalendarzu. Stara, błędna wersja „Chłopów” wyszła na YT 29.12 o 13:00 (poprawiona: Short 4.01 10:00).
 - 16 nowych lektur, 32 rolki `rolki/lektury/v2/LEK_<nazwa>_min|_kart.mp4`: 7–22.01, codziennie 11:00 streszczenie i 20:00 kartkówka, jeden post na YT + IG + FB. Teksty: `tools/lektury_2027.py`, lektor: `tools/lektury_edge.py`.
 - Nowe długie filmy (YT, 16:30): 4.01 matura_cz4, 6.01 sprawdzian_cz2, 9.01 matura_cz3, 12.01 klasy46, 14.01 pytania_matura, 17.01 romantyzm, 19.01 pytania_podstawowka, 22.01 dramaty.
+
+## 30.12.2026: nowa seria „Sąsiad wierci” na TikToku konta lektur (Metricool 8412339)
+- Właściciel zmienia TikToka lekturywminute na „Sąsiad wierci” (profilowe: kot Prezes). Filmy o lekturach na TikToku ukryte („Tylko ja”), nic nie usunięte. YouTube, Instagram i Facebook z lekturami bez zmian. Nie planować tam lektur na TikToka.
+- Odcinek 1: rolki/sasiad_wierci/SW01_1_stycznia_7_00.mp4 (45 s, Voyage Voyage – Electro Edit w pliku). Kod: Claude-montaz/narzedzia/sasiad_wierci.
