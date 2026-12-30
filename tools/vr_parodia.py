@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""Vintage Room: satyra z politykami w ukladzie vr_kom.py (30.12). "(PARODIA)" zawsze w opisie posta, na obrazku nie (decyzja uzytkownika 30.12), prawdziwe zdjecia profilowe (zyczenie uzytkownika), bez odznak,
+bez kodu rabatowego na obrazku. Bez Makowki i bez sportowcow jako piszacych. Uzycie: python tools/vr_parodia.py [katalog na podglad]"""
+import os, sys
+from PIL import Image, ImageDraw, ImageFilter
+H = os.path.dirname(os.path.abspath(__file__)); src = open(H + "/vr_kom.py", encoding="utf8").read().split('if __name__ == "__main__":')[0]
+if os.name == "nt": src = src.replace("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", "C:/Windows/Fonts/seguiemj.ttf")
+g = {"__file__": H + "/vr_kom.py", "__name__": "vr_kom"}; src = src.replace("IW = 250 if", "IW = 215 if").replace("else 380;", "else 330;"); exec(compile(src, "vr_kom", "exec"), g); VR, font = g["VR"], g["font"]
+O = g["R"] + "/rolki/vintageroom/parodia/"; os.makedirs(O, exist_ok=True)
+T, NA, ME, MO, KA, HO, KK, SI = "Donald Tusk", "Karol Nawrocki", "Sławomir Mentzen", "Mateusz Morawiecki", "Jarosław Kaczyński", "Szymon Hołownia", "Władysław Kosiniak-Kamysz", "Radosław Sikorski"
+FOTO = {T: "tusk", NA: "nawrocki", ME: "mentzen", MO: "morawiecki", KA: "kaczynski", HO: "holownia", KK: "kosiniak", SI: "sikorski"}  # kom/img/av/p_*.jpg
+stary = g["avatar"]
+def avatar(kto, bg, e, s):
+    if kto not in FOTO: return stary(kto, bg, e, s)
+    k = s*4; a = Image.open(g["I"] + "av/p_" + FOTO[kto] + ".jpg").convert("RGB").resize((k, k), Image.LANCZOS)
+    m = Image.new("L", (k, k), 0); ImageDraw.Draw(m).ellipse((0, 0, k-1, k-1), fill=255); a.putalpha(m); return a.resize((s, s), Image.LANCZOS)
+g["avatar"] = avatar
+KOT, P1, P2 = ["kot_cc0"], ["pies"], ["pies2"]
+JAJ = ["jajko"]
+W = {
+ "R01_zabka": [(MO, "jestem w rossmannie i nic nie lata", []), (VR, "mati wyjdź i sprawdź szyld", JAJ), (MO, "żabka", [])],
+ "R02_wina": [(KA, "od świąt lata mi jajo, komu to zgłosić", []), (VR, "jarek to z piosenki", JAJ), (KA, "wina tuska", []), (T, "potwierdzam", [])],
+ "R03_vat_jajo": [(ME, "jak jajo lata to jest spożywka czy lotnictwo", []), (VR, "sławek idź spać", JAJ), (ME, "pytam bo inny vat", [])],
+ "R04_weta": [(NA, "od rana coś mi lata", []), (VR, "karol jajo?", JAJ), (T, "długopis", []), (NA, "tego nie używam", [])],
+ "R05_konto": [(KA, "jak usunąć konto", []), (VR, "jarek w ustawieniach, a czemu chcesz odejść", KOT), (KA, "nie moje. mateusza", [])],
+ "R06_kurtka": [(KA, "mateusz wracaj do domu", []), (MO, "mieszkam już sam", []), (VR, "mati ubierz chociaż kurtkę", P2), (KA, "kurtka jest partyjna", [])],
+ "R07_paczkomat": [(T, "zostawiłem 100 konkretów w paczkomacie", []), (VR, "donek po dwóch dniach wracają do nadawcy", P1), (T, "ciszej", [])],
+ "R08_blokada": [(T, "karol odblokuj mnie", []), (NA, "weto", []), (VR, "panowie to jest sklep z ciuchami", KOT), (T, "siedzi obok i udaje że nie widzi", [])],
+ "R09_skarbowka": [(ME, "urząd skarbowy zaczął mnie obserwować", []), (VR, "sławek na tiktoku?", P2), (ME, "a to jest też na tiktoku?", [])],
+ "R10_wladek": [(KK, "donek mogę coś powiedzieć", []), (T, "nie teraz", []), (VR, "donek on pyta od 2023", KOT), (KK, "mogę poczekać", [])],
+ "R11_szymon": [(HO, "kto pamięta kim ja teraz jestem", []), (VR, "szymon sprawdź na wikipedii", P1), (HO, "też nie wiedzą", [])],
+ "R12_dlugopis": [(T, "karol kiedy to podpiszesz", []), (NA, "długopis mi się wypisał", []), (VR, "karol wysłać ci nowy?", P2), (NA, "ani mi się waż", [])],
+}
+CZ = ["8 godz. temu", "7 godz. temu", "3 godz. temu", "1 godz. temu"]
+def obraz(i, w):
+    n = len(w); p = g["panel"]([(k, "#555", "🙂", t, z, "10 min temu" if j == n-1 else CZ[j], [84, 141, 103, 127, 168][j] + i*3) for j, (k, t, z) in enumerate(w)])
+    y0 = max(230, (1920 - p.height)//2 - 110); assert y0 + p.height <= 1480, (w, y0 + p.height)
+    b = p.resize((1080, 1920)).filter(ImageFilter.GaussianBlur(95)); b.paste(p, (0, y0)); return b
+if __name__ == "__main__":
+    I = []
+    for i, (n, w) in enumerate(W.items()): im = obraz(i, w); im.save(O + n + ".jpg", quality=94); I.append(im)
+    if len(sys.argv) > 1:
+        for s in range(0, len(I), 4):  # numery tylko na arkuszu, pod obrazkiem
+            S = Image.new("RGB", (2010, 2*1420), "white"); d = ImageDraw.Draw(S)
+            for j, im in enumerate(I[s:s+4]):
+                x, y = j % 2*1020, j//2*1420; S.paste(im.crop((0, 190, 990, 1500)), (x, y)); d.text((x+495, y+1355), f"nr {s+j+1}", font=font(58, 700), fill="black", anchor="mm")
+            S.save(f"{sys.argv[1]}/nowe_{s+1}-{min(s+4, len(I))}.jpg", quality=90)
