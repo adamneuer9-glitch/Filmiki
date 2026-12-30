@@ -48,6 +48,9 @@ W = {
  "S16_pizza": [(ME, "piątek, kto idzie na pizzę", []), (KK, "ja mogę", []), (VR, "władek a donek wie?", P2), (KK, "to ja nie mogę", [])],
  "S17_niedziela": [(KA, "czemu sklep zamknięty", []), (VR, "jarek jest niedziela", KOT), (KA, "kto to wymyślił", []), (MO, "my", [])],
  "S18_samolot": [(SI, "lecę do waszyngtonu", []), (NA, "ja też", []), (VR, "panowie jednym samolotem?", P1), (SI, "zajął mi okno", [])],
+ "U01_ludzie": [(MO, "szukam ludzi do partii", []), (VR, "mati ilu już masz", P2), (MO, "siebie", []), (T, "to już frakcja", [])],
+ "U02_haslo": [(MO, "partia gotowa, brakuje hasła", []), (VR, "mati musi wpadać w ucho", JAJ), (MO, "lata mi jajo", []), (KA, "zajęte", [])],
+ "U03_zebranie": [(KA, "kto przyjdzie na zebranie partii", []), (VR, "jarek a mateusz będzie?", KOT), (MO, "mam swoje zebranie", []), (KA, "sam ze sobą?", [])],
 }
 CZ = ["8 godz. temu", "7 godz. temu", "3 godz. temu", "1 godz. temu"]
 def obraz(i, w):
