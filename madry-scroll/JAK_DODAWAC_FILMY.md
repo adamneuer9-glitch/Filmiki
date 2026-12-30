@@ -18,3 +18,11 @@
 Każdy nowy film dostaje w films.js pole `"n":"RRRR-MM-DD"` (data dodania). Przez 7 dni, dopóki nie jest obejrzany, ma znaczek „Nowe” i leci przed starszymi. Filmy przewinięte i stare filmy 3D (bez `st`) lecą później.
 Użyte style od 30.12.2026: gradient, kropki, tusz, terminal, okienka, znaki. Użyte głosy: KateCosm, Artur, Irek, Emil, Kuba, Seniora Ola.
 Przed wgraniem poczekaj, aż skończą się wszystkie rendery (ostatnia linia go.sh pokazuje rozmiar pliku).
+
+## Głos: od 30.12.2026 darmowy Azure zamiast ElevenLabs
+Użytkownik nie chce wydawać kredytów ElevenLabs na te filmy. Krok 1 i 2 (creative_generate_speech, ext3.py) zastępuje jedno polecenie w katalogu roboczym:
+`python3 lektor.py film GŁOS tekst.txt` → `film.mp3` + `tl_film.json` (czasy słów z rozpoznawania mowy). Limit 0,5 mln znaków miesięcznie, film to około 570 znaków.
+Skrypt wypisuje „do odsłuchu” słowa rozpoznane inaczej niż w tekście. Liczby zapisane cyframi są w porządku, inne różnice sprawdź.
+Numery z nagrania próbnego (użytkownik może wskazać, które lubi): 1 pl-PL-Harper:MAI-Voice-2.1, 2 pl-PL-Grant:MAI-Voice-2.1, 3 pl-PL-Agnieszka:DragonLatestNeural, 4 pl-PL-MarekNeural, 5 pl-PL-ZofiaNeural, 6 pl-PL-AgnieszkaNeural, 7 en-US-Andrew:DragonLatestNeural, 8 en-US-Ava:DragonLatestNeural, 9 en-US-BrianMultilingualNeural, 10 en-US-EmmaMultilingualNeural, 11 de-DE-FlorianMultilingualNeural, 12 fr-FR-RemyMultilingualNeural, 13 it-IT-GiuseppeMultilingualNeural, 14 sk-SK-Viktoria:DragonLatestNeural.
+Dopóki nie wybierze, używaj 1–6. Nie używać: en-US-Adam:DragonHDLatestNeural i en-US-Brian:DragonHDOmniLatestNeural (przekręcają polskie słowa).
+Gdy Azure nie działa: nie przechodź na ElevenLabs, tylko napisz to użytkownikowi.
