@@ -1083,3 +1083,4 @@ Wniosek: odstęp 3 godzin przywrócił wejście do puli testowej (3 z 3 postów 
 - Odcinek 2: rolki/sasiad_wierci/SW02_prezent_konsola.mp4 (38 s; kot Prezes jako prezent, karp z Wodociągów). Wstawiany 30.12 na TikToka od razu po zrobieniu, na prośbę właściciela; kolejne odcinki tak samo.
 - Odcinek 3: rolki/sasiad_wierci/SW03_koleda.mp4 (33 s; ksiądz po kolędzie, Ty udajesz lodówkę). Wstawiany 30.12 na TikToka od razu po odcinku 2.
 - Odcinek 3, nowa wersja: rolki/sasiad_wierci/SW03b_lodowka.mp4 (40 s; nowy początek i zakończenie), TikTok 30.12 o 18:30. Stara SW03_koleda.mp4 ukryta na TikToku, nie publikować ponownie. Odstęp między odcinkami min. 7 h.
+- Odcinki na zapas (30.12): SW04_paczka.mp4 (30 s) TikTok 31.12 9:00; SW05_zebranie.mp4 (31 s) 31.12 17:00; SW06_woda_3_w_nocy.mp4 (34 s) 1.01 12:00. Pliki w rolki/sasiad_wierci/.
