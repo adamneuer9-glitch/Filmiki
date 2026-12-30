@@ -78,6 +78,30 @@ if f=='zeby':
 if f=='szczep':
     for w in ('Dosłownie','wycinają','błędów','trzydziestu','szukać','działa','procent','uważaj','znaczy','testują'): add(at(w)-.05,kick(),.6);add(at(w)-.05,nz(.12,800,6000,lambda p:(1-p)**2),.09)
     for s in S: add(s-.15,wh(.3,3000),.06)
+if f=='tiktok':
+    for F,a in ((49,1),(98,.5),(147,.25)): bed+=a*np.sign(np.sin(2*np.pi*F*t))*(.5+.5*(np.sin(2*np.pi*2*t)>0))
+    bed=lp(bed,420)*.02
+    for s in S: add(s-.08,nz(.16,1500,9000,lambda p:(np.sin(p*90)>0)*(1-p)),.08)
+    for w in ('źle','filmów','nawyk','minut','siedmiu','wyrok','zrobić'): add(at(w),kick(),.6)
+    for i in range(26): add(S[4]+i*.04,pop(500+i*20),.05)
+if f=='nadtlenek':
+    for s in S:
+        for k in range(4): add(s+k*.12,nz(.1,2200,7000,lambda p:np.sin(np.pi*p)),.05)
+    for w in ('rakotwórczy','rozpada','małe','aptece'): add(at(w),kick(),.4)
+    add(at('gorącym')-.1,nz(.35,1500,6000,lambda p:np.sin(np.pi*p)),.09);add(at('gorącym')+.25,nz(.35,1500,6000,lambda p:np.sin(np.pi*p)),.09)
+if f=='tradzik':
+    for s in S: add(s-.12,nz(.22,1200,8000,lambda p:np.sin(np.pi*p)**2),.09);add(s+.06,pop(520),.14)
+    add(at('trafia')-.05,kick(),1.);add(at('trafia')-.05,nz(.6,100,2500,lambda p:(1-p)**3),.22)
+    for w in ('spokojne','drażnią','enzym','połowę','pogorszyła','pokazano','leki','dermatolog'): add(at(w),pop(700),.2)
+if f=='wlosy':
+    ch=[(130.8,164.8,196,246.9),(110,130.8,164.8,196)]
+    for i,T in enumerate(np.arange(0,tl['total']-.5,.5)):
+        c=ch[(i//8)%2]
+        add(T,tone(c[0]/2 if i%2==0 else c[2]/2,.4,6),.07)
+        if i%2: add(T,sum(tone(F,.25,12) for F in c),.016)
+        add(T+.25,nz(.04,5000,12000,lambda p:(1-p)**3),.025)
+    for i in range(5): add(at('obudzić')-.1+i*.08,pop(420+i*90),.2)
+    for w in ('nikt','haczyki','firma','mężczyzn','tygodni','uciekaj'): add(at(w),kick(),.55)
 e=np.convolve(np.abs(v),np.ones(4800)/4800,'same');m=v+(fx+bed)*(1-.35*np.clip(e/.06,0,1));k=int(.6*SR);m[-k:]*=np.linspace(1,0,k);m=np.tanh(m*1.05)
 with wave.open(f'{f}.wav','wb') as q:q.setnchannels(1);q.setsampwidth(2);q.setframerate(SR);q.writeframes((np.clip(m,-1,1)*32767).astype('<i2').tobytes())
 print(f,'fx/głos',round(float(np.sqrt((fx**2).mean()+(bed**2).mean())/np.sqrt((v**2).mean())),2))
