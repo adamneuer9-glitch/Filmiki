@@ -26,3 +26,5 @@ Skrypt wypisuje „do odsłuchu” słowa rozpoznane inaczej niż w tekście. Li
 Numery z nagrania próbnego (użytkownik może wskazać, które lubi): 1 pl-PL-Harper:MAI-Voice-2.1, 2 pl-PL-Grant:MAI-Voice-2.1, 3 pl-PL-Agnieszka:DragonLatestNeural, 4 pl-PL-MarekNeural, 5 pl-PL-ZofiaNeural, 6 pl-PL-AgnieszkaNeural, 7 en-US-Andrew:DragonLatestNeural, 8 en-US-Ava:DragonLatestNeural, 9 en-US-BrianMultilingualNeural, 10 en-US-EmmaMultilingualNeural, 11 de-DE-FlorianMultilingualNeural, 12 fr-FR-RemyMultilingualNeural, 13 it-IT-GiuseppeMultilingualNeural, 14 sk-SK-Viktoria:DragonLatestNeural.
 Dopóki nie wybierze, używaj 1–6. Nie używać: en-US-Adam:DragonHDLatestNeural i en-US-Brian:DragonHDOmniLatestNeural (przekręcają polskie słowa).
 Gdy Azure nie działa: nie przechodź na ElevenLabs, tylko napisz to użytkownikowi.
+Druga partia 30.12.2026: style witraż, karty, cukierki, czat, teleturniej, plan. Głosy Grant, Zofia, Agnieszka Dragon, Harper, Marek (+8%), Agnieszka (+7%).
+W tekście dla lektora `[napis|wymowa]` poprawia wymowę obcych słów, a na ekranie zostaje napis. Skrypt sam przerywa, gdy czasy słów byłyby złe.

@@ -138,6 +138,41 @@ if f=='paracet':
     for s in S: add(s-.05,tone(698,.35,7),.07);add(s+.14,tone(523,.5,6),.06)
     for w in ('sam','sumują','wątrobę','limitu'): add(at(w),kick(),.5)
     for i in range(4): add(at('sto')-.1+i*.3,tone(880 if i%2 else 660,.26,2,1),.05)
+if f=='czerniak':
+    for F,a in ((130.8,1),(196,.6),(261.6,.4),(392,.2)): bed+=a*np.sin(2*np.pi*F*t+.4*np.sin(t*.4+F))*(.6+.4*np.sin(t*.3+F))
+    bed*=.009
+    for s in S:
+        for i,F in enumerate((1046,1318,1568)): add(s-.05+i*.07,tone(F,.6,7),.035)
+    for w in ('czerniaka','niższe','krwawi'): add(at(w),kick(),.5)
+if f=='przeplot':
+    for s in S: add(s-.08,nz(.12,1500,7000,lambda p:np.sin(np.pi*p)**2),.12)
+    for z in (3,4,15):
+        for i in range(9): add(S[z]+i*.09,nz(.05,2000,8000,lambda p:(1-p)**2),.10)
+    add(at('Trzydzieści'),tone(196,.6,5),.14);add(at('jeden'),tone(784,.5,6),.1);add(at('jeden')+.1,tone(1174,.6,6),.1)
+if f=='szal':
+    for i,T in enumerate(np.arange(0,tl['total']-.5,.25)):
+        F=(523,659,784,659,587,698,880,698)[i%8]
+        add(T,tone(F,.18,16),.022)
+        if i%2==0: add(T,tone(F/4,.2,10),.045)
+    for s in S: add(s-.05,pop(560),.13)
+    for w in ('nieprawda','słodzik','zachowania'): add(at(w),kick(),.55)
+if f=='klarna':
+    for i,s in enumerate(S): add(s-.05,tone(880 if i%2 else 1174,.18,16),.09);add(s+.03,tone(1318 if i%2 else 880,.2,14),.07)
+    for i in range(16): add(S[3]+i*.12,pop(700+(i*71)%400),.05)
+    for w in ('Niższa','Zapamiętaj'): add(at(w),kick(),.6)
+if f=='bramki':
+    for z in range(4): add(z*.13,lp(tone((392,523,659,784)[z],.5,5,1),4000),.06)
+    for a in np.arange(at('Trzy',1)-2.4,at('Zmieniaj')-.1,.5): add(a,nz(.05,2500,8000,lambda p:(1-p)**3),.10)
+    for w,k0 in (('Trzy',1),('Dwa',0),('Jeden',0)): add(at(w,k0),kick(),.7);add(at(w,k0),tone(220,.4,7),.09)
+    for T in (at('Zmieniaj'),at('rację')):
+        for i,F in enumerate((523,659,784,1046)): add(T+i*.09,lp(tone(F,.6,5,1),4500),.07)
+    for i in range(30): add(S[15]+1.2+i*.05,pop(400+(i*37)%500),.05)
+    for i in range(24): add(S[17]+1+i*.13,nz(.08,1000,5000,lambda p:np.sin(np.pi*p)),.05)
+if f=='diesel':
+    hum=.6+.4*np.sin(2*np.pi*11*t);bed+=lp(np.sign(np.sin(2*np.pi*48*t)),260)*hum*.014
+    for s in S: add(s-.08,nz(.25,2500,8000,lambda p:np.sin(np.pi*p)*(.6+.4*np.sin(p*90))),.04)
+    for w in ('czysty','czterdzieści','wybuchła','kłamać'): add(at(w),kick(),.65)
+    add(at('teście')-.1,tone(988,.3,10),.08);add(at('ograniczał')-.2,nz(1.2,80,700,lambda p:np.sin(np.pi*p)),.14)
 e=np.convolve(np.abs(v),np.ones(4800)/4800,'same');m=v+(fx+bed)*(1-.35*np.clip(e/.06,0,1));k=int(.6*SR);m[-k:]*=np.linspace(1,0,k);m=np.tanh(m*1.05)
 with wave.open(f'{f}.wav','wb') as q:q.setnchannels(1);q.setsampwidth(2);q.setframerate(SR);q.writeframes((np.clip(m,-1,1)*32767).astype('<i2').tobytes())
 print(f,'fx/głos',round(float(np.sqrt((fx**2).mean()+(bed**2).mean())/np.sqrt((v**2).mean())),2))
