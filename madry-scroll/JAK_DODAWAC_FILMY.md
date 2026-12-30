@@ -13,3 +13,8 @@
 2. W `style/`: `npm i`, serwer `python3 -m http.server 8950`, `films/NAZWA.js`, `mk.sh NAZWA`, `node r.js NAZWA sheet` (obejrzeć), efekty w `audio.py`, `go.sh NAZWA` → `out/NAZWA.mp4`.
 3. `v/NAZWA.jpg` (720 px) i lekka kopia `v/NAZWA.mp4`; pełny plik przez upload_asset, adres w polu `u`.
 4. Wpis na górze `films.js` (id `f-NAZWA`, 3 pytania, źródła, tagi g), list_files, publish_files (films.js + jpg), commit, push.
+
+## Oznaczenie „Nowe”
+Każdy nowy film dostaje w films.js pole `"n":"RRRR-MM-DD"` (data dodania). Przez 7 dni, dopóki nie jest obejrzany, ma znaczek „Nowe” i leci przed starszymi. Filmy przewinięte i stare filmy 3D (bez `st`) lecą później.
+Użyte style od 30.12.2026: gradient, kropki, tusz, terminal, okienka, znaki. Użyte głosy: KateCosm, Artur, Irek, Emil, Kuba, Seniora Ola.
+Przed wgraniem poczekaj, aż skończą się wszystkie rendery (ostatnia linia go.sh pokazuje rozmiar pliku).

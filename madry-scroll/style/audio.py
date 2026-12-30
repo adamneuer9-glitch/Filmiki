@@ -102,6 +102,42 @@ if f=='wlosy':
         add(T+.25,nz(.04,5000,12000,lambda p:(1-p)**3),.025)
     for i in range(5): add(at('obudzić')-.1+i*.08,pop(420+i*90),.2)
     for w in ('nikt','haczyki','firma','mężczyzn','tygodni','uciekaj'): add(at(w),kick(),.55)
+if f=='filtr':
+    for F,a in ((174.6,1),(220,.6),(261.6,.45),(329.6,.3)): bed+=a*np.sin(2*np.pi*F*t+.5*np.sin(t*.5+F))*(.7+.3*np.sin(t*.35+F))
+    bed*=.008
+    for s in S: add(s-.25,wh(.6,1800),.07)
+    for w in ('osiem','piętnastka','dwa'): add(at(w),tone(784,.5,7),.09);add(at(w)+.1,tone(1046,.6,6),.08)
+    add(at('pływaniu')-.1,nz(1.1,300,2500,lambda p:np.sin(np.pi*p)**2),.12)
+if f=='szansa':
+    for i,w in enumerate(('Trzy','Dwa','Jeden')): add(at(w),kick(),.7);add(at(w),tone(330,.4,7),.1)
+    add(at('Nie'),tone(98,.7,4),.3);add(at('dwóch')-.05,kick(),.8)
+    for i in range(50): add(at('myli',1)-.1+i*.025,pop(500+(i*53)%600),.05)
+    for i in range(11): add(at('jedenaście')-.1+i*.06,pop(520+i*50),.09)
+    for s in S: add(s-.06,pop(400),.09)
+if f=='wieczne':
+    for F,a in ((65.4,1),(98,.6),(155.6,.35)): bed+=a*np.sin(2*np.pi*F*t+.7*np.sin(t*.25+F))
+    bed*=.013
+    for s in S: add(s-.1,nz(.5,300,1800,lambda p:np.sin(np.pi*p)*(1-p)),.10)
+    for i in range(12): add(.3+i*.9,tone(600+rng.integers(0,500),.18,22),.06)
+    for w in ('PFAS','powiększają','koniec','osiemdziesiąt','sprawdził'): add(at(w),kick(),.6)
+if f=='antybio':
+    for q in W:
+        for k in range(min(4,len(q['w'])//2)): add(q['a']+k*.06,tone(1200+300*(k%2),.03,60,1),.035)
+    bed+=lp(np.sign(np.sin(2*np.pi*55*t)),240)*.012
+    for w in ('zabijała','wyleczyła'):
+        for i in range(8): add(at(w)+.3+i*.06,tone(900-90*i,.06,25,1),.06)
+    for w in ('myszy','odpada','haczyk'): add(at(w),tone(110,.5,6,1),.13)
+if f=='iliada':
+    ding=lambda T,g=.09:(add(T,tone(659,.4,8),g),add(T+.09,tone(988,.5,7),g))
+    for s in S: add(s-.08,nz(.03,1500,7000,lambda p:(1-p)**3),.16)
+    ding(at('kliknięcia'))
+    for i in range(14): add(S[4]+i*.17,tone(440+20*i,.12,14,1),.05)
+    for i in range(9): add(S[14]+i*.13,tone(523,.1,16,1),.05)
+    add(at('Iliada'),kick(),.6);add(at('zapłacić'),kick(),.6);ding(at('anuluj')+.6,.11)
+if f=='paracet':
+    for s in S: add(s-.05,tone(698,.35,7),.07);add(s+.14,tone(523,.5,6),.06)
+    for w in ('sam','sumują','wątrobę','limitu'): add(at(w),kick(),.5)
+    for i in range(4): add(at('sto')-.1+i*.3,tone(880 if i%2 else 660,.26,2,1),.05)
 e=np.convolve(np.abs(v),np.ones(4800)/4800,'same');m=v+(fx+bed)*(1-.35*np.clip(e/.06,0,1));k=int(.6*SR);m[-k:]*=np.linspace(1,0,k);m=np.tanh(m*1.05)
 with wave.open(f'{f}.wav','wb') as q:q.setnchannels(1);q.setsampwidth(2);q.setframerate(SR);q.writeframes((np.clip(m,-1,1)*32767).astype('<i2').tobytes())
 print(f,'fx/głos',round(float(np.sqrt((fx**2).mean()+(bed**2).mean())/np.sqrt((v**2).mean())),2))

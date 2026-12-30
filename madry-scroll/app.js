@@ -63,7 +63,9 @@ const IC={like:'<path d="M12 20.500S3 15.200 3 8.900C3 6 5.200 4 7.700 4 9.500 4
 const on=(k,id)=>k==='note'?!!(S.note[id]?.x||S.no[id]?.on):!!S[k][id]?.on;
 const NAME={like:'Lubię to',note:'Komentarz',saved:'Zapisz na powtórki',rep:'Repost: więcej takich'};
 const rail=id=>`<div class="rail">${['like','note','saved','rep'].map(k=>`<button data-act="${k}" data-id="${id}" aria-label="${NAME[k]}" aria-pressed="${on(k,id)}"><svg viewBox="0 0 24 24">${IC[k]}</svg></button>`).join('')}<div class="vol"><div class="vp" hidden></div><button data-vol aria-label="Głośność">${SPK}</button></div></div>`;
-const film=(c,again)=>`<section class="film" data-card="${c.id}" data-film="${c.f}"><div class="box"><img src="v/${c.f}.jpg" alt="" loading="lazy"><button class="play" data-play aria-label="Odtwórz"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 2.500v19l16-9.500z"/></svg></button><button class="msg" data-loud hidden>Włącz dźwięk</button><div class="hud"><div class="ttl"><div><div class="kind">${TOPICS[c.t]}${again?' · powtórka':''}</div><h2>${c.h}</h2></div></div><div class="trk" data-seek><i></i></div><div class="row four"><button data-ratep="${c.id}">${rateLbl(c.id)}</button><button data-ask>Pytania</button><button data-info="${c.id}">Źródła</button></div></div>${rail(c.id)}<div class="fast" hidden>2× szybciej</div><div class="ask" hidden></div></div></section>`;
+// świeży film: dodany w ostatnich 7 dniach i jeszcze nieobejrzany
+const isNew=c=>!!c.n&&!S.seen[c.id]&&Date.now()-new Date(c.n)<7*864e5;
+const film=(c,again)=>`<section class="film" data-card="${c.id}" data-film="${c.f}"><div class="box"><img src="v/${c.f}.jpg" alt="" loading="lazy"><button class="play" data-play aria-label="Odtwórz"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 2.500v19l16-9.500z"/></svg></button><button class="msg" data-loud hidden>Włącz dźwięk</button><div class="hud"><div class="ttl"><div><div class="kind">${TOPICS[c.t]}${again?' · powtórka':isNew(c)?' <b class="new">Nowe</b>':''}</div><h2>${c.h}</h2></div></div><div class="trk" data-seek><i></i></div><div class="row four"><button data-ratep="${c.id}">${rateLbl(c.id)}</button><button data-ask>Pytania</button><button data-info="${c.id}">Źródła</button></div></div>${rail(c.id)}<div class="fast" hidden>2× szybciej</div><div class="ask" hidden></div></div></section>`;
 const info=(cls,h,p,btn)=>`<section class="koniec" data-end="${cls}"><div class="in mid"><h2>${h}</h2><p>${p}</p><div class="stats">${stats()}</div><div class="row">${btn}</div></div></section>`;
 const mastered=()=>Object.values(S.mem).filter(m=>m.s>=2).length;
 const stats=()=>{const d=day(),n=Object.values(S.seen).filter(x=>x.d===d).length,q=Object.entries(S.quiz).filter(([k,x])=>x.d===d&&k.includes('~'));
@@ -85,7 +87,7 @@ function nextNew(){
   // więcej tego, co się podoba, ale co piąty film to próba czegoś innego; nie dwa razy z rzędu ten sam temat ani styl obrazu
   learn();const probe=used.size%5===4;
   const p=by([...feed.children].filter(s=>s.dataset.card).at(-1)?.dataset.card||''),last=p?.t;
-  return L.map((c,i)=>[c,(probe?Math.random()*6:fit(c)*1.5+Math.random())-i*.12-(c.t===last?6:0)-(p&&c.st===p.st?30:0)]).sort((a,b)=>b[1]-a[1])[0][0]}
+  return L.map((c,i)=>[c,(probe?Math.random()*6:fit(c)*1.5+Math.random())+(isNew(c)?25:0)-(S.w[c.id]?8:0)-(c.st?0:3)-i*.12-(c.t===last?6:0)-(p&&c.st===p.st?30:0)]).sort((a,b)=>b[1]-a[1])[0][0]}
 function nextOld(){
   if(!again.length){const L=pool().filter(c=>S.seen[c.id]||used.has(c.id)),ok=L.filter(c=>!S.no[c.id]?.on&&(!stars(c.id)||stars(c.id)>2));
     again=(ok.length?ok:L).map(c=>[c,pts(c.id)+Math.random()*4]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
