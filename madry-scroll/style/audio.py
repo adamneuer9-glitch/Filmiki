@@ -173,6 +173,33 @@ if f=='diesel':
     for s in S: add(s-.08,nz(.25,2500,8000,lambda p:np.sin(np.pi*p)*(.6+.4*np.sin(p*90))),.04)
     for w in ('czysty','czterdzieści','wybuchła','kłamać'): add(at(w),kick(),.65)
     add(at('teście')-.1,tone(988,.3,10),.08);add(at('ograniczał')-.2,nz(1.2,80,700,lambda p:np.sin(np.pi*p)),.14)
+X16=dict(opus=('pluck',(262,330,392,494),.5,'paper'),astra=('pad',(110,165,220,277),0,'air'),grok=('type',(147,),0,'paper'),deepseek=('pad',(98,147,196,247),0,'bub'),ktora=('pulse',(131,196),.4,'clack'),eim=('drone',(55,58.3),0,'glitch'),prompt=('pluck',(330,392,523,440),.3,'click'),zmysla=('pluck',(294,370,440,370),.6,'pen'),wstrzyk=('drone',(65.4,98),0,'boom'),kula=('beat',(55,),.5,'boom'),rad=('pad',(92.5,138.6,185,220),0,'air'),krew=('pulse',(110,165),.5,'boom'),placebo=('pluck',(392,494,587,494),.7,'bub'),dieta=('beat',(110,),.42,'click'),urodziny=('pluck',(523,659,784,659),.25,'pop'),tokeny=('type',(196,),0,'print'))
+if f in X16:
+    kind,Fs,step,tr=X16[f];end=tl['total']
+    if kind in('pad','drone'):
+        for i,F in enumerate(Fs): bed+=np.sin(2*np.pi*F*t+.5*np.sin(t*.4+i))*(.6+.4*np.sin(t*.27+i*2))/(1+i*.4)
+        if kind=='drone': bed+=lp(rng.normal(size=n),140)*1.5
+        bed*=.011
+    if kind=='pluck':
+        for i,T in enumerate(np.arange(0,end-.6,step)): add(T,tone(Fs[i%4]/2,.5,7),.035);i%4==0 and add(T,tone(Fs[0]/4,.7,4),.06)
+    if kind in('pulse','beat'):
+        for i,T in enumerate(np.arange(0,end-.6,step)):
+            add(T,kick() if kind=='beat' and i%2==0 else lp(tone(Fs[i//8%len(Fs)],.3,9,1),900),.16 if kind=='beat' else .05);add(T+step/2,nz(.04,5000,11000,lambda p:(1-p)**3),.03)
+    if kind=='type':
+        for q in W:
+            for j in range(min(4,len(q['w'])//2)): add(q['a']+j*.055,nz(.03,1800,7000,lambda p:(1-p)**4),.05)
+    for i,s in enumerate(S[1:]):
+        T=s-.12
+        if tr=='paper': add(T,nz(.22,1500,8000,lambda p:np.sin(np.pi*p)*(.6+.4*np.sin(p*70))),.12)
+        if tr=='air': add(T-.15,wh(.6,2200),.10);add(s,tone((880,1174,988,1318)[i%4],.9,4),.035)
+        if tr=='bub': [add(T+j*.06,pop(380+j*140),.11) for j in range(3)]
+        if tr=='clack': [add(T+j*.035,nz(.03,1200,6000,lambda p:(1-p)**3),.13) for j in range(8)]
+        if tr=='glitch': add(T,tone((180,240,140)[i%3],.13,3,1)*np.sign(np.sin(R(.13)*900)),.10);add(T,nz(.1,2000,9000,lambda p:1-p),.08)
+        if tr=='click': add(T+.06,pop(300),.25);add(T+.1,nz(.03,1500,6000,lambda p:(1-p)**3),.16)
+        if tr=='pen': add(T,nz(.3,2500,7000,lambda p:np.sin(np.pi*p)*(.5+.5*np.sin(p*60))),.07)
+        if tr=='boom': add(T+.1,kick(),.5);add(T-.1,wh(.35,1800),.10)
+        if tr=='pop': add(T+.05,pop(500+60*(i%5)),.22)
+        if tr=='print': add(T,nz(.35,900,5000,lambda p:(np.sin(p*120)>0)*.8),.07)
 e=np.convolve(np.abs(v),np.ones(4800)/4800,'same');m=v+(fx+bed)*(1-.35*np.clip(e/.06,0,1));k=int(.6*SR);m[-k:]*=np.linspace(1,0,k);m=np.tanh(m*1.05)
 with wave.open(f'{f}.wav','wb') as q:q.setnchannels(1);q.setsampwidth(2);q.setframerate(SR);q.writeframes((np.clip(m,-1,1)*32767).astype('<i2').tobytes())
 print(f,'fx/głos',round(float(np.sqrt((fx**2).mean()+(bed**2).mean())/np.sqrt((v**2).mean())),2))

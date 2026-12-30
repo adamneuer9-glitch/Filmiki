@@ -28,3 +28,7 @@ Dopóki nie wybierze, używaj 1–6. Nie używać: en-US-Adam:DragonHDLatestNeur
 Gdy Azure nie działa: nie przechodź na ElevenLabs, tylko napisz to użytkownikowi.
 Druga partia 30.12.2026: style witraż, karty, cukierki, czat, teleturniej, plan. Głosy Grant, Zofia, Agnieszka Dragon, Harper, Marek (+8%), Agnieszka (+7%).
 W tekście dla lektora `[napis|wymowa]` poprawia wymowę obcych słów, a na ekranie zostaje napis. Skrypt sam przerywa, gdy czasy słów byłyby złe.
+Trzecia partia 30.12.2026 (16 filmów): style risograf, kamera, gazetka, tablica, farba, klocki, magazyn, kosmos, impreza, noir, ocean, pastel, siłownia, gazeta, kartkówka, paragon. Każdy nowy film ma mieć inny styl i inny głos niż ostatnie.
+Lepszy silnik: `style/kit.js` (dołączany w mk.sh). `go(SC,t,'zoom|up|side|drop|flip|turn|shake')` zamiast `play` daje przejścia i ruch kamery, `say(t,{f,px,c,dim,hi,hb})` zamiast `cap` podświetla wypowiadane słowo, `ic(nazwa,X,Y,skala,{f,k,h})` rysuje ikony, `grain`, `vig`. Napisy w ramkach zawsze z `mw`. Dźwięk: wpis w tabeli `X16` w audio.py.
+W tekście lektora liczby pisz jako `[42|czterdzieści dwa]`. Głosy en-US-Emma i en-US-Ava (Multilingual) przekręcały „Claude” i „Gemini”.
+Pliki czytaj dopiero, gdy render skończy cały zestaw. Wiadomości o modelach AI szybko się starzeją: podawaj datę.

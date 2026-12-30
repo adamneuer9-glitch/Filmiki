@@ -1,0 +1,13 @@
+// styl: okładka magazynu
+const RE='#d3122a',K='#111',WH='#fff';
+async function init(){await font('An','anton',400);await font('In','inter',700)}
+const tx=(s,X,Y,p,c=K,o={})=>T(s,X,Y,p,'An',c,{mw:820,...o}),sm=(s,X,Y,p,c=K,o={})=>T(s,X,Y,p,'In',c,{w:700,mw:800,...o});
+const drop=(X,Y,s,o={})=>{x.save();x.shadowColor='#0005';x.shadowBlur=40;x.shadowOffsetY=20;ic('drop',X,Y,s,{f:RE,...o});x.restore();x.save();x.globalAlpha=.5;x.fillStyle='#fff';x.beginPath();x.ellipse(X-30*s,Y+20*s,12*s,28*s,.3,0,TAU);x.fill();x.restore()};
+const mach=(X,Y,s,c,l)=>{x.save();x.translate(X,Y);x.scale(s,s);x.shadowColor='#0004';x.shadowBlur=30;x.shadowOffsetY=14;RR(-150,-170,300,340,30,c);x.shadowColor='transparent';RR(-105,-125,210,110,14,'#0d2b3a');sm(l,0,-70,46,'#7fe8ff',{mw:190});RR(-70,40,140,26,13,'#0004');x.restore()};
+const SC=[[0,(u,t)=>{drop(540,600-(1-B(u,0,.5))*300,2.8);tx('1 KROPLA',540,1070,230)}],[1,(u,t)=>{drop(540,640,2.6);ic('no',540,680,3*B(t,at('nie')-.1,.3),{f:K});tx('NIE DZIAŁAŁO',540,1130,170)}],
+[2,(u,t)=>{tx(count(t,at('9')-.6,.9,9)+' MLD $',540,640,330,RE);sm('wycena firmy Theranos',540,960,78)}],[3,(u,t)=>{mach(540,660,1.7,'#f4f4f4','KILKA');sm('prostych testów',540,1100,96)}],[4,(u,t)=>{mach(250,660,.9,'#f4f4f4','pokaz');for(let i=0;i<3;i++)mach(560+i*165,660+i*40,.95*B(t,at('innych')-.5+i*.15,.3),['#9fb4c7','#7d95ab','#5d768d'][i],'obca');tx('PO CICHU',540,1120,190,RE)}],
+[5,(u,t)=>{for(let i=0;i<41;i++){const k=B(u,.1+i*.03,.25);ic('bank',165+(i%8)*107,370+floor(i/8)*120,.38*k,{f:i%4?K:RE})}tx('41 APTEK',540,1160,190)}],[6,(u,t)=>{ic('man',400,720,2.3,{f:K});ic('doc',760,720,1.6,{f:WH,k:K,h:RE,w:6});tx('?',760,720,200,RE);sm('wynik bez pewności',540,1130,84)}],
+[7,(u,t)=>{for(let i=0;i<7;i++){x.fillStyle=K;x.fillRect(190+i*112,330,30,640*O(u,.2+i*.07,.3))}tx('11+ LAT',540,650,250,RE,{st:WH,sw:26,a:E(t,at('11')-.1,.2)});sm('za oszukanie inwestorów',540,1100,80)}],[8,(u,t)=>tx('JAK?',540,700,520)],
+[9,(u,t)=>{[['nazwiska','ZNANE NAZWISKA'],['historia','PIĘKNA HISTORIA'],['tajemnica','CIĄGŁA TAJEMNICA']].forEach(([w,s],i)=>tx(s,150,470+i*250,150,i===2?RE:K,{al:'left',mw:780,a:E(t,at(w)-.35,.25)}))}],
+[10,(u,t)=>{tx('1 PYTANIE',540,700,240,RE)}],[11,(u,t)=>{ic('mag',540,560,2.3,{f:K,h:WH});tx('KTO TO SPRAWDZIŁ?',540,1040,150)}],[12,(u,t)=>{drop(540,620,2.2);tx('...',540,650,200,WH);tx('CISZA',540,1080,240)}]];
+function draw(t){bgf('#fff');bgf(grad('#ffffff','#e9e6e1'));x.fillStyle=RE;x.fillRect(0,0,1080,14);x.fillRect(0,1906,1080,14);x.fillRect(0,0,14,1920);x.fillRect(1066,0,14,1920);sm('SPRAWA  /  NR 9',100,205,38,'#777',{al:'left'});x.fillStyle=K;for(let i=0;i<22;i++)x.fillRect(790+i*7,186,rnd(i)>.5?4:2,40);go(SC,t,'side');say(t,{f:'In',w:700,px:56,c:K,dim:'#b9b5ae',hi:WH,hb:RE});grain(.08)}
