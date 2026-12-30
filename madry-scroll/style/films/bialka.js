@@ -1,0 +1,15 @@
+const chain=(k,X0,Y,s,n=64)=>{let p=null;for(let i=0;i<n;i++){const a=i*.42+t*.6,l=[(i-n/2)*13,sin(i*.4+t*2)*50],r=150+50*sin(i*.35),z=[cos(a)*r*(1-.25*sin(i*.9)),sin(a*1.3)*r],q=[X0+s*lerp(l[0],z[0],k),Y+s*lerp(l[1],z[1],k)];if(p){x.strokeStyle=`hsl(${190+i*2.6},85%,62%)`;x.lineWidth=30*s;x.lineCap='round';x.beginPath();x.moveTo(...p);x.lineTo(...q);x.stroke()}p=q}};
+D={fonts:[['Fr','fredoka',600]],f:'Fr',w:600,c:'#ffffff',b:'#1a1147',h:'#ffd84d',dm:'#ffffff55',tr:['zoom','up'],cap:{hi:'#ffd84d'},
+bg(){bgf(grad('#1a1147','#3b1d72'));for(let i=0;i<26;i++){x.fillStyle=`hsla(${200+i*7},80%,70%,.09)`;x.beginPath();x.arc(rnd(i)*1080,((rnd(i+50)*2100+t*22*(1+rnd(i)))%2100)-90,40+rnd(i+9)*90,0,TAU);x.fill()}},
+sc:[[0,()=>{I('coin',540,600,2.7,'#ffd84d','#b57b00');X('NOBEL',610,110,'#7a5200');X('2024, CHEMIA',1090,130)}],
+[1,()=>{I('man',540,640,2.8,'#ffffff22','#fff',{k:'#fff'});for(let i=0;i<9;i++)chain(1,400+(i%3)*140,560+floor(i/3)*140,.18,20)}],
+[2,()=>chain(E(t,at('zwija')-.2,1),540,680,1.35)],
+[3,()=>{chain(1,300,640,.8,40);LN([[500,640],[640,640]],'#fff',16,O(u,.3,.3));I('key',830,640,1.3*Wd('robi'),'#ffd84d','#1a1147');X('KSZTAŁT = PRACA',1090,120)}],
+[4,()=>{X(CN('50',50),640,480,'#ffd84d');X('LAT ZAGADKI',1050,140)}],
+[5,()=>{I('mag',540,560,2,'#fff','#ffffff22');chain(1,540,560,.42,30);I('clock',830,960,1,'#ffd84d','#1a1147',{rot:t*3});X('LATA PRACY',1130,130)}],
+[6,()=>{chain(O(u,.3,1),540,600,1.1);X('ALPHAFOLD',1090,160,'#ffd84d')}],
+[7,()=>{X(CN('200',200)+' MLN',560,300,'#ffd84d');X('kształtów w bazie',850,100);for(let i=0;i<5;i++)chain(1,180+i*180,1080,.3,20+i*3)}],
+[8,()=>{GD(48,8,'man',.45,j=>j%3?'#fff':'#ffd84d',400,105,110);X('2 MLN OSÓB',1150,130)}],
+[9,()=>{I('pill',330,620,1.7,'#fff','#ff6b9d');I('heart',760,620,1.5*(1+.06*sin(t*7)),'#ff6b9d');X('LEKI I CHOROBY',1080,120)}],
+[10,()=>{chain(1,300,620,.7,40);X('≠',620,200);I('pill',800,620,1.3,'#fff','#ff6b9d');X('TO NIE LEK',1080,150)}],
+[11,()=>{I('mag',540,600,2.5,'#fff','#ffffff22');I('ok',540,600,1*Wd('sprawdzić'),'#6ee7a0');X('SPRAWDŹ W LABIE',1110,115)}]]}

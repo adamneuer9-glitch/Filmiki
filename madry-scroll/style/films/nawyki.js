@@ -1,0 +1,11 @@
+const skin=(X0,Y,n,r=250)=>{x.fillStyle='#f3bd9c';x.beginPath();x.arc(X0,Y,r,0,TAU);x.fill();for(let i=0;i<n;i++){const a=rnd(i)*TAU,q=sqrt2(rnd(i+20))*r*.82;x.fillStyle='#e2574c';x.beginPath();x.arc(X0+cos(a)*q,Y+sin(a)*q,17,0,TAU);x.fill();x.fillStyle='#fff3d0';x.beginPath();x.arc(X0+cos(a)*q,Y+sin(a)*q,6,0,TAU);x.fill()}};const sqrt2=Math.sqrt;
+D={fonts:[['Ba','baloo-2',800]],f:'Ba',w:800,c:'#0d4f5c',b:'#ffffff',h:'#ff6f61',dm:'#0d4f5c55',sh:['#0d4f5c44',30,14],r:36,tr:['up','drop'],cap:{box:'#ffffff',hi:'#fff',hb:'#ff6f61'},gr:.03,
+bg(){bgf('#bfeae6');for(let i=0;i<7;i++)for(let j=0;j<12;j++)RR(i*164+4,j*164+4,156,156,14,(i+j)%5?'#d3f3ef':'#a9ded9');for(let i=0;i<14;i++){x.strokeStyle='#ffffffcc';x.lineWidth=5;x.beginPath();x.arc(rnd(i)*1080,1950-((t*90+i*170)%2050),18+rnd(i+2)*40,0,TAU);x.stroke()}},
+sc:[[0,()=>{skin(540,640,14);X('3 BŁĘDY',1080,220,D.h)}],[1,()=>{X('1',430,260,D.h);X('WYCISKANIE',740,170)}],
+[2,()=>{x.fillStyle='#f3bd9c';x.fillRect(100,560,880,420);x.fillStyle='#e79a7a';x.fillRect(100,800,880,180);const k=E(t,at('głębiej')-.5,.8);for(let i=0;i<5;i++)I('bact',540+(i-2)*90*(1+k*.5),580+k*(210+i%2*70),.42,'#3a9d5d','#fff');LN([[540,340],[540,530]],D.h,26,1);LN([[490,470],[540,530],[590,470]],D.h,26,1);ST('BLIZNA',1130,130,'bliznę',0,D.h,'#fff')}],
+[3,()=>{X('2',430,260,D.h);X('SZOROWANIE',740,170)}],[4,()=>{skin(540,640,round(6+22*E(u,.6,1.6)));RR(420+sin(t*14)*160,470,260,120,24,'#ffd166');X('PODRAŻNIENIE',1080,130)}],
+[5,()=>{X('3',430,260,D.h);for(let i=0;i<4;i++)I('tube',210+i*220,840,1*B(t,at('nowy')-.1+i*.18,.3),['#ff6f61','#ffd166','#6a8dff','#3a9d5d'][i],'#fff')}],
+[6,()=>{I('cal',540,560,2.3,'#fff',D.h);X('6–8 TYGODNI',1040,170)}],[7,()=>X('CO ROBIĆ?',700,200)],
+[8,()=>{skin(540,640,7);for(let i=0;i<9;i++){x.fillStyle='#ffffffcc';x.beginPath();x.arc(540+cos(i*.7+t)*230,640+sin(i*.7+t)*230,50,0,TAU);x.fill()}X('ŁAGODNIE',1080,190)}],
+[9,()=>{skin(540,640,7);x.globalAlpha=.6*E(t,at('całe')-.2,.8);x.fillStyle='#fff';x.beginPath();x.arc(540,640,250,0,TAU);x.fill();x.globalAlpha=1;X('CAŁE MIEJSCE',1080,150)}],
+[10,()=>{skin(540,640,round(14*(1-E(u,.1,1.3))));I('clock',800,440,1,D.h,'#fff')}],[11,()=>{skin(540,640,12);X('BEZ POPRAWY?',1080,140)}],[12,()=>{I('man',540,640,2.5,'#0d4f5c');I('mag',760,560,1.2,D.h,'#fff');X('DERMATOLOG',1120,155,D.h)}]]}

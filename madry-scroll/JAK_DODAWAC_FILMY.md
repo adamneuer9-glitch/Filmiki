@@ -32,3 +32,7 @@ Trzecia partia 30.12.2026 (16 filmów): style risograf, kamera, gazetka, tablica
 Lepszy silnik: `style/kit.js` (dołączany w mk.sh). `go(SC,t,'zoom|up|side|drop|flip|turn|shake')` zamiast `play` daje przejścia i ruch kamery, `say(t,{f,px,c,dim,hi,hb})` zamiast `cap` podświetla wypowiadane słowo, `ic(nazwa,X,Y,skala,{f,k,h})` rysuje ikony, `grain`, `vig`. Napisy w ramkach zawsze z `mw`. Dźwięk: wpis w tabeli `X16` w audio.py.
 W tekście lektora liczby pisz jako `[42|czterdzieści dwa]`. Głosy en-US-Emma i en-US-Ava (Multilingual) przekręcały „Claude” i „Gemini”.
 Pliki czytaj dopiero, gdy render skończy cały zestaw. Wiadomości o modelach AI szybko się starzeją: podawaj datę.
+Czwarta partia 30.12.2026 (24 filmy): style sala sądowa, fala dźwięku, wideorozmowa, białka, słodki róż, lotnisko, płytka drukowana, łazienka, nocne miasto, owoc, laboratorium, dym, art deco, retro stacja, recepta, album, boisko, szachownica, dżungla, cukiernia, kartki, klisza, VHS, karty.
+Najszybciej: `style/kit2.js`. Film to obiekt `D={fonts,f,w,c,b,h,cap,tr,bg(),fg(),sc:[[nr zdania,()=>{...}]]}` zaczynający się od początku wiersza, wtedy mk.sh sam dołącza kit2. Pomocnicze: X napis, I ikona, Wd/Fa wejście na słowo, BX karta, ST pieczątka, LI lista, CN licznik, GD siatka, CH dymek, LN linia. Wzory: `films/sen.js`, `films/karty.js`.
+Font musi mieć plik latin-ext w danej grubości (share-tech-mono i special-elite nie mają), inaczej NetworkError. Napisy na wzorzystym tle: `cap.box`.
+Lista filmów do renderu: `cut -d' ' -f1 lista.txt | xargs -P 2 -n1 bash go.sh`.

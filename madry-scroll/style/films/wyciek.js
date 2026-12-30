@@ -1,0 +1,13 @@
+D={fonts:[['Sm','jetbrains-mono',700]],f:'Sm',w:700,c:'#d6ffe9',b:'#03291c',h:'#ff7a1a',dm:'#d6ffe955',k:'#c9a227',kw:7,r:12,tr:['side','shake'],cap:{hi:'#03291c',hb:'#7dffb8',px:52},
+bg(){bgf('#064d36');for(let i=0;i<22;i++){const a=rnd(i)*1080,b=rnd(i+7)*1920,c=rnd(i+3)>.5?1:-1,p=[[a,b],[a+c*160,b],[a+c*260,b+100],[a+c*260,b+330]];line(p,'#0b6b4b',9);x.fillStyle='#c9a227';for(const q of[p[0],p[3]]){x.beginPath();x.arc(q[0],q[1],13,0,TAU);x.fill()}const k=(t*.5+rnd(i))%1,z=k<.4?[lerp(p[0][0],p[1][0],k/.4),b]:k<.6?[lerp(p[1][0],p[2][0],(k-.4)/.2),lerp(b,b+100,(k-.4)/.2)]:[p[3][0],lerp(b+100,b+330,(k-.6)/.4)];x.fillStyle='#7dffb8aa';x.beginPath();x.arc(...z,8,0,TAU);x.fill()}vig(.55)},
+sc:[[0,()=>{BX(540,700,820,640,'#02180f');['if (chip.ok) {','  start();','} // TAJNE'].forEach((s,i)=>X(s.slice(0,floor(cl((u-.2-i*.35)/.4)*s.length)),540+i*140,90,i==2?D.h:D.c,{al:'left',x:180,mw:720}))}],
+[1,()=>{I('mag',540,600,2.3,'#d6ffe9','#02180f');I('fly',540,600,1.2*Wd('błąd'),D.h,'#d6ffe9',{k:null});X('GDZIE BŁĄD?',1100,130)}],
+[2,()=>{I('chip',540,600,2.4,'#0b3325','#d6ffe9');X('SAMSUNG, 2023',1070,125)}],
+[3,()=>{X('3 x',620,430,D.h);X('w 3 tygodnie',1010,130)}],
+[4,()=>LI([['kod','KOD','doc'],['kod','DRUGI KOD','doc',1],['zapis','SPOTKANIE','chat']],480,260,110)],
+[5,()=>{I('bot',540,640,2.2,'#d6ffe9','#02180f');ST('ZAKAZ',640,230,'zakazała',0,D.h,'#03291c')}],
+[6,()=>X('HACZYK?',700,220)],
+[7,()=>{const k=O(u,.3,1);I('server',800,640,1.6,'#0b3325','#7dffb8');I('doc',lerp(260,760,k),640,1.3-.7*k,'#d6ffe9','#03291c');X('CUDZY SERWER',1050,125)}],
+[8,()=>{I('key',540+u*90,640+u*u*60,2.2,'#c9a227','#03291c',{rot:u*.4,a:1-.25*u});X('BRAK KONTROLI',1090,120,D.h)}],
+[9,()=>LI([['nazwiska','NAZWISKA','no'],['hasła','HASŁA','no'],['numery','NUMERY','no']],480,250,130)],
+[10,()=>{BX(540,660,820,360,'#02180f');X('Ucz się na moich',590,64,D.c,{al:'left',x:170,mw:520});X('rozmowach',680,64,D.c,{al:'left',x:170});const k=E(t,at('uczy')-.1,.4);RR(720,590,180,100,50,k>.5?'#456':D.h);x.fillStyle='#fff';x.beginPath();x.arc(lerp(850,770,k),640,40,0,TAU);x.fill();X('USTAWIENIA',1050,130)}]]}

@@ -1,0 +1,13 @@
+D={fonts:[['Pf','playfair-display',800]],f:'Pf',w:800,c:'#2b1d12',b:'#fbf3df',h:'#8c1c13',dm:'#2b1d1255',sh:['#0006',40,20],r:6,tr:['turn','side','drop'],cap:{hb:'#e9c46a',hi:'#2b1d12',box:'#fbf3dfee',px:56},
+bg(){bgf(grad('#5b2f17','#2a140a'));for(let i=0;i<9;i++){x.fillStyle=i%2?'#ffffff08':'#00000018';x.fillRect(i*120,0,118,1920)}x.fillStyle='#d9a441';x.fillRect(0,1290,1080,10);vig(.6)},
+sc:[[0,()=>{I('man',330,680,2.3,'#fbf3df');CH('Pomóż mi|w sprawie',740,480,460,'#fbf3df','#2b1d12',-1);I('phone',780,860,1.3,'#111','#74e0a3')}],
+[1,()=>{for(let i=0;i<6;i++)I('doc',250+(i%3)*290,520+floor(i/3)*330,1.15*B(u,.2+i*.14,.3),'#fbf3df','#8c1c13');X('6 WYROKÓW',1150,130,'#e9c46a')}],
+[2,()=>{BX(540,720,760,820);X('WYROK',430,130,'#8c1c13');for(let i=0;i<5;i++){x.fillStyle='#2b1d1233';x.fillRect(240,560+i*70,i%2?480:600,16)}X('sędzia J. Kowalski',980,70,D.c,{a:Fa('sędziów')})}],
+[3,()=>X('ALE...',700,300,'#fbf3df')],
+[4,()=>{for(let i=0;i<6;i++){const k=1-E(t,at('nie',0)-.1+i*.09,.3);I('doc',250+(i%3)*290,520+floor(i/3)*330,1.15,'#fbf3df','#8c1c13',{a:.12+.88*k})}ST('ZMYŚLONE',700,170,'istniał',0,'#ff5a45','#2a140a')}],
+[5,()=>CH('Czy te wyroki|są prawdziwe?',540,640,800,'#fbf3df','#2b1d12',1,92)],
+[6,()=>{I('bot',540,640,2.2,'#fbf3df','#8c1c13');X('„TAK”',1090,220,'#74e0a3')}],
+[7,()=>{I('gavel',540,580,2.4,'#d9a441','#7a4a12',{rot:-.6*(1-B(t,at('nałożył')-.1,.3))});X(sp(CN('5000',5000))+' $',1080,230,'#ff8a70')}],
+[8,()=>{I('bank',540,600,2.6,'#fbf3df');X('NOWY JORK, 2023',1080,110,'#e9c46a')}],
+[9,()=>{I('bot',540,640,2.3,'#fbf3df','#8c1c13');I('no',540,640,3.4*Wd('nie'),'#ff5a45')}],
+[10,()=>{I('doc',540,560,2.3,'#fbf3df','#2b1d12');I('mag',660,720,1.9*Wd('zobacz'),'#e9c46a','#fff8');X('OTWÓRZ ŹRÓDŁO',1120,115,'#fbf3df')}]]}

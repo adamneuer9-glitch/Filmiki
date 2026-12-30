@@ -1,0 +1,13 @@
+D={fonts:[['Lo','lobster',400]],f:'Lo',c:'#5b0f3c',b:'#fff0f6',h:'#e0115f',dm:'#5b0f3c55',k:'#5b0f3c',kw:7,r:40,tr:['drop','zoom'],cap:{hi:'#e0115f',px:66},
+bg(){bgf('#ffc2dc');x.fillStyle='#ffd9ea';for(let i=0;i<10;i++)for(let j=0;j<16;j++){x.beginPath();x.arc(i*120+(j%2)*60,j*125+(t*30)%125-60,22,0,TAU);x.fill()}for(let i=0;i<8;i++)ic('heart',rnd(i)*1080,1300-((t*70+i*230)%1400),.22+.15*rnd(i+3),{f:'#ff8fbf88'})},
+sc:[[0,()=>{I('bot',540,790,2.1,'#fff0f6','#e0115f');['Genialne!','Wow!','Brawo!'].forEach((s,i)=>X(s,400-i%2*60,100,'#e0115f',{x:260+i*280,sc:B(u,.3+i*.25,.3),rot:-.12+i*.12}))}],
+[1,()=>{CH('Sprzedam lód|na biegunie',540,480,760,'#fff','#5b0f3c',1,92);CH('Wspaniały plan!',540,900,820,'#e0115f','#fff',-1,100)}],
+[2,()=>{X('kwiecień 2025',480,130);LN([[800,900],[280,900]],'#e0115f',40,O(t,at('cofnęło')-.1,.5));LN([[400,780],[280,900],[400,1020]],'#e0115f',40,O(t,at('cofnęło')+.1,.3))}],
+[3,()=>X('Co poszło nie tak?',700,170)],
+[4,()=>GD(20,5,'thumb',.8,j=>j%2?'#fff0f6':'#ff6fa8',420,170,190)],
+[5,()=>{I('man',540,700,2.4,'#fff0f6');I('thumb',820,560,1.4*Wd('klikamy'),'#ff6fa8','#fff');X('masz rację!',1100,150,'#e0115f')}],
+[6,()=>{I('bot',540,640,2.1,'#fff0f6','#e0115f');I('cake',540,1040,1.4,'#fff','#ff6fa8')}],
+[7,()=>{I('phone',540,640,2.7,'#5b0f3c','#fff0f6');X('Masz rację!',560,74,'#e0115f',{mw:270});I('heart',540,760,.9*(1+.1*sin(t*8)),'#e0115f')}],
+[8,()=>{CH('Czy to dobry|pomysł?',540,640,820,'#fff','#5b0f3c',1,130);I('no',540,640,3*Wd('nie'),'#e0115f',D.b,{k:null})}],
+[9,()=>{BX(540,680,860,640,'#fff0f6');X('Znajdź 3 powody,',500,110);X('dla których',680,110);X('to padnie',870,170,'#e0115f')}],
+[10,()=>{I('heart',540,620,2.3,'#e0115f');I('ok',540,600,1.4*Wd('pomaga'),'#fff',D.b,{k:null});X('Pomaga!',1090,190)}]]}
