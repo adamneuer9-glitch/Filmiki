@@ -30,6 +30,24 @@ W = {
  "R10_wladek": [(KK, "donek mogę coś powiedzieć", []), (T, "nie teraz", []), (VR, "donek on pyta od 2023", KOT), (KK, "mogę poczekać", [])],
  "R11_szymon": [(HO, "kto pamięta kim ja teraz jestem", []), (VR, "szymon sprawdź na wikipedii", P1), (HO, "też nie wiedzą", [])],
  "R12_dlugopis": [(T, "karol kiedy to podpiszesz", []), (NA, "długopis mi się wypisał", []), (VR, "karol wysłać ci nowy?", P2), (NA, "ani mi się waż", [])],
+ "S01_grupa": [(KA, "czemu na grupie nikt nie pisze", []), (VR, "jarek wszyscy są na drugiej", KOT), (KA, "jakiej drugiej", []), (MO, "żadnej", [])],
+ "S02_radek": [(SI, "please send me this sweater", []), (VR, "radek możesz po polsku", P1), (SI, "proszę please", [])],
+ "S03_wysylka": [(ME, "ile kosztuje wysyłka", []), (VR, "sławek tyle co u wszystkich", P2), (ME, "a bez państwa", [])],
+ "S04_netflix": [(T, "kto zmienił hasło do netflixa", []), (NA, "ja", []), (VR, "panowie macie wspólne konto?", KOT), (T, "konstytucja każe", [])],
+ "S05_tygrys": [(KK, "jestem tygrysem", []), (VR, "władek pokaż pazur", KOT), (KK, "muszę zapytać donka", [])],
+ "S06_fotel": [(HO, "oddam fotel, mało używany", []), (VR, "szymon jaki to model", P1), (HO, "rotacyjny", [])],
+ "S07_pierogi": [(NA, "kto zjadł moje pierogi z lodówki", []), (VR, "donek oddaj", P2), (T, "to była decyzja rządu", [])],
+ "S08_msz": [(SI, "jajo lata nad ministerstwem", []), (VR, "radek spokojnie, to z piosenki", JAJ), (SI, "nasze czy ich", [])],
+ "S09_partia": [(MO, "nazwę partię latające jajo", []), (VR, "mati logo już masz", JAJ), (KA, "jajo zostaje u nas", [])],
+ "S10_smieci": [(VR, "sławek twoja kolej wynieść śmieci", P1), (ME, "niech zrobi to rynek", []), (VR, "sławek to stoi od wtorku", []), (ME, "rynek się zastanawia", [])],
+ "S11_dieta": [(T, "od jutra dieta, obiecuję", []), (VR, "donek trzymamy kciuki", P2), (KA, "słyszę to od 2007", [])],
+ "S12_wifi": [(KA, "jak się włącza wifi", []), (VR, "jarek wpisz hasło z routera", KOT), (KA, "hasło ma mateusz", []), (MO, "miałem", [])],
+ "S13_kapcie": [(NA, "zgubiłem kapcie w pałacu", []), (VR, "karol a ile tam jest pokoi", P1), (NA, "jeszcze nie doszedłem do końca", [])],
+ "S14_slajdy": [(MO, "oddam prezentację, stan idealny", []), (VR, "mati ile slajdów", P2), (MO, "milion", []), (KA, "i żaden nie jeździ", [])],
+ "S15_cebula": [(HO, "płaczę", []), (VR, "szymon co się stało", KOT), (HO, "kroję cebulę", []), (HO, "ona też miała marzenia", [])],
+ "S16_pizza": [(ME, "piątek, kto idzie na pizzę", []), (KK, "ja mogę", []), (VR, "władek a donek wie?", P2), (KK, "to ja nie mogę", [])],
+ "S17_niedziela": [(KA, "czemu sklep zamknięty", []), (VR, "jarek jest niedziela", KOT), (KA, "kto to wymyślił", []), (MO, "my", [])],
+ "S18_samolot": [(SI, "lecę do waszyngtonu", []), (NA, "ja też", []), (VR, "panowie jednym samolotem?", P1), (SI, "zajął mi okno", [])],
 }
 CZ = ["8 godz. temu", "7 godz. temu", "3 godz. temu", "1 godz. temu"]
 def obraz(i, w):
@@ -38,7 +56,9 @@ def obraz(i, w):
     b = p.resize((1080, 1920)).filter(ImageFilter.GaussianBlur(95)); b.paste(p, (0, y0)); return b
 if __name__ == "__main__":
     I = []
-    for i, (n, w) in enumerate(W.items()): im = obraz(i, w); im.save(O + n + ".jpg", quality=94); I.append(im)
+    for i, (n, w) in enumerate(W.items()):
+        if os.path.exists(O + n + ".jpg"): continue  # juz opublikowane/zaplanowane, nie ruszac
+        im = obraz(i, w); im.save(O + n + ".jpg", quality=94); I.append(im)
     if len(sys.argv) > 1:
         for s in range(0, len(I), 4):  # numery tylko na arkuszu, pod obrazkiem
             S = Image.new("RGB", (2010, 2*1420), "white"); d = ImageDraw.Draw(S)
