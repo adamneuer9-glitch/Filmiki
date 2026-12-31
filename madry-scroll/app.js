@@ -8,7 +8,7 @@ for(const c of CARDS)c.qs=[[c.q,c.o,c.k,c.p]];
 const ALL=[...FILMS,...CARDS],by=k=>{const id=k.split('~')[0];return ALL.find(c=>c.id===id)};
 const pool=()=>(S.prefs.cards?ALL:FILMS).filter(c=>S.prefs.topics.includes(c.t)&&(c.st||!c.f||S.prefs.old!==false));
 const fresh=()=>({epoch:0,seen:{},saved:{},quiz:{},mem:{},rate:{},like:{},rep:{},note:{},no:{},w:{},prefs:{t:0,v:5,limit:0,cards:false,topics:Object.keys(TOPICS)}});
-let S=fresh();
+let S=fresh(),res=null;
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 // starsze ustawienia: dochodzą nowe tematy, dawny limit znika (można go znów włączyć)
 // poza Claude (własna strona, testy) filmy leżą w folderze v
@@ -24,14 +24,17 @@ function merge(a,b){
   return o}
 const newer=(a,b)=>(a.epoch||0)>(b.epoch||0)||(a.prefs.t||0)>(b.prefs?.t||0)||MAPS.some(k=>Object.keys(a[k]||{}).some(id=>a[k][id].t>(b[k]?.[id]?.t||0)));
 
-let ref=null,ready=false,busy=false,dirty=false;
+let ref=null,ready=false,busy=false,dirty=false,fail=false,rt;
 async function push(){
   if(!ref||!ready)return;
   if(busy){dirty=true;return}
   busy=true;
-  try{await ref.set(JSON.parse(JSON.stringify(S)));sync(true)}catch{sync(false)}
+  try{await ref.set(JSON.parse(JSON.stringify(S)));sync(true);fail=false}catch{sync(false);fail=true;clearTimeout(rt);rt=setTimeout(push,15000)}
   busy=false;if(dirty){dirty=false;push()}}
-let pt;function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}clearTimeout(pt);pt=setTimeout(push,600)}
+let pt;function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}clearTimeout(pt);pt=setTimeout(()=>{pt=0;push()},600)}
+// zamykasz apkę zaraz po kliknięciu: zapis nie czeka; po powrocie internetu próbuje ponownie
+const flush=()=>{if(pt){clearTimeout(pt);pt=0;push()}};
+addEventListener('pagehide',flush);addEventListener('online',()=>{if(fail)push()});
 const sync=ok=>$('sync').textContent=ok?'Postępy i oceny zapisują się na Twoim koncie, więc widać je też na innym urządzeniu.':'Postępy i oceny są teraz zapisane tylko w tej przeglądarce.';
 
 // ---------- pytania i pamięć: każda odpowiedź ustawia termin powtórki
@@ -65,7 +68,7 @@ const NAME={like:'Lubię to',note:'Komentarz',saved:'Zapisz na powtórki',rep:'R
 const rail=id=>`<div class="rail">${['like','note','saved','rep'].map(k=>`<button data-act="${k}" data-id="${id}" aria-label="${NAME[k]}" aria-pressed="${on(k,id)}"><svg viewBox="0 0 24 24">${IC[k]}</svg></button>`).join('')}<div class="vol"><div class="vp" hidden></div><button data-vol aria-label="Głośność">${SPK}</button></div></div>`;
 // świeży film: dodany w ostatnich 7 dniach i jeszcze nieobejrzany
 const isNew=c=>!!c.n&&!S.seen[c.id]&&Date.now()-new Date(c.n)<7*864e5;
-const film=(c,again)=>`<section class="film" data-card="${c.id}" data-film="${c.f}"><div class="box"><img src="v/${c.f}.jpg" alt="" loading="lazy"><button class="play" data-play aria-label="Odtwórz"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 2.500v19l16-9.500z"/></svg></button><button class="msg" data-loud hidden>Włącz dźwięk</button><div class="hud"><div class="ttl"><div><div class="kind">${TOPICS[c.t]}${again?' · powtórka':isNew(c)?' <b class="new">Nowe</b>':''}</div><h2>${c.h}</h2></div></div><div class="trk" data-seek><i></i></div><div class="row four"><button data-ratep="${c.id}">${rateLbl(c.id)}</button><button data-ask>Pytania</button><button data-info="${c.id}">Źródła</button></div></div>${rail(c.id)}<div class="fast" hidden>2× szybciej</div><div class="ask" hidden></div></div></section>`;
+const film=(c,again)=>`<section class="film" data-card="${c.id}" data-film="${c.f}"><div class="box"><img src="v/${c.f}.jpg" alt="" loading="lazy"><button class="play" data-play aria-label="Odtwórz"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 2.500v19l16-9.500z"/></svg></button><div class="spin"></div><button class="msg" data-loud hidden>Włącz dźwięk</button><div class="hud"><div class="ttl"><div><div class="kind">${TOPICS[c.t]}${again?' · powtórka':isNew(c)?' <b class="new">Nowe</b>':''}</div><h2>${c.h}</h2></div></div><div class="trk" data-seek><i></i><b hidden></b></div><div class="row four"><button data-ratep="${c.id}">${rateLbl(c.id)}</button><button data-ask>Pytania</button><button data-info="${c.id}">Źródła</button></div>${rail(c.id)}</div><div class="fast" hidden>2× szybciej</div><div class="ask" hidden></div></div></section>`;
 const info=(cls,h,p,btn)=>`<section class="koniec" data-end="${cls}"><div class="in mid"><h2>${h}</h2><p>${p}</p><div class="stats">${stats()}</div><div class="row">${btn}</div></div></section>`;
 const mastered=()=>Object.values(S.mem).filter(m=>m.s>=2).length;
 const stats=()=>{const d=day(),n=Object.values(S.seen).filter(x=>x.d===d).length,q=Object.entries(S.quiz).filter(([k,x])=>x.d===d&&k.includes('~'));
@@ -101,7 +104,7 @@ function more(){
     if(left<=0){stop=true;put(info('limit','Dzienny limit za Tobą','Opowiedz komuś jedną rzecz, którą pamiętasz. A jeśli masz ochotę, oglądaj dalej.','<button class="full" data-more>Jeszcze 5 filmów</button><button data-open="S">Postępy</button>'));return}
     let c=nextNew(),old=!c;
     if(old){if(!told){told=true;put(info('all','Wszystkie nowe filmy za Tobą','Dalej lecą powtórki: najpierw te, które oceniasz najwyżej. Nowe filmy dorobi Claude, wystarczy podać temat.','<button class="full" data-next>Oglądaj dalej</button><button data-open="S">Postępy</button>'))}c=nextOld();if(!c)return}
-    used.add(c.id);put(c.f?film(c,old||!!S.seen[c.id]):card(c));if(++since%2===0)recall()}}
+    used.add(c.id);put(c.f?film(c,old||!!S.seen[c.id]):card(c));if(++since>=2){since=0;recall()}}}
 function build(){
   halt();feed.innerHTML='';cur=0;since=0;extra=0;told=false;stop=false;used=new Set();again=[];built=day();
   dueKeys().slice(0,5).forEach(k=>recall()._q=newQ(k));
@@ -132,8 +135,8 @@ function volPanel(){const p=q$('.vp');p.hidden=false;
 const keepVol=()=>{try{localStorage.setItem(VK,JSON.stringify(G))}catch{}};
 let W=null; // ile obejrzano tego filmu
 const watched=()=>{if(!W||!W.d||W.sec<.7)return;const o=S.w[W.id],p=Math.min(1,W.max/W.d);S.w[W.id]={p:+Math.max(p,W.p0).toFixed(2),n:(o?.n||0)+(W.done?0:1),t:Date.now()};W.done=1;save()};
-function halt(){watched();W=null;slow();want=null;V.pause();V.hidden=true;V.remove();if(at){q$('.play').hidden=false;q$('.msg').hidden=true;q$('.vp').hidden=true}at=null}
-async function run(){const s=at;if(!s)return;V.hidden=false;q$('.play').hidden=true;
+function halt(){watched();W=null;res=null;slow();want=null;V.pause();V.hidden=true;V.remove();if(at){q$('.box').classList.remove('load');q$('.play').hidden=false;q$('.msg').hidden=true;q$('.vp').hidden=true}at=null}
+async function run(){const s=at;res=null;if(!s)return;V.hidden=false;q$('.play').hidden=true;
   try{V.muted=G.m;await V.play();forced=false;q$('.msg',s).hidden=true}
   catch(e){if(at!==s||e.name==='AbortError')return;
     try{V.muted=true;await V.play();forced=true;if(at===s)q$('.msg').hidden=false}catch{if(at===s){V.hidden=true;q$('.play').hidden=false}}}
@@ -145,6 +148,8 @@ function start(s){
   const nx=[...feed.children].slice([...feed.children].indexOf(s)+1).find(x=>x.dataset.film);
   if(nx)setTimeout(()=>{if(at===s)load(nx.dataset.film)},3000);
   run()}
+for(const n of['waiting','loadstart'])V.addEventListener(n,()=>at&&q$('.box').classList.add('load'));
+for(const n of['playing','canplay','pause','error'])V.addEventListener(n,()=>at&&q$('.box').classList.remove('load'));
 V.addEventListener('error',async()=>{const s=at;if(!s||s._t)return;s._t=1;const f=s.dataset.film,u=await load(f).p;if(at!==s)return;
   if(u&&V.src!==u){V.src=u;run()}else{q$('.msg').hidden=false;q$('.msg').textContent='Film się nie wczytał. Spróbuj ponownie'}});
 // przewijanie; gdy serwer nie wysyła pliku w kawałkach, przełącza na kopię w pamięci
@@ -168,21 +173,25 @@ function react(k,id,v=!on(k,id)){S[k][id]={on:v,t:Date.now()};if(v&&S.no[id]?.on
   if(k==='saved'&&v&&!S.mem[id+'~0'])S.mem[id+'~0']={s:0,d:day(1),n:0,t:Date.now()};
   save();paintRail(id);fresher()}
 // po każdej reakcji układa od nowa filmy, których jeszcze nie widać
-function fresher(){while(feed.children.length>cur+2){const x=feed.lastChild;if(x.dataset.card)used.delete(x.dataset.card);x.remove()}more()}
+function trim(keep){
+  // zaległe pytania zostają; ekrany końca znikają razem ze swoją blokadą, żeby kanał się nie urwał
+  while(feed.children.length>cur+keep&&!feed.lastChild._q){const x=feed.lastChild;if(x.dataset.card)used.delete(x.dataset.card);if(x.dataset.end==='limit')stop=false;if(x.dataset.end==='all')told=false;x.remove()}
+  since=0;for(let i=feed.children.length-1;i>=0&&!('recall' in feed.children[i].dataset);i--)if(feed.children[i].dataset.card)since++}
+function fresher(){trim(2);more()}
 function heart(e){const h=document.createElement('div');h.className='pop';h.innerHTML=`<svg viewBox="0 0 24 24">${IC.like}</svg>`;const b=q$('.box').getBoundingClientRect();h.style.left=e.clientX-b.left+'px';h.style.top=e.clientY-b.top+'px';q$('.box').append(h);setTimeout(()=>h.remove(),800)}
 let nid=null;function noteP(id){nid=id;hold();$('nX').value=S.note[id]?.x||'';$('nN').setAttribute('aria-pressed',!!S.no[id]?.on);$('nN').className=S.no[id]?.on?'full':'';$('dN').showModal()}
 
 // ---------- po filmie: 3 pytania, błędne wracają od razu na koniec, potem ocena
-function ask(){V.pause();const c=by(at.dataset.card);at._st={L:c.qs.map((_,n)=>keyOf(c,n)),i:0,ok:0,all:c.qs.length,q:null,mode:'q'};paint()}
-function rateP(){V.pause();at._st={mode:'r',only:true};paint()}
+function ask(){V.pause();const c=by(at.dataset.card);at._st={L:c.qs.map((_,n)=>keyOf(c,n)),i:0,ok:0,all:c.qs.length,q:null,mode:'q',mid:!V.ended};paint()}
+function rateP(){const mid=!V.ended;V.pause();at._st={mode:'r',only:true,mid};paint()}
 function paint(){const a=q$('.ask'),T=at._st,c=by(at.dataset.card);a.hidden=false;
   if(T.mode==='q'){T.q??=newQ(T.L[T.i]);
-    a.innerHTML=qHtml(T.q,T.i<T.all?`Pytanie ${T.i+1} z ${T.all}`:'Jeszcze raz to, co się nie udało',x=>`<div class="row">${x?`<button class="full" data-step>${T.i+1<T.L.length?'Następne pytanie':'Dalej'}</button>`:''}<button data-again>Obejrzyj jeszcze raz</button></div>`)}
-  else a.innerHTML=`<div class="kind">${T.only?TOPICS[c.t]:`Dobre odpowiedzi: ${T.ok} z ${T.all}`}</div><h2>Jak oceniasz ten film?</h2>${starRow(c.id)}<p>${stars(c.id)?'Co o tym zdecydowało? Możesz zaznaczyć kilka.':'To, co się podoba, pokazuje się częściej, a słabe filmy nie wracają.'}</p>${whyRow(c.id)}<div class="row"><button class="full" data-next>Następny film</button>${T.only?'<button data-back>Wróć do filmu</button>':'<button data-again>Obejrzyj jeszcze raz</button>'}</div>`;
+    a.innerHTML=qHtml(T.q,T.i<T.all?`Pytanie ${T.i+1} z ${T.all}`:'Jeszcze raz to, co się nie udało',x=>`<div class="row">${x?`<button class="full" data-step>${T.i+1<T.L.length?'Następne pytanie':'Dalej'}</button>`:''}${T.mid?'<button data-back>Wróć do filmu</button>':'<button data-again>Obejrzyj jeszcze raz</button>'}</div>`)}
+  else a.innerHTML=`<div class="kind">${T.only?TOPICS[c.t]:`Dobre odpowiedzi: ${T.ok} z ${T.all}`}</div><h2>Jak oceniasz ten film?</h2>${starRow(c.id)}<p>${stars(c.id)?'Co o tym zdecydowało? Możesz zaznaczyć kilka.':'To, co się podoba, pokazuje się częściej, a słabe filmy nie wracają.'}</p>${whyRow(c.id)}<div class="row"><button class="full" data-next>Następny film</button>${T.only||T.mid?'<button data-back>Wróć do filmu</button>':'<button data-again>Obejrzyj jeszcze raz</button>'}</div>`;
   a.scrollTop=0}
 function step(){const T=at._st;T.i++;T.q=null;if(T.i>=T.L.length)T.mode='r';paint()}
 
-const count=()=>{const n=Object.values(S.seen).filter(x=>x.d===day()).length;$('cnt').textContent=S.prefs.limit?`Dziś ${n} z ${S.prefs.limit+extra}`:`Dziś ${n}`};
+const count=()=>{const n=Object.values(S.seen).filter(x=>x.d===day()).length,nw=pool().filter(isNew).length,h=`<span>Dziś ${n}${S.prefs.limit?' z '+(S.prefs.limit+extra):''}</span>${nw?`<span>Nowe ${nw}</span>`:''}`;if($('cnt').innerHTML!==h)$('cnt').innerHTML=h};
 let timer;
 function show(i){
   cur=i;const s=feed.children[i];if(!s)return;
@@ -203,19 +212,22 @@ function gust(){learn();const T=Object.entries(TS.t).map(([k])=>[TOPICS[k],av(TS
   return `<h3>Czego apka się nauczyła</h3><p>${up.length?'Pokazuje częściej: '+up.map(x=>x[0]).join(', ')+'.':'Jeszcze za mało sygnałów. Daj kilka serduszek.'}${dn.length?' Rzadziej: '+dn.map(x=>x[0]).join(', ')+'.':''}</p>`}
 function list(){
   const row=c=>`<details class="${c.t}"><summary>${c.h}<span>${mini(c.id)}</span></summary><div><p>${c.p}</p>${c.f?starRow(c.id):''}<div class="row">${c.f?`<button class="full" data-watch="${c.id}">Obejrzyj</button>`:''}${saveBtn(c.id)}${c.l?deep(c):''}</div></div></details>`;
-  const sv=Object.keys(S.saved).filter(isSaved).sort((a,b)=>S.saved[b].t-S.saved[a].t).map(by),r=FILMS.filter(c=>stars(c.id)).sort((a,b)=>stars(b.id)-stars(a.id)),rest=FILMS.filter(c=>!stars(c.id));
+  const sv=Object.keys(S.saved).filter(isSaved).filter(by).sort((a,b)=>S.saved[b].t-S.saved[a].t).map(by),nw=pool().filter(isNew),r=FILMS.filter(c=>stars(c.id)).sort((a,b)=>stars(b.id)-stars(a.id)),rest=FILMS.filter(c=>!stars(c.id)&&!nw.includes(c));
   const n=FILMS.filter(c=>S.seen[c.id]).length,tq=FILMS.length*3,tm=Object.keys(S.mem).filter(k=>by(k)?.f&&S.mem[k].s>=2).length,soon=Object.values(S.mem).filter(m=>m.d<=day(1)).length;
-  $('lS').innerHTML=`<div class="stats"><div><b>${n}/${FILMS.length}</b>filmów</div><div><b>${tm}/${tq}</b>zapamiętanych pytań</div><div><b>${soon}</b>do powtórki do jutra</div></div>
+  $('lS').innerHTML=`<input id="find" type="search" enterkeyhint="search" autocomplete="off" placeholder="Szukaj filmu" aria-label="Szukaj filmu"><p id="none" hidden>Nie ma takiego filmu. Dopisz temat w komentarzu pod dowolnym filmem.</p><div id="hits" class="list" hidden></div><div class="list" id="full"><div class="stats"><div><b>${n}/${FILMS.length}</b>filmów</div><div><b>${tm}/${tq}</b>zapamiętanych pytań</div><div><b>${soon}</b>do powtórki do jutra</div></div>
+  ${nw.length?`<h3>Nowe, czekają na Ciebie: ${nw.length}</h3>`+nw.map(row).join(''):''}
   <div class="tp">${Object.entries(TOPICS).map(([t,v])=>{const F=FILMS.filter(c=>c.t===t),a=F.length*3,m=F.flatMap(c=>c.qs.map((_,i)=>S.mem[keyOf(c,i)])).filter(Boolean),p=m.reduce((x,y)=>x+Math.min(1,(y.s+1)/3),0)/a;return `<div><span>${v}</span><i style="background-size:${Math.round(p*100)}% 100%"></i><span>${Math.round(p*100)}%</span></div>`}).join('')}</div>
   <p class="sm">Pasek rośnie, gdy odpowiadasz dobrze w kolejnych powtórkach. Zapamiętane = dobrze co najmniej trzy razy z przerwami.</p>
   ${gust()}
-  ${sv.length?'<h3>Zapisane</h3>'+sv.map(row).join(''):''}<h3>Twój ranking</h3>${r.length?r.map(row).join(''):'<p>Po pierwszej ocenie zobaczysz tu filmy od najlepszego.</p>'}${rest.length?'<h3>Jeszcze bez oceny</h3>'+rest.map(row).join(''):''}`}
+  ${sv.length?'<h3>Zapisane</h3>'+sv.map(row).join(''):''}<h3>Twój ranking</h3>${r.length?r.map(row).join(''):'<p>Po pierwszej ocenie zobaczysz tu filmy od najlepszego.</p>'}${rest.length?'<h3>Jeszcze bez oceny</h3>'+rest.map(row).join(''):''}</div>`;
+  const flat=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');
+  $('find').oninput=e=>{const v=flat(e.target.value.trim()),L=v?FILMS.filter(c=>flat([c.h,c.p,TOPICS[c.t],...(c.g||[])].join(' ')).includes(v)):[];$('full').hidden=!!v;$('hits').hidden=!L.length;$('hits').innerHTML=L.map(row).join('');$('none').hidden=!v||!!L.length}}
 function prefs(){
   $('fT').innerHTML='<legend>Tematy</legend>'+Object.entries(TOPICS).map(([k,v])=>`<label><input type="checkbox" id="t-${k}" value="${k}" ${S.prefs.topics.includes(k)?'checked':''}>${v}</label>`).join('');
   $('fL').innerHTML='<legend>Nowych filmów dziennie</legend>'+LIMITS.map(n=>`<label><input type="radio" name="lim" id="l-${n}" value="${n}" ${S.prefs.limit===n?'checked':''}>${n||'Bez limitu'}</label>`).join('');
   $('fK').innerHTML=`<legend>Dodatkowo</legend><label><input type="checkbox" id="k-cards" ${S.prefs.cards?'checked':''}>Karty do czytania</label><label><input type="checkbox" id="k-old" ${S.prefs.old!==false?'checked':''}>Starsze filmy z postacią 3D</label>`}
 let armed=false;
-const hold=()=>{if(at){V.pause();q$('.play').hidden=false}};
+const hold=()=>{if(at){if(!V.paused)res=at;V.pause();q$('.play').hidden=false}};
 function open(k){hold();if(k==='S')list();else{prefs();armed=false;$('bR').textContent='Zacznij od nowa'}$('d'+k).showModal()}
 
 let tap=0;
@@ -223,7 +235,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button');
   if(!b&&at&&e.target.closest('.box')&&!e.target.closest('.hud,.ask,.rail')){if(Date.now()-mute<400)return;
     if(tap){clearTimeout(tap);tap=0;heart(e);if(!on('like',at.dataset.card))react('like',at.dataset.card);if(V.paused)run();return}
-    if(V.paused)run();else{const s0=at;tap=setTimeout(()=>{tap=0;if(at===s0)hold()},270);return}
+    if(V.paused)run();else{const s0=at;tap=setTimeout(()=>{tap=0;if(at===s0){hold();res=null}},270);return}
     tap=setTimeout(()=>tap=0,270);return}
   if(e.target.tagName==='DIALOG')return e.target.close();
   if(!b)return;const D=b.dataset,s=b.closest('section');
@@ -243,39 +255,45 @@ document.addEventListener('click',e=>{
   else if('step' in D)step();
   else if(D.act)D.act==='note'?noteP(D.id):react(D.act,D.id);
   else if(D.chip){const v=$('nX').value.trim();if(!v.includes(D.chip))$('nX').value=(v?v+' ':'')+D.chip+'.'}
-  else if('no' in D){const v=!S.no[nid]?.on;S.no[nid]={on:v,t:Date.now()};if(v)for(const k of['like','rep'])if(on(k,nid))S[k][nid]={on:false,t:Date.now()};save();paintRail(nid);$('dN').close();fresher();if(v)go(1);else run()}
-  else if('send' in D){const v=$('nX').value.trim().slice(0,600);if(v||S.note[nid])S.note[nid]={x:v,d:day(),t:Date.now()};save();paintRail(nid);$('dN').close();if(at)run()}
+  else if('no' in D){const v=!S.no[nid]?.on;S.no[nid]={on:v,t:Date.now()};if(v)for(const k of['like','rep'])if(on(k,nid))S[k][nid]={on:false,t:Date.now()};save();paintRail(nid);if(v)res=null;$('dN').close();fresher();if(v)go(1)}
+  else if('send' in D){const v=$('nX').value.trim().slice(0,600);if(v||S.note[nid])S.note[nid]={x:v,d:day(),t:Date.now()};save();paintRail(nid);$('dN').close()}
   else if(D.ratep)rateP();
   else if(D.opt){const i=+D.opt;
     if('recall' in s.dataset){answer(s._q,i);fillRecall(s)}
     else{const T=at._st,ok=answer(T.q,i);if(T.i<T.all){if(ok)T.ok++;else T.L.push(T.L[T.i])}paint()}}
-  else if(D.star){const id=D.id,n=+D.star;S.rate[id]={s:n,w:S.rate[id]?.w||[],t:Date.now()};save();after(b,id);if(!b.closest('dialog'))fresher()}
+  else if(D.star){const id=D.id,n=+D.star;S.rate[id]=stars(id)===n?{s:0,w:[],t:Date.now()}:{s:n,w:S.rate[id]?.w||[],t:Date.now()};save();after(b,id);if(!b.closest('dialog'))fresher()}
   else if(D.why){const id=D.id,i=+D.why,w=S.rate[id].w||[];S.rate[id]={...S.rate[id],w:w.includes(i)?w.filter(x=>x!==i):[...w,i],t:Date.now()};save();after(b,id)}
   else if(D.info){const c=by(D.info);hold();$('iH').textContent=c.h;$('iP').textContent=c.p;$('iS').textContent='Źródła: '+c.src+(c.t==='zdrowie'?'. Materiał edukacyjny, nie porada lekarska.':'');$('iL').innerHTML=c.l?deep(c):'';$('dI').showModal()}
-  else if(D.watch){$('dS').close();const x=document.createElement('div');x.innerHTML=film(by(D.watch),!!S.seen[D.watch]);const n=x.firstChild;feed.insertBefore(n,feed.children[cur+1]||null);seer.observe(n);used.add(D.watch);n.scrollIntoView()}
+  else if(D.watch){res=null;if($('dS').open)$('dS').close();const x=document.createElement('div');x.innerHTML=film(by(D.watch),!!S.seen[D.watch]);const n=x.firstChild;feed.insertBefore(n,feed.children[cur+1]||null);seer.observe(n);used.add(D.watch);n.scrollIntoView()}
   else if(D.save){const id=D.save,on=!isSaved(id);S.saved[id]={on,t:Date.now()};if(on&&!S.mem[id+'~0'])S.mem[id+'~0']={s:0,d:day(1),n:0,t:Date.now()};save();
     document.querySelectorAll(`[data-save="${id}"]`).forEach(x=>{x.textContent=on?'Zapisane':'Zapisz';x.className=on?'full':'';x.setAttribute('aria-pressed',on)});paintRail(id)}
 });
 function after(b,id){document.querySelectorAll(`[data-ratep="${id}"]`).forEach(x=>x.textContent=rateLbl(id));
   if(b.closest('dialog')){b.closest('details').querySelector('summary span').textContent=mini(id);b.closest('.stars').outerHTML=starRow(id)}else paint()}
+// po zamknięciu okna i po powrocie do apki film leci dalej, jeśli wcześniej leciał
+const resume=()=>{if(res&&res===at&&!document.hidden&&q$('.ask').hidden&&!document.querySelector('dialog[open]'))run()};
+for(const d of document.querySelectorAll('dialog'))d.addEventListener('close',resume);
 $('bS').onclick=()=>open('S');$('bU').onclick=()=>open('U');
 $('dU').addEventListener('change',e=>{
   const t=[...$('fT').querySelectorAll(':checked')].map(x=>x.value);
   if(!t.length){e.target.checked=true;return}
   S.prefs={t:Date.now(),v:5,cards:$('k-cards').checked,old:$('k-old').checked,topics:t,limit:+$('fL').querySelector(':checked').value};save();
   // zostaje bieżący ekran, zmienia się to, co po nim
-  while(feed.children.length>cur+1)feed.lastChild.remove();
-  used=new Set([...feed.children].map(x=>x.dataset.card).filter(Boolean));again=[];stop=false;told=false;more();count()});
+  trim(1);used=new Set([...feed.children].map(x=>x.dataset.card).filter(Boolean));again=[];stop=false;more();count()});
 $('bR').onclick=()=>{if(!armed){armed=true;$('bR').textContent='Na pewno? Usuń postępy i oceny';return}
   const p=S.prefs;S=fresh();S.epoch=Date.now();S.prefs=p;save();$('dU').close();build()};
-let drag=false;const seek=e=>{const r=q$('.trk').getBoundingClientRect();if(V.duration)jump(V.duration*Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)))};
+let drag=false;const seek=e=>{const r=q$('.trk').getBoundingClientRect();if(!V.duration)return;const x=V.duration*Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),b=q$('.trk b');jump(x);b.hidden=false;b.textContent=clock(x)+' / '+clock(V.duration);q$('.trk').classList.add('on')};
+const clock=x=>(x/60|0)+':'+String(Math.floor(x%60)).padStart(2,'0');
+const seekEnd=()=>{if(!drag)return;drag=false;if(at){q$('.trk b').hidden=true;q$('.trk').classList.remove('on')}};
 document.addEventListener('pointerdown',e=>{if(at&&e.target.closest('[data-seek]')){drag=true;seek(e)}});
-document.addEventListener('pointermove',e=>{if(drag&&at)seek(e)});for(const n of['pointerup','pointercancel'])document.addEventListener(n,()=>drag=false);
+document.addEventListener('pointermove',e=>{if(drag&&at)seek(e)});for(const n of['pointerup','pointercancel'])document.addEventListener(n,seekEnd);
 document.addEventListener('input',e=>{if(!e.target.closest('.vp'))return;const v=+e.target.value/100;V.volume=v;V.muted=v===0;G={v:v||G.v,m:v===0};forced=false;q$('.msg').hidden=true;keepVol();vol();clearTimeout(vt);const p=q$('.vp');vt=setTimeout(()=>p.hidden=true,3000)});
 addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.target.closest?.('input')||e.target.closest?.('button,a')&&e.key===' ')return;
+  if(e.key===' '&&at&&q$('.ask').hidden){e.preventDefault();if(V.paused)run();else{hold();res=null}return}
+  if(at&&V.duration&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();jump(Math.max(0,Math.min(V.duration-.1,V.currentTime+(e.key==='ArrowLeft'?-5:5))));return}
   if(['ArrowDown','PageDown',' ','j'].includes(e.key)){e.preventDefault();go(1)}
   if(['ArrowUp','PageUp','k'].includes(e.key)){e.preventDefault();go(-1)}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){watched();hold();return}if(built!==day())build()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){watched();hold();flush();return}if(built!==day())build();else resume()});
 
 // zapisane w poprzedniej wersji też trafiają do powtórek
 for(const id in S.saved)if(by(id)&&isSaved(id)&&!S.mem[id+'~0'])S.mem[id+'~0']={s:Math.min(4,S.saved[id].step||0),d:S.saved[id].due||day(1),n:0,t:S.saved[id].t};
@@ -290,7 +308,7 @@ let touched=false;for(const n of['pointerdown','keydown','wheel'])addEventListen
     if(sn.metadata?.fromCache)return;
     const r=sn.exists?sn.data():{},first=!ready;ready=true;
     const ahead=newer(S,r),behind=newer(merge(fresh(),r),S);
-    if(behind){S=merge(S,r);try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}if(first&&!touched)build();else count()}
+    if(behind){S=merge(S,r);try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}if(first&&!touched)build();else{count();new Set([...feed.querySelectorAll('[data-act]')].map(x=>x.dataset.id)).forEach(paintRail)}}
     sync(true);if(ahead)push();
   },()=>sync(false));
 }catch{sync(false)}})();
