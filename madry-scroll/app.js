@@ -66,8 +66,6 @@ const IC={like:'<path d="M12 20.500S3 15.200 3 8.900C3 6 5.200 4 7.700 4 9.500 4
 const on=(k,id)=>k==='note'?!!(S.note[id]?.x||S.no[id]?.on):!!S[k][id]?.on;
 const NAME={like:'Lubię to',note:'Komentarz',saved:'Zapisz na powtórki',rep:'Repost: więcej takich'};
 const rail=id=>`<div class="rail">${['like','note','saved','rep'].map(k=>`<button data-act="${k}" data-id="${id}" aria-label="${NAME[k]}" aria-pressed="${on(k,id)}"><svg viewBox="0 0 24 24">${IC[k]}</svg></button>`).join('')}<div class="vol"><div class="vp" hidden></div><button data-vol aria-label="Głośność">${SPK}</button></div></div>`;
-// świeży film: dodany w ostatnich 7 dniach i jeszcze nieobejrzany
-const isNew=c=>!!c.n&&!S.seen[c.id]&&Date.now()-new Date(c.n)<7*864e5;
 const film=(c,again)=>`<section class="film" data-card="${c.id}" data-film="${c.f}"><div class="box"><img src="v/${c.f}.jpg" alt="" loading="lazy"><button class="play" data-play aria-label="Odtwórz"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 2.500v19l16-9.500z"/></svg></button><div class="spin"></div><button class="msg" data-loud hidden>Włącz dźwięk</button><div class="hud"><div class="ttl"><div><div class="kind">${TOPICS[c.t]}${again?' · powtórka':isNew(c)?' <b class="new">Nowe</b>':''}</div><h2>${c.h}</h2></div></div><div class="trk" data-seek><i></i><b hidden></b></div><div class="row four"><button data-ratep="${c.id}">${rateLbl(c.id)}</button><button data-ask>Pytania</button><button data-info="${c.id}">Źródła</button></div>${rail(c.id)}</div><div class="fast" hidden>2× szybciej</div><div class="ask" hidden></div></div></section>`;
 const info=(cls,h,p,btn)=>`<section class="koniec" data-end="${cls}"><div class="in mid"><h2>${h}</h2><p>${p}</p><div class="stats">${stats()}</div><div class="row">${btn}</div></div></section>`;
 const mastered=()=>Object.values(S.mem).filter(m=>m.s>=2).length;
@@ -76,25 +74,12 @@ const stats=()=>{const d=day(),n=Object.values(S.seen).filter(x=>x.d===d).length
 
 // ---------- kanał: dokłada kolejne ekrany, zanim dojedziesz do końca
 let cur=0,extra=0,since=0,told=false,used=new Set(),again=[],built='',stop=false;
-// punkty filmu: repost i serduszko ważą najwięcej, potem oglądanie do końca; przewinięcie po chwili działa na minus
-const pts=id=>{const w=S.w[id],s=stars(id);return (on('rep',id)?5:0)+(on('like',id)?3:0)+(isSaved(id)?2:0)+(S.note[id]?.x?1:0)+(s?(s-3)*1.5:0)-(S.no[id]?.on?7:0)
-  +(w?(w.p>=.95?2:w.p>=.6?1:w.p<.2?-3:w.p<.4?-1:0)+Math.min(2,(w.n-1)*1):0)};
-const touchd=id=>S.w[id]||S.rate[id]||on('like',id)||on('rep',id)||S.no[id]?.on;
-let TS={};
-function learn(){TS={t:{},st:{},g:{}};const add=(m,k,v)=>{const o=m[k]??=[0,0];o[0]+=v;o[1]++};
-  for(const c of FILMS)if(touchd(c.id)){const v=pts(c.id);add(TS.t,c.t,v);add(TS.st,c.st||'3d',v);(c.g||[]).forEach(g=>add(TS.g,g,v))}}
-const av=(m,k)=>m[k]?m[k][0]/(m[k][1]+1):0;
-const fit=c=>av(TS.t,c.t)+.7*av(TS.st,c.st||'3d')+(c.g||[]).reduce((a,g)=>a+av(TS.g,g),0)/Math.max(1,(c.g||[]).length);
-function nextNew(){
-  const L=pool().filter(c=>!S.seen[c.id]&&!used.has(c.id));if(!L.length)return null;
-  // więcej tego, co się podoba, ale co piąty film to próba czegoś innego; nie dwa razy z rzędu ten sam temat ani styl obrazu
-  learn();const probe=used.size%5===4;
-  const p=by([...feed.children].filter(s=>s.dataset.card).at(-1)?.dataset.card||''),last=p?.t;
-  return L.map((c,i)=>[c,(probe?Math.random()*6:fit(c)*1.5+Math.random())+(isNew(c)?25:0)-(S.w[c.id]?8:0)-(c.st?0:3)-i*.12-(c.t===last?6:0)-(p&&c.st===p.st?30:0)]).sort((a,b)=>b[1]-a[1])[0][0]}
+// punkty, uczenie się i kolejność filmów: dobor.js
+const {learn,av}=DOBOR,isNew=c=>DOBOR.isNew(S,c);
+const lastFilm=()=>by([...feed.children].filter(s=>s.dataset.film).at(-1)?.dataset.card||'');
+const nextNew=()=>DOBOR.pickNew(S,FILMS,{pool:pool(),used,last:lastFilm(),i:used.size});
 function nextOld(){
-  if(!again.length){const L=pool().filter(c=>S.seen[c.id]||used.has(c.id)),ok=L.filter(c=>!S.no[c.id]?.on&&(!stars(c.id)||stars(c.id)>2));
-    again=(ok.length?ok:L).map(c=>[c,pts(c.id)+Math.random()*4]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
-    if(again.length>1&&again[0].id===[...feed.children].filter(s=>s.dataset.card).at(-1)?.dataset.card)again.push(again.shift())}
+  if(!again.length){again=DOBOR.replays(S,{pool:pool(),used});const l=lastFilm();if(again.length>1&&again[0]===l)again.push(again.shift())}
   return again.shift()}
 const put=h=>{const x=document.createElement('div');x.innerHTML=h;const s=x.firstChild;feed.append(s);seer.observe(s);return s};
 const recall=()=>put('<section class="nauka" data-recall><div class="in mid"></div></section>');
@@ -134,7 +119,7 @@ function volPanel(){const p=q$('.vp');p.hidden=false;
   clearTimeout(vt);vt=setTimeout(()=>p.hidden=true,4000)}
 const keepVol=()=>{try{localStorage.setItem(VK,JSON.stringify(G))}catch{}};
 let W=null; // ile obejrzano tego filmu
-const watched=()=>{if(!W||!W.d||W.sec<.7)return;const o=S.w[W.id],p=Math.min(1,W.max/W.d);S.w[W.id]={p:+Math.max(p,W.p0).toFixed(2),n:(o?.n||0)+(W.done?0:1),t:Date.now()};W.done=1;save()};
+const watched=()=>{if(!W||!W.d||W.sec<.7)return;const o=S.w[W.id],p=Math.min(1,W.max/W.d);S.w[W.id]={p:+Math.max(p,o?.p||0).toFixed(2),n:(o?.n||0)+(W.done?0:1),t:Date.now()};W.done=1;save()};
 function halt(){watched();W=null;res=null;slow();want=null;V.pause();V.hidden=true;V.remove();if(at){q$('.box').classList.remove('load');q$('.play').hidden=false;q$('.msg').hidden=true;q$('.vp').hidden=true}at=null}
 async function run(){const s=at;res=null;if(!s)return;V.hidden=false;q$('.play').hidden=true;
   try{V.muted=G.m;await V.play();forced=false;q$('.msg',s).hidden=true}
@@ -208,7 +193,7 @@ const go=n=>feed.children[Math.max(0,Math.min(feed.children.length-1,cur+n))].sc
 
 // ---------- okna
 const mini=id=>stars(id)?'★'.repeat(stars(id))+'☆'.repeat(5-stars(id)):'bez oceny';
-function gust(){learn();const T=Object.entries(TS.t).map(([k])=>[TOPICS[k],av(TS.t,k)]).sort((a,b)=>b[1]-a[1]),up=T.filter(x=>x[1]>.3).slice(0,3),dn=T.filter(x=>x[1]<-.3).slice(-2);
+function gust(){const M=learn(S,FILMS),T=Object.entries(M.t).map(([k])=>[TOPICS[k],av(M.t,k)]).sort((a,b)=>b[1]-a[1]),up=T.filter(x=>x[1]>.3).slice(0,3),dn=T.filter(x=>x[1]<-.3).slice(-2);
   return `<h3>Czego apka się nauczyła</h3><p>${up.length?'Pokazuje częściej: '+up.map(x=>x[0]).join(', ')+'.':'Jeszcze za mało sygnałów. Daj kilka serduszek.'}${dn.length?' Rzadziej: '+dn.map(x=>x[0]).join(', ')+'.':''}</p>`}
 function list(){
   const row=c=>`<details class="${c.t}"><summary>${c.h}<span>${mini(c.id)}</span></summary><div><p>${c.p}</p>${c.f?starRow(c.id):''}<div class="row">${c.f?`<button class="full" data-watch="${c.id}">Obejrzyj</button>`:''}${saveBtn(c.id)}${c.l?deep(c):''}</div></div></details>`;
