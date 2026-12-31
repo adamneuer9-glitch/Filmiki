@@ -36,3 +36,7 @@ Czwarta partia 30.12.2026 (24 filmy): style sala sądowa, fala dźwięku, wideor
 Najszybciej: `style/kit2.js`. Film to obiekt `D={fonts,f,w,c,b,h,cap,tr,bg(),fg(),sc:[[nr zdania,()=>{...}]]}` zaczynający się od początku wiersza, wtedy mk.sh sam dołącza kit2. Pomocnicze: X napis, I ikona, Wd/Fa wejście na słowo, BX karta, ST pieczątka, LI lista, CN licznik, GD siatka, CH dymek, LN linia. Wzory: `films/sen.js`, `films/karty.js`.
 Font musi mieć plik latin-ext w danej grubości (share-tech-mono i special-elite nie mają), inaczej NetworkError. Napisy na wzorzystym tle: `cap.box`.
 Lista filmów do renderu: `cut -d' ' -f1 lista.txt | xargs -P 2 -n1 bash go.sh`.
+
+## Dobór filmów (dobor.js)
+Kolejność w kanale liczy `dobor.js`, testy: `node --test madry-scroll/test/*.test.js`. Film przewinięty po chwili nie jest już „nowy”: przy liczeniu filmów, które czekają, używaj `isNew(S, film)` z tego pliku, a nie samego braku w `seen`.
+Przy filmach zmieniaj tylko `films.js`; tagi `g` bierz z już używanych, bo z nich apka uczy się gustu.
