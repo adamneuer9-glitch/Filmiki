@@ -51,6 +51,9 @@ W = {
  "U01_ludzie": [(MO, "szukam ludzi do partii", []), (VR, "mati ilu już masz", P2), (MO, "siebie", []), (T, "to już frakcja", [])],
  "U02_haslo": [(MO, "partia gotowa, brakuje hasła", []), (VR, "mati musi wpadać w ucho", JAJ), (MO, "lata mi jajo", []), (KA, "zajęte", [])],
  "U03_zebranie": [(KA, "kto przyjdzie na zebranie partii", []), (VR, "jarek a mateusz będzie?", KOT), (MO, "mam swoje zebranie", []), (KA, "sam ze sobą?", [])],
+ "V01_podatek": [(ME, "jajo nadal lata", []), (VR, "sławek tylko go nie opodatkuj", JAJ), (ME, "za późno", []), (T, "ile nam z tego?", [])],
+ "V02_czlonek": [(MO, "moja partia ma już członka", []), (VR, "mati gratulacje, kto to", P2), (MO, "ja", []), (KA, "wypisz się", [])],
+ "V03_popcorn": [(T, "mateusz jak się nazywa ta twoja partia", []), (MO, "jeszcze nie wiem", []), (VR, "donek chcesz dołączyć?", KOT), (T, "chcę popcorn", [])],
 }
 CZ = ["8 godz. temu", "7 godz. temu", "3 godz. temu", "1 godz. temu"]
 def obraz(i, w):
