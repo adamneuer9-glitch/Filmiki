@@ -49,6 +49,10 @@ function replays(S,o){
   const weak=c=>[0,1,2].filter(n=>{const m=S.mem?.[c.id+'~'+n];return m&&m.s===0&&m.d<=today}).length;
   const score=c=>Math.min(6,signal(S,c.id)??0)+weak(c)*1.5+Math.min(6,age(c)*.4)-(age(c)<3?20:age(c)<7?6:0)+rnd()*2;
   return (ok.length?ok:L).map(c=>[c,score(c)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
-const API={signal,learn,fit,av,skips,isNew,pickNew,replays};
+/** seria dni z celem; dzisiejszy brak nie liczy się jako przerwa, a jeden opuszczony dzień na 7 jest wybaczany */
+function streak(days,today){
+  const d0=Date.parse(today+'T00:00Z'),on=i=>!!days[new Date(d0-i*DAY).toISOString().slice(0,10)];
+  let n=0,miss=-7;for(let i=on(0)?0:1;;i++){if(on(i))n++;else if(on(i+1)&&i-miss>=7)miss=i;else return n}}
+const API={streak,signal,learn,fit,av,skips,isNew,pickNew,replays};
 if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.DOBOR=API;
 })(typeof window==='undefined'?globalThis:window);

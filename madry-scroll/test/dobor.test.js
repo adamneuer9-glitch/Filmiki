@@ -17,3 +17,6 @@ t('powtórki: świeżo obejrzane i nisko ocenione na końcu albo wcale',()=>{con
 t('słaby głos nie karze tematu tak jak nuda',()=>{const g=w=>{const S=S0();see(S,'b0');see(S,'c0');see(S,'a0');S.rate.a0={s:1,w:[w],t:NOW};return D.fit(D.learn(S,F,NOW),F[3])};A.ok(g(5)>g(2))});
 t('serduszko z krótką powtórką to dalej plus',()=>{const S=S0();see(S,'a0',.02);S.like.a0={on:true,t:NOW};A.ok(D.signal(S,'a0')>=3)});
 t('dobór niczego nie zmienia w zapisie i działa na pustym',()=>{const S=fan(),b=JSON.stringify(S);run(S,30);D.replays(S,{pool:F,used:new Set(),now:NOW});A.equal(JSON.stringify(S),b);A.ok(D.pickNew({},F,{pool:F,used:new Set(),i:0}))});
+const dn=(...L)=>Object.fromEntries(L.map(d=>['2026-12-'+String(d).padStart(2,'0'),{on:true}]));
+t('seria: kolejne dni, dziś jeszcze bez celu jej nie zeruje',()=>{A.equal(D.streak({},'2026-12-31'),0);A.equal(D.streak(dn(29,30,31),'2026-12-31'),3);A.equal(D.streak(dn(29,30),'2026-12-31'),2);A.equal(D.streak(dn(30,31),'2027-01-01'),2)});
+t('seria: jeden opuszczony dzień wybaczony, dwa z rzędu lub dwa w tygodniu nie',()=>{A.equal(D.streak(dn(27,28,30,31),'2026-12-31'),4);A.equal(D.streak(dn(27,30,31),'2026-12-31'),2);A.equal(D.streak(dn(26,28,30,31),'2026-12-31'),3);A.equal(D.streak(dn(29),'2026-12-31'),1)});

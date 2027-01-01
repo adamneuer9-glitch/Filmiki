@@ -1,13 +1,13 @@
 {
 const $=i=>document.getElementById(i),feed=$('feed'),KEY='madry-scroll-v1',VK='madry-scroll-glos',BK=KEY+'-kopia';
 const TOPICS={psychologia:'Psychologia',biznes:'Biznes',historia:'Historia',nauka:'Nauka',zdrowie:'Zdrowie',ai:'AI',drogi:'Drogi',ukryte:'Ukrywane',testy:'W testach'};
-const LIMITS=[0,5,10,20],STEPS=[1,3,7,21,60],MAPS=['seen','saved','quiz','mem','rate','like','rep','note','no','w'];
+const LIMITS=[0,5,10,20],STEPS=[1,3,7,21,60],MAPS=['seen','saved','quiz','mem','rate','like','rep','note','no','w','days'],GOAL=3;
 const WHY=['Dobrze wytłumaczone','Zaskakujące','Nudne','Za trudne','Za szybko','Słaby głos','Słaby obraz'];
 const day=(add=0)=>{const d=new Date();d.setDate(d.getDate()+add);return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-')};
 for(const c of CARDS)c.qs=[[c.q,c.o,c.k,c.p]];
 const ALL=[...FILMS,...CARDS],by=k=>{const id=k.split('~')[0];return ALL.find(c=>c.id===id)};
 const pool=()=>(S.prefs.cards?ALL:FILMS).filter(c=>S.prefs.topics.includes(c.t)&&(c.st||!c.f||S.prefs.old!==false));
-const fresh=()=>({epoch:0,seen:{},saved:{},quiz:{},mem:{},rate:{},like:{},rep:{},note:{},no:{},w:{},prefs:{t:0,v:5,limit:0,cards:false,topics:Object.keys(TOPICS)}});
+const fresh=()=>({epoch:0,seen:{},saved:{},quiz:{},mem:{},rate:{},like:{},rep:{},note:{},no:{},w:{},days:{},prefs:{t:0,v:5,limit:0,cards:false,topics:Object.keys(TOPICS)}});
 let S=fresh(),res=null;
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 // starsze ustawienia: dochodzą nowe tematy, dawny limit znika (można go znów włączyć)
@@ -20,7 +20,7 @@ S.prefs=up(S.prefs);
 function merge(a,b){
   const e=Math.max(a.epoch||0,b.epoch||0),o={epoch:e,prefs:(b.prefs?.t||0)>(a.prefs?.t||0)?up(b.prefs):a.prefs};
   for(const k of MAPS){o[k]={};for(const src of [a[k]||{},b[k]||{}])for(const id in src)
-    if(by(id)&&(src[id].t>e||e&&src[id].k===e)&&(!o[k][id]||src[id].t>o[k][id].t))o[k][id]=src[id]}
+    if((k==='days'||by(id))&&(src[id].t>e||e&&src[id].k===e)&&(!o[k][id]||src[id].t>o[k][id].t))o[k][id]=src[id]}
   return o}
 const newer=(a,b)=>(a.epoch||0)>(b.epoch||0)||(a.prefs.t||0)>(b.prefs?.t||0)||MAPS.some(k=>Object.keys(a[k]||{}).some(id=>a[k][id].t>(b[k]?.[id]?.t||0)));
 
@@ -42,7 +42,7 @@ const keyOf=(c,n)=>c.id+'~'+n,isSaved=id=>!!S.saved[id]?.on,stars=id=>S.rate[id]
 function grade(k,ok){const m=S.mem[k],s=ok?Math.min(STEPS.length-1,m&&m.d<=day()?m.s+1:m?m.s:0):0;
   // poprawna odpowiedź przed terminem nie przyspiesza powtórek
   if(!(ok&&m&&m.d>day()))S.mem[k]={s,d:day(STEPS[s]),n:(m?.n||0)+1,t:Date.now()};
-  S.quiz[k+'']={ok:ok?1:0,d:day(),t:Date.now()};save();return S.mem[k]}
+  S.quiz[k+'']={ok:ok?1:0,d:day(),t:Date.now()};save();goal();return S.mem[k]}
 const dueKeys=()=>Object.keys(S.mem).filter(k=>by(k)?.qs[+k.split('~')[1]]&&S.mem[k].d<=day()).sort((a,b)=>S.mem[a].d<S.mem[b].d?-1:S.mem[a].d>S.mem[b].d?1:a.split('~')[1]-b.split('~')[1]);
 const when=d=>{const n=Math.round((new Date(d+'T12:00')-new Date(day()+'T12:00'))/864e5);return n<=1?'jutro':`za ${n} dni`};
 const mix=n=>{const a=[0,1,2].slice(0,n);for(let i=n-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -51,6 +51,21 @@ const newQ=k=>({k,ord:mix(by(k).qs[+k.split('~')[1]][1].length),i:null});
 const qHtml=(st,head,foot)=>{const [q,o,ok,why]=by(st.k).qs[+st.k.split('~')[1]],a=st.i!==null;
   return `<div class="kind">${head}</div><h2>${q}</h2><div class="opts">${st.ord.map(i=>`<button data-opt="${i}" ${a?'disabled':''} class="${a?(i===ok?'ok':i===st.i?'bad':''):''}">${o[i]}</button>`).join('')}</div><p aria-live="polite">${a?`<b>${st.i===ok?'Dobrze.':'Nie tym razem.'}</b> ${why} Wróci ${when(S.mem[st.k].d)}.`:'Odpowiedz z pamięci.'}</p>${foot(a)}`};
 const answer=(st,i)=>{st.i=i;const ok=i===by(st.k).qs[+st.k.split('~')[1]][2];grade(st.k,ok);return ok};
+
+// ---------- cel dnia: 3 różne pytania; seria liczy dni z celem i wybacza jeden opuszczony dzień w tygodniu
+const goalOn=()=>S.prefs.goal!==false,doneToday=()=>Object.entries(S.quiz).filter(([k,x])=>x.d===day()&&k.includes('~')).length;
+/** dni z celem odczytane ze starszych odpowiedzi */
+function pastDays(){const D={};for(const k in S.quiz){const x=S.quiz[k];if(k.includes('~')&&x.d)(D[x.d]??=[]).push(x)}
+  for(const d in D)if(D[d].length>=GOAL&&!S.days[d]){const l=D[d].reduce((a,b)=>b.t>a.t?b:a);S.days[d]={on:true,t:l.t,...(l.k?{k:l.k}:{})}}}
+const dni=n=>n===1?'1 dzień':n+' dni',pyt=n=>n===1?'pytanie':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'pytania':'pytań';
+const week=()=>`<div class="days">${[6,5,4,3,2,1,0].map(i=>{const d=day(-i),on=!!S.days[d];return `<div class="${on?'on':''}${i?'':' now'}" aria-label="${d}: ${on?'cel zrobiony':'bez celu'}"><i>${on?'✓':''}</i>${['Nd','Pn','Wt','Śr','Cz','Pt','So'][new Date(d+'T12:00').getDay()]}</div>`}).join('')}</div>`;
+function goal(){
+  if(S.days[day()]||doneToday()<GOAL)return;S.days[day()]={on:true,t:Date.now()};save();count();
+  if(!goalOn())return;
+  const n=DOBOR.streak(S.days,day()),j=Object.values(S.mem).filter(m=>m.d<=day(1)).length,nw=pool().filter(isNew).length;
+  const s=put(`<section class="koniec" data-goal><div class="in mid"><div class="kind">Cel na dziś zrobiony</div><h2>Seria: ${dni(n)}</h2>${week()}<p>${j?`Jutro czeka ${j>10?'krótka powtórka':j+' '+pyt(j)+' do powtórki'}`:'Jutro wystarczą 3 pytania'}${nw?`, a nowych filmów masz jeszcze ${nw}`:''}. Jeden opuszczony dzień w tygodniu nie przerywa serii.</p><div class="row"><button class="full" data-next>Oglądaj dalej</button><button data-open="S">Postępy</button></div></div></section>`);
+  // w trakcie powtórki ekran czeka do jej końca
+  let a=feed.children[cur];while(a.nextElementSibling?._q)a=a.nextElementSibling;a.after(s)}
 
 // ---------- ekrany
 const saveBtn=id=>`<button data-save="${id}" aria-pressed="${isSaved(id)}" class="${isSaved(id)?'full':''}">${isSaved(id)?'Zapisane':'Zapisz'}</button>`;
@@ -110,8 +125,11 @@ const V=document.createElement('video');V.playsInline=true;V.setAttribute('plays
 let G={v:1,m:false};try{Object.assign(G,JSON.parse(localStorage.getItem(VK)||'{}'))}catch{}
 V.volume=.5;const canVol=Math.abs(V.volume-.5)<.01;V.volume=G.v; // iPhone nie pozwala stronie zmieniać głośności
 let want=null,blobs={},at=null,forced=false,vt;
-const load=f=>blobs[f]??=(()=>{const o={};o.p=fetch(url(f)).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>o.u=URL.createObjectURL(b)).catch(()=>{delete blobs[f];return null});
+const load=f=>blobs[f]??=(()=>{const o={c:new AbortController()};o.p=fetch(url(f),{signal:o.c.signal}).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>o.u=URL.createObjectURL(b)).catch(()=>{if(blobs[f]===o)delete blobs[f];return null});
   const old=Object.keys(blobs).filter(k=>k!==at?.dataset.film&&blobs[k].u);if(old.length>2){URL.revokeObjectURL(blobs[old[0]].u);delete blobs[old[0]]}return o})();
+// niedokończone pobieranie na zapas nie może zabierać internetu filmowi, który właśnie leci
+const drop=()=>{for(const f in blobs)if(!blobs[f].u){const o=blobs[f];delete blobs[f];o.c.abort()}};
+const nextFilm=s=>{for(let x=s?.nextElementSibling;x;x=x.nextElementSibling)if(x.dataset.film)return x};
 const q$=(c,s=at)=>s?.querySelector(c);
 function vol(){if(!at)return;const off=V.muted||(canVol&&V.volume===0);q$('[data-vol]').classList.toggle('off',off);q$('[data-vol]').setAttribute('aria-label',off?'Włącz dźwięk':'Głośność')}
 function volPanel(){const p=q$('.vp');p.hidden=false;
@@ -129,19 +147,22 @@ async function run(){const s=at;res=null;if(!s)return;V.hidden=false;q$('.play')
     try{V.muted=true;await V.play();forced=true;if(at===s)q$('.msg').hidden=false}catch{if(at===s){V.hidden=true;q$('.play').hidden=false}}}
   vol()}
 function start(s){
-  if(at===s)return;halt();at=s;const f=s.dataset.film;q$('.ask').hidden=true;s._st=null;
+  if(at===s)return;halt();drop();at=s;s._t=0;const f=s.dataset.film;q$('.ask').hidden=true;s._st=null;
   W={id:s.dataset.card,max:0,sec:0,last:0,p0:0,d:0};
   V.src=blobs[f]?.u||url(f);q$('.box').insertBefore(V,q$('.play'));
-  const nx=[...feed.children].slice([...feed.children].indexOf(s)+1).find(x=>x.dataset.film);
-  if(nx)setTimeout(()=>{if(at===s)load(nx.dataset.film)},3000);
+  // następny film pobiera się dopiero, gdy bieżący ma zapas
+  const ahead=()=>{if(at!==s)return;const b=V.buffered,e=b.length?b.end(b.length-1):0;
+    if(blobs[f]?.u||V.duration&&(e>=V.duration-1||e-V.currentTime>15)){const n=nextFilm(s);if(n)load(n.dataset.film)}else setTimeout(ahead,1500)};
+  setTimeout(ahead,3000);
   run()}
 for(const n of['waiting','loadstart'])V.addEventListener(n,()=>at&&q$('.box').classList.add('load'));
 for(const n of['playing','canplay','pause','error'])V.addEventListener(n,()=>at&&q$('.box').classList.remove('load'));
-V.addEventListener('error',async()=>{const s=at;if(!s||s._t)return;s._t=1;const f=s.dataset.film,u=await load(f).p;if(at!==s)return;
+V.addEventListener('error',async()=>{const s=at;if(!s||s._t)return;s._t=1;const f=s.dataset.film;q$('.box').classList.add('load');const u=await load(f).p;if(at!==s)return;q$('.box').classList.remove('load');
   if(u&&V.src!==u){V.src=u;run()}else{q$('.msg').hidden=false;q$('.msg').textContent='Film się nie wczytał. Spróbuj ponownie'}});
+addEventListener('online',()=>{if(at&&V.error)q$('[data-loud]').click()});
 // przewijanie; gdy serwer nie wysyła pliku w kawałkach, przełącza na kopię w pamięci
 async function jump(x){const s=at,k=V.seekable;if(k.length&&k.end(k.length-1)>=x-.5){V.currentTime=x;return}
-  const busy=want!==null;want=x;if(busy)return;const u=await load(s.dataset.film).p;if(at===s&&u){V.src=u;V.addEventListener('loadedmetadata',()=>{V.currentTime=want;want=null;run()},{once:true})}else want=null}
+  const busy=want!==null;want=x;if(busy)return;q$('.box').classList.add('load');const u=await load(s.dataset.film).p;if(at!==s)return;q$('.box').classList.remove('load');if(u){V.src=u;V.addEventListener('loadedmetadata',()=>{V.currentTime=want;want=null;run()},{once:true})}else want=null}
 const seen=()=>{const id=at.dataset.card;if(!S.seen[id]){S.seen[id]={d:day(),t:Date.now()};save();count()}};
 V.addEventListener('timeupdate',()=>{if(!at||!V.duration)return;if(W){const g=V.currentTime-W.last;if(g>0&&g<1.500){W.sec+=g;W.max=Math.max(W.max,V.currentTime)}W.last=V.currentTime;W.d=V.duration}q$('.trk i').style.backgroundSize=100*V.currentTime/V.duration+'% 100%';if(V.currentTime>8&&!forced)seen()});
 V.addEventListener('ended',()=>{if(!at)return;if(W)W.max=V.duration;watched();seen();ask()});
@@ -164,7 +185,8 @@ function trim(keep){
   // zaległe pytania zostają; ekrany końca znikają razem ze swoją blokadą, żeby kanał się nie urwał
   while(feed.children.length>cur+keep&&!feed.lastChild._q){const x=feed.lastChild;if(x.dataset.card)used.delete(x.dataset.card);if(x.dataset.end==='limit')stop=false;if(x.dataset.end==='all')told=false;x.remove()}
   since=0;for(let i=feed.children.length-1;i>=0&&!('recall' in feed.children[i].dataset);i--)if(feed.children[i].dataset.card)since++}
-function fresher(){trim(2);more()}
+// film, który już się pobiera, zostaje
+function fresher(){const n=nextFilm(feed.children[cur]),i=n&&blobs[n.dataset.film]?[...feed.children].indexOf(n)-cur+1:2;trim(Math.max(2,i));more()}
 function heart(e){const h=document.createElement('div');h.className='pop';h.innerHTML=`<svg viewBox="0 0 24 24">${IC.like}</svg>`;const b=q$('.box').getBoundingClientRect();h.style.left=e.clientX-b.left+'px';h.style.top=e.clientY-b.top+'px';q$('.box').append(h);setTimeout(()=>h.remove(),800)}
 let nid=null;function noteP(id){nid=id;hold();$('nX').value=S.note[id]?.x||'';$('nN').setAttribute('aria-pressed',!!S.no[id]?.on);$('nN').className=S.no[id]?.on?'full':'';$('dN').showModal()}
 
@@ -178,7 +200,7 @@ function paint(){const a=q$('.ask'),T=at._st,c=by(at.dataset.card);a.hidden=fals
   a.scrollTop=0}
 function step(){const T=at._st;T.i++;T.q=null;if(T.i>=T.L.length)T.mode='r';paint()}
 
-const count=()=>{const n=Object.values(S.seen).filter(x=>x.d===day()).length,nw=pool().filter(isNew).length,h=`<span>Dziś ${n}${S.prefs.limit?' z '+(S.prefs.limit+extra):''}</span>${nw?`<span>Nowe ${nw}</span>`:''}`;if($('cnt').innerHTML!==h)$('cnt').innerHTML=h};
+const count=()=>{const n=Object.values(S.seen).filter(x=>x.d===day()).length,nw=pool().filter(isNew).length,q=doneToday(),h=`${!goalOn()||S.prefs.limit?`<span>Dziś ${n}${S.prefs.limit?' z '+(S.prefs.limit+extra):''}</span>`:''}${goalOn()?`<span>${S.days[day()]?'Seria '+dni(DOBOR.streak(S.days,day())):`Cel ${q}/${GOAL}`}</span>`:''}${nw?`<span>Nowe ${nw}</span>`:''}`;if($('cnt').innerHTML!==h)$('cnt').innerHTML=h};
 /** okładki daleko od bieżącego ekranu zwalniają pamięć telefonu */
 function light(){[...feed.children].forEach((x,n)=>{const m=x.dataset.film&&x.querySelector('.box>img');if(!m)return;const far=Math.abs(n-cur)>8;if(far&&m.hasAttribute('src'))m.removeAttribute('src');else if(!far&&!m.hasAttribute('src'))m.src=`v/${x.dataset.film}.jpg`})}
 let timer;
@@ -202,8 +224,9 @@ function gust(){const M=learn(S,FILMS),T=Object.entries(M.t).map(([k])=>[TOPICS[
 function list(){
   const row=c=>`<details class="${c.t}"><summary>${c.h}<span>${mini(c.id)}</span></summary><div><p>${c.p}</p>${c.f?starRow(c.id):''}<div class="row">${c.f?`<button class="full" data-watch="${c.id}">Obejrzyj</button>`:''}${saveBtn(c.id)}${c.l?deep(c):''}</div></div></details>`;
   const sv=Object.keys(S.saved).filter(isSaved).filter(by).sort((a,b)=>S.saved[b].t-S.saved[a].t).map(by),nw=pool().filter(isNew),r=FILMS.filter(c=>stars(c.id)).sort((a,b)=>stars(b.id)-stars(a.id)),rest=FILMS.filter(c=>!stars(c.id)&&!nw.includes(c));
-  const n=FILMS.filter(c=>S.seen[c.id]).length,tq=FILMS.length*3,tm=Object.keys(S.mem).filter(k=>by(k)?.f&&S.mem[k].s>=2).length,due=dueKeys().length,pyt=n=>n===1?'pytanie':n>1&&n<5?'pytania':'pytań';
+  const n=FILMS.filter(c=>S.seen[c.id]).length,tq=FILMS.length*3,tm=Object.keys(S.mem).filter(k=>by(k)?.f&&S.mem[k].s>=2).length,due=dueKeys().length;
   $('lS').innerHTML=`<input id="find" type="search" enterkeyhint="search" autocomplete="off" placeholder="Szukaj filmu" aria-label="Szukaj filmu"><p id="none" hidden>Nie ma takiego filmu. Dopisz temat w komentarzu pod dowolnym filmem.</p><div id="hits" class="list" hidden></div><div class="list" id="full"><div class="stats"><div><b>${n}/${FILMS.length}</b>filmów</div><div><b>${tm}/${tq}</b>zapamiętanych pytań</div><div><b>${due}</b>do powtórki dziś</div></div>
+  ${goalOn()?`<h3>${DOBOR.streak(S.days,day())?'Seria: '+dni(DOBOR.streak(S.days,day())):'Zacznij serię dzisiaj'}</h3>${week()}<p class="sm">${S.days[day()]?'Cel na dziś zrobiony.':`Dzisiejszy cel: ${doneToday()} z ${GOAL} pytań.`} Jeden opuszczony dzień w tygodniu nie przerywa serii.</p>`:''}
   ${due?`<div class="row"><button class="full" data-review>Powtórz teraz: ${Math.min(10,due)} ${pyt(Math.min(10,due))}</button></div>`:''}
   ${nw.length?`<h3>Nowe, czekają na Ciebie: ${nw.length}</h3>`+nw.map(row).join(''):''}
   <div class="tp">${Object.entries(TOPICS).map(([t,v])=>{const F=FILMS.filter(c=>c.t===t),a=F.length*3,m=F.flatMap(c=>c.qs.map((_,i)=>S.mem[keyOf(c,i)])).filter(Boolean),p=m.reduce((x,y)=>x+Math.min(1,(y.s+1)/3),0)/a;return `<div><span>${v}</span><i style="background-size:${Math.round(p*100)}% 100%"></i><span>${Math.round(p*100)}%</span></div>`}).join('')}</div>
@@ -215,7 +238,7 @@ function list(){
 function prefs(){
   $('fT').innerHTML='<legend>Tematy</legend>'+Object.entries(TOPICS).map(([k,v])=>`<label><input type="checkbox" id="t-${k}" value="${k}" ${S.prefs.topics.includes(k)?'checked':''}>${v}</label>`).join('');
   $('fL').innerHTML='<legend>Nowych filmów dziennie</legend>'+LIMITS.map(n=>`<label><input type="radio" name="lim" id="l-${n}" value="${n}" ${S.prefs.limit===n?'checked':''}>${n||'Bez limitu'}</label>`).join('');
-  $('fK').innerHTML=`<legend>Dodatkowo</legend><label><input type="checkbox" id="k-cards" ${S.prefs.cards?'checked':''}>Karty do czytania</label><label><input type="checkbox" id="k-old" ${S.prefs.old!==false?'checked':''}>Starsze filmy z postacią 3D</label>`}
+  $('fK').innerHTML=`<legend>Dodatkowo</legend><label><input type="checkbox" id="k-cards" ${S.prefs.cards?'checked':''}>Karty do czytania</label><label><input type="checkbox" id="k-old" ${S.prefs.old!==false?'checked':''}>Starsze filmy z postacią 3D</label><label><input type="checkbox" id="k-goal" ${goalOn()?'checked':''}>Cel dnia i seria</label>`}
 /** do 10 zaległych pytań jedno po drugim, zaraz za bieżącym ekranem */
 function review(){const shown=new Set([...feed.children].slice(0,cur+1).map(x=>x._q?.k)),L=dueKeys().filter(k=>!shown.has(k)).slice(0,10);if(!L.length)return;
   leave();res=null;$('dS').close();for(const x of[...feed.children].slice(cur+1))if(L.includes(x._q?.k))x.remove();
@@ -237,7 +260,7 @@ document.addEventListener('click',e=>{
   if('close' in D)b.closest('dialog').close();
   else if(D.open)open(D.open);
   else if('play' in D){if(at!==s)start(s);else run()}
-  else if('loud' in D){G.m=false;keepVol();if(V.error){s._t=0;V.load()}else V.currentTime=0;b.hidden=true;b.textContent='Włącz dźwięk';run()}
+  else if('loud' in D){if(!V.error){G.m=false;keepVol()}if(V.error){s._t=0;V.load()}else V.currentTime=0;b.hidden=true;b.textContent='Włącz dźwięk';run()}
   else if('vol' in D){const open=!q$('.vp').hidden;
     if(V.muted||V.volume===0){G.m=false;if(!G.v)G.v=1;V.volume=G.v;V.muted=false;forced=false;q$('.msg').hidden=true;volPanel()}
     else if(open||!canVol){G.m=true;V.muted=true;volPanel()}else volPanel();
@@ -277,13 +300,13 @@ $('bS').onclick=()=>open('S');$('bU').onclick=()=>open('U');
 $('dU').addEventListener('change',e=>{
   const t=[...$('fT').querySelectorAll(':checked')].map(x=>x.value);
   if(!t.length){e.target.checked=true;return}
-  S.prefs={t:Date.now(),v:5,cards:$('k-cards').checked,old:$('k-old').checked,topics:t,limit:+$('fL').querySelector(':checked').value};save();
+  S.prefs={t:Date.now(),v:5,cards:$('k-cards').checked,old:$('k-old').checked,goal:$('k-goal').checked,topics:t,limit:+$('fL').querySelector(':checked').value};save();
   // zostaje bieżący ekran, zmienia się to, co po nim
   trim(1);used=new Set([...feed.children].map(x=>x.dataset.card).filter(Boolean));again=[];stop=false;more();count()});
 // przywrócone wpisy mają znacznik k, żeby łączenie z kontem nie uznało ich za usunięte
 $('bB').onclick=()=>{let o;try{o=JSON.parse(localStorage.getItem(BK))}catch{}if(!o)return;const e=S.epoch;
   for(const k of MAPS){const m={};for(const id in o[k]||{})m[id]={...o[k][id],k:e};S[k]={...m,...S[k]}}
-  try{localStorage.removeItem(BK)}catch{}save();$('dU').close();build()};
+  try{localStorage.removeItem(BK)}catch{}pastDays();save();$('dU').close();build()};
 $('bR').onclick=()=>{if(!armed){armed=true;$('bR').textContent='Na pewno? Usuń postępy i oceny';return}
   try{localStorage.setItem(BK,JSON.stringify(S))}catch{armed=false;$('bR').textContent='Nie udało się zrobić kopii, nic nie usunięto';return}
   const p=S.prefs;S=fresh();S.epoch=Date.now();S.prefs=p;save();$('dU').close();build()};
@@ -302,7 +325,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){watched(tr
 
 // zapisane w poprzedniej wersji też trafiają do powtórek
 for(const id in S.saved)if(by(id)&&isSaved(id)&&!S.mem[id+'~0'])S.mem[id+'~0']={s:Math.min(4,S.saved[id].step||0),d:S.saved[id].due||day(1),n:0,t:S.saved[id].t};
-sync(false);build();
+pastDays();sync(false);build();
 let touched=false;for(const n of['pointerdown','keydown','wheel'])addEventListener(n,()=>touched=true,{once:true,passive:true});
 (async()=>{try{
   const [db,user]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]);
@@ -313,7 +336,7 @@ let touched=false;for(const n of['pointerdown','keydown','wheel'])addEventListen
     if(sn.metadata?.fromCache)return;
     const r=sn.exists?sn.data():{},first=!ready;ready=true;
     const ahead=newer(S,r),behind=newer(merge(fresh(),r),S);
-    if(behind){S=merge(S,r);try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}if(first&&!touched)build();else{count();new Set([...feed.querySelectorAll('[data-act]')].map(x=>x.dataset.id)).forEach(paintRail)}}
+    if(behind){S=merge(S,r);pastDays();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}if(first&&!touched)build();else{fresher();count();new Set([...feed.querySelectorAll('[data-act]')].map(x=>x.dataset.id)).forEach(paintRail)}}
     sync(true);if(ahead)push();
   },()=>sync(false));
 }catch{sync(false)}})();

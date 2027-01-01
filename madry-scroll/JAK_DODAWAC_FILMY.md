@@ -40,3 +40,7 @@ Lista filmów do renderu: `cut -d' ' -f1 lista.txt | xargs -P 2 -n1 bash go.sh`.
 ## Dobór filmów (dobor.js)
 Kolejność w kanale liczy `dobor.js`, testy: `node --test madry-scroll/test/*.test.js`. Film przewinięty po chwili nie jest już „nowy”: przy liczeniu filmów, które czekają, używaj `isNew(S, film)` z tego pliku, a nie samego braku w `seen`.
 Przy filmach zmieniaj tylko `films.js`; tagi `g` bierz z już używanych, bo z nich apka uczy się gustu.
+
+## Cel dnia
+
+Cel to 3 różne pytania dziennie (`GOAL` w app.js). Dni z celem są w mapie `days` zapisu, a serię liczy `streak` z dobor.js: jeden opuszczony dzień na 7 jej nie przerywa. Wyłącznik jest w ustawieniach (`prefs.goal`).
