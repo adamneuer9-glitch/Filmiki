@@ -126,3 +126,90 @@ Każda: „Voyage Voyage” (Electro Edit), te same głosy co dotąd, start „J
 ## Uwaga na zasadę (2.01)
 - 3 rolki na 2.01 (nadal strzelają 9:00, sałatka 14:00, choinka 19:00) **nie zaczynają się od „Jestem zj…lany…”**. Są w Metricool jako szkice, więc same nie wyjdą. Nie publikować.
 - Starsze opublikowane rolki też tak się nie zaczynały. Muzyki nie dało się sprawdzić.
+
+---
+
+# Vintage Room (@vintageroom4) – analiza z 2.01.2027
+
+Źródło: Metricool (marka „oszczedzajmadrze”), ostatnie 30 dni, **75 postów**. Godziny polskie.
+Obserwujący: 168 (3.12) → 299 (1.01). Liczby zamówień w sklepie Metricool nie pokazuje.
+
+## Najlepsze i najsłabsze
+
+| Publikacja | Co to było | Wyświetlenia | Lajki | Udostępnienia |
+|---|---|---|---|---|
+| 29.12 17:31 | Wątek „Jak byś nazwał jego partię?” (obrazek) | 29 547 | 264 | 75 |
+| 22.12 13:03 | Mem „Tydzień do wypłaty” (film 7 s) | 13 640 | 118 | 5 |
+| 31.12 7:02 | Wątek „Co opodatkują następne?” (jajo) | 9178 | 287 | 52 |
+| 12.12 12:57 | Mem z Makówką (film 9 s) | 1452 | 14 | 2 |
+| 29.12 12:07 | Wątek „Co byś zamknął na zawsze?” | 1090 | 9 | 0 |
+| 20–21.12 | Kilka postów jeden po drugim | 18–35 | 0–2 | 0–1 |
+
+Typowy wątek z politykami ma ok. 500 wyświetleń, typowy mem filmowy ok. 250–300.
+
+## Powtarzaj
+1. Obrazki z wątkiem komentarzy na gorący temat (29 547 i 9178).
+2. Jajo i pieniądze: podatki, wypłata (9178 i 13 640).
+3. Pytanie, na które łatwo odpisać lub oznaczyć znajomego.
+
+## Unikaj
+1. Wrzucania postów co godzinę lub dwie (18–35 wyświetleń).
+2. Suchej reklamy z listą marek („Nowa dostawa: Polo…” – 25).
+3. Mocnych tematów o 22:30 (wątki z tej godziny nie przekroczyły 663).
+
+## Godziny
+- Proponowane: **7:00, 13:00, 17:30**. Czwarty post 22:30 tylko ze słabszym tematem.
+
+## 5 pomysłów (obrazek z wątkiem, dopisek w opisie jak dotąd)
+| Temat | Pytanie w opisie | Godzina |
+|---|---|---|
+| Nowy podatek na 2027 | „Co opodatkują następne?” ciąg dalszy z jajem | 7:00 |
+| Nazwa dla nowej partii, część 2 | „Która nazwa lepsza: 1 czy 2?” | 17:30 |
+| Pusty portfel po świętach | „Ile dni do wypłaty?” | 13:00 |
+| Rachunek za ogrzewanie | „Ile stopni masz w domu?” | 7:00 |
+| Postanowienie, które już padło | „Które Twoje padło pierwsze?” | 17:30 |
+
+## Uwagi
+- Plan 5–7.01: po 4 aktywne posty z politykami dziennie, „scenki” są szkicami (same nie wyjdą). Dni po 7.01 nie sprawdzałem.
+- Ryzyko: zmyślone komentarze prawdziwych polityków w reklamie sklepu mogą skończyć się skargą lub zdjęciem posta. Dopisek „(PARODIA)” tego nie wyklucza.
+
+---
+
+# @vint3dziaarzz – analiza z 2.01.2027
+
+Źródło: Metricool (marka „vint3dziaarzz”), ostatnie 30 dni, **64 rolki**. Godziny polskie.
+Obserwujący: 2020 (3.12) → 2255 (1.01). Typowa rolka: ok. 770 wyświetleń.
+
+## Najlepsze i najsłabsze
+
+| Publikacja | Temat | Długość | Wyświetlenia | Lajki | Udostępnienia |
+|---|---|---|---|---|---|
+| 28.12 0:02 | Sukienka z lumpeksu z metką Louis Vuitton | 28 s | 31 978 | 180 | 10 |
+| 31.12 6:03 | Stówa w używanym portfelu | 21 s | 28 000 | 282 | 4 |
+| 23.12 22:05 | Okazje mają najgorsze zdjęcia | 35 s | 13 311 | 269 | 21 |
+| 15.12 19:04 | Mem „moje 2 spory” | 5 s | 12 221 | 579 | 414 |
+| 24.12 18:04 | Ceny w lumpeksach | 31 s | 8165 | 98 | 4 |
+| 9.12 10:05 | „Napisz BAN” | 18 s | 321 | 7 | 2 |
+| 25.12 21:02 | Fałszywy SMS z OLX | 21 s | 348 | 2 | 0 |
+
+## Powtarzaj
+1. Znalezisko warte więcej, niż kosztowało (31 978 i 13 311).
+2. Dylemat o pieniądzach z pytaniem „co byś zrobił?” (28 000).
+3. Bardzo krótki mem o czymś, co sam przeżyłeś (12 221 i 414 udostępnień).
+
+## Unikaj
+1. Suchych porad kończących się „lista w bio” (399–489).
+2. Newsów o cudzych oszustwach jeden za drugim (najczęściej 400–900).
+3. „Napisz słowo, to podeślę” (przez to TikTok blokował Ci wiadomości – z notatki z 12.12).
+
+## Godziny
+- Proponowane: **6:00, 18:00, 23:00**. Temat waży tu więcej niż godzina.
+
+## 5 pomysłów
+| Temat | Pierwsze zdanie | Długość | Godzina |
+|---|---|---|---|
+| Pierścionek w kieszeni | „Kupujesz kurtkę za grosze, a w kieszeni pierścionek. Oddajesz?” | 20–25 s | 6:00 |
+| Metka, której nikt nie sprawdził | „Ten płaszcz wisiał w lumpeksie, dopóki ktoś nie zajrzał do środka.” (tylko prawdziwa historia ze źródłem) | 30 s | 23:00 |
+| Mem „aktualne?” | „Kupujący: aktualne? Ja po 3 sekundach: tak. Kupujący: znika.” | 5–8 s | 18:00 |
+| Za tanio? | „Wystawiłeś i sprzedało się w minutę. Cieszysz się czy żałujesz?” | 15 s | 6:00 |
+| Najgorsze zdjęcie, najlepsza rzecz | „Tego nikt nie kliknął, a szkoda.” (własny przykład) | 30 s | 23:00 |
