@@ -1,63 +1,75 @@
-# Plan na 2–4.01.2027 – zlecenia dla 5 kanałów
+# Plan na 2–4.01.2027
 
-Godziny polskie. To plan do zrobienia: **nic z niego nie zostało zaplanowane ani opublikowane** (poza tym, co już było w kolejce).
-Stan kolejki Metricool sprawdzony 2.01 w nocy. Przed dodaniem czegokolwiek sprawdź ją jeszcze raz, bo inne czaty też planują.
+Godziny polskie, wybrane z liczb z ostatnich 30 dni (mało danych u rodzinaplywakow i SasiadWierci).
+To są pomysły. Nic z nich nie jest zaplanowane ani opublikowane.
+**Vintage Room pominięty** – planuje go czat „daily care”.
 
-## 1. rodzinaplywakow
+## Pilne (stan z 2.01, ok. 3:30)
+- „Paczka” (2.01 18:00): **wstrzymana, jest szkicem**. Nie ma muzyki z rolek z Voyage Voyage.
+- „Powrót z sylwestra 2” (2.01 11:00), „Typ z okna” (3.01 18:00), „Kurier” (4.01 18:00): też jej nie mają, a są ustawione do automatycznej publikacji. Czekają na Twoją decyzję.
+- Głosów nie dało się sprawdzić.
+- Inne czaty też planują: przed dodaniem czegokolwiek sprawdź kolejkę w Metricool.
 
-Zasada: muzyka „Voyage Voyage” (Electro Edit), te same głosy, start „Jestem zj…lany…”. Czegoś brakuje = nie robimy.
-W kolejce: „Paczka” (2.01 18:00) i „Typ z okna” (3.01 18:00). **Najpierw je odsłuchać** (powstały przed zasadą).
+## rodzinaplywakow (9:00, 16:00, 20:00)
+Każda rolka: Voyage Voyage (Electro Edit), te same głosy, 40–45 s. Pierwsze zdanie zaczyna się od „Jestem zj…lany…”, niżej dalszy ciąg.
+
+| Dzień i godzina | Tytuł | Dalszy ciąg pierwszego zdania |
+|---|---|---|
+| 2.01 9:00 | Kolęda | „…a pod drzwiami stoi ksiądz.” |
+| 2.01 16:00 | Traktor na ogórka | „…a ojciec wjechał traktorem do kuchni.” |
+| 2.01 20:00 | Pierogi | „…a zamrażarka prosi, żebym przestał.” |
+| 3.01 9:00 | Sanki | „…i zjeżdżam na sankach po schodach.” |
+| 3.01 16:00 | Choinka przez okno | „…a choinka nie chce wyjść z domu.” |
+| 3.01 20:00 | Pralka | „…i od godziny oglądam pralkę jak serial.” |
+| 4.01 9:00 | Pierwszy dzień szkoły | „…a za pięć minut mam sprawdzian.” |
+| 4.01 16:00 | Ojciec na siłowni | „…a ojciec podnosi lodówkę, bo postanowienie.” |
+| 4.01 20:00 | Rachunek za prąd | „…a z rachunku wynika, że mieszkamy na stadionie.” |
+
+## SasiadWierci (16:00, 19:00, 22:00)
+Ta sama zasada, 25–30 s.
+
+| Dzień i godzina | Tytuł | Dalszy ciąg pierwszego zdania |
+|---|---|---|
+| 2.01 16:00 | Schody bez końca | „…a na moje piętro jest 40 pięter.” |
+| 2.01 19:00 | Domofon | „…a domofon dzwoni i nikt się nie przyznaje.” |
+| 2.01 22:00 | Ciepła woda | „…a ciepła woda skończyła się na mojej głowie.” |
+| 3.01 16:00 | Wiertarka w niedzielę | „…a wiertarka mówi mi dzień dobry przez ścianę.” |
+| 3.01 19:00 | Śmieci | „…i niosę śmieci od trzech pięter, cudze.” |
+| 3.01 22:00 | Budzik na jutro | „…a budzik mówi, że jutro poniedziałek.” |
+| 4.01 16:00 | Skrobanie szyby | „…i od rana skrobię szybę w nie swoim aucie.” |
+| 4.01 19:00 | Miejsce parkingowe | „…a sąsiad pilnuje miejsca na krześle.” |
+| 4.01 22:00 | Kaloryfer | „…a sąsiad stuka w kaloryfer i chyba coś do mnie ma.” |
+
+Nie publikować 3 starych szkiców z 2.01 bez właściwego startu.
+
+## @vint3dziaarzz (6:00, 18:00, 23:00)
+W kolejce jest już po 1 historii o 19:30. Historie z życia tylko prawdziwe; pytania „co byś zrobił” mogą być zmyślone, ale jako pytania.
 
 | Dzień i godzina | Tytuł | Pierwsze zdanie | Długość |
 |---|---|---|---|
-| 2.01 20:00 | Kolęda | „Jestem zj…lany…, a pod drzwiami stoi ksiądz.” | 40–45 s |
-| 3.01 16:00 | Traktor na ogórka | „Jestem zj…lany…, a ojciec wjechał traktorem do kuchni.” | 40–45 s |
-| 4.01 16:00 | Odśnieżone cudze auto | „Jestem zj…lany… i właśnie odśnieżyłem nie ten samochód.” | 40 s |
-
-## 2. SasiadWierci
-
-Ta sama zasada co wyżej.
-W kolejce: 3 szkice na 2.01 bez właściwego startu. **Nie publikować.**
-
-| Dzień i godzina | Tytuł | Pierwsze zdanie | Długość |
-|---|---|---|---|
-| 2.01 19:00 | Schody bez końca | „Jestem zj…lany…, a na moje piętro jest 40 pięter.” | 25–30 s |
-| 3.01 16:00 | Kolęda u sąsiada | „Jestem zj…lany…, a ksiądz już jest na pierwszym piętrze.” | 30 s |
-| 4.01 16:00 | Poniedziałek | „Jestem zj…lany…, a budzik mówi, że to poniedziałek.” | 25 s |
-
-## 3. Vintage Room (@vintageroom4) – nic nie dorabiać
-
-Na 2–4.01 są już po 4 aktywne posty dziennie (7:00, 12:00, 17:30, 22:30). Plan do 17.01 prowadzi inny czat.
-Po jednym z kolejki na każdy dzień, do obserwowania:
-
-| Dzień i godzina | Tytuł (już w kolejce) | Pierwsze zdanie (opis posta) | Długość |
-|---|---|---|---|
-| 2.01 12:00 | Sławek, tylko go nie opodatkuj | „Ile Ci z tego zabrali?” | obrazek |
-| 3.01 17:30 | Jestem w sklepie i nic nie lata | „Kto też sprawdzał?” | obrazek |
-| 4.01 22:30 | Dostałam pierwszą wypłatę w życiu | „Na co poszła Twoja pierwsza wypłata?” | obrazek |
-
-Zadanie dla Ciebie: sprawdzić w koszyku, czy działa kod TIKTOK10.
-
-## 4. @vint3dziaarzz
-
-W kolejce: codziennie o 19:30 historia na TikToka. Poniższe to dodatkowe rolki o innych godzinach.
-
-| Dzień i godzina | Tytuł | Pierwsze zdanie | Długość |
-|---|---|---|---|
+| 2.01 6:00 | Za tanio? | „Wystawiłeś i sprzedało się w minutę. Cieszysz się czy żałujesz?” | 15 s |
+| 2.01 18:00 | Twoja cena minimalna | „Wisi trzy miesiące i ktoś daje połowę. Bierzesz?” | 15–20 s |
 | 2.01 23:00 | Pierścionek w kieszeni | „Kupujesz kurtkę za grosze, a w kieszeni pierścionek. Oddajesz?” | 20–25 s |
-| 3.01 6:00 | Za tanio? | „Wystawiłeś i sprzedało się w minutę. Cieszysz się czy żałujesz?” | 15 s |
-| 4.01 6:00 | Twoja cena minimalna | „Wisi trzy miesiące i ktoś daje połowę. Bierzesz?” | 15–20 s |
+| 3.01 6:00 | Rzecz po babci | „Znajdujesz w szafie starą torebkę. Sprzedajesz czy zostawiasz?” | 20 s |
+| 3.01 18:00 | Pomyłka w paczce | „Zamówiłeś sweter, a przyszły dwa. Mówisz o tym?” | 15–20 s |
+| 3.01 23:00 | Zła cena | „Sprzedający dał 20 zł zamiast 200. Kupujesz czy piszesz?” | 20 s |
+| 4.01 6:00 | Prezent na sprzedaż | „Dostałeś prezent, którego nie chcesz. Wystawiasz?” | 15 s |
+| 4.01 18:00 | Kolega kupujący | „Kolega chce twoją kurtkę za pół ceny. Co mówisz?” | 15–20 s |
+| 4.01 23:00 | Portfel | „W używanej torbie jest 50 zł. Czyje one są?” | 20 s |
 
-Bez „link w bio” i bez „napisz słowo, to podeślę”. Pierścionek to pytanie „co byś zrobił”, nie prawdziwa historia.
-
-## 5. @vint3dziarz0
-
-W kolejce na TikToka: memy o 12:00 i 17:00. Dokładamy trzecią rolkę o 20:00 i więcej nie (limit 3).
+## @vint3dziarz0 (10:00, 16:00, 20:00)
+Uwaga: w kolejce są już memy o 12:00 i 17:00, a limit to 3 rolki dziennie. **Bez ruszania kolejki dodaj tylko te z 20:00.** Godziny 10:00 i 16:00 są na wymianę za memy, jeśli tak zdecydujesz.
 
 | Dzień i godzina | Tytuł | Pierwsze zdanie | Długość |
 |---|---|---|---|
+| 2.01 10:00 | Jedno zdjęcie przed zakupem | „Zanim kupisz North Face, poproś o zdjęcie wewnętrznej metki.” | 20 s |
+| 2.01 16:00 | Kurier od kupującego | „Kupujący: wyślę kuriera, podaj numer karty.” | 8 s |
 | 2.01 20:00 | Kraj, którego nie chcę | „Jest jeden kraj, którego nie chciałbym na polskim Vinted.” | 20 s |
-| 3.01 20:00 | Jedno zdjęcie przed zakupem | „Zanim kupisz North Face, poproś o zdjęcie wewnętrznej metki.” | 20 s |
-| 4.01 20:00 | Kraj, którego mi brakuje | „Gdybym mógł dodać do Vinted jeden kraj, dodałbym ten.” | 20 s |
+| 3.01 10:00 | Wymiary | „Rozmiar M na Vinted nic nie znaczy, poproś o wymiary.” | 20 s |
+| 3.01 16:00 | Płatność poza aplikacją | „Napisał: zapłacę ci przelewem, będzie szybciej.” | 8 s |
+| 3.01 20:00 | Kraj, którego mi brakuje | „Gdybym mógł dodać do Vinted jeden kraj, dodałbym ten.” | 20 s |
+| 4.01 10:00 | Nagranie pakowania | „Zanim zakleisz paczkę, włącz nagrywanie.” | 20 s |
+| 4.01 16:00 | Fałszywy mail | „Dostałeś maila, że musisz potwierdzić wypłatę?” | 10 s |
+| 4.01 20:00 | Najlepszy kraj do sprzedaży | „Z jakiego kraju kupują od was najczęściej?” | 20 s |
 
-Kraj ma być naprawdę Twoim wyborem.
+Opinie o krajach mają być naprawdę Twoje.
