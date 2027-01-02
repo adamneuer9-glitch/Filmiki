@@ -129,7 +129,7 @@ Nic z tego nie jest zaplanowane ani opublikowane.
 
 ## 15. ⭐ Belgia – 28.01 16:00
 - **Zamiast:** Belgia (KONIEC_STYCZNIA)
-- **Haczyk:** „Belg ma osiem krajów. I żaden się nie powtarza z naszymi.”
+- **Haczyk:** „Belg ma osiem krajów. Zero naszych.”
 - **Lektor:** „My mamy dwanaście. On ma Francję, Włochy, Niemcy, Hiszpanię, Holandię, Luksemburg, Portugalię i Irlandię. Ani jednego wspólnego. Jedna aplikacja, a dwa różne światy. Ja bym się zamienił na miesiąc, tylko żeby sprawdzić. Osiem jego czy dwanaście naszych: co bierzesz?”
 - **Pokaż:** dwie mapy obok siebie: 8 i 12 krajów.
 - **Podpis:** 8 belgijskich czy 12 naszych? 🇧🇪🇵🇱 Co bierzesz? 👇 #vinted #vintedpolska #belgia #polska #vint3dziarz

@@ -18,6 +18,7 @@ Układ tygodnia: 2 rolki @vint3dziarz0, 3 @vint3dziaarzz, 2 SasiadWierci.
 Kolejność to moja ocena na podstawie tych wyników, nie gwarancja zasięgów.
 
 ## Zanim nagrasz
+- **15 najmocniejszych rolek** ma po 3 początki w `PAKIET_HACZYKOW_AB.md`. Dla nich bierz haczyk stamtąd, wersję z ⭐.
 - **@vint3dziarz0:** otwórz link przy fakcie. ✅ = szybkie spojrzenie, 🟡 = sprawdź dokładnie.
 - **@vint3dziaarzz:** na ekranie napis „sytuacja wymyślona”.
 - **SasiadWierci:** start „Jestem zj…lany…”, muzyka „Voyage Voyage” (Electro Edit), te same głosy ElevenLabs. Czegoś brakuje = nie robimy i nie wrzucamy.
