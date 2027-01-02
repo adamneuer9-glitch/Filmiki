@@ -7,66 +7,67 @@ Muzyka i zdjęcia: tylko takie, których wolno użyć. Bez cudzych filmów i kon
 
 ## @vint3dziarz0 – kraje (20–25 s)
 Układ: prawdziwy fakt → co to zmienia → opinia → pytanie.
-- Sprawdź fakt pod linkiem przed nagraniem. Nie zgadza się = nie nagrywamy.
+- **✅** = potwierdzone na stronie źródłowej lub w kilku zgodnych źródłach (stan z 2.01.2027). **🟡** = sprawdź sam przed nagraniem. Listy krajów się zmieniają, więc przy rolkach o połączeniach zerknij pod link także przy ✅. Nie zgadza się = nie nagrywamy.
+- **Terminy z `HARMONOGRAM_NAGRAN.md` mają pierwszeństwo** przed tymi niżej.
 - Opinie są napisane za Ciebie: zmień je, jeśli myślisz inaczej.
 - To ok. 4 rolki o krajach w tygodniu, a playbook radzi 2. **Najpierw te z ⭐.**
 - Rolki 1–2 są o tym, kto z kim handluje na Vinted, jak Twoje hity. Rolki 3–8 są o używanych ubraniach na świecie: to nowy kierunek, więc traktuj je jak test.
 
 ### 1. ⭐ Norwegia – 15.02 20:00
 - **Haczyk:** „Szwed kupi. Fin kupi. Norweg nie może.”
-- **Lektor:** „Szwecja jest na polskim Vinted. Finlandia i Dania też. A Norwegia nie ma Vinted w ogóle. Wszyscy sąsiedzi się bawią, a Norweg patrzy przez płot. I to akurat ten, który miałby czym zapłacić. Ja dodałbym Norwegię przed Niemcami. A ty: Norwegia czy Niemcy?”
+- **Lektor:** „Szwecja jest na polskim Vinted. Finlandia i Dania też. A Norwegia nie ma Vinted w ogóle. Sąsiedzi się bawią, a Norweg patrzy przez płot. I to akurat ten, który miałby czym zapłacić. Ja dodałbym Norwegię przed Niemcami. A ty: Norwegia czy Niemcy?”
 - **Pokaż:** mapa północy, trzy kraje zielone, Norwegia szara.
 - **Podpis:** Norweg patrzy przez płot 🇳🇴 Norwegia czy Niemcy? 👇 #vinted #vintedpolska #norwegia #niemcy #vint3dziarz
-- **Fakt:** Norwegii nie ma na liście krajów Vinted [1]; Szwecja, Finlandia i Dania są połączone z Polską [2].
+- **Fakt:** ✅ Vinted nie działa w Norwegii, ostatnie potwierdzenie z sierpnia 2026 [1]; Szwecja, Finlandia i Dania są połączone z Polską [2].
 
-### 2. ⭐ Austria – 17.02 16:00
-- **Haczyk:** „Austriak ma trzy kraje. Akurat te, które chcesz.”
-- **Lektor:** „Niemcy, Włochy i Francja. Koniec listy. My mamy dwanaście krajów i żadnego z tej trójki. On ma trzy i dokładnie te, o które wszyscy proszą w komentarzach. To jak wygrać w losowaniu jednym kuponem. Zamieniłbyś nasze dwanaście na jego trzy?”
-- **Pokaż:** trzy flagi kontra dwanaście flag.
-- **Podpis:** Nasze 12 czy jego 3? 🇦🇹 Zamieniasz się? 👇 #vinted #vintedpolska #austria #niemcy #vint3dziarz
-- **Fakt:** Austria połączona z Niemcami, Włochami i Francją [3]. Tylko poradniki, nie pomoc Vinted: **sprawdź koniecznie**.
+### 2. ⭐ Fin i Bałtyk – 17.02 16:00
+- **Haczyk:** „Fin ma sześć krajów. Wszystkie nad Bałtykiem.”
+- **Lektor:** „Szwecja, Dania, Litwa, Łotwa, Estonia i Polska. Serio, jakby ktoś rysował mapę z plaży. I teraz zagadka: kto jeszcze leży nad Bałtykiem, a na tej liście go nie ma? Niemcy. Znowu oni. Ja się już przyzwyczaiłem. Sprzedałeś kiedyś coś Finowi?”
+- **Pokaż:** mapa Bałtyku, kraje zapalają się po kolei, Niemcy szare.
+- **Podpis:** Prawie cały Bałtyk, a Niemiec brak 🌊🇫🇮 Sprzedałeś kiedyś coś Finowi? 👇 #vinted #vintedpolska #finlandia #baltyk #vint3dziarz
+- **Fakt:** ✅ pomoc Vinted dla Finlandii: te sześć krajów [3]. Nad Bałtykiem leży też Rosja, której na Vinted nie ma.
 
 ### 3. ⭐ Polska – 19.02 20:00
-- **Haczyk:** „Do Polski przyjechało 85 tysięcy ton używanych ubrań.”
-- **Lektor:** „W jeden rok. Wychodzi ponad dwa kilo na każdego z nas, razem z dziadkiem i niemowlakiem. Część jedzie dalej, ale część wisi w lumpeksie na twojej ulicy. Dlatego ja najpierw idę tam, a dopiero potem na Vinted. Ile najmniej dałeś za coś dobrego w lumpeksie?”
-- **Pokaż:** licznik do 85 000 ton, potem wieszak w lumpeksie.
-- **Podpis:** Ponad 2 kg na osobę 🇵🇱 Ile najmniej dałeś w lumpeksie? 👇 #vinted #vintedpolska #lumpeks #polska #vint3dziarz
-- **Fakt:** 85 511 ton w 2023 [4]. „Ponad 2 kilo” to moje dzielenie przez ok. 37 mln mieszkańców.
+- **Haczyk:** „Polska wysyła w świat 169 tysięcy ton używanych ubrań.”
+- **Lektor:** „W jeden rok. Ponad cztery kilo na każdego z nas, razem z dziadkiem i niemowlakiem. Jadą nawet do Ugandy i Gambii. Czyli bluza, której nikt nie chciał od ciebie za dwie dychy, może właśnie zwiedza Afrykę. Ja byłem najdalej w Chorwacji. Co wisi u ciebie na Vinted najdłużej?”
+- **Pokaż:** licznik do 169 000 ton, bluza z walizką na mapie.
+- **Podpis:** Bluza widziała więcej świata niż ja 🌍 Co wisi u ciebie najdłużej? 👇 #vinted #vintedpolska #lumpeks #polska #vint3dziarz
+- **Fakt:** ✅ 169 317 ton w 2024, Bank Światowy; wśród odbiorców są Uganda i Gambia [4]. „Ponad 4 kilo” to moje dzielenie przez 37,3 mln. Zdanie o Chorwacji to żart: zmień na własne.
 
 ### 4. ⭐ Francja – 21.02 16:00
 - **Haczyk:** „We Francji dopłacą ci do dziury w spodniach.”
 - **Lektor:** „Niesiesz dziurawe spodnie do krawca i od razu płacisz około siedem euro mniej. I nie daje tego państwo, tylko składają się marki odzieżowe. U nas do dziury dopłacasz sam, a jak jest na kolanie, to jeszcze wmawiasz ludziom, że taki fason. Naprawiasz ubrania czy od razu wystawiasz?”
 - **Pokaż:** dziura, łatka, paragon z rabatem.
 - **Podpis:** Naprawiasz czy wystawiasz z dziurą? 🇫🇷👖 #vinted #vintedpolska #francja #naprawa #vint3dziarz
-- **Fakt:** dopłata do naprawy ubrań, 7 euro za dziurę; naprawa musi kosztować co najmniej 12 euro i być u oznaczonego krawca [5].
+- **Fakt:** ✅ oficjalny cennik: 7 euro za dziurę, najwyżej 60% ceny naprawy, tylko u oznaczonego krawca [5].
 
 ### 5. Unia – 23.02 20:00
 - **Haczyk:** „Markom zakazano niszczyć nowe ubrania.”
 - **Lektor:** „Od dziewiętnastego lipca duże firmy w całej Unii nie mogą wyrzucać niesprzedanych ubrań i butów. Są wyjątki, na przykład podróbki. Czyli te rzeczy muszą gdzieś trafić: na wyprzedaż, do fundacji albo do drugiego obiegu. Ja liczę na wyprzedaż. Myślisz, że będzie taniej? Tak czy nie?”
 - **Pokaż:** nowe ubrania z metkami, przekreślony kosz.
 - **Podpis:** Będzie taniej? Tak czy nie 👇🇪🇺 #vinted #vintedpolska #ubrania #unia #vint3dziarz
-- **Fakt:** zakaz dla dużych firm od 19.07.2026, średnie od 2030 [6]. To, że będzie taniej, to pytanie, nie fakt.
+- **Fakt:** ✅ Komisja Europejska: zakaz dla dużych firm od 19.07.2026, średnie od 2030 [6]. To, że będzie taniej, to pytanie, nie fakt.
 
 ### 6. Holandia – 25.02 16:00
 - **Haczyk:** „Jeden dzień w roku cała Holandia robi Vinted na ulicy.”
 - **Lektor:** „Dwudziestego siódmego kwietnia, w urodziny króla. Ludzie rozkładają koce i sprzedają stare rzeczy bez zezwolenia. Dzieciaki zarabiają na zabawkach, a ty kupujesz kurtkę od kogoś, kto siedzi na chodniku. U nas byłoby z tego pięć pism i mandat. Chciałbyś taki dzień w Polsce?”
 - **Pokaż:** pomarańczowa ulica z kocami (własna animacja).
 - **Podpis:** Dzień bez zezwoleń. Chciałbyś taki u nas? 🇳🇱👇 #vinted #vintedpolska #holandia #targ #vint3dziarz
-- **Fakt:** targ uliczny w Dzień Króla bez zezwolenia [7]. „Pięć pism i mandat” to żart.
+- **Fakt:** ✅ targ uliczny w Dzień Króla bez zezwolenia [7]. „Pięć pism i mandat” to żart.
 
 ### 7. Ghana – 27.02 20:00
 - **Haczyk:** „W Ghanie używane ubrania mają straszną nazwę.”
 - **Lektor:** „Ubrania zmarłego białego człowieka. Serio, tak się na nie mówi. Na jeden targ w stolicy trafia ich około piętnastu milionów sztuk tygodniowo, a sporej części nie da się sprzedać. Ja po tym dwa razy myślę, zanim wrzucę coś do kontenera. Oddajesz, wystawiasz czy trzymasz?”
 - **Pokaż:** bele ubrań, licznik 15 000 000 (własna animacja, bez wyśmiewania ludzi).
 - **Podpis:** 15 milionów sztuk tygodniowo na jednym targu 🇬🇭 Oddajesz, wystawiasz czy trzymasz? 👇 #vinted #vintedpolska #ghana #ciekawostki #vint3dziarz
-- **Fakt:** nazwa „obroni wawu” i szacunek 15 mln sztuk tygodniowo na targu Kantamanto [8].
+- **Fakt:** 🟡 nazwa „obroni wawu” i szacunek organizacji The OR Foundation: zawsze mów „około”, 15 mln sztuk tygodniowo na targu Kantamanto [8].
 
 ### 8. Chile – 28.02 16:00
 - **Haczyk:** „Na tej pustyni leżą ubrania z całego świata.”
-- **Lektor:** „Chile, pustynia Atakama. Do portu obok przypływają używane i niesprzedane ciuchy, a to, czego nikt nie chce, ląduje na piasku. Szacunki mówią o prawie czterdziestu tysiącach ton rocznie. A ja wczoraj zastanawiałem się, czy opłaca się wystawić koszulkę za dychę. Opłaca się. Jaka jest twoja najtańsza sprzedaż?”
+- **Lektor:** „Chile, pustynia Atakama. Do portu obok przypływają używane i niesprzedane ciuchy, a to, czego nikt nie chce, ląduje na piasku. Szacunki sprzed kilku lat mówią o prawie czterdziestu tysiącach ton rocznie. A ja wczoraj zastanawiałem się, czy opłaca się wystawić koszulkę za dychę. Opłaca się. Jaka jest twoja najtańsza sprzedaż?”
 - **Pokaż:** pustynia i góra ubrań (własna animacja).
 - **Podpis:** Twoja najtańsza sprzedaż? Podaj kwotę 👇🇨🇱 #vinted #vintedpolska #chile #ciekawostki #vint3dziarz
-- **Fakt:** ok. 39–40 tys. ton rocznie, dane z 2021 [9]. Zdanie o koszulce to żart: zmień na własne.
+- **Fakt:** 🟡 ok. 39–40 tys. ton rocznie, szacunki z 2021, źródła się różnią [9]. Zdanie o koszulce to żart: zmień na własne.
 
 ## @vint3dziaarzz – znaleziska i dylematy o pieniądzach (ok. 20 s)
 Tylko 6:00 i 18:00, bo te godziny mają najlepszy środkowy wynik.
@@ -163,11 +164,11 @@ Czegoś z wymagań brakuje = nie robimy i nie wrzucamy do Metricool. Gotową rol
 
 ## Źródła faktów o krajach
 Odczytane 2.01.2027 z wyników wyszukiwarki, bo samych stron nie mogłem otworzyć.
-1. Kraje Vinted bez Norwegii: https://worthmore.uk/blog/vinted-uk-international-comparison, https://vinthook.com/en/paises (sprawdź najprościej na stronie Vinted, w wyborze kraju)
+1. Kraje Vinted bez Norwegii: https://velkaistudio.com/2026/08/15/does-vinted-operate-in-norway/, https://worthmore.uk/blog/vinted-uk-international-comparison, https://vinthook.com/en/paises (sprawdź najprościej na stronie Vinted, w wyborze kraju)
 2. Pomoc Vinted, kraje dla Polski: https://www.vinted.pl/help/234-shipping-methods
-3. Austria: https://velkaistudio.com/2026/09/26/is-vinted-available-in-austria/
-4. Handel używaną odzieżą, 2023: https://wits.worldbank.org/trade/comtrade/en/country/ALL/year/2023/tradeflow/Imports/partner/WLD/product/630900
-5. Dopłata do napraw: https://www.aide-sociale.fr/bonus-reparation-textile/
+3. Pomoc Vinted, Finlandia: https://www.vinted.fi/help/234-lahetykset-vintedissa
+4. Bank Światowy, wywóz używanej odzieży 2024: https://wits.worldbank.org/trade/comtrade/en/country/ALL/year/2024/tradeflow/Exports/partner/WLD/product/630900
+5. Refashion, cennik dopłat: https://refashion.fr/bonus-reparation
 6. Komisja Europejska: https://environment.ec.europa.eu/news/ban-destruction-unsold-clothes-and-shoes-enters-application-2026-07-17_en
 7. Dzień Króla: https://www.dutchnews.nl/2026/04/kings-day-mostly-peaceful-as-crowd-controls-hold/
 8. Ghana: https://www.graphic.com.gh/features/opinion/ghana-news-second-hand-clothing-in-ghana-sustainable-lifeline-or-hidden-disaster.html
