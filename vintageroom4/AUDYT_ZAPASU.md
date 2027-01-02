@@ -72,3 +72,24 @@ Sprawdzone 192 memy (W20-W211), 48 dni. **Wszystkie 11 poprawek wprowadzone 2.01
 - W203: nowa puenta, bo był to drugi żart "pół na pół" z Kosiniakiem w 3 dni.
 - W207: nowa puenta, bo dwa memy pod rząd kończyły się na Sejmie.
 - W184, W201, W204: wygładzone podpisy.
+
+## Sprawdzenie marca (1-27.03, 108 memów), 2.01.2027
+
+Porównane z lutym (112 memów) i między sobą: pierwsze zdania, puenty i pytania z podpisów.
+
+**Zmienione, bo żart był zbyt podobny:**
+
+| Nr | Termin | Do czego podobny | Co jest teraz |
+|---|---|---|---|
+| W245 | 15.03 12:00 | W93 z 8.02, też "nie podpiszę" | "nie ma mojej zgody" |
+| W276 | 23.03 7:00 | W86 z 6.02, "robię porządek w szafie" | "schodzę do piwnicy" |
+| W286 | 25.03 17:30 | W166 z 23.02, też Sikorski pakuje walizkę | goście na święta: "dwadzieścia siedem państw" |
+| W288 | 26.03 7:00 | W97 z 9.02, też śledź, i W177 z 26.02, też na pół | smażona ryba: "który pierwszy wypłynie" |
+| W216 | 8.03 7:00 | W222 z 9.03, też Kosiniak w kolejce | "niosę wazon" |
+| W242 | 14.03 17:30 | W222 z 9.03, "w obu" i "po obu" | rzeżucha "negocjuje z watą" |
+| W273 | 22.03 12:00 | W271 z 21.03, to samo pytanie "dużo zostało?" | "karol od rana?" |
+| W282 | 24.03 17:30 | W238 z 13.03, też wielkość klubu Morawieckiego | "z nadzieją" / "ja wolę z makiem" |
+
+**Zdjęcia:** w całym marcu nie ma dwóch takich samych pod rząd. Żaden marcowy mem nie jest o kocie ani psie, więc zdjęcia się z tekstem nie kłócą. W277 (jajka) ma zdjęcie jajka.
+
+**Zostawione celowo:** Kaczyński szukający Morawieckiego (W174 25.02, W253 17.03, W285 25.03), Hołownia, który dużo mówi, i początki "dziś dzień..." w dni świąteczne. To stałe motywy, a puenty są różne.
