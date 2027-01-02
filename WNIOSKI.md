@@ -11,3 +11,9 @@ Vintage Room i @vint3dziaarzz: też w `KANALY.md` (2.01.2027).
 - @vint3dziaarzz: „link w bio” nie obniża wyniku (731 z linkiem, 776 bez). Godzina 23:00 jest słabo potwierdzona (po 21:00 środkowo 505).
 - Vintage Room: obrazki 499, filmy 235–263.
 - Całość: PLAYBOOK_ROLKI_2027.md.
+
+## 2.01.2027 – pierwsze 3 sekundy (Metricool, Instagram, 5.12–2.01)
+- @vint3dziaarzz, 70 rolek: ucieczka w 3 s poniżej 35% = środkowo 3863 wyświetlenia, 35–45% = 1480, 45–55% = 343, ponad 55% = 227. Związek, nie dowód.
+- @vint3dziaarzz, 14 początków z końca grudnia: zdjęcie na cały ekran 34% ucieczki (6), rysunek lub karta na gładkim tle 44% (8). Trop.
+- @vint3dziarz0, środkowa ucieczka: kraje 38% (19), memy 52% (38), „Nikt nie wpisuje…” i podobne 58% (15).
+- Całość i test 15 sekund: AUDYT_3_SEKUND.md.
