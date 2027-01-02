@@ -11,7 +11,7 @@ Wybór 15 rolek to moja ocena: są najbliżej tematów, które miały u Ciebie n
 
 **Co znaczą litery:**
 - **A – zaskoczenie:** fakt albo kwota.
-- **B – pytanie:** widz od razu szuka odpowiedzi.
+- **B – pytanie:** widz od razu szuka odpowiedzi. Przy B nie pokazuj odpowiedzi w pierwszej klatce (np. w „Czechach” zakryj nazwę).
 - **C – scenka:** jesteś w środku sytuacji.
 
 **Uczciwie:** to nie jest prawdziwy test A/B, bo każda rolka ma inny temat. Na koncie o krajach i na @vint3dziaarzz każda litera wyjdzie tylko 2 razy, a na SasiadWierci raz. Dostaniesz trop, nie dowód.
