@@ -1,0 +1,71 @@
+# Vintage Room (@vintageroom4): audyt zapasu 18.01-6.03.2027
+
+Sprawdzone 192 memy (W20-W211), 48 dni. Nic z listy "Do poprawy" nie jest jeszcze wprowadzone. Metricool bez zmian.
+
+## Wynik w skrócie
+
+| Co | Wynik |
+|---|---|
+| Brakujące terminy | brak, każdy dzień ma 7:00, 12:00, 17:30 i 22:30 |
+| Podwójne terminy i podwójne memy | brak |
+| Obrazki | wszystkie 192 są, 1080x1920, tekst zgodny z plikami planów |
+| Podpisy | wszystkie mają (PARODIA), vintageroom.pl, link w bio i TIKTOK10 |
+| Literówki | brak (słownik polski + przeczytanie całości) |
+| Długość linijek | każda mieści się w jednym wierszu |
+| Ta sama osoba | najwyżej 2 razy dziennie |
+| Zdjęcie a tekst | memy o kocie mają kota, memy o psie psa |
+| Powtórki żartów i drobiazgi | 12 pozycji do poprawy, niżej |
+
+## Z których plików brać memy (ważne dla bota)
+
+1. ostateczna_W20_W28.md i uzupelnienie_1801_2201.md (razem 18-22.01)
+2. plan_2301.md
+3. plan_2401_3001.md
+4. plan_3101_0602.md
+5. plan_0702_1302.md
+6. plan_1402_2002.md
+7. plan_2102_2702.md
+8. plan_2802_0603.md
+
+**Nie brać:**
+- plan_1101_1701.md: te posty są już w Metricoolu.
+- plan_1801_1901.md, plan_1901_2001.md, plan_2101_2201.md: to te same memy co w ostateczna_W20_W28.md, wyszłyby podwójnie.
+
+## Do poprawy: najpierw
+
+| Nr | Termin | Problem | Propozycja |
+|---|---|---|---|
+| W79 | 4.02 17:30 | "to śnieg" o białym na twarzy może się skojarzyć z narkotykami, a to prawdziwa osoba | "to pasta do zębów" |
+| W53 | 29.01 7:00 | "w tym tygodniu bez obietnic" wychodzi w piątek | "w ten weekend bez obietnic" |
+| W44, W45 | 26.01 22:30, 27.01 7:00 | dwa żarty z "sto" i Tuskiem jeden po drugim | zamienić terminami W45 z W50 (28.01 12:00) |
+
+## Do poprawy: powtórki żartów
+
+| Nr | Termin | Problem | Propozycja |
+|---|---|---|---|
+| W38 | 25.01 12:00 | weto jako puenta dzień po W34 (24.01) | "najpierw konsultacje" |
+| W84 | 5.02 22:30 | Sikorski i angielski 5 razy w 13 dni (W55, W76, W84, W96, W103) | "znam obu prezesów", hasztag #piłka zamiast #angielski |
+| W96 | 8.02 22:30 | jak wyżej | "w trzech strefach czasowych", hasztag #dyplomacja zamiast #angielski |
+| W157 | 21.02 12:00 | "jedno moje" było 5 dni wcześniej w W127 | "żółtko moje" |
+| W105 | 11.02 7:00 | film na wieczór o 7 rano, a dzień wcześniej W103 też o filmie | zamienić terminami z W124 (15.02 22:30) |
+
+## Do poprawy: podpisy
+
+| Nr | Termin | Jest | Propozycja |
+|---|---|---|---|
+| W73 | 3.02 7:00 | Co policzyłeś i żałujesz? | Czego wolisz nie liczyć? |
+| W76 | 3.02 22:30 | Prasujesz czy zakładasz tak? | Prasujesz czy chodzisz w pogniecionym? |
+| W47 | 27.01 17:30 | Gasisz światło za sobą? (19.01 w W148 było: Kto u Was gasi światło?) | Ile płacisz za prąd? |
+
+## Do przemyślenia, bez pośpiechu
+
+- **Tylko 3 zdjęcia zwierząt na 192 memy:** kot 67 razy, dwa ujęcia tego samego psa 125 razy. 19 razy to samo zdjęcie wypada dwa razy pod rząd (część celowo, w Dzień Kota). Warto dołożyć kilka darmowych zdjęć w tym samym stylu.
+- **Kaczyński i Morawiecki:** ich wspólny wątek jest w 25 memach. To temat zbliżony do najlepszego mema (29 402), więc zostaje, ale w tygodniu 21-27.02 jest go dużo.
+- **Te same puenty daleko od siebie, można zostawić:** "to nie ja" (W32 i W115), "weto" (W78 i W109), "wina poprzedników" i "widać poprzedników" (W26 i W180).
+- **Aktualność:** żarty powstały 2.01. Przed planowaniem każdego tygodnia sprawdzić, czy jakieś wydarzenie z udziałem tych osób nie sprawia, że żart jest nie na miejscu.
+
+## Poprawione już w nowym tygodniu (28.02-6.03)
+
+- W203: nowa puenta, bo był to drugi żart "pół na pół" z Kosiniakiem w 3 dni.
+- W207: nowa puenta, bo dwa memy pod rząd kończyły się na Sejmie.
+- W184, W201, W204: wygładzone podpisy.
