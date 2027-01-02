@@ -30,6 +30,7 @@ Sprawdzone 192 memy (W20-W211), 48 dni. **Wszystkie 11 poprawek wprowadzone 2.01
 10. plan_1403_2003.md (14-20.03, dodany po audycie)
 11. plan_2103_2703.md (21-27.03, dodany po audycie)
 12. plan_2803_0304.md (28.03-3.04, dodany po audycie)
+13. plan_0404_1004.md (4-10.04, dodany po audycie; **przed 10.04 przeczytać uwagę na górze pliku**)
 
 **Nie brać:**
 - plan_1101_1701.md: te posty są już w Metricoolu.
@@ -101,3 +102,10 @@ Porównane z lutym (112 memów) i między sobą: pierwsze zdania, puenty i pytan
 - **Zdjęcia:** żaden mem nie jest o kocie ani psie, a to samo zdjęcie nie wypada dwa razy pod rząd.
 - **Literówki:** brak (słownik i przeczytanie całości).
 - **Terminy W312-W315:** żarty na prima aprilis, można je wrzucić tylko 1.04.
+
+## Sprawdzenie 4-10.04 (28 memów), 2.01.2027
+
+- **Powtórki:** pierwsze zdania i puenty porównane z całym zapasem i starszymi memami. Zmieniona jedna puenta: W351 ("raz tak, raz nie" było za blisko W323 z 3.04).
+- **Zdjęcia:** żaden mem nie jest o kocie ani psie, W324 (jajka) ma zdjęcie jajka, a to samo zdjęcie nie wypada dwa razy pod rząd.
+- **Literówki:** brak (słownik i przeczytanie całości).
+- **10.04:** rocznica katastrofy smoleńskiej, najlepiej nic tego dnia nie wrzucać.
