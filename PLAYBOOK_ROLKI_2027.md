@@ -88,7 +88,7 @@ Uwaga: dotąd najkrótsza miała 35 s, a rekord 41 s. Wersja 20–25 s to **test
 2. 📊 Zły moment: „1 stycznia, 7:00” wrzucone 30.12 o 2:18 miało 670.
 3. 📊 Temat bez nocy i powrotu: kurier 757, pajacyk 350 (ten był jeszcze świeży).
 4. 👁 Spokojny początek: postać śpi albo siedzi.
-5. 📊 Brak powodu, żeby komuś wysłać: połowa rolek miała najwyżej 4 udostępnienia, rekordowa 68.
+5. 📊 Brak powodu, żeby komuś wysłać: 6 z 10 rolek miało najwyżej 4 udostępnienia, rekordowa 68.
 
 ### Idealna rolka 20–25 s
 Najbliższe z danych: 22 s (1429) i 27 s (6150).
@@ -171,7 +171,7 @@ Rób rzadko, najlepiej z prawdziwym ubraniem ze sklepu.
 ### 5 haczyków
 | Haczyk | Wzór z danych |
 |---|---|
-| „Dał 13 dolarów. Na metce Louis Vuitton.” | 31 978 |
+| „13 dolarów. A na metce Louis Vuitton.” | 31 978 |
 | „W używanym portfelu była stówa.” | 28 000 |
 | „Najlepsze okazje mają najgorsze zdjęcia.” | 13 311 |
 | „Dwa spory. Jeden wygrany.” | 12 221 i 414 udostępnień (mem 5 s) |
@@ -232,7 +232,7 @@ Wymyślona historia = napis „sytuacja wymyślona”. Prawdziwa = ze źródłem
 2. 📊 Zwykły mem bez oszusta: wiele po 230–340 (kurtka 100 zł, 30. paczka, paragon).
 3. 📊 Kraje jeden za drugim: po 29.12 większość 577–3157.
 4. 📊 Ten sam początek w kółko: „Nikt nie wpisuje…” raz 26 525, potem zwykle 700–1800.
-5. 📊 Słabsze pory: 9:00–12:00 środkowo 677, po 21:00 – 670. Przy 15:00–21:00 ok. 980–995.
+5. 📊 Słabsze pory: 9:00–12:00 środkowo 677, po 21:00 – 670. Przy 15:00–21:00 ok. 980–995. Najwięcej miały rolki z 3:00–6:00 (2152), ale to tylko 7 rolek, głównie ze świąt: warto zrobić test.
 
 ### Idealna rolka 20–25 s
 | Sekundy | Co się dzieje |
