@@ -126,7 +126,7 @@ Napisz do mnie „sprawdź wyniki”. Porównam nowe rolki ze środkowym wynikie
 | 4 | @vint3dziaarzz | Za dużo na koncie | KONIEC STYCZNIA, nr 8 | śr. 17.02 6:00 |
 | 5 | @vint3dziarz0 | Chorwat z wyspy ✅ | LUTY 1, nr 2 | pt. 19.02 20:00 |
 | 6 | @vint3dziaarzz | Buty za 50 | KONIEC STYCZNIA, nr 2 | sob. 20.02 18:00 |
-| 7 | SasiadWierci | Ciepła woda | PLAN, nr 3 | niedz. 21.02 19:00 |
+| 7 | SasiadWierci | Ciepła woda (przeniesiona na 9.01; jeśli już wyszła, weź inną z zapasu) | PLAN, nr 3 | niedz. 21.02 19:00 |
 
 ## Tydzień 8: 22–28.02
 **Nagrywasz: niedziela 21.02.** Ostatni tydzień tego zapasu.

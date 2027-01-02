@@ -249,7 +249,7 @@ Kraje najwyżej 2 w tygodniu. **Najpierw sprawdź w aplikacji lub pomocy Vinted.
 | Kiedy | Haczyk | Co sprawdzić |
 |---|---|---|
 | 1.02 16:00 | „Ten kraj kupuje ode mnie najczęściej.” | Twoja historia sprzedaży |
-| 3.02 20:00 | „Podaj maila, wyślę potwierdzenie.” (mem 8 s) | nic, to scenka o oszuście |
+| 3.02 20:00 | „Podaj maila, wyślę potwierdzenie.” (mem 8 s) | przeniesiony na 7.01; jeśli już wyszedł, pomiń |
 | 5.02 16:00 | „Jednego kraju na polskim Vinted nadal brakuje.” | aktualna lista krajów |
 | 8.02 20:00 | „Kupisz od nich. Oni od ciebie nie.” | czy jest taki kraj |
 | 10.02 16:00 | „Zanim kupisz Carhartta, poproś o to zdjęcie.” | po czym poznać oryginał |
