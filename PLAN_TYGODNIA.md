@@ -12,20 +12,19 @@ Każda rolka musi mieć:
 
 Czegoś brakuje = rolki nie robimy i nie wrzucamy do Metricool. Bez wyjątków. Inna, „podobna” muzyka się nie liczy.
 
-## Wiadomość do drugiego czatu (NIEWYSŁANA)
-> Zasada Kacpra dla rodzinaplywakow i SasiadWierci: każda rolka ma mieć muzykę „Voyage Voyage” (Electro Edit), te same głosy z ElevenLabs co dotąd i początek „Jestem zj…lany…”. Jeśli czegoś brakuje, nie rób rolki i nie dodawaj jej do Metricool. Nie przełączaj wstrzymanych szkiców na aktywne. Dla rolek Kosmici, Odśnieżanie i Kurier napisz Kacprowi, jaki plik muzyki i jakie głosy są w każdej z nich.
+## Cofnięte do szkiców (stan z 2.01, ok. 6:00)
+Cofnąłem je na Twoją prośbę, ale **na podstawie mojego zawodnego testu dźwięku**. To nie dowód, że brakuje im muzyki.
+**Przywróceniem zajmuje się bot konta rodzinaplywakow.** Ten czat nic więcej tam nie zmienia. Nic nie usunięto.
 
-## Stan z 2.01 (po drugim sprawdzeniu)
-- Szkice (nic nie usunięte): „Powrót z sylwestra 2”, „Paczka”, „Typ z okna”, „Kurier”, „Kosmici”, „Odśnieżanie”, „Bałwan”, „Teleturniej”.
-- KOREKTA: wcześniejsze „te rolki nie mają Voyage Voyage” było błędne. Mój sposób porównywania dźwięku nie odróżnia muzyki pod głosem. Nie wiadomo, czy ją mają.
+| Rolka | Poprzedni termin |
+|---|---|
+| „Powrót z sylwestra 2” | 2.01 11:00 |
+| „Typ z okna” | 3.01 18:00 |
+| „Kurier” | 4.01 18:00 |
+| „Kosmici” | 5.01 18:00 |
+| „Odśnieżanie” | 6.01 18:00 |
 
-| Rolka | Początek „Jestem zj…lany” | Voyage Voyage | Te same głosy |
-|---|---|---|---|
-| Kosmici (5.01 18:00) | jest (napis na ekranie) | niepotwierdzone, trzeba odsłuchać | niepotwierdzone |
-| Odśnieżanie (6.01 18:00) | jest (napis na ekranie) | niepotwierdzone, trzeba odsłuchać | niepotwierdzone |
-| Kurier (4.01 18:00) | jest (napis na ekranie) | niepotwierdzone, trzeba odsłuchać | niepotwierdzone |
-
-Sprawdzone były pliki z repozytorium, nie te wgrane do Metricool.
+Tak samo cofnięta była „Paczka” (2.01 18:00). „Bałwan” i „Teleturniej” były szkicami wcześniej i ich nie ruszałem.
 
 ## rodzinaplywakow (9:00, 16:00, 20:00)
 Każda rolka: Voyage Voyage (Electro Edit), te same głosy, 40–45 s. Pierwsze zdanie zaczyna się od „Jestem zj…lany…”, niżej dalszy ciąg.
@@ -44,6 +43,7 @@ Każda rolka: Voyage Voyage (Electro Edit), te same głosy, 40–45 s. Pierwsze 
 
 ## SasiadWierci (16:00, 19:00, 22:00)
 Ta sama zasada, 25–30 s.
+Na TikToku inne czaty ustawiły już: Zebranie (3.01 10:00), Spotkanie online (4.01 10:00), Winda (4.01 18:00). Nie sprawdziłem ich muzyki i głosów, odsłuchaj przed publikacją.
 
 | Dzień i godzina | Tytuł | Dalszy ciąg pierwszego zdania |
 |---|---|---|
@@ -60,7 +60,9 @@ Ta sama zasada, 25–30 s.
 Nie publikować 3 starych szkiców z 2.01 bez właściwego startu.
 
 ## @vint3dziaarzz (6:00, 18:00, 23:00)
-W kolejce jest już po 1 historii o 19:30. Historie z życia tylko prawdziwe; pytania „co byś zrobił” mogą być zmyślone, ale jako pytania.
+**Nie dokładaj na 2–4.01:** inny czat ustawił na TikToku filmiki o 13:00 i 20:30 (2.01), 1:00, 7:00, 13:00, 20:30 (3.01) i 1:00, 7:00, 13:00 (4.01), a 2.01 jeszcze o 7:00. Poniższe to zapas na później.
+Te z kolejki mają w opisie cudze konta jako źródło: publikuj tylko, jeśli masz zgodę autorów.
+Historie z życia tylko prawdziwe; pytania „co byś zrobił” mogą być zmyślone, ale jako pytania.
 
 | Dzień i godzina | Tytuł | Pierwsze zdanie | Długość |
 |---|---|---|---|
