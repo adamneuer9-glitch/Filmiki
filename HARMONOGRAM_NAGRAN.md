@@ -1,5 +1,7 @@
 # Harmonogram nagrań: styczeń i luty 2027
 
+> **Zmiana 2.01:** od 11.01 na kolejnych kanałach ruszają testy formatów z `PLAN_TESTOW_FORMATOW.md`. W dniach testu mają pierwszeństwo przed tym plikiem. Aktualne daty testów: `TESTY.md`.
+
 To plan dla Ciebie, nic z niego nie jest ustawione w Metricool.
 Terminy stąd mają pierwszeństwo przed terminami w plikach ze scenariuszami.
 

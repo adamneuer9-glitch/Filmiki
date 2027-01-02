@@ -1,5 +1,7 @@
 # Karty kanałów: styczeń 2027
 
+> **Zmiana 2.01:** od 11.01 na kolejnych kanałach ruszają testy formatów z `PLAN_TESTOW_FORMATOW.md`. W dniach testu mają pierwszeństwo przed tym plikiem. Aktualne daty testów: `TESTY.md`.
+
 Jedna karta = jeden kanał. Montaż, opisy i muzyka: `STANDARD_MULTIPLATFORM.md`. Teksty rolek: `HARMONOGRAM_NAGRAN.md`.
 Stan kolejki w Metricool: odczyt 2.01.2027. Karty niczego w niej nie zmieniają.
 
