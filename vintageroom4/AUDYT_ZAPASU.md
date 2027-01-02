@@ -1,6 +1,6 @@
 # Vintage Room (@vintageroom4): audyt zapasu 18.01-6.03.2027
 
-Sprawdzone 192 memy (W20-W211), 48 dni. Nic z listy "Do poprawy" nie jest jeszcze wprowadzone. Metricool bez zmian.
+Sprawdzone 192 memy (W20-W211), 48 dni. **Wszystkie 11 poprawek wprowadzone 2.01.2027** w obrazkach i plikach planów, w brzmieniu z kolumny "Propozycja". Po poprawkach całość sprawdzona jeszcze raz. Metricool bez zmian.
 
 ## Wynik w skrócie
 
@@ -14,7 +14,7 @@ Sprawdzone 192 memy (W20-W211), 48 dni. Nic z listy "Do poprawy" nie jest jeszcz
 | Długość linijek | każda mieści się w jednym wierszu |
 | Ta sama osoba | najwyżej 2 razy dziennie |
 | Zdjęcie a tekst | memy o kocie mają kota, memy o psie psa |
-| Powtórki żartów i drobiazgi | 11 pozycji do poprawy, niżej |
+| Powtórki żartów i drobiazgi | 11 pozycji, wszystkie poprawione |
 
 ## Z których plików brać memy (ważne dla bota)
 
@@ -31,15 +31,15 @@ Sprawdzone 192 memy (W20-W211), 48 dni. Nic z listy "Do poprawy" nie jest jeszcz
 - plan_1101_1701.md: te posty są już w Metricoolu.
 - plan_1801_1901.md, plan_1901_2001.md, plan_2101_2201.md: to te same memy co w ostateczna_W20_W28.md, wyszłyby podwójnie.
 
-## Do poprawy: najpierw
+## Poprawione: najpierw
 
 | Nr | Termin | Problem | Propozycja |
 |---|---|---|---|
 | W79 | 4.02 17:30 | "to śnieg" o białym na twarzy może się skojarzyć z narkotykami, a to prawdziwa osoba | "to pasta do zębów" |
 | W53 | 29.01 7:00 | "w tym tygodniu bez obietnic" wychodzi w piątek | "w ten weekend bez obietnic" |
-| W44, W45 | 26.01 22:30, 27.01 7:00 | dwa żarty z "sto" i Tuskiem jeden po drugim | zamienić terminami W45 z W50 (28.01 12:00) |
+| W44, W45 | 26.01 22:30, 27.01 7:00 | dwa żarty z "sto" i Tuskiem jeden po drugim | zamienione terminami W45 z W50 (28.01 12:00) |
 
-## Do poprawy: powtórki żartów
+## Poprawione: powtórki żartów
 
 | Nr | Termin | Problem | Propozycja |
 |---|---|---|---|
@@ -47,9 +47,9 @@ Sprawdzone 192 memy (W20-W211), 48 dni. Nic z listy "Do poprawy" nie jest jeszcz
 | W84 | 5.02 22:30 | Sikorski i angielski 5 razy w 13 dni (W55, W76, W84, W96, W103) | "znam obu prezesów", hasztag #piłka zamiast #angielski |
 | W96 | 8.02 22:30 | jak wyżej | "w trzech strefach czasowych", hasztag #dyplomacja zamiast #angielski |
 | W157 | 21.02 12:00 | "jedno moje" było 5 dni wcześniej w W127 | "żółtko moje" |
-| W105 | 11.02 7:00 | film na wieczór o 7 rano, a dzień wcześniej W103 też o filmie | zamienić terminami z W124 (15.02 22:30) |
+| W105 | 11.02 7:00 | film na wieczór o 7 rano, a dzień wcześniej W103 też o filmie | zamienione terminami z W124 (15.02 22:30) |
 
-## Do poprawy: podpisy
+## Poprawione: podpisy
 
 | Nr | Termin | Jest | Propozycja |
 |---|---|---|---|
@@ -57,9 +57,9 @@ Sprawdzone 192 memy (W20-W211), 48 dni. Nic z listy "Do poprawy" nie jest jeszcz
 | W76 | 3.02 22:30 | Prasujesz czy zakładasz tak? | Prasujesz czy chodzisz w pogniecionym? |
 | W47 | 27.01 17:30 | Gasisz światło za sobą? (19.01 w W148 było: Kto u Was gasi światło?) | Ile płacisz za prąd? |
 
-## Do przemyślenia, bez pośpiechu
+## Zostawione bez zmian, do przemyślenia
 
-- **Tylko 3 zdjęcia zwierząt na 192 memy:** kot 67 razy, dwa ujęcia tego samego psa 125 razy. 19 razy to samo zdjęcie wypada dwa razy pod rząd (część celowo, w Dzień Kota). Warto dołożyć kilka darmowych zdjęć w tym samym stylu.
+- **Tylko 3 zdjęcia zwierząt na 192 memy:** kot 67 razy, dwa ujęcia tego samego psa 125 razy. To samo zdjęcie wypadało 19 razy dwa razy pod rząd; w 18 memach zdjęcie jest podmienione i takie pary zostały tylko w Dzień Kota (celowo). Liczby są sprzed podmiany. Nadal warto dołożyć kilka darmowych zdjęć w tym samym stylu.
 - **Kaczyński i Morawiecki:** ich wspólny wątek jest w 25 memach. To temat zbliżony do najlepszego mema (29 402), więc zostaje, ale w tygodniu 21-27.02 jest go dużo.
 - **Te same puenty daleko od siebie, można zostawić:** "to nie ja" (W32 i W115), "weto" (W78 i W109), "wina poprzedników" i "widać poprzedników" (W26 i W180).
 - **Aktualność:** żarty powstały 2.01. Przed planowaniem każdego tygodnia sprawdzić, czy jakieś wydarzenie z udziałem tych osób nie sprawia, że żart jest nie na miejscu.
