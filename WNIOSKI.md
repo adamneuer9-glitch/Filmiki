@@ -1,4 +1,4 @@
 # Wnioski
 
-## 2.01.2027 – rodzinaplywakow
-Pełna analiza (liczby, co powtarzać, czego unikać, godziny, pomysły) jest w `KANALY.md`.
+## 2.01.2027
+Analizy rodzinaplywakow i SasiadWierci (liczby, co powtarzać, czego unikać, godziny, pomysły) są w `KANALY.md`, testy w `TESTY.md`.
