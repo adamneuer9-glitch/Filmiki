@@ -16,7 +16,7 @@
 - [ ] Sprawdzić w Metricoolu, czy 15-27.03 jest puste, żeby nic nie wyszło podwójnie.
 - [ ] Sprawdzić w koszyku vintageroom.pl, czy kod TIKTOK10 działa (jeszcze niesprawdzone).
 - [ ] Przejrzeć wiadomości o osobach z memów. Jeśli żart jest nie na miejscu, pominąć go.
-- [ ] Zdecydować, czy w Wielki Piątek 26.03 publikować żarty. Jeśli nie, pominąć 4 posty z tego dnia.
+- [ ] **Wielki Piątek 26.03: sprawdzić z Kacprem**, czy publikować żarty. Jeśli nie, pominąć 4 posty z tego dnia.
 
 ## Sprawdzenie zdjęć (2.01.2027)
 
@@ -580,6 +580,8 @@ Zasypiasz od razu czy myślisz godzinę? 😴 👇 (PARODIA) Vintage Room, vinta
 ```
 
 ### 26.03.2027, piątek
+
+> **Sprawdzić z Kacprem** przed wrzuceniem tego dnia (Wielki Piątek).
 
 **45. 26.03.2027, 7:00**
 

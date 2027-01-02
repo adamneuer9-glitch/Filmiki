@@ -301,6 +301,8 @@ Obrazki są w folderze `rolki/vintageroom/parodia/`.
 
 ## 26.03, piątek (Wielki Piątek)
 
+> **Sprawdzić z Kacprem** przed wrzuceniem tego dnia.
+
 - [ ] **7:00** `W288_ryba.jpg` – „piątek, smażę rybę”
   - Jaka ryba jest najlepsza na piątek? 🐟 👇 (PARODIA) Vintage Room, vintageroom.pl, link w bio, kod TIKTOK10 #kosiniakkamysz #ryba #piątek #humor #parodia
 - [ ] **12:00** `W289_slodycze.jpg` – „nie jem dziś słodyczy”
