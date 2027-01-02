@@ -1,8 +1,6 @@
 # Vintage Room (@vintageroom4): checklista wdrożenia, marzec 2027
 
-1-27.03: 27 dni po 4 posty, razem 108 memów (W188-W295). Stan z 2.01.2027: żaden z nich nie jest zaplanowany w Metricoolu.
-
-**Brakuje 28-31.03** (Wielkanoc, Poniedziałek Wielkanocny i dwa dni po świętach): 16 memów do zrobienia. Lista kończy się na 27.03.
+Cały marzec: 31 dni po 4 posty, razem 124 memy (W188-W311). Stan z 2.01.2027: żaden z nich nie jest zaplanowany w Metricoolu. Memy na 1-3.04 są w plan_2803_0304.md.
 
 ## Raz, przed startem
 
@@ -10,8 +8,7 @@
 - [ ] Sprawdzić, czy link w bio @vintageroom4 otwiera sklep.
 - [ ] Sprawdzić w Metricoolu, czy marzec jest pusty, żeby nic nie wyszło podwójnie.
 - [ ] Pobrać obrazki z gałęzi claude/dreamy-fermi-g7uf61 na nowo. Część zmieniła się 2.01 po sprawdzeniu powtórek. Dwa mają nowe nazwy: W286_goscie.jpg i W288_ryba.jpg.
-- [ ] Zdecydować, czy w Wielki Piątek 26.03 publikować żarty. Jeśli nie, pominąć ten dzień.
-- [ ] Dorobić memy na 28-31.03.
+- [ ] Zdecydować, czy w Wielki Piątek 26.03 i w Wielkanoc 28.03 publikować żarty. Jeśli nie, pominąć te dni.
 
 ## Co tydzień, przed planowaniem
 
@@ -323,3 +320,47 @@ Obrazki są w folderze `rolki/vintageroom/parodia/`.
   - Na co przydałaby Ci się ta godzina? ⏰ 👇 (PARODIA) Vintage Room, vintageroom.pl, link w bio, kod TIKTOK10 #mentzen #zmianaczasu #sobota #humor #parodia
 - [ ] **22:30** `W295_zegar.jpg` – „przestawiam zegar”
   - Pamiętasz, w którą stronę przestawić? 🕰️ 👇 (PARODIA) Vintage Room, vintageroom.pl, link w bio, kod TIKTOK10 #kaczyński #zmianaczasu #zegar #humor #parodia
+
+## 28.03, niedziela (Wielkanoc)
+
+- [ ] **7:00** `W296_wesolych.jpg` – „wesołych świąt wszystkim”
+  - Komu dziś składasz życzenia? 🐣 👇 (PARODIA) Vintage Room, vintageroom.pl, link w bio, kod TIKTOK10 #tusk #nawrocki #wielkanoc #humor #parodia
+- [ ] **12:00** `W297_stukanie.jpg` – „stukamy się jajkami”
+  - Kto u Was wygrywa w stukanie jajkami? 🥚 👇 (PARODIA) Vintage Room, vintageroom.pl, link w bio, kod TIKTOK10 #mentzen #wielkanoc #jajka #humor #parodia
+- [ ] **17:30** `W298_toast.jpg` – „wznoszę toast przy stole”
+  - Kto u Was przemawia przy stole? 🥂 👇 (PARODIA) Vintage Room, vintageroom.pl, link w bio, kod TIKTOK10 #hołownia #wielkanoc #rodzina #humor #parodia
+- [ ] **22:30** `W299_krzeslo_wolne.jpg` – „mam wolne krzesło przy stole”
+  - Dla kogo zawsze jest u Was miejsce? 🍽️ 👇 (PARODIA) Vintage Room, vintageroom.pl, link w bio, kod TIKTOK10 #kaczyński #morawiecki #wielkanoc #humor #parodia
+
+## 29.03, poniedziałek (Poniedziałek Wielkanocny, śmigus-dyngus)
+
+- [ ] **7:00** `W300_dyngus.jpg` – „dziś śmigus-dyngus”
+  - Kogo dziś oblałeś pierwszego? 💦 👇 (PARODIA) Vintage Room, vintageroom.pl, link w bio, kod TIKTOK10 #śmigusdyngus #nawrocki #tusk #humor #parodia
+- [ ] **12:00** `W301_oblali.jpg` – „oblali mnie wodą”
+  - Kto Cię dziś oblał? 💧 👇 (PARODIA) Vintage Room, vintageroom.pl, link w bio, kod TIKTOK10 #śmigusdyngus #sikorski #wielkanoc #humor #parodia
+- [ ] **17:30** `W302_wiadro.jpg` – „chodzę z wiadrem wody”
+  - Wiadro czy psikawka? 🪣 👇 (PARODIA) Vintage Room, vintageroom.pl, link w bio, kod TIKTOK10 #śmigusdyngus #kosiniakkamysz #woda #humor #parodia
+- [ ] **22:30** `W303_garnitur.jpg` – „suszę garnitur”
+  - Wyschłeś już po dyngusie? 👔 👇 (PARODIA) Vintage Room, vintageroom.pl, link w bio, kod TIKTOK10 #śmigusdyngus #morawiecki #kaczyński #humor #parodia
+
+## 30.03, wtorek
+
+- [ ] **7:00** `W304_po_swietach.jpg` – „wróciłem do pracy”
+  - Jak pierwszy dzień po świętach? ☕ 👇 (PARODIA) Vintage Room, vintageroom.pl, link w bio, kod TIKTOK10 #hołownia #praca #wtorek #humor #parodia
+- [ ] **12:00** `W305_spodnie.jpg` – „zapinam spodnie po świętach”
+  - Dopinasz się po świętach? 👖 👇 (PARODIA) Vintage Room, vintageroom.pl, link w bio, kod TIKTOK10 #mentzen #święta #budżet #humor #parodia
+- [ ] **17:30** `W306_salatka.jpg` – „dojadam sałatkę”
+  - Ile dni jecie resztki po świętach? 🥗 👇 (PARODIA) Vintage Room, vintageroom.pl, link w bio, kod TIKTOK10 #tusk #kosiniakkamysz #sałatka #humor #parodia
+- [ ] **22:30** `W307_drzemka.jpg` – „drzemię po obiedzie”
+  - Ile trwa Twoja drzemka? 😴 👇 (PARODIA) Vintage Room, vintageroom.pl, link w bio, kod TIKTOK10 #kaczyński #drzemka #wybory #humor #parodia
+
+## 31.03, środa
+
+- [ ] **7:00** `W308_notes.jpg` – „kupiłem gruby notes”
+  - Zapisujesz na kartce czy w telefonie? 📓 👇 (PARODIA) Vintage Room, vintageroom.pl, link w bio, kod TIKTOK10 #nawrocki #notes #środa #humor #parodia
+- [ ] **12:00** `W309_bagaz.jpg` – „czekam na swój bagaż”
+  - Zgubili Ci kiedyś bagaż? 🛄 👇 (PARODIA) Vintage Room, vintageroom.pl, link w bio, kod TIKTOK10 #sikorski #bagaż #lotnisko #humor #parodia
+- [ ] **17:30** `W310_babelki.jpg` – „zamówiłem wodę z kranu”
+  - Za co nie lubisz dopłacać? 🫧 👇 (PARODIA) Vintage Room, vintageroom.pl, link w bio, kod TIKTOK10 #mentzen #restauracja #ceny #humor #parodia
+- [ ] **22:30** `W311_chowany.jpg` – „gram w chowanego”
+  - Gdzie najlepiej się schować? 🙈 👇 (PARODIA) Vintage Room, vintageroom.pl, link w bio, kod TIKTOK10 #morawiecki #kaczyński #chowany #humor #parodia

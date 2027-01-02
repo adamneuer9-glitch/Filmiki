@@ -29,6 +29,7 @@ Sprawdzone 192 memy (W20-W211), 48 dni. **Wszystkie 11 poprawek wprowadzone 2.01
 9. plan_0703_1303.md (7-13.03, dodany po audycie)
 10. plan_1403_2003.md (14-20.03, dodany po audycie)
 11. plan_2103_2703.md (21-27.03, dodany po audycie)
+12. plan_2803_0304.md (28.03-3.04, dodany po audycie)
 
 **Nie brać:**
 - plan_1101_1701.md: te posty są już w Metricoolu.
@@ -93,3 +94,10 @@ Porównane z lutym (112 memów) i między sobą: pierwsze zdania, puenty i pytan
 **Zdjęcia:** w całym marcu nie ma dwóch takich samych pod rząd. Żaden marcowy mem nie jest o kocie ani psie, więc zdjęcia się z tekstem nie kłócą. W277 (jajka) ma zdjęcie jajka.
 
 **Zostawione celowo:** Kaczyński szukający Morawieckiego (W174 25.02, W253 17.03, W285 25.03), Hołownia, który dużo mówi, i początki "dziś dzień..." w dni świąteczne. To stałe motywy, a puenty są różne.
+
+## Sprawdzenie 28.03-3.04 (28 memów), 2.01.2027
+
+- **Powtórki:** pierwsze zdania i puenty porównane z całym zapasem od 18.01 i ze starszymi memami. Zmienione dwa: W297 (puenta o dopłatach jak w W310 trzy dni później) i W317 (początek jak w W05).
+- **Zdjęcia:** żaden mem nie jest o kocie ani psie, a to samo zdjęcie nie wypada dwa razy pod rząd.
+- **Literówki:** brak (słownik i przeczytanie całości).
+- **Terminy W312-W315:** żarty na prima aprilis, można je wrzucić tylko 1.04.
