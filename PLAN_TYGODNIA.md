@@ -4,9 +4,8 @@ Godziny polskie, wybrane z liczb z ostatnich 30 dni (mało danych u rodzinaplywa
 To są pomysły. Nic z nich nie jest zaplanowane ani opublikowane.
 **Vintage Room pominięty** – planuje go czat „daily care”.
 
-## Pilne (stan z 2.01, ok. 3:30)
-- „Paczka” (2.01 18:00): **wstrzymana, jest szkicem**. Nie ma muzyki z rolek z Voyage Voyage.
-- „Powrót z sylwestra 2” (2.01 11:00), „Typ z okna” (3.01 18:00), „Kurier” (4.01 18:00): też jej nie mają, a są ustawione do automatycznej publikacji. Czekają na Twoją decyzję.
+## Pilne (stan z 2.01, ok. 4:00)
+- Wstrzymane jako szkice, nic nie usunięte: „Powrót z sylwestra 2” (2.01), „Paczka” (2.01), „Typ z okna” (3.01), „Kurier” (4.01).
 - Głosów nie dało się sprawdzić.
 - Inne czaty też planują: przed dodaniem czegokolwiek sprawdź kolejkę w Metricool.
 
