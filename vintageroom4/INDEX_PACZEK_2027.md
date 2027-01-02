@@ -23,6 +23,8 @@
 
 ## Kiedy wrzucać
 
+Jak to zrobić krok po kroku: INSTRUKCJA_TYGODNIOWA_METRICOOL.md.
+
 W Metricoolu kolejka ma mieć najwyżej tydzień. Dlatego każdą turę wrzuca się dopiero dzień przed jej startem.
 
 | Wrzucono | Dzień wrzucania | Tura | Nr paczki | Postów |
