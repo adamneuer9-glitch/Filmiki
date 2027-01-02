@@ -20,3 +20,6 @@ Vintage Room i @vint3dziaarzz: też w `KANALY.md` (2.01.2027).
 
 ## 2.01.2027 – progi do przeglądu tygodniowego
 Słabo, zwykle i hit dla każdego kanału oraz zasady „uciąć” i „powtórzyć”: PRZEGLAD_TYGODNIOWY_METRICOOL.md. Pierwszy przegląd 10.01 (rolki 1–7.01), nowe progi 7.02.
+
+## 2.01.2027 – recykling hitów
+18 hitów z najlepszych 10% (4.12–2.01) i po 3 kontynuacje: SYSTEM_RECYKLINGU_HITOW.md. Najwyżej jedna tygodniowo na kanał, dopiero po testach formatów.
