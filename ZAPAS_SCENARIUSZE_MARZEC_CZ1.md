@@ -7,6 +7,8 @@ Muzyka i zdjęcia: tylko takie, których wolno użyć. Bez cudzych filmów i kon
 
 **Nie masz siły na wszystko?** Nagraj najpierw te z ⭐ (kraje), „Kurtka po tacie”, „80 zł na Dzień Kobiet” i „Dzień Kobiet”. Dwie ostatnie muszą wyjść 8.03.
 
+**Terminy z `HARMONOGRAM_MARZEC.md` mają pierwszeństwo** przed tymi niżej.
+
 ## @vint3dziarz0 – kraje (20–25 s)
 Układ: prawdziwy fakt → co to zmienia → opinia → pytanie.
 - **Wszystkie fakty ✅:** z oficjalnych stron Vinted (stan z 2.01.2027). Siedem rolek mówi o tym, kto z kim handluje lub gdzie dojeżdża paczka, jak Twoje hity.
@@ -57,8 +59,8 @@ Układ: prawdziwy fakt → co to zmienia → opinia → pytanie.
 - **Fakt:** ✅ pomoc Vinted dla Wielkiej Brytanii: DPD nie działa w górach i na wyspach Szkocji, w Irlandii Północnej, na Wyspach Normandzkich i wyspie Man [8]. Dotyczy jednej firmy, nie całego Vinted.
 
 ### 7. ⭐ Litwa ma cztery kraje – 12.03 20:00 (pt.)
-- **Haczyk:** „Litwini wymyślili Vinted. Mają cztery kraje.”
-- **Lektor:** „Łotwę, Estonię, Finlandię i nas. My mamy dwanaście. To tak, jakbyś zrobił imprezę, a goście mieli więcej tortu niż ty. I jeszcze Francuza nie mogą zapytać o bluzę, chociaż to ich aplikacja. Ja bym się na ich miejscu obraził. Ile krajów powinni dostać Litwini?”
+- **Haczyk:** „Vinted jest z Litwy. Litwin ma mniej.”
+- **Lektor:** „Litwini je wymyślili, a mają cztery kraje: Łotwę, Estonię, Finlandię i nas. My mamy dwanaście. To tak, jakbyś zrobił imprezę, a goście mieli więcej tortu niż ty. I jeszcze Francuza nie mogą zapytać o bluzę, chociaż to ich aplikacja. Ja bym się na ich miejscu obraził. Ile krajów powinni dostać Litwini?”
 - **Pokaż:** tort: 4 kawałki dla Litwy, 12 dla Polski.
 - **Podpis:** Ich aplikacja, a krajów mniej niż u nas 🇱🇹 Ile powinni dostać? 👇 #vinted #vintedpolska #litwa #polska #vint3dziarz
 - **Fakt:** ✅ pomoc Vinted dla Litwy: Łotwa, Estonia, Polska i Finlandia bez Wysp Alandzkich [9]; 12 krajów dla Polski [7]; firma powstała na Litwie [10].
@@ -74,10 +76,10 @@ Układ: prawdziwy fakt → co to zmienia → opinia → pytanie.
 Tylko 6:00 i 18:00, bo te godziny mają najlepszy środkowy wynik (6:00 tylko z 4 rolek).
 Sytuacje wymyślone: na ekranie przez całą rolkę napis **„sytuacja wymyślona”**. Na końcu „A” po lewej i „B” po prawej.
 
-### 1. Moneta w guzikach – 1.03 18:00 (pon.)
-- **Haczyk:** „Słoik guzików za 10 zł. W środku moneta.”
-- **Lektor:** „Stara, srebrna. Sprawdzasz w internecie: podobne chodzą po 600. Sprzedawała to starsza pani i napisała: guziki po mamie, niech się komuś przydadzą. A: piszesz jej o monecie. B: kupiłeś słoik, więc moneta jest twoja. Co robisz?”
-- **Podpis:** Guziki za 10 zł i moneta za 600. A czy B? 👇 #vinted #vintedpolska #znalezisko #moneta
+### 1. Szef na Vinted – 1.03 18:00 (pon.)
+- **Haczyk:** „Szef się z tobą targuje. I nie wie.”
+- **Lektor:** „Wystawiłeś marynarkę za 120. Ktoś pisze: dam 60, więcej nie jest warta. Patrzysz na zdjęcie profilowe, a to twój szef. W zeszłym tygodniu prosiłeś go o podwyżkę i usłyszałeś: trudne czasy. A: schodzisz na 60 i się przedstawiasz. B: 120 i ani złotówki mniej. Co odpisujesz?”
+- **Podpis:** Podwyżki nie dał, a teraz chce rabat. A czy B? 👇 #vinted #vintedpolska #szef #praca
 
 ### 2. Jutro ma rozmowę – 3.03 6:00 (śr.)
 - **Haczyk:** „Daje 60 zamiast 120. Jutro ma rozmowę.”
@@ -154,17 +156,16 @@ Czegoś z wymagań brakuje = nie robimy i nie wrzucamy do Metricool. Gotową rol
 - **Lektor:** „Wyślij to komuś, kto śpiewa w windzie.”
 - **Podpis:** Lista skarg z przyszłości 📋 Wyślij temu, kto śpiewa w windzie. #winda #blok #sąsiad #animacja #humor
 
-### 4. Piętro wyżej – 14.03 19:00 (niedz.)
+### 4. Nocny autobus – 14.03 19:00 (niedz.)
 - **Wymagane:** start „Jestem zj…lany…”, muzyka „Voyage Voyage” (Electro Edit), te same głosy ElevenLabs.
 - **Haczyk (Ty):** „Jestem zj…lany…”
-- **Lektor:** „Druga w nocy. Ktoś hałasuje piętro wyżej. Idziesz go uciszyć. W kapciach.”
-- **Ty:** „Proszę natychmiast ciszej!”
-- **Pani Halina:** „Wchodź, złociutki. Bigos gorący.”
-- **Lektor:** „Wychodzisz. Kapcie nie twoje. Jest środa.”
-- **Ty:** „A kto teraz hałasuje?”
-- **Kot Prezes:** „Ty. Od niedzieli. Osiemset.”
-- **Lektor:** „Wyślij to komuś, kto wpada tylko na chwilę.”
-- **Podpis:** Poszedł uciszyć. Wrócił w środę 🎉 Wyślij temu, kto wpada „tylko na chwilę”. #impreza #blok #sąsiad #animacja #humor
+- **Lektor:** „Trzecia w nocy. Wracasz nocnym autobusem. Zamykasz oczy na sekundę. Mijasz swój blok. Czwarty raz.”
+- **Ty:** „Pani Halino? Pani też przespała?”
+- **Pani Halina:** „Ja tu mieszkam, złociutki. Od wtorku.”
+- **Lektor:** „Wciskasz stop. Kierowca się odwraca. Ma wąsy i ogon.”
+- **Kot Prezes:** „Za przystanek: czterysta. Za drzwi: osobno.”
+- **Lektor:** „Wyślij to komuś, kto zawsze przesypia swój przystanek.”
+- **Podpis:** Zamknął oczy na sekundę. Czwarte kółko 🚌 Wyślij temu, kto przesypia swój przystanek. #autobus #powrót #sąsiad #animacja #humor
 
 ## Źródła faktów o krajach
 Odczytane 2.01.2027 z wyników wyszukiwarki, bo samych stron nie mogłem otworzyć.

@@ -9,6 +9,8 @@ Muzyka i zdjęcia: tylko takie, których wolno użyć. Bez cudzych filmów i kon
 
 **Sztywne daty:** „Marzanna” 21.03, „Zmiana czasu” 28.03 (to też Wielkanoc), „Śmigus-dyngus” 29.03, „Koperta od babci” zaraz po świętach.
 
+**Terminy z `HARMONOGRAM_MARZEC.md` mają pierwszeństwo** przed tymi niżej.
+
 ## @vint3dziarz0 – kraje (20–25 s)
 Układ: prawdziwy fakt → co to zmienia → opinia → pytanie.
 - **Wszystkie fakty ✅:** z oficjalnych stron Vinted i unijnych urzędów (stan z 2.01.2027).
@@ -18,8 +20,8 @@ Układ: prawdziwy fakt → co to zmienia → opinia → pytanie.
 - To ok. 4 rolki o krajach w tygodniu, a playbook radzi 2. **Najpierw te z ⭐** (wtorek i piątek, 20:00), reszta to zapas.
 
 ### 1. ⭐ Słowenia i Włochy – 16.03 20:00 (wt.)
-- **Haczyk:** „Słoweniec kupi od Polaka. Od Włocha nie.”
-- **Lektor:** „A z Włochem ma granicę. Może iść do niego na pizzę na piechotę. Na Vinted za to widzi nas, Chorwatów i Greków. Włochów brak. Czyli po włoską kurtkę musi jechać do Włoch, a po polską wystarczy telefon. Ja bym wybrał telefon. Pizza za ścianą czy polskie szafy: co wybierasz?”
+- **Haczyk:** „Słoweniec ma Włochów za płotem. Kupi od nas.”
+- **Lektor:** „Serio. Do Włocha może iść na pizzę na piechotę. Ale na Vinted widzi nas, Chorwatów i Greków. Włochów brak. Czyli po włoską kurtkę musi jechać do Włoch, a po polską wystarczy telefon. Ja bym wybrał telefon. Pizza za ścianą czy polskie szafy: co wybierasz?”
 - **Pokaż:** mapa Słowenii, zielona linia do Polski, Włochy szare.
 - **Podpis:** Pizza za ścianą, a kupuje od nas 🇸🇮🇵🇱 Co wybierasz? 👇 #vinted #vintedpolska #slowenia #wlochy #vint3dziarz
 - **Fakt:** ✅ pomoc Vinted dla Słowenii: Polska, Chorwacja i Grecja [1]; Słowenii nie ma też na liście dla Włoch [2]. Jeden z kurierów ma tam więcej krajów, ale Włoch nie ma na żadnej liście.
@@ -87,10 +89,10 @@ Sytuacje wymyślone: na ekranie przez całą rolkę napis **„sytuacja wymyślo
 - **Lektor:** „Dwadzieścia rzeczy po zimie. Sąsiadka daje stówę i zabiera dziś wszystko. Jak wystawisz każdą osobno, wyjdzie może 400. Ale to dwadzieścia zdjęć, dwadzieścia opisów i pytania: czy aktualne. A: stówa i pusta szafa. B: robisz zdjęcia. Co wybierasz?”
 - **Podpis:** 100 zł dziś czy 400 kiedyś? A czy B 👇 Poradniki o Vinted w linku w bio. #vinted #vintedpolska #porzadki #sprzedaz
 
-### 3. Koperta pod szufladą – 18.03 18:00 (czw.)
-- **Haczyk:** „Komoda za 80 zł. Pod szufladą koperta.”
-- **Lektor:** „W środku 1200 złotych i kartka: na wakacje z Basią. Komodę sprzedawał pan, który opróżniał mieszkanie po rodzicach. O kopercie nie wie. A: dzwonisz i oddajesz wszystko. B: mówisz mu o kartce, a o pieniądzach ani słowa. Szczerze, co robisz?”
-- **Podpis:** 1200 zł „na wakacje z Basią”. Oddajesz? A czy B 👇 #vinted #vintedpolska #komoda #znalezisko
+### 3. Jedna gwiazdka – 18.03 18:00 (czw.)
+- **Haczyk:** „Oddaj 20 zł albo jedna gwiazdka.”
+- **Lektor:** „Tak ci napisała kupująca. Sweter dotarł, wszystko się zgadza, nawet pachnie. Ale ona uważa, że przepłaciła. Masz pięćdziesiąt opinii i same piątki. Ta jedna będzie wisiała na samej górze. A: oddajesz 20 i masz spokój. B: nie dajesz ani grosza i bierzesz tę gwiazdkę. Co robisz?”
+- **Podpis:** 20 zł za święty spokój? A czy B 👇 Poradniki o Vinted w linku w bio. #vinted #vintedpolska #opinia #dylemat
 
 ### 4. Wózek – 20.03 18:00 (sob.)
 - **Haczyk:** „Wózek za 300. Ona prosi za darmo.”

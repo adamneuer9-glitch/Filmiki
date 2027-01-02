@@ -83,7 +83,7 @@ Czegoś brakuje = nie robimy i nie wrzucamy do Metricool.
 
 ### 2. Miejsce parkingowe – 10.01 19:00
 - **Ty:** „Jestem zj…lany…”
-- **Lektor:** „Wracasz autem. Jedno wolne miejsce. Na środku stoi krzesło, a na krześle pani Halina.”
+- **Lektor:** „Kolega odwozi cię pod blok. Jedno wolne miejsce. Na środku stoi krzesło, a na krześle pani Halina.”
 - **Ty:** „Mogę?”
 - **Pani Halina:** „Zajęte dla wnuka.”
 - **Ty:** „Kiedy przyjedzie?”
