@@ -23,3 +23,6 @@ Słabo, zwykle i hit dla każdego kanału oraz zasady „uciąć” i „powtór
 
 ## 2.01.2027 – recykling hitów
 18 hitów z najlepszych 10% (4.12–2.01) i po 3 kontynuacje: SYSTEM_RECYKLINGU_HITOW.md. Najwyżej jedna tygodniowo na kanał, dopiero po testach formatów.
+
+## 2.01.2027 – pierwsza klatka
+20 plików z projektu: konta o Vinted mają wielki napis tylko przez 0,13 s, humor nie ma napisu w klatce 0,0 s. Hity też tak miały. Plan: AUDYT_MINIATUR_I_PIERWSZEJ_KLATKI.md, test napisu na @vint3dziarz0 od 22.02.

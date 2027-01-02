@@ -18,5 +18,6 @@ Szczegóły i rolki: `KARTY_KANALOW.md`. Stan na 2.01.2027. Wersja wygrywa przy 
 | @vint3dziaarzz | poradnik wspomniany w środku (5 i 10.02) czy na końcu (19 i 26.02) | kliknięcia linku i zakupy; tylko trop, po 2 rolki | 1.03 | |
 | @vint3dziaarzz | trzy formaty A, B, C (28.01–9.02, 18:00) | wyświetlenia, udostępnienia, komentarze po 48 h | 7.02, potwierdzenie 12.02 | |
 | @vint3dziarz0 | trzy formaty A, B, C (5–18.02, 20:00) | wyświetlenia i udostępnienia po 48 h | 15.02, potwierdzenie 21.02 | |
+| @vint3dziarz0 | wielki napis przez 0,13 s czy 1,5 s (od 22.02, po 2 rolki) | ucieczka w 3 s na Instagramie po 48 h | 48 h po czwartej rolce | |
 
 Formaty i zasady: `PLAN_TESTOW_FORMATOW.md`.
