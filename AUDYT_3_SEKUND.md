@@ -139,12 +139,12 @@ Propozycje dla czatu „daily care”.
 
 ### @vint3dziarz0
 **9. Paczka dzień później** (prawdziwa, 80% ucieka w 3 s, najgorszy wynik)
-- **Słabo:** mem z klipem i długim napisem: paczka szła dzień dłużej, już droga sądowa.
+- **Słabo:** mem z klipem i długim napisem: paczka szła dzień dłużej, już droga sądowa (znam tylko opis, startu nie widziałem).
 - **Mocno:** „Paczka spóźniła się dzień. Straszy sądem.” Wiadomość na cały ekran, dopisek „sytuacja wymyślona”.
 - **Napis:** 1 DZIEŃ = SĄD?
 
 **10. Włoskie rozmiary** (prawdziwa, 59% ucieka w 3 s)
-- **Słabo:** sucha tabela, że włoskie 42 to nasze 36.
+- **Słabo:** sucha informacja „Włoskie 42 to nasze 36” (znam tylko opis, startu nie widziałem).
 - **Mocno:** „Kupiłaś 42. Przyszło 36.” Za mała sukienka przy lustrze od pierwszej klatki.
 - **Dalej:** „Nikt cię nie oszukał. To włoska numeracja.” Tabelę sprawdź przed nagraniem.
 - **Napis:** 42 = 36?
