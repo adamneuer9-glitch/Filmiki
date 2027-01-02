@@ -50,7 +50,7 @@ Nasze ceny i dostępność sprawdzone na vintageroom.pl 2.01.2027. Każda rzecz 
 | 2 | 4-9 s | Zbliżenie: zamek czarnej puchówki jedzie w górę. | używana: 699 zł |
 | 3 | 9-14 s | Ta sama osoba w puchówce wstaje i chowa telefon do kieszeni. | już mi cieplej<br>+ rozmiar i adres (11-14 s) |
 
-**Uwaga:** To nie jest dokładnie ten sam model, dlatego na ekranie jest słowo „podobna”.
+**Uwaga:** Na naszej metce jest kod A3C8D, a nowa kurtka w sklepie ma numer NF0A3C8D, więc wygląda to na ten sam model. Sprawdzić metkę. Na ekranie i tak zostawić „podobna”, bo sezon może być inny.
 
 **Podpis:**
 
