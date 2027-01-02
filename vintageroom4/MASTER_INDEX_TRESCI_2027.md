@@ -5,7 +5,7 @@ Jedno miejsce, od którego zacząć. Stan z 2.01.2027. **Nic z tego spisu nie je
 | Co | Ile | Stan |
 |---|---|---|
 | Memy z komentarzami | 332 posty na 18.01-10.04 | gotowe do wrzucenia |
-| Scenariusze wideo | 60 | **do nagrania**, żaden film jeszcze nie istnieje |
+| Scenariusze wideo | 60 | **do nagrania**, żaden nie jest jeszcze nagrany |
 
 ## 1. Memy: gotowe paczki
 
@@ -29,13 +29,13 @@ Jedna rolka w tygodniu to 60 tygodni materiału, więc **nie trzeba nagrywać ws
 | [ ] | 1 | S2 | Bluza na zamek: trzy wysokości | teraz | jedna bluza, zmienia się tylko zamek |
 | [ ] | 2 | J6 | Dźwięk zapinania | teraz | same ręce, robi to dźwięk nap |
 | [ ] | 3 | K8 | Szukam końca taśmy | teraz | nie potrzeba nawet ubrania |
-| [ ] | 4 | C1 | Puchówka bez zawału | styczeń-luty | puchówka sprzedaje się zimą; najpierw potwierdzić cenę nowej |
+| [ ] | 4 | C1 | Puchówka bez zawału | styczeń-luty | zimowa rzecz, pasuje do pogody; najpierw potwierdzić cenę nowej |
 | [ ] | 5 | K7 | Puchówka kontra karton | styczeń-luty | puchówka, to samo ubranie co w C1 |
 | [ ] | 6 | J1 | Ten płaszcz ma tajemnicę w środku | styczeń-luty | zimowy płaszcz, mocne detale |
 | [ ] | 7 | W3 | Nie wieszaj swetra | dowolnie | porada, same ręce |
 | [ ] | 8 | J9 | 99 zł i cztery ślady | dowolnie | uczciwie pokazane ślady za 99 zł |
 | [ ] | 9 | W1 | Spacer po bułki | dowolna niedziela | najbliżej humoru z memów |
-| [ ] | 10 | W7 | Metka kontra centymetr | dowolnie | odpowiada na najczęstsze pytanie o rozmiar |
+| [ ] | 10 | W7 | Metka kontra centymetr | dowolnie | odpowiada na pytanie o rozmiar |
 | [ ] | 11 | W2 | Polska wiosna w jeden dzień | od 15.03 | wiosenna pogoda |
 | [ ] | 12 | W14 | Sweter przed śmigusem | 29.03 | tylko na śmigus-dyngus |
 
@@ -47,7 +47,7 @@ Jedna rolka w tygodniu to 60 tygodni materiału, więc **nie trzeba nagrywać ws
 
 ## 3. Wszystkie scenariusze
 
-**A** = z listy wyżej. **B** = następne w kolejce. **C** = tylko przy okazji: czekają na datę, pogodę, potwierdzenie ceny albo dłuższe przygotowanie.
+**A** = z listy wyżej. **B** = następne w kolejce. **C** = tylko przy okazji: czekają na datę, pogodę, potwierdzenie ceny, dłuższe przygotowanie albo są podobne do czegoś z A i B.
 
 ### Wiosna, część 1
 
@@ -162,7 +162,7 @@ Plik: `SERIA_KULISY_PAKOWANIE_TOP10.md`
 | Gotowe opisy i hashtagi | BANK_OPISOW_HASHTAGOW.md |
 | Odpowiedzi na komentarze i wiadomości | ODPOWIEDZI_DM_I_KOMENTARZE.md |
 
-Pliki `plan_...`, `CHECKLISTA_LUTY`, `CHECKLISTA_MARZEC`, `ostateczna_W20_W28` i `uzupelnienie_1801_2201` mają te same memy co paczki. **Nie wrzucać ich drugi raz.** `POMYSLY_WIDEO_WIOSNA.md` to krótsza wersja scenariuszy W1-W20.
+Pliki `plan_...`, `CHECKLISTA_LUTY`, `CHECKLISTA_MARZEC`, `ostateczna_W20_W28` i `uzupelnienie_1801_2201` mają te same memy co paczki, a `plan_1101_1701` ma posty, które już są w Metricoolu. **Niczego z tych plików nie wrzucać.** `POMYSLY_WIDEO_WIOSNA.md` to krótsza wersja scenariuszy W1-W20.
 
 ## 5. Zanim cokolwiek wyjdzie
 
