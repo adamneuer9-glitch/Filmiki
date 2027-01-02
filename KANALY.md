@@ -213,3 +213,56 @@ Obserwujący: 2020 (3.12) → 2255 (1.01). Typowa rolka: ok. 770 wyświetleń.
 | Mem „aktualne?” | „Kupujący: aktualne? Ja po 3 sekundach: tak. Kupujący: znika.” | 5–8 s | 18:00 |
 | Za tanio? | „Wystawiłeś i sprzedało się w minutę. Cieszysz się czy żałujesz?” | 15 s | 6:00 |
 | Najgorsze zdjęcie, najlepsza rzecz | „Tego nikt nie kliknął, a szkoda.” (własny przykład) | 30 s | 23:00 |
+
+---
+
+# @vint3dziarz0 – analiza z 2.01.2027
+
+Źródło: Metricool (marka „vinted tips”), ostatnie 30 dni, **84 rolki**. Godziny polskie.
+Obserwujący: 676 (3.12) → 1120 (1.01).
+
+## Najlepsze i najsłabsze
+
+| Publikacja | Temat | Długość | Wyświetlenia | Lajki | Udostępnienia |
+|---|---|---|---|---|---|
+| 25.12 16:08 | Czego zazdroszczę Niemcom: Włochów | 21 s | 71 157 | 1404 | 109 |
+| 23.12 17:06 | Do Finlandii sprzedam, do Berlina nie | 23 s | 36 023 | 645 | 37 |
+| 21.12 17:07 | Mem „zapłacę poza Vinted” | 8 s | 32 839 | 1242 | 933 |
+| 26.12 10:02 | Węgier na Vinted | 30 s | 27 147 | 556 | 33 |
+| 6.12 20:31 | Kamizelka North Face za 87 zł | 22 s | 26 525 | 730 | 32 |
+| 21.12 23:02 | Mem o poczcie | 2 s | 107 | 7 | 1 |
+| 20.12 23:04 | Mem o linku oszusta | 2 s | 198 | 3 | 0 |
+
+## Powtarzaj
+1. Kraje na Vinted z Twoją opinią i pytaniem (71 157 i 36 023).
+2. Mem o oszustwie, który chce się wysłać znajomemu (933 udostępnienia).
+3. Konkretną radę o oryginale (Stone Island 1.01: 9758, jedna z lepszych z ostatnich dni).
+
+## Unikaj
+1. Ciekawostek o krajach jedna za drugą: od 29.12 większość ma 577–3157. Moim zdaniem temat się opatrzył.
+2. Memów na 2–3 sekundy (107–198).
+3. Serii z tym samym początkiem „Nikt nie wpisuje…” (po jednym hicie zwykle 700–1800).
+
+## Godziny
+- Proponowane: **10:00, 16:00, 20:00** (najwyżej 3 dziennie, tak jak ustaliłeś 1.12).
+
+## 5 pomysłów
+| Temat | Pierwsze zdanie | Długość | Godzina |
+|---|---|---|---|
+| Kraj, którego nie chcę | „Jest jeden kraj, którego nie chciałbym na polskim Vinted.” | 20 s | 16:00 |
+| Kurier od kupującego | „Kupujący: wyślę kuriera, podaj tylko numer karty.” | 8 s | 20:00 |
+| Jedno zdjęcie przed zakupem | „Zanim kupisz North Face, poproś o to zdjęcie.” | 20 s | 10:00 |
+| Wiadomość zza granicy | „Dostałem na Vinted wiadomość, której nie rozumiałem.” (tylko prawdziwą) | 25 s | 16:00 |
+| Pomoc Vinted | „Napisałem do pomocy Vinted. Odpisali tak.” (tylko prawdziwa odpowiedź) | 20 s | 10:00 |
+
+---
+
+# Lista na tydzień 2–8.01.2027 (wszystkie kanały)
+
+| Kanał | Co zrobić |
+|---|---|
+| rodzinaplywakow | Przed publikacją odsłuchać „Paczkę” i „Typ z okna”. Potem 2 rolki dziennie (16:00 i 20:00), każda zgodna z zasadą. Zacząć od Kolędy. Sprawdzić, czy 5 rolek z 1.01 jest widocznych. |
+| SasiadWierci | Nie publikować 3 szkiców z 2.01. Zrobić 3 rolki z nowym startem, zacząć od „Schody bez końca” (16:00). Bez muzyki i głosów rolki nie ma. |
+| Vintage Room | Sprawdzić w koszyku, czy działa kod TIKTOK10. Wątki o 7:00, 13:00, 17:30 (pieniądze, jajo). Dopisać plan od 8.01, jeśli go nie ma. |
+| @vint3dziaarzz | Codziennie 1 dylemat o pieniądzach i 1 znalezisko. Link w bio najwyżej w 1 rolce dziennie. |
+| @vint3dziarz0 | Zejść do 3 rolek dziennie. Codziennie: 1 opinia o kraju, 1 mem o oszustwie, 1 rada o oryginale. |
