@@ -54,6 +54,26 @@ W = {
  "V01_podatek": [(ME, "jajo nadal lata", []), (VR, "sławek tylko go nie opodatkuj", JAJ), (ME, "za późno", []), (T, "ile nam z tego?", [])],
  "V02_czlonek": [(MO, "moja partia ma już członka", []), (VR, "mati gratulacje, kto to", P2), (MO, "ja", []), (KA, "wypisz się", [])],
  "V03_popcorn": [(T, "mateusz jak się nazywa ta twoja partia", []), (MO, "jeszcze nie wiem", []), (VR, "donek chcesz dołączyć?", KOT), (T, "chcę popcorn", [])],
+ # 2.01: plan 11-17.01
+ "W01_zdanie": [(KK, "mam własne zdanie", []), (VR, "władek jakie?", KOT), (KK, "zapytam donka", [])],
+ "W02_monday": [(KA, "co to jest blue monday", []), (VR, "jarek taki smutny poniedziałek", P1), (KA, "od 2023 mam", [])],
+ "W03_dlugopis": [(NA, "zgubiłem długopis", []), (VR, "karol ten od weta?", P2), (T, "nie szukaj", []), (NA, "weto", [])],
+ "W04_postanowienie": [(T, "mam nowe postanowienie", []), (VR, "donek jakie?", KOT), (T, "nie mówić o poprzednikach", []), (T, "ale oni zaczęli", [])],
+ "W05_silownia": [(KA, "zapisałem się na siłownię", []), (VR, "jarek co ćwiczysz?", P1), (KA, "wyrzucanie z partii", [])],
+ "W06_kolejka": [(MO, "w mojej partii jest kolejka", []), (VR, "mati po co stoją?", P2), (MO, "myśleli że lidl", [])],
+ "W07_pilot": [(T, "kto wziął pilota", []), (NA, "ja", []), (VR, "karol oddaj", KOT), (NA, "prawo weta", [])],
+ "W08_jajko": [(ME, "jajko podrożało", []), (VR, "sławek to lataj bez", JAJ), (ME, "bez vatu?", [])],
+ "W09_snieg": [(ME, "odśnieżyłem tylko swoje", []), (VR, "sławek a chodnik?", P1), (ME, "niewidzialna ręka", []), (VR, "leży w zaspie", [])],
+ "W10_podcast": [(HO, "założyłem podcast", []), (VR, "szymon kto słucha?", KOT), (HO, "ja", []), (HO, "czasem zasypiam", [])],
+ "W11_praca": [(HO, "szukam pracy", []), (VR, "szymon co umiesz?", P2), (HO, "wzruszać się", []), (VR, "na pełen etat?", [])],
+ "W12_ladowarka": [(T, "mateusz oddaj ładowarkę", []), (MO, "potrzebuję na partię", []), (VR, "mati ile masz procent?", P1), (MO, "trzy", [])],
+ "W13_szuflada": [(T, "ile konkretów mieści się w szufladzie", []), (VR, "donek jaka to szuflada?", KOT), (T, "ta na kiedyś", [])],
+ "W14_koleda": [(NA, "kolęda u mnie w środę", []), (VR, "karol koperta gotowa?", P2), (NA, "ksiądz przyniósł ustawę", []), (T, "i tak nie podpisze", [])],
+ "W15_sweter": [(KA, "mateusz oddaj sweter", []), (MO, "który", []), (VR, "jarek ten z logo?", P1), (KA, "wszystkie", [])],
+ "W16_czlonek": [(MO, "moja partia ma dwóch członków", []), (VR, "mati kto drugi?", KOT), (MO, "konto mamy", [])],
+ "W17_biuro": [(MO, "otworzyłem biuro partii", []), (VR, "mati gdzie?", P2), (MO, "w samochodzie", []), (KA, "w moim", [])],
+ "W18_english": [(SI, "how are you, sweter", []), (VR, "radek metka jest po polsku", P1), (SI, "impossible", [])],
+ "W19_narty": [(SI, "lecę na narty do davos", []), (NA, "ja też", []), (VR, "panowie jednym wyciągiem?", KOT), (SI, "zabrał mi kijki", [])],
 }
 CZ = ["8 godz. temu", "7 godz. temu", "3 godz. temu", "1 godz. temu"]
 def obraz(i, w):
