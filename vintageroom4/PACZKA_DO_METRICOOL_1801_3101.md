@@ -9,6 +9,7 @@
 - Post zdjęciowy, jedno zdjęcie, muzyka dodawana automatycznie przez TikToka.
 - Widoczność: publiczna. Publikacja automatyczna, nie szkic.
 - Tytuł i podpis wkleić bez zmian, razem z (PARODIA).
+- W Metricoolu trzymać kolejkę najwyżej na tydzień do przodu, więc wrzucać w dwóch turach: 18-24.01 i 25-31.01.
 
 ## Przed wrzuceniem
 
