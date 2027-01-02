@@ -161,3 +161,19 @@ Bez „Voyage Voyage”, tych samych głosów albo startu „Jestem zj…lany…
 - **Kot Prezes:** „Za krzyk po dwudziestej drugiej: dwieście.”
 - **Lektor:** „Wyślij to komuś, kto zużywa całą ciepłą wodę.”
 - **Podpis:** Szampon na głowie, woda z Bałtyku 🚿 Wyślij temu, kto zużywa całą ciepłą. #prysznic #blok #sąsiad #animacja #humor
+
+## @vint3dziaarzz – 3 gotowe scenariusze (znaleziska i dylematy o pieniądzach)
+Wzór: sukienka z metką (31 978) i 100 zł w portfelu (28 000). Sytuacje wymyślone: na ekranie napis **„sytuacja wymyślona”**.
+Bez cudzych filmów i kont. Zdjęcia tylko własne albo takie, których wolno użyć. Przed ustawieniem sprawdź, czy godzina jest wolna.
+
+### 1. Metka w lumpeksie (5.01 6:00, ok. 20 s)
+Lektor: „Kurtka z lumpeksu za 15 złotych. W domu patrzysz na metkę i widzisz drogą markę. Na Vinted podobne wiszą po kilkaset. Koleżanka mówi: oddaj do sklepu, na pewno się pomylili. Ty mówisz: kupione to kupione. A: sprzedajesz. B: wracasz do sklepu. Co robisz?”
+Podpis: 15 zł i taka metka. A czy B? 👇 #vinted #vintedpolska #lumpeks #znalezisko
+
+### 2. Pierścionek w kieszeni (5.01 23:00, ok. 20 s)
+Lektor: „Kupujesz płaszcz na Vinted za 40 złotych. W kieszeni pierścionek. Piszesz do sprzedającej? Wyobraź sobie, że to pamiątka po babci i ona nawet nie wie, że zgubiła. A może to zwykła błyskotka z odpustu. A: piszesz od razu. B: najpierw sprawdzasz, ile jest wart. Szczerze?”
+Podpis: Znalazłeś pierścionek w płaszczu. Szczerze: A czy B? 👇 #vinted #vintedpolska #znalezisko #płaszcz
+
+### 3. Dwa swetry zamiast jednego (6.01 18:00, ok. 20 s)
+Lektor: „Zamówiłeś jeden sweter. W paczce są dwa. Ten drugi ładniejszy. Sprzedająca milczy i pewnie jeszcze się nie zorientowała. A: piszesz, że wysłała za dużo, i odsyłasz na jej koszt. B: czekasz, aż sama się odezwie. Co robisz?”
+Podpis: Dwa swetry w cenie jednego. A czy B? 👇 Poradniki o Vinted w linku w bio. #vinted #vintedpolska #paczka #sweter
