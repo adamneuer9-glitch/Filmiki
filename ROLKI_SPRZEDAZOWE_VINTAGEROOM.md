@@ -11,7 +11,7 @@ Cel: zakup w vintageroom.pl albo na Vinted, nie same wyświetlenia. Nic stąd ni
 1. **Wpisz TIKTOK10 w koszyku.** Nie mam potwierdzenia, że działa. Nie działa = nie nagrywaj rolek 18 i 19 i nie podawaj kodu.
 2. **Kliknij link w bio** na telefonie i przejdź aż do płatności.
 3. **Sprawdź regulamin sklepu:** zwrot 14 dni i InPost 14,99 zł mam z notatki z 29.12.
-4. **Włącz w TikToku „Ujawnij treści komercyjne” → „Twoja marka”.** TikTok wymaga tego przy reklamie własnego sklepu i może usunąć post bez oznaczenia. W grudniu było wyłączone.
+4. **Włącz w TikToku „Ujawnij treści komercyjne” → „Twoja marka”.** TikTok wymaga tego przy reklamie własnego sklepu i może usunąć post bez oznaczenia. W grudniu było wyłączone. Na początku opisu dopisz też „#autopromocja” (zalecenie UOKiK, patrz `CHECKLISTA_BEZPIECZENSTWA_VINTED_I_SKLEP.md`).
 
 ## Zasady słów
 

@@ -12,7 +12,7 @@
 1. **Otwórz poradnik i sprawdź, czy temat rolki naprawdę w nim jest.** Mam tylko podglądy kilku rozdziałów, całości nie widziałem. Nie ma? Użyj zakończenia ogólnego.
 2. **Nie reklamuj rozdziałów o omijaniu weryfikacji, kilku kontach i dzieleniu sprzedaży.** Najlepiej usuń je z poradnika. Kupujący może przez nie stracić konto, a Ty dostać zwroty i skargi.
 3. Kliknij link w bio na telefonie i przejdź aż do płatności.
-4. Włącz w TikToku „Ujawnij treści komercyjne” → „Twoja marka”. Reklamujesz własny produkt, więc TikTok tego wymaga.
+4. Włącz w TikToku „Ujawnij treści komercyjne” → „Twoja marka”. Reklamujesz własny produkt, więc TikTok tego wymaga. Na początku opisu dopisz też „#autopromocja” (zalecenie UOKiK, patrz `CHECKLISTA_BEZPIECZENSTWA_VINTED_I_SKLEP.md`).
 
 ## Czego nie mówić
 
