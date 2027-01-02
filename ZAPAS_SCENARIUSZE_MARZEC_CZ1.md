@@ -19,7 +19,7 @@ Układ: prawdziwy fakt → co to zmienia → opinia → pytanie.
 - **Lektor:** „Poważnie. Na Vinted paczka z Anglii może lecieć na drugi koniec świata, do kangurów. A do Irlandii, którą ma za morzem, połączenia nie ma. Czyli koszulka z Londynu zobaczy Sydney, zanim zobaczy Dublin. Ja na polskim Vinted też bym wziął Australię. Jaki daleki kraj ty byś dodał?”
 - **Pokaż:** globus, linia z Londynu do Sydney, Dublin przekreślony.
 - **Podpis:** Do Sydney tak, do Dublina nie 🇬🇧🇦🇺 Jaki daleki kraj byś dodał? 👇 #vinted #vintedpolska #anglia #australia #vint3dziarz
-- **Fakt:** ✅ pomoc Vinted dla Wielkiej Brytanii: etykiety Royal Mail i InPost także do Australii [1]; Irlandia jest połączona tylko z Francją, Belgią i Luksemburgiem [2]. Przy takiej paczce może dojść cło, więc nie mów, że jest tanio.
+- **Fakt:** ✅ pomoc Vinted dla Wielkiej Brytanii: etykiety Royal Mail i InPost także do Australii [1]; Irlandia jest połączona tylko z Francją, Belgią i Luksemburgiem [2]. Przy takiej paczce może dojść cło, więc nie mów, że jest tanio. Vinted włącza to połączenie stopniowo i tylko dla rzeczy do 2 kg [12], więc mów „może”, a nie „każdy Anglik”.
 
 ### 2. Hiszpania: wyspy – 4.03 16:00 (czw.)
 - **Haczyk:** „Ibiza tak. Majorka tak. A Kanary?”
@@ -179,3 +179,4 @@ Odczytane 2.01.2027 z wyników wyszukiwarki, bo samych stron nie mogłem otworzy
 9. Pomoc Vinted, Litwa: https://www.vinted.lt/help/234
 10. Historia Vinted: https://careers.vinted.com/about-vinted
 11. Raport Vinted za 2023: https://company.vinted.com/newsroom/impact-report
+12. Pomoc Vinted, sprzedaż między Wielką Brytanią a Australią: https://www.vinted.co.uk/help/16/1555-uk-us-international-sales, https://www.vinted.co.uk/help/1538
