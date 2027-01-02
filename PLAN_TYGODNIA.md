@@ -131,6 +131,7 @@ Ok. 27 s. Styl: mówimy do „Ty”, wchodzą pani Halina i kot Prezes, na końc
 Bez „Voyage Voyage”, tych samych głosów albo startu „Jestem zj…lany…” rolki nie robimy.
 
 ### 1. Schody bez końca (2.01 16:00)
+- **Wymagane:** pierwsze słowa „Jestem zj…lany…” (przed lektorem), muzyka „Voyage Voyage” (Electro Edit), te same głosy ElevenLabs. Czegoś brakuje = nie robimy i nie wrzucamy do Metricool.
 - **Ty:** „Jestem zj…lany…”
 - **Lektor:** „Szósta rano. Winda nie działa. Mieszkasz na czwartym piętrze, a schody mówią, że na czterdziestym.”
 - **Ty:** „Byłem już na dwunastym.”
@@ -140,6 +141,7 @@ Bez „Voyage Voyage”, tych samych głosów albo startu „Jestem zj…lany…
 - **Podpis:** Czwarte piętro czy czterdzieste? 🪜 Wyślij temu, kto śpi na półpiętrze. #schody #blok #sąsiad #animacja #humor
 
 ### 2. Domofon (2.01 19:00)
+- **Wymagane:** pierwsze słowa „Jestem zj…lany…” (przed lektorem), muzyka „Voyage Voyage” (Electro Edit), te same głosy ElevenLabs. Czegoś brakuje = nie robimy i nie wrzucamy do Metricool.
 - **Ty:** „Jestem zj…lany…”
 - **Lektor:** „Leżysz. Nareszcie. Domofon dzwoni. Nikt się nie przyznaje. Dzwoni drugi raz.”
 - **Ty:** „Kto tam?”
@@ -151,6 +153,7 @@ Bez „Voyage Voyage”, tych samych głosów albo startu „Jestem zj…lany…
 - **Podpis:** Kto tam? Nikt. I tak osiem razy 🔔 Wyślij temu, kto nigdy nie odbiera. #domofon #blok #sąsiad #animacja #humor
 
 ### 3. Ciepła woda (2.01 22:00)
+- **Wymagane:** pierwsze słowa „Jestem zj…lany…” (przed lektorem), muzyka „Voyage Voyage” (Electro Edit), te same głosy ElevenLabs. Czegoś brakuje = nie robimy i nie wrzucamy do Metricool.
 - **Ty:** „Jestem zj…lany…”
 - **Lektor:** „Wchodzisz pod prysznic. Nakładasz szampon. Ciepła woda kończy się dokładnie na twojej głowie.”
 - **Ty:** „Zimna! Zimna!”
