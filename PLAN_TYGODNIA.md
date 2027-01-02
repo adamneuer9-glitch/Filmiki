@@ -45,17 +45,17 @@ Każda rolka: Voyage Voyage (Electro Edit), te same głosy, 40–45 s. Pierwsze 
 Ta sama zasada, 25–30 s.
 Na TikToku inne czaty ustawiły już: Zebranie (3.01 10:00), Spotkanie online (4.01 10:00), Winda (4.01 18:00). Nie sprawdziłem ich muzyki i głosów, odsłuchaj przed publikacją.
 
-| Dzień i godzina | Tytuł | Dalszy ciąg pierwszego zdania |
-|---|---|---|
-| 2.01 16:00 | Schody bez końca | „…a na moje piętro jest 40 pięter.” |
-| 2.01 19:00 | Domofon | „…a domofon dzwoni i nikt się nie przyznaje.” |
-| 2.01 22:00 | Ciepła woda | „…a ciepła woda skończyła się na mojej głowie.” |
-| 3.01 16:00 | Wiertarka w niedzielę | „…a wiertarka mówi mi dzień dobry przez ścianę.” |
-| 3.01 19:00 | Śmieci | „…i niosę śmieci od trzech pięter, cudze.” |
-| 3.01 22:00 | Budzik na jutro | „…a budzik mówi, że jutro poniedziałek.” |
-| 4.01 16:00 | Skrobanie szyby | „…i od rana skrobię szybę w nie swoim aucie.” |
-| 4.01 19:00 | Miejsce parkingowe | „…a sąsiad pilnuje miejsca na krześle.” |
-| 4.01 22:00 | Kaloryfer | „…a sąsiad stuka w kaloryfer i chyba coś do mnie ma.” |
+| Dzień i godzina | Tytuł | Pierwsze zdanie | Długość |
+|---|---|---|---|
+| 2.01 16:00 | Schody bez końca | „Jestem zj…lany…, a na moje piętro jest 40 pięter.” | 30 s |
+| 2.01 19:00 | Domofon | „Jestem zj…lany…, a domofon dzwoni i nikt się nie przyznaje.” | 25 s |
+| 2.01 22:00 | Ciepła woda | „Jestem zj…lany…, a ciepła woda skończyła się na mojej głowie.” | 25 s |
+| 3.01 16:00 | Wiertarka w niedzielę | „Jestem zj…lany…, a wiertarka mówi mi dzień dobry przez ścianę.” | 30 s |
+| 3.01 19:00 | Śmieci | „Jestem zj…lany…, i niosę śmieci od trzech pięter, cudze.” | 25 s |
+| 3.01 22:00 | Budzik na jutro | „Jestem zj…lany…, a budzik mówi, że jutro poniedziałek.” | 25 s |
+| 4.01 16:00 | Skrobanie szyby | „Jestem zj…lany…, i od rana skrobię szybę w nie swoim aucie.” | 30 s |
+| 4.01 19:00 | Miejsce parkingowe | „Jestem zj…lany…, a sąsiad pilnuje miejsca na krześle.” | 30 s |
+| 4.01 22:00 | Kaloryfer | „Jestem zj…lany…, a sąsiad stuka w kaloryfer i chyba coś do mnie ma.” | 25 s |
 
 Nie publikować 3 starych szkiców z 2.01 bez właściwego startu.
 
@@ -74,7 +74,21 @@ Historie z życia tylko prawdziwe; pytania „co byś zrobił” mogą być zmy�
 | 3.01 23:00 | Zła cena | „Sprzedający dał 20 zł zamiast 200. Kupujesz czy piszesz?” | 20 s |
 | 4.01 6:00 | Prezent na sprzedaż | „Dostałeś prezent, którego nie chcesz. Wystawiasz?” | 15 s |
 | 4.01 18:00 | Kolega kupujący | „Kolega chce twoją kurtkę za pół ceny. Co mówisz?” | 15–20 s |
-| 4.01 23:00 | Portfel | „W używanej torbie jest 50 zł. Czyje one są?” | 20 s |
+| 4.01 23:00 | Spór o 500 zł (scenariusz niżej) | „Sprzedałeś kurtkę. W kieszeni było 500 zł.” | 45 s |
+
+### Scenariusz: spór o 500 zł (45 s)
+Najlepszy termin: **5.01 18:00**, jeśli w kolejce jest miejsce. Na ekranie od początku napis: **„sytuacja wymyślona”**.
+
+| Sekundy | Co mówisz |
+|---|---|
+| 0–2 | „Sprzedałeś kurtkę. W kieszeni było 500 zł.” |
+| 2–10 | „Wyobraź sobie: kupująca odbiera i pisze: dzięki za gratis.” |
+| 10–20 | „Piszesz, że to pomyłka. Ona: kupiłam kurtkę z zawartością.” |
+| 20–28 | „Proponujesz: oddaj 400, stówa dla ciebie.” |
+| 28–33 | „W odpowiedzi dostajesz tylko zdjęcie banknotów.” |
+| 33–45 | „Ty sądzisz. A: musi oddać wszystko. B: twoja wina, przepadło. Pisz A albo B.” |
+
+Po 48 godzinach: porównaj wyświetlenia z typową rolką (ok. 770) i policz komentarze A i B.
 
 ## @vint3dziarz0 (10:00, 16:00, 20:00)
 Uwaga: w kolejce są już memy o 12:00 i 17:00, a limit to 3 rolki dziennie. **Bez ruszania kolejki dodaj tylko te z 20:00.** Godziny 10:00 i 16:00 są na wymianę za memy, jeśli tak zdecydujesz.
