@@ -17,3 +17,6 @@ Vintage Room i @vint3dziaarzz: też w `KANALY.md` (2.01.2027).
 - @vint3dziaarzz, 14 początków z końca grudnia: zdjęcie na cały ekran 34% ucieczki (6), rysunek lub karta na gładkim tle 44% (8). Trop.
 - @vint3dziarz0, środkowa ucieczka: kraje 38% (19), memy 52% (38), „Nikt nie wpisuje…” i podobne 58% (15).
 - Całość i test 15 sekund: AUDYT_3_SEKUND.md.
+
+## 2.01.2027 – progi do przeglądu tygodniowego
+Słabo, zwykle i hit dla każdego kanału oraz zasady „uciąć” i „powtórzyć”: PRZEGLAD_TYGODNIOWY_METRICOOL.md. Pierwszy przegląd 10.01 (rolki 1–7.01), nowe progi 7.02.
