@@ -110,7 +110,7 @@ Godzina oznacza całą godzinę, np. 17:00 to 17:00–17:59.
 Brakuje jednego punktu = nie ustawiaj, tylko napisz do Kacpra.
 
 ## Po 48 godzinach
-Zapisz osobno dla każdej platformy: wyświetlenia, komentarze, udostępnienia. Na Instagramie Metricool pokazuje też, ilu widzów uciekło w pierwszych 3 sekundach. Najlepsze rolki @vint3dziaarzz miały tam 25–31%.
+Zapisz osobno dla każdej platformy: wyświetlenia, komentarze, udostępnienia. Na Instagramie Metricool pokazuje też, ilu widzów uciekło w pierwszych 3 sekundach. Trzy najlepsze rolki @vint3dziaarzz miały tam 25–31%.
 
 ## Źródła
 Wyniki: Metricool, 3.12.2026–2.01.2027, odczyt 2.01.2027. Przy godzinach YouTube pominąłem długie filmy, rozpoznane po tytule i czasie oglądania, więc liczby są przybliżone. Strony widziałem tylko jako treść w wyszukiwarce.
