@@ -12,3 +12,4 @@ Szczegóły i rolki: `KARTY_KANALOW.md`. Stan na 2.01.2027. Wersja wygrywa przy 
 | Vintage Room | 2. 12:00 czy 13:00 (20–28.01, za zgodą „daily care”) | wyświetlenia po 48 h | 30.01 | |
 | @vint3dziaarzz | początek A, B czy C (5–25.01, 18:00) | wyświetlenia i ucieczka w 3 s na Instagramie | 27.01 | |
 | @vint3dziarz0 | początek A, B czy C (5.01–2.02, 20:00) | wyświetlenia i ucieczka w 3 s na Instagramie | 4.02 | |
+| @vint3dziaarzz | poradnik wspomniany w środku (5 i 10.02) czy na końcu (19 i 26.02) | kliknięcia linku i zakupy; tylko trop, po 2 rolki | 1.03 | |
