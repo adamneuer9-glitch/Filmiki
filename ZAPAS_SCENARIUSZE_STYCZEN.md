@@ -5,6 +5,8 @@ Kolejek w Metricool na te dni nie sprawdzałem – przed ustawieniem sprawdź, c
 Muzyka i zdjęcia: tylko takie, których wolno użyć. Bez cudzych filmów i kont.
 
 ## @vint3dziarz0 – kraje i porównania (ok. 20 s, 20:00)
+> **Nie nagrywaj tych scenariuszy o krajach.** Poprawione wersje są w `ZAPAS_KRAJE_POPRAWIONE.md`.
+
 Wzór: tytuł „Czego zazdroszczę Niemcom” (71 157 wyświetleń). To opinie i żarty: usuń to, z czym się nie zgadzasz.
 Nie wrzucaj dzień po dniu.
 

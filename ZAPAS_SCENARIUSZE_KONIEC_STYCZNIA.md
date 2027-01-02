@@ -6,6 +6,8 @@ Kolejka sprawdzona 2.01: na TikToku te trzy konta nie mają nic na 21–31.01. P
 Muzyka i zdjęcia: tylko takie, których wolno użyć. Bez cudzych filmów i kont.
 
 ## @vint3dziarz0 – kraje i porównania (ok. 15–20 s)
+> **Nie nagrywaj tych scenariuszy o krajach.** Poprawione wersje są w `ZAPAS_KRAJE_POPRAWIONE.md`.
+
 Wzór: „Czego zazdroszczę Niemcom” (71 157 wyświetleń). To żarty i opinie, nie fakty o krajach: usuń to, z czym się nie zgadzasz.
 Jeśli dwie rolki o krajach z rzędu wypadną słabo, zrób 2 dni przerwy i wrzuć inny temat.
 

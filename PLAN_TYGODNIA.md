@@ -108,6 +108,8 @@ Uwaga: w kolejce są już memy o 12:00 i 17:00, a limit to 3 rolki dziennie. **B
 Opinie o krajach mają być naprawdę Twoje.
 
 ## @vint3dziarz0 – 3 gotowe scenariusze o krajach
+> **Nie nagrywaj tych scenariuszy o krajach.** Poprawione wersje są w `ZAPAS_KRAJE_POPRAWIONE.md`.
+
 Po ok. 20 s, 20:00, co drugi dzień (kraje jeden za drugim od 29.12 słabły). To są opinie: zostaw tylko te zdania, z którymi się zgadzasz.
 Muzyka: tylko taka, której wolno użyć (np. Kevin MacLeod z podpisem autora w opisie).
 
