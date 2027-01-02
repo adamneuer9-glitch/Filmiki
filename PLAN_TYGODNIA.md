@@ -106,3 +106,22 @@ Uwaga: w kolejce są już memy o 12:00 i 17:00, a limit to 3 rolki dziennie. **B
 | 4.01 20:00 | Najlepszy kraj do sprzedaży | „Z jakiego kraju kupują od was najczęściej?” | 20 s |
 
 Opinie o krajach mają być naprawdę Twoje.
+
+## @vint3dziarz0 – 3 gotowe scenariusze o krajach
+Po ok. 20 s, 20:00, co drugi dzień (kraje jeden za drugim od 29.12 słabły). To są opinie: zostaw tylko te zdania, z którymi się zgadzasz.
+Muzyka: tylko taka, której wolno użyć (np. Kevin MacLeod z podpisem autora w opisie).
+
+### 1. Francja (2.01 20:00)
+Napis: **CZEGO ZAZDROSZCZĘ FRANCUZOM?**
+Lektor: „Czego zazdroszczę Francuzom na Vinted? Szaf. Przynajmniej tak je sobie wyobrażam: płaszcz po dziadku, sweter po mamie i zero bluz z przypadkowym napisem. A ja wystawiam koszulkę z festynu. Francuz, Włoch czy Niemiec: czyją szafę bierzesz?”
+Podpis: Czyją szafę bierzesz: francuską, włoską czy niemiecką? 👇 #vinted #vintedpolska #francja #vint3dziarz
+
+### 2. Japonia (4.01 20:00)
+Napis: **KRAJ, KTÓREGO MI BRAKUJE**
+Lektor: „Gdybym mógł dodać do mojego Vinted jeden kraj, dodałbym Japonię. Dlaczego? Wyobrażam sobie ubrania złożone w kostkę, opis co do centymetra i paczkę ładniejszą niż mój prezent na święta. A ty? Jaki kraj dodajesz i czemu?”
+Podpis: Jaki kraj dodajesz do Vinted? 👇 #vinted #vintedpolska #japonia #vint3dziarz
+
+### 3. Niemiec czy Włoch (6.01 20:00)
+Napis: **NIEMIEC CZY WŁOCH?**
+Lektor: „Masz jedną kurtkę i dwóch kupujących. Niemiec pyta o wymiary, stan, zamek i każdą metkę. Włoch pisze tylko ‘bella’ i proponuje pół ceny. Komu sprzedajesz? A: Niemcowi. B: Włochowi. Ja biorę Niemca, bo przynajmniej wiem, na czym stoję.”
+Podpis: A czy B? Komu sprzedajesz kurtkę? 👇 #vinted #vintedpolska #niemcy #wlochy #vint3dziarz
