@@ -1,9 +1,14 @@
-# Testy (jeden na raz na kanał) – propozycje, jeszcze nie ruszone
+# Testy (jeden na raz na kanał)
 
-| Kanał | Test | Co mierzymy | Kiedy ocena |
-|---|---|---|---|
-| rodzinaplywakow | 3 rolki o 16:00 i 3 o 20:00 (po jednej dziennie o każdej porze) | wyświetlenia i udostępnienia po 48 h | 2 dni po ostatniej |
-| SasiadWierci | 4 rolki z `HARMONOGRAM_NAGRAN.md` (7–17.01) z nowym startem „Jestem zj…lany…” | wyświetlenia po 48 h (dziś środkowy wynik ok. 1050) | 19.01 |
-| Vintage Room | 3 mocne wątki o 7:00 i 3 o 22:30 | wyświetlenia po 24 h | po 3 dniach |
-| @vint3dziaarzz | 6 dylematów z haczykiem A, B lub C (`PAKIET_HACZYKOW_AB.md`, 5–25.01, 18:00). Rolek z 6:00 nie wliczamy | % widzów po 2 s i wyświetlenia po 48 h (typowo ok. 770) | 27.01 |
-| @vint3dziarz0 | 6 rolek o krajach z haczykiem A, B lub C (`PAKIET_HACZYKOW_AB.md`, 5.01–2.02, 20:00) | % widzów po 2 s i wyświetlenia po 48 h (typowo ok. 1000) | 4.02 |
+Szczegóły i rolki: `KARTY_KANALOW.md`. Stan na 2.01.2027. Wersja wygrywa przy co najmniej 30% wyższym środkowym wyniku.
+
+| Kanał | Test | Co mierzymy | Ocena | Wynik |
+|---|---|---|---|---|
+| rodzinaplywakow | 1. 11:00 czy 18:00 (2–7.01, rolki już w kolejce) | wyświetlenia i udostępnienia po 48 h | 9.01 | trwa |
+| rodzinaplywakow | 2. 20–25 s czy 35–45 s (11–22.01) | to samo | 24.01 | |
+| SasiadWierci | 1. nowy początek „Jestem zj…lany…” (7–17.01) | wyświetlenia po 48 h, dotąd ok. 1050 | 19.01 | |
+| SasiadWierci | 2. 16:00 czy 19:00 (21–31.01) | wyświetlenia po 48 h | 2.02 | |
+| Vintage Room | 1. 7:00, 12:00, 17:30 czy 22:30 (5–17.01, posty już w kolejce) | wyświetlenia po 48 h | 19.01 | |
+| Vintage Room | 2. 12:00 czy 13:00 (20–28.01, za zgodą „daily care”) | wyświetlenia po 48 h | 30.01 | |
+| @vint3dziaarzz | początek A, B czy C (5–25.01, 18:00) | wyświetlenia i ucieczka w 3 s na Instagramie | 27.01 | |
+| @vint3dziarz0 | początek A, B czy C (5.01–2.02, 20:00) | wyświetlenia i ucieczka w 3 s na Instagramie | 4.02 | |
