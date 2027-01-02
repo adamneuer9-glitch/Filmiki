@@ -51,9 +51,9 @@ Na TikToku inne czaty ustawiły już: Zebranie (3.01 10:00), Spotkanie online (4
 | 2.01 19:00 | Domofon | „Jestem zj…lany…, a domofon dzwoni i nikt się nie przyznaje.” | 25 s |
 | 2.01 22:00 | Ciepła woda | „Jestem zj…lany…, a ciepła woda skończyła się na mojej głowie.” | 25 s |
 | 3.01 16:00 | Wiertarka w niedzielę | „Jestem zj…lany…, a wiertarka mówi mi dzień dobry przez ścianę.” | 30 s |
-| 3.01 19:00 | Śmieci | „Jestem zj…lany…, i niosę śmieci od trzech pięter, cudze.” | 25 s |
+| 3.01 19:00 | Śmieci | „Jestem zj…lany… i niosę śmieci od trzech pięter, cudze.” | 25 s |
 | 3.01 22:00 | Budzik na jutro | „Jestem zj…lany…, a budzik mówi, że jutro poniedziałek.” | 25 s |
-| 4.01 16:00 | Skrobanie szyby | „Jestem zj…lany…, i od rana skrobię szybę w nie swoim aucie.” | 30 s |
+| 4.01 16:00 | Skrobanie szyby | „Jestem zj…lany… i od rana skrobię szybę w nie swoim aucie.” | 30 s |
 | 4.01 19:00 | Miejsce parkingowe | „Jestem zj…lany…, a sąsiad pilnuje miejsca na krześle.” | 30 s |
 | 4.01 22:00 | Kaloryfer | „Jestem zj…lany…, a sąsiad stuka w kaloryfer i chyba coś do mnie ma.” | 25 s |
 
@@ -74,10 +74,10 @@ Historie z życia tylko prawdziwe; pytania „co byś zrobił” mogą być zmy�
 | 3.01 23:00 | Zła cena | „Sprzedający dał 20 zł zamiast 200. Kupujesz czy piszesz?” | 20 s |
 | 4.01 6:00 | Prezent na sprzedaż | „Dostałeś prezent, którego nie chcesz. Wystawiasz?” | 15 s |
 | 4.01 18:00 | Kolega kupujący | „Kolega chce twoją kurtkę za pół ceny. Co mówisz?” | 15–20 s |
-| 4.01 23:00 | Spór o 500 zł (scenariusz niżej) | „Sprzedałeś kurtkę. W kieszeni było 500 zł.” | 45 s |
+| 5.01 18:00 | Spór o 500 zł (scenariusz niżej) | „Sprzedałeś kurtkę. W kieszeni było 500 zł.” | 45 s |
 
 ### Scenariusz: spór o 500 zł (45 s)
-Najlepszy termin: **5.01 18:00**, jeśli w kolejce jest miejsce. Na ekranie od początku napis: **„sytuacja wymyślona”**.
+Termin: **5.01 18:00**, jeśli w kolejce jest miejsce. Na ekranie od początku napis: **„sytuacja wymyślona”**.
 
 | Sekundy | Co mówisz |
 |---|---|
