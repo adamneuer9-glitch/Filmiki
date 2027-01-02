@@ -207,6 +207,18 @@ W = {
  "W142_szafa_wynajem": [(ME, "wynajmuję miejsce w szafie", []), (VR, "sławek komu?", KOT), (ME, "swetrom", [])],
  "W143_publicznosc": [(HO, "nie wiem, co założyć", []), (VR, "szymon może sweter?", P2), (HO, "zapytam publiczność", [])],
  "W144_lozko": [(T, "sprzątam pod łóżkiem", []), (VR, "donek co tam jest?", P1), (T, "setny konkret", [])],
+ # 2.01: uzupelnienie 18-22.01 (jeszcze niezaplanowane)
+ "W145_kawa_trzecia": [(HO, "piję trzecią kawę", []), (VR, "szymon pomaga?", P1), (HO, "mówię szybciej", [])],
+ "W146_koniec_dnia": [(KA, "poniedziałek prawie minął", []), (VR, "jarek spokojnie było?", KOT), (KA, "mateusz nie dzwonił", []), (MO, "dzwoniłem", [])],
+ "W147_zupa": [(SI, "zamówiłem zupę dnia", []), (VR, "radek i jaka?", P2), (SI, "wczorajsza", [])],
+ "W148_swiatla": [(NA, "gaszę światła w pałacu", []), (VR, "karol długo jeszcze?", KOT), (NA, "zacząłem w południe", [])],
+ "W149_kebab": [(KA, "zamówiłem kebab", []), (VR, "jarek jaki sos?", P1), (KA, "łagodny", []), (MO, "nie wierzę", [])],
+ "W150_odcinki": [(HO, "oglądam stare odcinki", []), (VR, "szymon czego?", P2), (HO, "siebie", [])],
+ "W151_stowa": [(ME, "babcia dała mi stówę", []), (VR, "sławek to jej święto", KOT), (ME, "nie odmówiłem", [])],
+ "W152_seriale": [(KK, "oglądam dwa seriale naraz", []), (VR, "władek który lepszy?", P1), (KK, "oba mają rację", [])],
+ "W153_skarpetki": [(T, "dziś dzień dziadka", []), (VR, "donek co dostałeś?", P2), (T, "skarpetki", []), (KK, "ode mnie", [])],
+ "W154_rachunek": [(ME, "dzielimy rachunek w barze", []), (VR, "sławek po równo?", KOT), (ME, "każdy za siebie", [])],
+ "W155_klub": [(SI, "piątek, idę do klubu", []), (VR, "radek do jakiego?", P1), (SI, "dyskusyjnego", [])],
 }
 CZ = ["8 godz. temu", "7 godz. temu", "3 godz. temu", "1 godz. temu"]
 def obraz(i, w):
