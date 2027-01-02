@@ -14,7 +14,7 @@ Sprawdzone 192 memy (W20-W211), 48 dni. Nic z listy "Do poprawy" nie jest jeszcz
 | Długość linijek | każda mieści się w jednym wierszu |
 | Ta sama osoba | najwyżej 2 razy dziennie |
 | Zdjęcie a tekst | memy o kocie mają kota, memy o psie psa |
-| Powtórki żartów i drobiazgi | 12 pozycji do poprawy, niżej |
+| Powtórki żartów i drobiazgi | 11 pozycji do poprawy, niżej |
 
 ## Z których plików brać memy (ważne dla bota)
 
