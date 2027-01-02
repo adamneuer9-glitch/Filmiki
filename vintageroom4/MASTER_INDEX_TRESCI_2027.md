@@ -5,7 +5,7 @@ Jedno miejsce, od którego zacząć. Stan z 2.01.2027. **Nic z tego spisu nie je
 | Co | Ile | Stan |
 |---|---|---|
 | Memy z komentarzami | 332 posty na 18.01-10.04 | gotowe do wrzucenia |
-| Scenariusze wideo | 60 | **do nagrania**, żaden nie jest jeszcze nagrany |
+| Scenariusze wideo | 70 | **do nagrania**, żaden nie jest jeszcze nagrany |
 
 ## 1. Memy: gotowe paczki
 
@@ -22,7 +22,7 @@ Wrzucać po jednym tygodniu. Terminy tur są w `INDEX_PACZEK_2027.md`. Sprawdzon
 
 ## 2. Wideo: co nagrać najpierw
 
-Jedna rolka w tygodniu to 60 tygodni materiału, więc **nie trzeba nagrywać wszystkiego**. Te 12 wystarczy na 12 tygodni, czyli do 10.04. Kolejność to moja ocena: łatwość nagrania, pora roku i to, że każda rzecz jest w 1 sztuce. To nie jest prognoza wyświetleń.
+Jedna rolka w tygodniu to 70 tygodni materiału, więc **nie trzeba nagrywać wszystkiego**. Te 12 wystarczy na 12 tygodni, czyli do 10.04. Kolejność to moja ocena: łatwość nagrania, pora roku i to, że każda rzecz jest w 1 sztuce. To nie jest prognoza wyświetleń.
 
 | Nagrane | Kolejność | Kod | Tytuł | Kiedy wrzucić | Dlaczego |
 |---|---|---|---|---|---|
@@ -151,6 +151,23 @@ Plik: `SERIA_KULISY_PAKOWANIE_TOP10.md`
 | K9 | Ostatnia lista przed wysyłką | B | dowolnie |
 | K10 | Spacer z paczką | B | dowolnie |
 
+### Poradnik vintage
+
+Plik: `SERIA_PORADNIK_VINTAGE_TOP10.md`
+
+| Kod | Tytuł | Priorytet | Termin |
+|---|---|---|---|
+| P1 | Najpierw metka, potem zachwyt | B | dowolnie |
+| P2 | Wpisz kod z metki | B | dowolnie |
+| P3 | Haft z dwóch stron | C | dowolnie |
+| P4 | Lewa strona mówi prawdę | C | dowolnie |
+| P5 | Test okna | C | dowolnie |
+| P6 | Ściśnij i puść | C | dowolnie |
+| P7 | Trzy miejsca, które zdradzają wiek | B | dowolnie |
+| P8 | Jeden znak to za mało | C | dowolnie |
+| P9 | Napisz, zanim zapłacisz | C | dowolnie |
+| P10 | Sprawdź, czy możesz oddać | C | dowolnie |
+
 ## 4. Pliki pomocnicze
 
 | Do czego | Plik |
@@ -158,6 +175,7 @@ Plik: `SERIA_KULISY_PAKOWANIE_TOP10.md`
 | Jak wrzucać raz w tygodniu | INSTRUKCJA_TYGODNIOWA_METRICOOL.md |
 | Checklista jednej tury | CHECKLISTA_PUBLIKACJI_TYDZIEN.md |
 | Terminy tur i lista wszystkich memów | INDEX_PACZEK_2027.md |
+| Kalendarz memów i rolek na 18.01-14.02 | KALENDARZ_MIKS_MEMY_WIDEO.md |
 | Ujęcia w tle | LISTA_BROLL.md |
 | Gotowe opisy i hashtagi | BANK_OPISOW_HASHTAGOW.md |
 | Odpowiedzi na komentarze i wiadomości | ODPOWIEDZI_DM_I_KOMENTARZE.md |
