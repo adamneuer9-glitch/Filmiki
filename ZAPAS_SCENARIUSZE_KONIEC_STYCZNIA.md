@@ -5,7 +5,7 @@ Kolejka sprawdzona 2.01: na TikToku te trzy konta nie mają nic na 21–31.01. P
 **Haczyk** to pierwsze słowa (0–2 s), mówione i jednocześnie duży napis na ekranie. Lektor leci od razu dalej.
 Muzyka i zdjęcia: tylko takie, których wolno użyć. Bez cudzych filmów i kont.
 
-## @vint3dziarz0 – kraje i porównania (ok. 20 s)
+## @vint3dziarz0 – kraje i porównania (ok. 15–20 s)
 Wzór: „Czego zazdroszczę Niemcom” (71 157 wyświetleń). To żarty i opinie, nie fakty o krajach: usuń to, z czym się nie zgadzasz.
 Jeśli dwie rolki o krajach z rzędu wypadną słabo, zrób 2 dni przerwy i wrzuć inny temat.
 
@@ -49,7 +49,7 @@ Jeśli dwie rolki o krajach z rzędu wypadną słabo, zrób 2 dni przerwy i wrzu
 - **Lektor:** „Moje prywatne podium kupujących. Trzecie miejsce: Włosi, za emocje. Drugie: Niemcy, za konkrety. Pierwsze: Polacy, bo napiszą dziesięć wiadomości, ale na koniec życzą miłego dnia. Nie zgadzasz się? Ułóż swoje podium.”
 - **Podpis:** Twoje podium? Miejsca 1, 2 i 3 w komentarzu 👇 #vinted #vintedpolska #ranking #vint3dziarz
 
-## @vint3dziaarzz – znaleziska i dylematy o pieniądzach (ok. 20 s)
+## @vint3dziaarzz – znaleziska i dylematy o pieniądzach (ok. 15–20 s)
 Wzór: sukienka z metką (31 978) i 100 zł w portfelu (28 000).
 Sytuacje wymyślone: na ekranie przez całą rolkę napis **„sytuacja wymyślona”**.
 
@@ -93,7 +93,7 @@ Sytuacje wymyślone: na ekranie przez całą rolkę napis **„sytuacja wymyślo
 - **Lektor:** „Pożyczyłeś koledze na kurtkę z Vinted. Miał oddać 80, oddał 180 i jest zadowolony, że ma to z głowy. A: mówisz od razu. B: czekasz, czy się zorientuje. Szczerze?”
 - **Podpis:** Mówisz od razu czy czekasz? 👇 #vinted #vintedpolska #pieniadze #dylemat
 
-## SasiadWierci – humor (ok. 27 s)
+## SasiadWierci – humor (ok. 20–27 s)
 W każdej **wymagane**: pierwsze słowa „Jestem zj…lany…”, muzyka „Voyage Voyage” (Electro Edit), te same głosy ElevenLabs.
 Czegoś brakuje = nie robimy i nie wrzucamy do Metricool. Gotową rolkę odsłuchaj przed ustawieniem.
 
