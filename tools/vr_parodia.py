@@ -78,6 +78,10 @@ W = {
  "W20_poniedzialek": [(NA, "wetuję poniedziałek", []), (VR, "karol tak się da?", P1), (T, "nie da się", []), (NA, "wetuję", [])],
  "W21_kaloryfer": [(ME, "w domu mam szesnaście stopni", []), (VR, "sławek odkręć kaloryfer", P2), (ME, "i płacić vat od ciepła?", []), (VR, "to załóż sweter", [])],
  "W22_grupa": [(MO, "zakładam nową grupę na czacie", []), (VR, "mati jak się nazywa?", KOT), (MO, "bez jarka", []), (KA, "widzę to", [])],
+ # 2.01: 19-20.01 (jeszcze niezaplanowane)
+ "W23_budzik": [(HO, "ustawiłem pięć budzików", []), (VR, "szymon i wstałeś?", P1), (HO, "wygłosiłem im przemówienie", [])],
+ "W24_podwozka": [(KK, "gdzie ja zaparkowałem", []), (VR, "władek czym przyjechałeś?", KOT), (KK, "z donkiem", []), (T, "nie odwiozę", [])],
+ "W25_paragon": [(ME, "dostałem paragon na metr", []), (VR, "sławek co kupiłeś?", P2), (ME, "bułkę", [])],
 }
 CZ = ["8 godz. temu", "7 godz. temu", "3 godz. temu", "1 godz. temu"]
 def obraz(i, w):
