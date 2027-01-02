@@ -86,6 +86,11 @@ W = {
  "W26_babcia": [(T, "zapomniałem o dniu babci", []), (VR, "donek dzwoń teraz", P1), (T, "i co powiem?", []), (T, "że to wina poprzedników", [])],
  "W27_rekawiczka": [(NA, "zgubiłem rękawiczkę", []), (VR, "karol którą?", KOT), (NA, "lewą", []), (NA, "lewej nie szukam", [])],
  "W28_glosowka": [(KA, "nagrałem pierwszą głosówkę", []), (VR, "jarek długa?", P2), (KA, "czterdzieści minut", []), (MO, "odsłuchałem dwa razy", [])],
+ # 2.01: 23.01 (jeszcze niezaplanowane)
+ "W29_sobota": [(T, "sobota, a ja wstałem o szóstej", []), (VR, "donek po co?", P1), (T, "nie wiem", []), (KK, "ja go obudziłem", [])],
+ "W30_obiad": [(KK, "co bym dziś zjadł", []), (VR, "władek a co lubisz?", KOT), (KK, "donek co lubię?", []), (T, "schabowego", [])],
+ "W31_pranie": [(ME, "sweter prałem w 90 stopniach", []), (VR, "sławek i jaki teraz?", P2), (ME, "na chomika", [])],
+ "W32_owce": [(KA, "nie mogę spać, liczę owce", []), (VR, "jarek ile już?", P1), (KA, "dwie się odłączyły", []), (MO, "to nie ja", [])],
 }
 CZ = ["8 godz. temu", "7 godz. temu", "3 godz. temu", "1 godz. temu"]
 def obraz(i, w):
