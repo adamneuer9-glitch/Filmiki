@@ -24,6 +24,8 @@ Sprawdzone 192 memy (W20-W211), 48 dni. **Wszystkie 11 poprawek wprowadzone 2.01
 
 **Na 15-28.02 jest gotowa paczka: PACZKA_DO_METRICOOL_1502_2802.md.** To te same memy co w CHECKLISTA_LUTY.md i w plikach 6-8.
 
+**Na 1-14.03 jest gotowa paczka: PACZKA_DO_METRICOOL_0103_1403.md.** To te same memy co w CHECKLISTA_MARZEC.md i w plikach 8-10.
+
 **W Metricoolu trzymać kolejkę najwyżej na tydzień do przodu.**
 
 1. ostateczna_W20_W28.md i uzupelnienie_1801_2201.md (razem 18-22.01)
