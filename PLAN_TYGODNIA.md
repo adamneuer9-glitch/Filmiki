@@ -4,10 +4,22 @@ Godziny polskie, wybrane z liczb z ostatnich 30 dni (mało danych u rodzinaplywa
 To są pomysły. Nic z nich nie jest zaplanowane ani opublikowane.
 **Vintage Room pominięty** – planuje go czat „daily care”.
 
-## Pilne (stan z 2.01, ok. 4:00)
-- Wstrzymane jako szkice, nic nie usunięte: „Powrót z sylwestra 2” (2.01), „Paczka” (2.01), „Typ z okna” (3.01), „Kurier” (4.01).
+## Zasada o muzyce i głosach (rodzinaplywakow i SasiadWierci)
+Każda rolka musi mieć:
+1. muzykę „Voyage Voyage” (Electro Edit),
+2. te same głosy z ElevenLabs co dotąd,
+3. początek „Jestem zj…lany…”.
+
+Czegoś brakuje = rolki nie robimy i nie wrzucamy do Metricool. Bez wyjątków. Inna, „podobna” muzyka się nie liczy.
+
+## Wiadomość do drugiego czatu (NIEWYSŁANA)
+> Zasada Kacpra dla rodzinaplywakow i SasiadWierci: każda rolka ma mieć muzykę „Voyage Voyage” (Electro Edit), te same głosy z ElevenLabs co dotąd i początek „Jestem zj…lany…”. Jeśli czegoś brakuje, nie rób rolki i nie dodawaj jej do Metricool. Nie przełączaj wstrzymanych szkiców na aktywne. W plikach rodzinaplywakow (Paczka, Typ z okna, Powrót z sylwestra 2, Kurier, Kosmici, Odśnieżanie) nie wykryłem muzyki ze wzorców, więc przerób je z właściwych źródeł i daj Kacprowi do odsłuchania.
+
+## Stan z 2.01, ok. 6:00
+- Szkice (nic nie usunięte): „Powrót z sylwestra 2”, „Paczka”, „Typ z okna”, „Kurier”, „Kosmici”, „Odśnieżanie”, „Bałwan”, „Teleturniej”.
+- W kolejce rodzinaplywakow do 10.01 nie ma żadnej aktywnej rolki.
+- Poprawionych wersji „Kosmitów” i „Odśnieżania” NIE MA: „Voyage Voyage” nie jest bezpłatną muzyką, a w repozytorium brak jej pliku i osobnych nagrań głosów.
 - Głosów nie dało się sprawdzić.
-- Inne czaty też planują: przed dodaniem czegokolwiek sprawdź kolejkę w Metricool.
 
 ## rodzinaplywakow (9:00, 16:00, 20:00)
 Każda rolka: Voyage Voyage (Electro Edit), te same głosy, 40–45 s. Pierwsze zdanie zaczyna się od „Jestem zj…lany…”, niżej dalszy ciąg.
