@@ -125,3 +125,36 @@ Podpis: Jaki kraj dodajesz do Vinted? 👇 #vinted #vintedpolska #japonia #vint3
 Napis: **NIEMIEC CZY WŁOCH?**
 Lektor: „Masz jedną kurtkę i dwóch kupujących. Niemiec pyta o wymiary, stan, zamek i każdą metkę. Włoch pisze tylko ‘bella’ i proponuje pół ceny. Komu sprzedajesz? A: Niemcowi. B: Włochowi. Ja biorę Niemca, bo przynajmniej wiem, na czym stoję.”
 Podpis: A czy B? Komu sprzedajesz kurtkę? 👇 #vinted #vintedpolska #niemcy #wlochy #vint3dziarz
+
+## SasiadWierci – 3 gotowe scenariusze (humor, wzór: „Powrót o 5 rano”, 6150 wyświetleń)
+Ok. 27 s. Styl: mówimy do „Ty”, wchodzą pani Halina i kot Prezes, na końcu „wyślij”.
+Bez „Voyage Voyage”, tych samych głosów albo startu „Jestem zj…lany…” rolki nie robimy.
+
+### 1. Schody bez końca (2.01 16:00)
+- **Ty:** „Jestem zj…lany…”
+- **Lektor:** „Szósta rano. Winda nie działa. Mieszkasz na czwartym piętrze, a schody mówią, że na czterdziestym.”
+- **Ty:** „Byłem już na dwunastym.”
+- **Pani Halina:** „To parter, złociutki. Od godziny.”
+- **Kot Prezes:** „Za zużycie schodów: dwieście.”
+- **Lektor:** „Wyślij to komuś, kto śpi na półpiętrze.”
+- **Podpis:** Czwarte piętro czy czterdzieste? 🪜 Wyślij temu, kto śpi na półpiętrze. #schody #blok #sąsiad #animacja #humor
+
+### 2. Domofon (2.01 19:00)
+- **Ty:** „Jestem zj…lany…”
+- **Lektor:** „Leżysz. Nareszcie. Domofon dzwoni. Nikt się nie przyznaje. Dzwoni drugi raz.”
+- **Ty:** „Kto tam?”
+- **Pani Halina:** „Ja. Sprawdzam, czy działa.”
+- **Ty:** „Działa.”
+- **Pani Halina:** „To sprawdzę jeszcze raz.”
+- **Kot Prezes:** „Za odebranie domofonu: trzysta.”
+- **Lektor:** „Wyślij to komuś, kto nigdy nie odbiera.”
+- **Podpis:** Kto tam? Nikt. I tak osiem razy 🔔 Wyślij temu, kto nigdy nie odbiera. #domofon #blok #sąsiad #animacja #humor
+
+### 3. Ciepła woda (2.01 22:00)
+- **Ty:** „Jestem zj…lany…”
+- **Lektor:** „Wchodzisz pod prysznic. Nakładasz szampon. Ciepła woda kończy się dokładnie na twojej głowie.”
+- **Ty:** „Zimna! Zimna!”
+- **Pani Halina:** „Przepraszam, myję firanki. Wszystkie.”
+- **Kot Prezes:** „Za krzyk po dwudziestej drugiej: dwieście.”
+- **Lektor:** „Wyślij to komuś, kto zużywa całą ciepłą wodę.”
+- **Podpis:** Szampon na głowie, woda z Bałtyku 🚿 Wyślij temu, kto zużywa całą ciepłą. #prysznic #blok #sąsiad #animacja #humor
