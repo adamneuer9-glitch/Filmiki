@@ -74,6 +74,10 @@ W = {
  "W17_biuro": [(MO, "otworzyłem biuro partii", []), (VR, "mati gdzie?", P2), (MO, "w samochodzie", []), (KA, "w moim", [])],
  "W18_english": [(SI, "how are you, sweter", []), (VR, "radek metka jest po polsku", P1), (SI, "impossible", [])],
  "W19_narty": [(SI, "lecę na narty do davos", []), (NA, "ja też", []), (VR, "panowie jednym wyciągiem?", KOT), (SI, "zabrał mi kijki", [])],
+ # 2.01: 18-19.01 (jeszcze niezaplanowane)
+ "W20_poniedzialek": [(NA, "wetuję poniedziałek", []), (VR, "karol tak się da?", P1), (T, "nie da się", []), (NA, "wetuję", [])],
+ "W21_kaloryfer": [(ME, "w domu mam szesnaście stopni", []), (VR, "sławek odkręć kaloryfer", P2), (ME, "i płacić vat od ciepła?", []), (VR, "to załóż sweter", [])],
+ "W22_grupa": [(MO, "zakładam nową grupę na czacie", []), (VR, "mati jak się nazywa?", KOT), (MO, "bez jarka", []), (KA, "widzę to", [])],
 }
 CZ = ["8 godz. temu", "7 godz. temu", "3 godz. temu", "1 godz. temu"]
 def obraz(i, w):
