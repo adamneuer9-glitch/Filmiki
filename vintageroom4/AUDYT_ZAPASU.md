@@ -27,6 +27,7 @@ Sprawdzone 192 memy (W20-W211), 48 dni. **Wszystkie 11 poprawek wprowadzone 2.01
 7. plan_2102_2702.md
 8. plan_2802_0603.md
 9. plan_0703_1303.md (7-13.03, dodany po audycie)
+10. plan_1403_2003.md (14-20.03, dodany po audycie)
 
 **Nie brać:**
 - plan_1101_1701.md: te posty są już w Metricoolu.

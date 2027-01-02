@@ -306,10 +306,39 @@ W = {
  "W237_polonez": [(SI, "uczę się poloneza", []), (VR, "radek z kim tańczysz?", KOT), (SI, "z całą unią", [])],
  "W238_namiot": [(MO, "kupiłem namiot", []), (VR, "mati na ile osób?", P2), (MO, "na własny klub", []), (KA, "przeliczę", [])],
  "W239_kieszen": [(ME, "mam dziurę w kieszeni", []), (VR, "sławek zaszyj ją", P1), (ME, "to pewnie akcyza", [])],
+ # 2.01: 14-20.03 (jeszcze niezaplanowane)
+ "W240_liczba_pi": [(ME, "dziś dzień liczby pi", []), (VR, "sławek ile to jest?", P2), (ME, "trzy, reszta to podatek", [])],
+ "W241_szukam_wiosny": [(T, "niedziela, szukam wiosny", []), (VR, "donek i gdzie jest?", KOT), (T, "była w programie", [])],
+ "W242_rzezucha": [(KK, "sieję rzeżuchę", []), (VR, "władek po której stronie?", P2), (KK, "po obu", [])],
+ "W243_ptaki": [(KA, "słyszę pierwsze ptaki", []), (VR, "jarek co śpiewają?", P1), (KA, "mateusz, mateusz", []), (MO, "to nie ja je uczyłem", [])],
+ "W244_powitanie": [(HO, "wiosna za pięć dni", []), (VR, "szymon cieszysz się?", KOT), (HO, "piszę jej powitanie", [])],
+ "W245_zimowa_kurtka": [(NA, "chowam zimową kurtkę", []), (VR, "karol a jak wróci mróz?", P2), (NA, "mrozu nie podpiszę", [])],
+ "W246_alergia": [(SI, "mam alergię na pyłki", []), (VR, "radek na które?", P1), (SI, "na wschodnie", [])],
+ "W247_lopata": [(MO, "kupiłem łopatę", []), (VR, "mati co kopiesz?", KOT), (MO, "fundament", []), (KA, "pod kim?", [])],
+ "W248_opony": [(T, "zmieniam opony na letnie", []), (VR, "donek już teraz?", P2), (T, "karol mówi, że za wcześnie", []), (NA, "poczekam do maja", [])],
+ "W249_kosiarka": [(ME, "kupiłem kosiarkę", []), (VR, "sławek co kosisz?", P1), (ME, "wydatki", [])],
+ "W250_bocian": [(KK, "wypatruję bociana", []), (VR, "władek widzisz go?", KOT), (KK, "siedzi na płocie", [])],
+ "W251_slonce": [(HO, "słońce świeci mi w oczy", []), (VR, "szymon załóż okulary", P2), (HO, "myślałem, że to reflektor", [])],
+ "W252_patryk": [(SI, "dziś dzień świętego patryka", []), (VR, "radek świętujesz?", P1), (SI, "od rana po irlandzku", [])],
+ "W253_liscie": [(KA, "grabię liście", []), (VR, "jarek w marcu?", KOT), (KA, "szukam pod nimi mateusza", []), (MO, "jestem na drzewie", [])],
+ "W254_dieta": [(T, "wiosną przechodzę na dietę", []), (VR, "donek od kiedy?", P2), (T, "od poniedziałku", []), (KK, "którego?", [])],
+ "W255_bierki": [(NA, "gram w bierki", []), (VR, "karol ruszyło się", P1), (NA, "nie uznaję", [])],
+ "W256_okulary": [(MO, "kupiłem ciemne okulary", []), (VR, "mati ostre słońce?", KOT), (MO, "chodzę incognito", []), (KA, "poznałem cię", [])],
+ "W257_truskawki": [(ME, "kupiłem truskawki", []), (VR, "sławek w marcu?", P2), (ME, "na raty", [])],
+ "W258_kwiatki": [(HO, "rozmawiam z kwiatkami", []), (VR, "szymon odpowiadają?", P1), (HO, "nie dopuszczam do głosu", [])],
+ "W259_hamak": [(SI, "kupiłem hamak", []), (VR, "radek gdzie powiesisz?", KOT), (SI, "między ambasadami", [])],
+ "W260_grill": [(KK, "piątek, odpalam grilla", []), (VR, "władek mięso czy warzywa?", P2), (KK, "jedno na drugim", [])],
+ "W261_latawiec": [(NA, "puszczam latawiec", []), (VR, "karol wysoko leci?", P1), (NA, "trzymam krótko", [])],
+ "W262_taras": [(T, "piję kawę na tarasie", []), (VR, "donek nie za zimno?", KOT), (T, "udaję, że jest wiosna", [])],
+ "W263_koniec_zimy": [(KA, "ostatni wieczór zimy", []), (VR, "jarek będziesz tęsknił?", P2), (KA, "zima mnie nie zdradziła", []), (MO, "a ja?", [])],
+ "W264_pierwszy_dzien": [(HO, "dziś pierwszy dzień wiosny", []), (VR, "szymon w końcu", P1), (HO, "proszę powstać", [])],
+ "W265_marzanna": [(T, "żegnamy marzannę", []), (VR, "donek kto ją niesie?", KOT), (T, "cała koalicja", []), (KK, "trzymam za nogę", [])],
+ "W266_przedluzenie": [(NA, "zima prosi o przedłużenie", []), (VR, "karol i co?", P2), (NA, "odmawiam z radością", [])],
+ "W267_zmiana": [(ME, "zaczęła się wiosna", []), (VR, "sławek podoba ci się?", P1), (ME, "jedyna zmiana bez ustawy", [])],
 }
 CZ = ["8 godz. temu", "7 godz. temu", "3 godz. temu", "1 godz. temu"]
 def obraz(i, w):
-    n = len(w); p = g["panel"]([(k, "#555", "🙂", t, z, "10 min temu" if j == n-1 else CZ[j], [84, 141, 103, 127, 168][j] + i*3) for j, (k, t, z) in enumerate(w)])
+    n = len(w); p = g["panel"]([(k, "#555", "🙂", t, z, "10 min temu" if j == n-1 else CZ[j], [84, 141, 103, 127, 168][j] + i % 275 * 3) for j, (k, t, z) in enumerate(w)])
     y0 = max(230, (1920 - p.height)//2 - 110); assert y0 + p.height <= 1480, (w, y0 + p.height)
     b = p.resize((1080, 1920)).filter(ImageFilter.GaussianBlur(95)); b.paste(p, (0, y0)); return b
 if __name__ == "__main__":
